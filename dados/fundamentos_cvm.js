@@ -1,11 +1,11 @@
 /* Gerado por tools/fundamentos_cvm.py — não editar à mão. */
 window.FEHMIR_FUND_CVM_META = {
-  "gerado": "2026-11-21 18:18",
+  "gerado": "2026-11-28 19:11",
   "fonte": "CVM Dados Abertos (ITR/DFP consolidado/individual 2026/2025)",
   "total_ativos": 64,
   "ok": 64,
   "falhas": [],
-  "sanidade_auditada": 57,
+  "sanidade_auditada": 56,
   "sem_referencia": [
     "ALUP11",
     "ALUP3",
@@ -13,6 +13,7 @@ window.FEHMIR_FUND_CVM_META = {
     "BPAC11",
     "BRIT3",
     "ENGI11",
+    "MELK3",
     "VITT3"
   ],
   "ajustes_escala": [
@@ -1522,18 +1523,18 @@ window.FEHMIR_FUND_CVM = {
     }
   },
   "MTRE3": {
-    "lpa": 0.62,
-    "vpa": 9.69,
-    "roe": 6.4,
-    "pl_liquido": 1025178000.0,
-    "lucro12m": 65630000.0,
+    "lpa": 0.69,
+    "vpa": 9.76,
+    "roe": 7.04,
+    "pl_liquido": 1031899000.0,
+    "lucro12m": 72693000.0,
     "acoes": 105774820,
-    "ref": "2T26",
+    "ref": "3T26",
     "demo": "con",
-    "fonte": "ITR/DFP CVM (2T26)",
-    "dividaLiquida": 507569000.0,
-    "ebitda12m": 133377000.0,
-    "dlEbitda": 3.81,
+    "fonte": "ITR/DFP CVM (3T26)",
+    "dividaLiquida": 532769000.0,
+    "ebitda12m": 145446000.0,
+    "dlEbitda": 3.66,
     "roeAnual": {
       "2021": 2.44,
       "2022": 3.51,
