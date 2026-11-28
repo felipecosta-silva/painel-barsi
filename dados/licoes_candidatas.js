@@ -188,5 +188,26 @@ window.FEHMIR_LICOES = [
     "data": "2026-11-21",
     "contagem": 1,
     "status": "candidata"
+  },
+  {
+    "texto": "Aquisicoes parceladas exigem checar se o fundo possui caixa ou captacao garantida para honrar compromissos sem comprometer dividendos.",
+    "ticker": "HGRE11",
+    "data": "2026-11-28",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Incorporações de subsidiárias integrais reduzem despesas administrativas e trazem sinergias sem acarretar diluição ou direito de recesso.",
+    "ticker": "TAEE11",
+    "data": "2026-11-28",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Verificar se o dividendo distribuido e coberto pela operacao recorrente ou se depende de ganhos pontuais com venda de ativos.",
+    "ticker": "VILG11",
+    "data": "2026-11-28",
+    "contagem": 1,
+    "status": "candidata"
   }
 ];

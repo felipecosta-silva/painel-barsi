@@ -289,29 +289,31 @@ window.FEHMIR_PARECERES = {
   },
   "HGRE11": {
     "fatos": [
-      "Resultado distribuível de R$ 1,03 por cota em setembro/2026 frente a provento distribuído de R$ 0,85 por cota, elevando a reserva acumulada para R$ 3,03 por cota.",
-      "Redução da vacância física de 6,6% para 5,9% e financeira de 6,9% para 6,3%, impulsionada por locação no Edifício Jatobá e término de carências.",
-      "Em andamento a 10ª emissão de cotas de até R$ 700 milhões a R$ 146,64 por cota sob Resolução CVM 160, com exclusão da integralização via compensação de ativos.",
-      "Reorganização societária interna do Grupo Genial transferiu a administração fiduciária para a Genial Investimentos CVM S.A., sem alteração de equipe, taxas ou gestão.",
-      "Elevada concentração de receita imobiliária contratada em dois locatários: Totvs (24%) e Vivo (23%), além de 46% dos contratos com revisionais em aberto e 32% com vencimento em 2027."
+      "Aquisicao de 100% do Edificio Spot Leblon por R$ 100,38 milhoes e de 53,1% do Edificio Modulo Reboucas por R$ 105,00 milhoes, adicionando 8.044 m² de ABL.",
+      "Aquisicao de 84% do Condominio One Eleven por R$ 73,50 milhoes (3.831 m² de ABL), 100% locado para a WeWork ate 2038.",
+      "Assuncao de compromissos a prazo pelas aquisicoes somando R$ 114,13 milhoes, sendo R$ 67,98 milhoes com vencimento em ate 180 dias e R$ 46,15 milhoes ate dez/2027.",
+      "Andamento da 10ª emissao de cotas no montante total de R$ 700 milhoes.",
+      "Vacancia fisica e financeira estaveis em 5,9%, inadimplencia zerada, provento mantido em R$ 0,85/cota e reserva acumulada em R$ 3,03/cota."
     ],
-    "atribuicao": "ativo (desempenho operacional do portfólio com redução de vacância e gestão de locatários supera influências macroeconômicas)",
+    "atribuicao": "ativo | O fundo realiza forte reciclagem e expansao do portfólio fisico com mais de R$ 278 milhoes em compras, impactando a composicao imobiliaria e o passivo financeiro.",
     "risco": "idiossincratico",
-    "risco_motivo": "Forte concentração de receita em dois locatários (47% somados) combinada ao volume relevante de contratos a vencer e revisionais até 2027, além de potencial diluição na 10ª emissão.",
-    "caixa_vs_contabil": "O resultado de caixa no mês (R$ 1,03/cota) foi inflado por ganhos não recorrentes de LCI (R$ 0,09) e alienação do Transatlântico (R$ 0,04), superando a geração recorrente de aluguéis.",
+    "risco_motivo": "Assuncao de obrigacoes financeiras a prazo expressivas (R$ 114M) concomitante a exposicao de contraparte relevante (WeWork) e concentracao locaticia em ativos monousuario.",
+    "caixa_vs_contabil": "Os incrementos operacionais de R$ 0,12/cota no resultado projetado dependem da integridade dos fluxos, enquanto o caixa sofrera saidas relevantes de curto e medio prazo para quitar as parcelas das aquisicoes.",
     "gatilhos": [
-      "Rescisão ou não renovação dos contratos âncoras da Totvs ou da Vivo",
-      "Aumento contínuo da vacância física e financeira acima de dois dígitos",
-      "Fracasso ou má alocação dos recursos captados na 10ª emissão de cotas com destruição de valor por cota"
+      "Fracasso ou captacao insuficiente da 10ª emissao gerando estresse de liquidez para liquidar as parcelas a prazo de R$ 114 milhoes.",
+      "Inadimplencia, revisao judicial ou rescisao contratual por parte da WeWork no Edificio One Eleven.",
+      "Elevacao da vacancia fisica do fundo para niveis acima de 10% decorrente das revisionais de 2026/2027."
     ],
     "parecer": "atencao",
     "confianca": "alta",
-    "licao_generica": "Ganhos extraordinários aumentam reservas temporárias, mas a segurança do dividendo a longo prazo reside na baixa vacância e desconcentração da receita.",
-    "data": "2026-11-07",
+    "licao_generica": "Aquisicoes parceladas exigem checar se o fundo possui caixa ou captacao garantida para honrar compromissos sem comprometer dividendos.",
+    "data": "2026-11-28",
     "fontes": [
+      "fnet_1393468",
+      "fnet_1390198",
+      "fnet_1384732",
       "fnet_1348103",
-      "fnet_1338094",
-      "fnet_1327264"
+      "fnet_1338094"
     ]
   },
   "TRXF11": {
@@ -345,27 +347,31 @@ window.FEHMIR_PARECERES = {
   },
   "VILG11": {
     "fatos": [
-      "Distribuicao de rendimentos de R$ 0,82 por cota em setembro de 2026, com resultado de R$ 0,92 por cota e reserva acumulada elevada para R$ 0,25 por cota.",
-      "Aquisicao subsequente do condominio Multimodal Campinas por R$ 140 milhoes (46,3 mil m2 de ABL), elevando a exposicao a SP para 24% da receita.",
-      "Compromisso de desembolso de R$ 84 milhoes restantes da aquisicao em duas parcelas corrigidas pelo IPCA aos 6 e 12 meses, com RMG de 12 meses.",
-      "Desinvestimento parcial de HGLG11 gerando R$ 61,1 milhoes em caixa e ganho de capital de R$ 0,16 por cota no mes.",
-      "Ocupacao financeira em 95,2%, vacancia fisica em 4,6%, inadimplencia liquida em -0,8% e LTV de 14,46% com R$ 211,8 milhoes em divida CRI."
+      "Distribuicao de rendimentos mantida em R$ 0,82 por cota pelo 9o mes consecutivo com guidance de R$ 0,80 a R$ 0,87 ate fevereiro de 2027",
+      "Resultado total de outubro de R$ 0,94 por cota, composto por R$ 0,63 de resultado recorrente e R$ 0,31 de ganho de capital nao recorrente",
+      "Desinvestimento continuo de cotas de HGLG11 gerando R$ 45,1 milhoes em caixa e R$ 5,86 milhoes de ganho de capital por competencia",
+      "Assinatura de locacao de 9,5 mil m2 no Castelo 57 Business Park por 10 anos, com aluguel 20% acima da media e carencia de 2 meses",
+      "Taxa de ocupacao financeira em 95,4%, vacancia fisica em 4,6% e inadimplencia liquida em 0,0%",
+      "Obrigacoes financeiras em CRIs somam R$ 210,1 milhoes (LTV de 14,32%) e compromisso de R$ 84 milhoes a pagar pela aquisicao de Campinas"
     ],
-    "atribuicao": "ativo | Gestao ativa de portfolio domina o periodo com reciclagem de ativos (venda de HGLG11), nova aquisicao imobiliaria e gestao do passivo.",
+    "atribuicao": "fluxo (o resultado recorrente operacional de R$ 0,63 e inferior ao provento pago de R$ 0,82, dependendo de fluxo de ganhos de capital com HGLG11)",
     "risco": "idiossincratico",
-    "risco_motivo": "Obrigacoes financeiras futuras de R$ 84 milhoes corrigidas por IPCA e risco de descompressao de renda apos o termino da RMG de 12 meses no ativo recem-adquirido.",
-    "caixa_vs_contabil": "O resultado contabil de R$ 0,92 superou a distribuicao de R$ 0,82 gracas ao ganho de capital de R$ 0,16/cota na venda de cotas; no caixa real houve entrada de R$ 61,1 milhoes que reforca a liquidez para fazer frente as parcelas futuras da aquisicao.",
+    "risco_motivo": "Dependencia de realizacao de ganhos de capital com a venda de cotas de HGLG11 para sustentar proventos e fazer frente a parcelas futuras de aquisicoes e dividas",
+    "caixa_vs_contabil": "A alienacao de cotas de HGLG11 injetou R$ 45,1 milhoes em caixa no mes, enquanto o ganho contabil de capital reconhecido foi de R$ 5,86 milhoes; compromissos de R$ 84 milhoes em Campinas demandarao saidas de caixa futuras",
     "gatilhos": [
-      "Incapacidade de gerar caixa para quitar os R$ 84 milhoes em parcelas da aquisicao sem necessidade de novas emissoes desfavoraveis ou endividamento excessivo.",
-      "Queda expressiva na receita apos o termino da Renda Minima Garantida (RMG) de 12 meses por vacancia residual no Multimodal Campinas.",
-      "Aumento da vacancia fisica do portfolioglobal acima de 10% de forma persistente."
+      "Esgotamento do estoque de cotas de HGLG11 antes que as receitas imobiliarias recorrentes cubram o patamar de proventos minimo de R$ 0,80",
+      "Elevacao da vacancia financeira acima de 10% ou inadimplencia expressiva de locatarios",
+      "Pressao de liquidez para quitar as parcelas de R$ 84 milhoes do ativo de Campinas"
     ],
     "parecer": "atencao",
     "confianca": "alta",
-    "licao_generica": "Aquisicoes parceladas com RMG exigem checar se a liquidez futura e a locacao organica sustentam os proventos apos o fim do beneficio.",
-    "data": "2026-11-07",
+    "licao_generica": "Verificar se o dividendo distribuido e coberto pela operacao recorrente ou se depende de ganhos pontuais com venda de ativos.",
+    "data": "2026-11-28",
     "fontes": [
-      "fnet_1342453"
+      "fnet_1391199",
+      "fnet_1373431",
+      "fnet_1342453",
+      "fnet_1312318"
     ]
   },
   "XPML11": {
@@ -446,6 +452,30 @@ window.FEHMIR_PARECERES = {
     "data": "2026-11-21",
     "fontes": [
       "cvm_002453IPE110920260124477976-55"
+    ]
+  },
+  "TAEE11": {
+    "fatos": [
+      "Aprovação pelo Conselho de Administração da proposta de incorporação da subsidiária integral Ananaí Transmissora de Energia Elétrica S.A. pela TAESA.",
+      "A incorporação visa simplificar a estrutura societária, reduzir custos administrativos e capturar sinergias, sem emissão de novas ações ou direito de recesso.",
+      "A operação depende de aprovação em AGE e anuência prévia da ANEEL, com custos estimados em até R$ 1.000.000,00.",
+      "Eleição da Sra. Andrea Marques de Almeida para o cargo de Presidente do Conselho de Administração da companhia."
+    ],
+    "atribuicao": "ativo (otimização da estrutura societária e movimentação padrão na governança corporativa)",
+    "risco": "idiossincratico",
+    "risco_motivo": "Risco regulatório pontual referente à eventual demora ou não concessão de anuência pela ANEEL, além do custo de implementação de até R$ 1 milhão.",
+    "caixa_vs_contabil": "Desembolso de caixa pontual de até R$ 1 milhão em custos de transação, sem impacto em diluição de capital, visando redução contábil futura de despesas administrativas.",
+    "gatilhos": [
+      "Eventual indeferimento do pedido de anuência da incorporação pela ANEEL.",
+      "Aumento expressivo e imprevisto nos custos e obrigações herdados da subsidiária Ananaí."
+    ],
+    "parecer": "manter",
+    "confianca": "alta",
+    "licao_generica": "Incorporações de subsidiárias integrais reduzem despesas administrativas e trazem sinergias sem acarretar diluição ou direito de recesso.",
+    "data": "2026-11-28",
+    "fontes": [
+      "cvm_020257IPE121120260113727689-54",
+      "cvm_020257IPE160920260119278711-06"
     ]
   }
 };
