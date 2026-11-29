@@ -358,11 +358,12 @@ def avaliar_alertas(dados: dict, hoje: dt.date | None = None) -> dict:
             continue
         tipo_it = it.get("tipo")
         # Revisão 32-B: "zona de realização" do analista fica só no painel (B.A.S.E. não se vende por preço;
-        # cíclica já tem a regra própria acima). Provento/fundamento só de ativo em carteira ou vigiado.
-        if tipo_it not in ("provento", "fundamento"):
+        # cíclica já tem a regra própria acima). Provento/fundamento só de ativo em carteira ou vigiado;
+        # fii_imposto (Rodada 33-B) também encaminha em alta prioridade.
+        if tipo_it not in ("provento", "fundamento", "fii_imposto"):
             continue
         tk = str(it.get("ticker", "")).upper()
-        if not ((dados["carteira"].get(tk) or 0) > 0 or tk in (dados.get("vigiar") or set())):
+        if tipo_it != "fii_imposto" and not ((dados["carteira"].get(tk) or 0) > 0 or tk in (dados.get("vigiar") or set())):
             continue
         if tipo_it == "zona_realizacao" and tk in vendas_emitidas:
             continue

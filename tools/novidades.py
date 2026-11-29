@@ -22,6 +22,7 @@ import pathlib
 import urllib.request
 import urllib.parse
 import urllib.error
+import unicodedata
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -68,6 +69,35 @@ MAPA_CNPJ = {
     "LAVV3": "26.462.693/0001-28",   # LAVVI EMPREENDIMENTOS IMOBILIÁRIOS S.A.
     "MELK3": "12.181.987/0001-77",   # MELNICK DESENVOLVIMENTO IMOBILIÁRIO S.A.
 }
+
+
+ALERTA_FII_IR_TEXTO = "Rever FII_AJUSTE_IR (Rodada 33-B)"
+_PADROES_TRIBUTACAO_FII = (
+    re.compile(r"tributacao\s+de\s+dividendos\s+de\s+fiis?", re.IGNORECASE),
+    re.compile(r"fim\s+da\s+isencao\s+de\s+fiis?", re.IGNORECASE),
+    re.compile(r"\bir\s+sobre\s+rendimentos\s+de\s+fiis?", re.IGNORECASE),
+)
+
+
+def _sem_acentos_espacos(txt: str) -> str:
+    nfkd = unicodedata.normalize("NFKD", str(txt or ""))
+    sem_ac = "".join(ch for ch in nfkd if not unicodedata.combining(ch))
+    return re.sub(r"\s+", " ", sem_ac).strip()
+
+
+def detecta_tributacao_fii(doc: dict) -> bool:
+    """Detecta nos textos já coletados risco de tributação de dividendos de FII."""
+    if not isinstance(doc, dict):
+        return False
+    partes = [doc.get("titulo") or "", doc.get("tipo") or ""]
+    for campo in ("resumo", "mudancas", "alertas"):
+        val = doc.get(campo)
+        if isinstance(val, list):
+            partes.extend(str(x) for x in val)
+        elif val:
+            partes.append(str(val))
+    texto = _sem_acentos_espacos(" ".join(partes))
+    return any(p.search(texto) for p in _PADROES_TRIBUTACAO_FII)
 
 
 def tickers_ativos_carteira():
@@ -565,6 +595,15 @@ def main():
         if resumidos_ok == 0 and not _cota_diaria_esgotada:
             # Falha visível no GitHub Actions: com chave e pendências, zero resumos é erro (ver mensagens acima)
             falha_ia_total = True
+
+    # 3b. Vigilância de tributação de dividendos de FII (Rodada 33-B) nos documentos já coletados
+    for tk, docs in cache.items():
+        for doc in docs:
+            if detecta_tributacao_fii(doc):
+                doc["gravidade"] = "critico"
+                als = doc.setdefault("alertas", [])
+                if ALERTA_FII_IR_TEXTO not in als:
+                    als.append(ALERTA_FII_IR_TEXTO)
 
     # 4. Ordenação e corte (máximo 6 por ativo, mais recentes primeiro)
     total_docs = 0

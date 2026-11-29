@@ -9515,6 +9515,12 @@ function openModal(ticker) {
         <span style="display:inline-block; padding:2px 8px; border-radius:999px; background:rgba(245,158,11,0.22); color:#b45309; font-weight:700; font-size:11.5px; margin-bottom:4px;">⚠️ Rendimento acima do que o fundo gera</span>
         <div>${av.src}</div>
       </div>`;
+    } else if (ehFiiPol && av && av.taxaExplicada) {
+      elPolRow.style.display = 'block';
+      const ehIrTijolo = /IR 15%/.test(av.taxaExplicada);
+      elPolRow.innerHTML = `<div style="padding:7px 12px; background:rgba(79,70,229,0.06); border:1px solid rgba(79,70,229,0.2); border-radius:8px; font-size:12px; color:var(--ink); line-height:1.45;">
+        🎯 <b>Régua do FII${ehIrTijolo ? " (Tesouro líquido de IR)" : ""}:</b> ${av.taxaExplicada}${ehIrTijolo ? ' <span style="color:var(--muted);">(IR 15% só sobre o juro real: ~1,1 p.p. conservador vs ~1,8 p.p. nominal)</span>' : ""}
+      </div>`;
     } else {
       elPolRow.style.display = 'none';
       elPolRow.innerHTML = '';
@@ -23158,7 +23164,7 @@ window.fehmirUsarGSetorCalc = function(t) {
       ${(av.proj != null || av.hist != null) ? `<div class="an-val-box" style="margin:12px 0 8px;padding:10px 14px;background:var(--surface-2);border-radius:8px;font-size:13px;border-left:3px solid var(--accent)">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <span><b>Valuation explicado:</b> ${av.proj != null ? `Projetivo <b>${R(av.proj)}</b> · ` : ""}${av.hist != null ? `Histórico <b>${R(av.hist)}</b>` : ""}${av.proj != null && av.hist != null ? (Math.abs(teto - Math.min(av.proj, av.hist)) < 0.01 ? ` → <b>vale o menor (${R(teto)})</b>` : ` → <b>teto pelo projetivo (${R(teto)})</b>; o histórico só confere`) : ""}</span>
-          ${av.req ? `<span style="font-family:var(--font-mono);color:var(--muted)">DY exigido: ${fmt(av.req, 1)}%</span>` : ""}
+          ${av.req ? `<span style="font-family:var(--font-mono);color:var(--muted)">DY exigido: ${fmt(av.req, (ehFii && av.taxaExplicada && /IR 15%/.test(av.taxaExplicada)) ? 2 : 1)}%</span>` : ""}
         </div>
         ${av.src ? `<div class="cb-sub" style="margin:4px 0 0;font-size:11.5px">${av.src}</div>` : ""}
       </div>` : ""}
@@ -23479,7 +23485,7 @@ window.fehmirUsarGSetorCalc = function(t) {
 
     const temDiverg = av.diverg != null && av.diverg > 35;
     const metodoSeloTooltip = (window.fehmirFonteFund ? window.fehmirFonteFund(a) + "\n" : "") + (av.motivo ? av.motivo : '') + (av.taxaExplicada ? (av.motivo ? '\n' : '') + 'Taxa: ' + av.taxaExplicada : '') + (temDiverg ? `\n⚠️ Modelos divergem ${fmt(av.diverg, 0)}% (${av.diverg_par || 'conferência'}): confira o lucro (pode haver não recorrente)` : '');
-    const taxaFormatada = (av.taxa || av.req) ? fmt(av.taxa || av.req, 1) + '%' : '—';
+    const taxaFormatada = (av.taxa || av.req) ? fmt(av.taxa || av.req, (ehFii && av.taxaExplicada && /IR 15%/.test(av.taxaExplicada)) ? 2 : 1) + '%' : '—';
     const seloMetodoHtml = av.metodo ? `
       <div style="margin:14px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="an-metodo-badge" title="${metodoSeloTooltip}" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;background:rgba(99,102,241,0.12);color:var(--accent);border:1px solid var(--accent);cursor:help;">

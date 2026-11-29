@@ -20,6 +20,8 @@ except Exception:
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "tools"))
 
+from novidades import ALERTA_FII_IR_TEXTO, detecta_tributacao_fii  # noqa: E402
+
 DADOS = RAIZ / "dados"
 SAIDA = DADOS / "alertas.js"
 PARECERES_PATH = DADOS / "pareceres.js"
@@ -524,6 +526,16 @@ def main(argv):
         rotulo = tipo_doc if (not titulo or titulo.strip().lower() == tipo_doc.strip().lower()) else f"{tipo_doc} — {titulo}"
         alerta(t, "documento", prio, f"{t}: {rotulo}{extra}",
                {"documentos": len(recentes)}, {"fonte": "CVM/Fundos.NET", "link": doc.get("url"), "data": doc.get("data")})
+
+    # 5b. Vigilância de tributação de dividendos de FII (Rodada 33-B) nos títulos/resumos já coletados
+    for t, docs in NOV.items():
+        for doc in (docs or []):
+            if detecta_tributacao_fii(doc):
+                titulo = (doc.get("titulo") or doc.get("tipo") or "documento").strip()
+                alerta(t, "fii_imposto", "alta", f"{t}: {ALERTA_FII_IR_TEXTO} — {titulo}",
+                       {"documento": titulo, "data": doc.get("data", "")},
+                       {"fonte": "CVM/Fundos.NET", "link": doc.get("url"), "data": doc.get("data")})
+                break
 
     # 6. Alerta de possível mudança de política de dividendos (payout 3A vs 5A, §21.9.5) + revisão vencida
     politica_cadastrada = ler_var("politica_dividendos.js", "FEHMIR_POLITICA_DIV", {}) or {}

@@ -27,7 +27,7 @@ const EXPR = `(() => {
     const h = H[t]; const preco = h && h.c && h.c.length ? h.c[h.c.length - 1] : (a.preco || null);
     const mMin = av.margemMin != null ? av.margemMin : 10;
     tetos[t] = { teto: +av.teto.toFixed(2), compra: +(av.teto * (1 - mMin / 100)).toFixed(2), margemMin: mMin,
-      metodo: av.metodo || '', setor: av.setorNome || a.setor || '', src: String(av.src || '').slice(0, 400),
+      metodo: av.metodo || '', setor: av.setorNome || a.setor || '', src: String(av.src || '').slice(0, 500),
       preco: preco != null ? +(+preco).toFixed(2) : null, data: h && h.d ? h.d[h.d.length - 1] : null,
       base_dpa: av.base_dpa || 'historico_5a' };
 

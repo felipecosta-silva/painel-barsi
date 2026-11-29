@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from alertas import avaliar_alertas  # noqa: E402
 from checar_segredos import PADROES  # noqa: E402
+from novidades import ALERTA_FII_IR_TEXTO, detecta_tributacao_fii  # noqa: E402
 
 
 def _fixture_base() -> dict:
@@ -108,7 +109,27 @@ def main() -> int:
     tok_fake = "123456789:AA" + ("B" * 33)
     assert any(p.search(tok_fake) for p in PADROES), "checar_segredos.py não detectou padrão Telegram"
 
-    print("OK alertas_test: 6/6 cenários passaram (disparo, não disparo, anti-spam, histerese ida/volta, preço velho >3d, regex segredo Telegram).")
+    # 7. Vigilância de tributação de dividendos de FII (Rodada 33-B)
+    for frase in (
+        "Projeto propõe tributação de dividendos de FII",
+        "Debate sobre o fim da isenção de FII em 2027",
+        "Nota sobre IR sobre rendimentos de FII",
+    ):
+        assert detecta_tributacao_fii({"titulo": frase}), f"Não detectou: {frase}"
+    assert not detecta_tributacao_fii({"titulo": "Relatório gerencial mensal sem alteração fiscal"})
+    d7 = copy.deepcopy(d1)
+    d7["alertas_analista"] = [{
+        "id": "XPML11:fii_imposto",
+        "ticker": "XPML11",
+        "tipo": "fii_imposto",
+        "prioridade": "alta",
+        "estado": "ativo",
+        "texto": f"XPML11: {ALERTA_FII_IR_TEXTO} — Fim da isenção de FII",
+    }]
+    r7 = avaliar_alertas(d7, hoje=hoje)
+    assert any(x["tipo"] == "fii_imposto" and ALERTA_FII_IR_TEXTO in x["texto"] for x in r7["novos"]), r7["novos"]
+
+    print("OK alertas_test: 7/7 cenários passaram (disparo, não disparo, anti-spam, histerese ida/volta, preço velho >3d, regex segredo Telegram, vigilância FII_AJUSTE_IR).")
     return 0
 
 

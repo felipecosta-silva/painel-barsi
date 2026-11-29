@@ -9,7 +9,8 @@ return (async () => {
     if (!ok) falhasLista.push(`${nome}: ${detalhe}`);
   }
   const perto = (a, b, tol) => a != null && Math.abs(a - b) <= tol;
-  const iso = d => d.toISOString().slice(0, 10);
+  const iso = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  const amanhaIso = iso(new Date(Date.now() + 86400000));
   const espera = ms => new Promise(r => setTimeout(r, ms));
 
   // Preço forçado por ticker (o resto segue o preço real)
@@ -40,7 +41,7 @@ return (async () => {
     // ---------- T012: ordens ----------
     fehmirGravarOrdens([]);
     // (a)
-    const sa = fehmirOrdemSalvar({ t: 'BBSE3', quant: 2, limite: 37.14, validade: '2026-11-25', origem: 'reserva' });
+    const sa = fehmirOrdemSalvar({ t: 'BBSE3', quant: 2, limite: 37.14, validade: amanhaIso, origem: 'reserva' });
     forcados.BBSE3 = 37.55;
     const oa = fehmirOrdens().find(o => o.id === (sa.ordem && sa.ordem.id));
     const ra = fehmirOrdensResumo();
@@ -67,7 +68,7 @@ return (async () => {
       `botão=${!!btnExec} pos ${posAntes}→${posDepois} lanc=${lancOrdem.length} total=${lancOrdem[0] && lancOrdem[0].total}`);
 
     // (c) parcial
-    const sc = fehmirOrdemSalvar({ t: 'TAEE11', quant: 2, limite: 38.62, validade: '2026-11-25', origem: 'aporte' });
+    const sc = fehmirOrdemSalvar({ t: 'TAEE11', quant: 2, limite: 38.62, validade: amanhaIso, origem: 'aporte' });
     fehmirOrdemExecutar(sc.ordem.id, { quant: 1, preco: 38.62, taxa: 0 });
     const oc = fehmirOrdens().find(o => o.id === sc.ordem.id);
     check('T012(c) 1 de 2 executada ⇒ parcial e comprometido = 1 × limite',
@@ -92,7 +93,7 @@ return (async () => {
       `vencida=${oe && oe.vencida} comprometido=${oe && oe.comprometido} aporte=${re.porOrigem.aporte}`);
 
     // (f) PSSA3
-    const sf = fehmirOrdemSalvar({ t: 'PSSA3', quant: 1, limite: 40, validade: '2026-11-25', origem: 'aporte' });
+    const sf = fehmirOrdemSalvar({ t: 'PSSA3', quant: 1, limite: 40, validade: amanhaIso, origem: 'aporte' });
     const of = fehmirOrdens().find(o => o.id === sf.ordem.id);
     info.vereditoPSSA3 = of && of.veredito;
     check('T012(f) PSSA3 ⇒ régua não aprova', of && of.reguaNaoAprova === true && of.veredito !== 'Aportar',
