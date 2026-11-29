@@ -73,9 +73,10 @@ MAPA_CNPJ = {
 
 ALERTA_FII_IR_TEXTO = "Rever FII_AJUSTE_IR (Rodada 33-B)"
 _PADROES_TRIBUTACAO_FII = (
-    re.compile(r"tributacao\s+de\s+dividendos\s+de\s+fiis?", re.IGNORECASE),
-    re.compile(r"fim\s+da\s+isencao\s+de\s+fiis?", re.IGNORECASE),
-    re.compile(r"\bir\s+sobre\s+rendimentos\s+de\s+fiis?", re.IGNORECASE),
+    re.compile(r"tributa\w*\s+de\s+dividendos\s+d[aeo]s?\s+fiis?", re.IGNORECASE),
+    re.compile(r"tributa\w*\s+(?:d[aeo]s?\s+)?fiis?\b", re.IGNORECASE),
+    re.compile(r"fim\s+da\s+isen[cç][aã]o\s+d[aeo]s?\s+fiis?", re.IGNORECASE),
+    re.compile(r"\bir\s+sobre\s+rendimentos\s+d[aeo]s?\s+fiis?", re.IGNORECASE),
 )
 
 

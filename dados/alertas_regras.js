@@ -1,7 +1,15 @@
 // Regras manuais de alerta do Painel Barsi (Rodada 32-B)
 // CMIG4, VALE3 e PMLL11 foram omitidos conforme revisão 32: o robô cobre automaticamente via preço <= compra do dados/tetos.js.
 window.FEHMIR_ALERTAS_REGRAS = {
-  atualizado: "2026-11-25",
+  atualizado: "2026-11-29",
+  // Regra de oportunidade em Renda Fixa longo prazo (Rodada 41 — fonte única para painel e alertas.py).
+  rendaFixa: {
+    ipcaEsperado: 4.6,        // Focus/IPCA corrente; o Claude atualiza
+    ipcaMinOportunidade: 7.0, // IPCA+ real >= 7,0% = oportunidade
+    ipcaMinRara: 7.5,         // >= 7,5% = "rara"
+    folgaEmpatePre: 1.5,      // prefixado só se a inflação de empate >= ipcaEsperado + 1,5 p.p.
+    vencimentos: [2029, 2035] // faixa de vencimento analisada (sem juros semestrais)
+  },
   // Regra automática (preço <= compra do tetos.js) vale só para a carteira + esta lista.
   vigiar: ["CMIG4", "VALE3", "PMLL11"],
   // Decisões que bloqueiam o alerta automático (revisar quando o motivo cair).

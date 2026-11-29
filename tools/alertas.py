@@ -20,6 +20,16 @@ ROOT = Path(__file__).resolve().parent.parent
 DADOS = ROOT / "dados"
 PAINEL_URL = "https://felipecosta-silva.github.io/painel-barsi/"
 MAX_DIAS_PRECO = 3
+MAX_DIAS_TESOURO = 3
+RF_DEFAULTS = {
+    "ipcaEsperado": 4.6,
+    "ipcaMinOportunidade": 7.0,
+    "ipcaMinRara": 7.5,
+    "folgaEmpatePre": 1.5,
+    "vencimentos": [2029, 2035],
+}
+RF_TEXTO_FIXO = "Prefixado é aposta (Léo: até ~1/4 da renda fixa); IPCA+ é o escudo. Levar até o vencimento."
+FERIADOS_FIXOS_B3 = {"01-01", "04-21", "05-01", "09-07", "10-12", "11-02", "11-15", "11-20", "12-24", "12-25", "12-31"}
 CICLICO_RE = re.compile(r"commod|petr|miner|sider|papel|celul|constru|incorpor|varejo|consumo", re.IGNORECASE)
 
 
@@ -144,6 +154,7 @@ def carregar_dados(dados_dir: Path = DADOS) -> dict:
         "tetos": tetos,
         "carteira": carteira,
         "tesouro": tesouro,
+        "renda_fixa_regra": regras_obj.get("rendaFixa") or {},
         "regras_manuais": regras_obj.get("regras") or [],
         "vigiar": {str(t).upper() for t in (regras_obj.get("vigiar") or [])},
         "silenciar": {str(k).upper(): v for k, v in (regras_obj.get("silenciar") or {}).items()},
@@ -167,6 +178,90 @@ def _taxa_tesouro(tesouro: dict, ticker: str) -> dict | None:
         if str(tit.get("ticker", "")).upper() == t_up:
             return tit
     return None
+
+
+def _dias_uteis_entre(dt_ini: dt.date, dt_fim: dt.date) -> int:
+    if dt_fim <= dt_ini:
+        return 0
+    uteis = 0
+    cur = dt_ini + dt.timedelta(days=1)
+    while cur <= dt_fim:
+        if cur.weekday() < 5 and cur.strftime("%m-%d") not in FERIADOS_FIXOS_B3:
+            uteis += 1
+        cur += dt.timedelta(days=1)
+    return uteis
+
+
+def _avaliar_renda_fixa(tesouro: dict, cfg_raw: dict | None) -> list[dict]:
+    cfg = {**RF_DEFAULTS, **(cfg_raw or {})}
+    vencs = cfg.get("vencimentos") or [2029, 2035]
+    v_min, v_max = int(vencs[0]), int(vencs[1])
+    ipca_esp = float(cfg["ipcaEsperado"])
+    min_op = float(cfg["ipcaMinOportunidade"])
+    min_rara = float(cfg["ipcaMinRara"])
+    folga_pre = float(cfg["folgaEmpatePre"])
+
+    titulos = tesouro.get("titulos") or []
+    ipcas_todos = [
+        t for t in titulos
+        if isinstance(t, dict)
+        and (t.get("nome") or "").strip() == "Tesouro IPCA+"
+        and isinstance(t.get("taxaCompra"), (int, float))
+        and t["taxaCompra"] > 0
+        and _parse_data_iso(t.get("vencimento")) is not None
+    ]
+
+    out: list[dict] = []
+    for t in titulos:
+        if not isinstance(t, dict):
+            continue
+        nome = (t.get("nome") or "").strip()
+        if nome not in ("Tesouro IPCA+", "Tesouro Prefixado"):
+            continue
+        taxa = t.get("taxaCompra")
+        if not isinstance(taxa, (int, float)) or taxa <= 0:
+            continue
+        taxa = float(taxa)
+        dt_venc = _parse_data_iso(t.get("vencimento"))
+        if dt_venc is None or not (v_min <= dt_venc.year <= v_max):
+            continue
+        tk = str(t.get("ticker") or "").upper()
+        if not tk:
+            continue
+
+        if nome == "Tesouro IPCA+":
+            rara = taxa >= min_rara
+            status = "Rara" if rara else ("Oportunidade" if taxa >= min_op else "")
+            lim = min_rara if rara else min_op
+            out.append({
+                "id": f"rf:{tk}",
+                "ticker": tk,
+                "taxa": taxa,
+                "satisfeita": taxa >= min_op,
+                "dentro_hist": taxa >= (min_op - 0.05),
+                "texto": f"🏦 {nome} {dt_venc.year} a IPCA + {br(taxa)}% ({status or 'abaixo'} · ≥ {br(lim, 1)}%)",
+            })
+        else:
+            if not ipcas_todos:
+                continue
+            par = min(ipcas_todos, key=lambda c: abs((_parse_data_iso(c["vencimento"]) - dt_venc).days))
+            taxa_par = float(par["taxaCompra"])
+            ano_par = _parse_data_iso(par["vencimento"]).year
+            empate = ((1.0 + taxa / 100.0) / (1.0 + taxa_par / 100.0) - 1.0) * 100.0
+            lim_empate = ipca_esp + folga_pre
+            real_impl = ((1.0 + taxa / 100.0) / (1.0 + ipca_esp / 100.0) - 1.0) * 100.0
+            out.append({
+                "id": f"rf:{tk}",
+                "ticker": tk,
+                "taxa": taxa,
+                "satisfeita": empate >= lim_empate,
+                "dentro_hist": empate >= (lim_empate - 0.05),
+                "texto": (
+                    f"🏦 {nome} {dt_venc.year} a {br(taxa)}% "
+                    f"(Oportunidade · real impl. {br(real_impl, 1)}% · empate {br(empate)}% ≥ {br(lim_empate, 1)}% vs IPCA+ {ano_par})"
+                ),
+            })
+    return out
 
 
 def _condicao_regra(regra: dict, dados: dict) -> tuple[bool, float | None, bool]:
@@ -263,11 +358,82 @@ def avaliar_alertas(dados: dict, hoje: dt.date | None = None) -> dict:
     candidatas: list[dict] = []
     manuais_compra: set[str] = set()
     vendas_emitidas: set[str] = set()
+    novos: list[dict] = []
+    novo_est = dict(regras_est)
+
+    # Régua de Renda Fixa (Rodada 41 Parte D)
+    tesouro = dados.get("tesouro") or {}
+    dt_tes = _parse_data_iso(tesouro.get("atualizado"))
+    idade_uteis_tes = _dias_uteis_entre(dt_tes, hoje_d) if dt_tes else 999
+    tesouro_velho = idade_uteis_tes > MAX_DIAS_TESOURO
+    rf_emitidos_hoje: set[str] = set()
+    aviso_tes_id = "sistema:tesouro_parado"
+
+    if tesouro_velho:
+        dt_tes_ddmm = dt_tes.strftime("%d/%m") if dt_tes else "desconhecida"
+        ja_av_tes = bool((regras_est.get(aviso_tes_id) or {}).get("ativo"))
+        novo_est[aviso_tes_id] = {
+            "ativo": True,
+            "valor": idade_uteis_tes,
+            "desde": (regras_est.get(aviso_tes_id) or {}).get("desde") or hoje_d.isoformat(),
+            "ultimoEnvio": hoje_d.isoformat(),
+        }
+        if not ja_av_tes:
+            novos.append({
+                "id": aviso_tes_id,
+                "ticker": "TESOURO",
+                "tipo": "sistema",
+                "texto": f"⚠️ dados do Tesouro parados desde {dt_tes_ddmm} ({idade_uteis_tes} dias úteis): alertas de renda fixa suspensos.",
+            })
+    else:
+        if aviso_tes_id in novo_est:
+            novo_est[aviso_tes_id] = {**novo_est[aviso_tes_id], "ativo": False}
+        cfg_rf = dados.get("renda_fixa_regra")
+        if isinstance(cfg_rf, dict) and cfg_rf:
+            for rf_it in _avaliar_renda_fixa(tesouro, cfg_rf):
+                rid = rf_it["id"]
+                tk_rf = rf_it["ticker"]
+                taxa = rf_it["taxa"]
+                ant = regras_est.get(rid) or {}
+                estava_ativo = bool(ant.get("ativo"))
+                if estava_ativo:
+                    if rf_it["dentro_hist"]:
+                        ult_av = ant.get("ultimoAlertaValor")
+                        ult_val = float(ult_av) if isinstance(ult_av, (int, float)) else float(ant.get("valor") or taxa)
+                        if rf_it["satisfeita"] and (taxa - ult_val) >= 0.25 - 1e-9:
+                            novos.append({"id": rid, "ticker": tk_rf, "tipo": "taxa", "texto": rf_it["texto"]})
+                            rf_emitidos_hoje.add(tk_rf)
+                            novo_est[rid] = {
+                                **ant,
+                                "ativo": True,
+                                "valor": taxa,
+                                "ultimoAlertaValor": taxa,
+                                "ultimoEnvio": hoje_d.isoformat(),
+                            }
+                        else:
+                            novo_est[rid] = {**ant, "ativo": True, "valor": taxa, "ultimoAlertaValor": ult_val}
+                    else:
+                        novo_est[rid] = {**ant, "ativo": False, "valor": taxa, "saiu": hoje_d.isoformat()}
+                else:
+                    if rf_it["satisfeita"]:
+                        novos.append({"id": rid, "ticker": tk_rf, "tipo": "taxa", "texto": rf_it["texto"]})
+                        rf_emitidos_hoje.add(tk_rf)
+                        novo_est[rid] = {
+                            "ativo": True,
+                            "valor": taxa,
+                            "ultimoAlertaValor": taxa,
+                            "desde": hoje_d.isoformat(),
+                            "ultimoEnvio": hoje_d.isoformat(),
+                        }
+                    elif rid in novo_est:
+                        novo_est[rid] = {**ant, "ativo": False, "valor": taxa}
 
     for r in dados["regras_manuais"]:
         tk = str(r.get("ticker", "")).upper()
         if r.get("tipo") == "compra":
             manuais_compra.add(tk)
+        if r.get("tipo") == "taxa" and (tesouro_velho or tk in rf_emitidos_hoje):
+            continue
         candidatas.append(r)
 
     # Regra automática de compra: só carteira + lista "vigiar" (revisão 32-B: o radar inteiro dava 52 alertas),
@@ -321,9 +487,6 @@ def avaliar_alertas(dados: dict, hoje: dt.date | None = None) -> dict:
             "fonte": "automática (tetos.js)",
         })
 
-    novos: list[dict] = []
-    novo_est = dict(regras_est)
-
     for r in candidatas:
         rid = str(r["id"])
         ant = regras_est.get(rid) or {}
@@ -367,7 +530,11 @@ def avaliar_alertas(dados: dict, hoje: dt.date | None = None) -> dict:
             continue
         if tipo_it == "zona_realizacao" and tk in vendas_emitidas:
             continue
-        rid = f"analista:{it.get('id') or (tk + ':' + str(tipo_it))}"
+        if tipo_it == "fii_imposto":
+            doc_id = str((it.get("numeros") or {}).get("doc_id") or it.get("id") or f"{tk}:{tipo_it}")
+            rid = f"analista:{tk}:fii_imposto:{doc_id}"
+        else:
+            rid = f"analista:{it.get('id') or (tk + ':' + str(tipo_it))}"
         ativos_analista_ids.add(rid)
         ant = regras_est.get(rid) or {}
         if not ant.get("ativo"):
@@ -376,7 +543,7 @@ def avaliar_alertas(dados: dict, hoje: dt.date | None = None) -> dict:
             novo_est[rid] = {"ativo": True, "desde": hoje_d.isoformat(), "ultimoEnvio": hoje_d.isoformat()}
 
     for rid, val in list(novo_est.items()):
-        if rid.startswith("analista:") and val.get("ativo") and rid not in ativos_analista_ids:
+        if rid.startswith("analista:") and ":fii_imposto:" not in rid and val.get("ativo") and rid not in ativos_analista_ids:
             novo_est[rid] = {**val, "ativo": False, "saiu": hoje_d.isoformat()}
 
     mensagem = None
@@ -387,8 +554,10 @@ def avaliar_alertas(dados: dict, hoje: dt.date | None = None) -> dict:
         linhas_corpo = []
         usado = len(cabecalho) + len(rodape) + 6
         ocultos = 0
-        for x in novos:
-            ln = x["texto"]
+        linhas_emitir = [x["texto"] for x in novos]
+        if any(str(x.get("id", "")).startswith("rf:") for x in novos):
+            linhas_emitir.append(f"ℹ️ {RF_TEXTO_FIXO}")
+        for ln in linhas_emitir:
             if usado + len(ln) + 1 <= 3850:
                 linhas_corpo.append(ln)
                 usado += len(ln) + 1

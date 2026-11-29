@@ -3,11 +3,15 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import http.client
 import io
 import json
+import re
 import ssl
 import statistics
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -149,24 +153,67 @@ def parse_csv_tesouro(texto: str, data_alvo: str | None = None) -> dict:
     }
 
 
-def baixar_csv(url: str = URL_TESOURO, timeout: int = 45) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "FehmirPainel/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw = resp.read()
-    except urllib.error.URLError as exc:
-        if "CERTIFICATE_VERIFY_FAILED" not in str(exc):
-            raise
-        print("[aviso] SSL local sem CA do .gov.br; usando contexto sem verificação.", file=sys.stderr)
-        ctx = ssl._create_unverified_context()
-        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
-            raw = resp.read()
+def baixar_csv(url: str = URL_TESOURO, timeout: int = 60, tentativas: int = 3) -> str:
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/csv,application/octet-stream,*/*;q=0.8",
+    }
+    ctx_sem_verif = ssl._create_unverified_context()
+    if hasattr(ssl, "OP_LEGACY_SERVER_CONNECT"):
+        ctx_sem_verif.options |= ssl.OP_LEGACY_SERVER_CONNECT
+
+    raw = None
+    ultimo_erro = None
+    usar_sem_verif = False
+    for tentativa in range(1, tentativas + 1):
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            ctx = ctx_sem_verif if usar_sem_verif else None
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+                raw = resp.read()
+            break
+        except (urllib.error.URLError, ssl.SSLError, TimeoutError, http.client.HTTPException, OSError) as exc:
+            motivo = getattr(exc, "reason", exc)
+            eh_ssl = isinstance(exc, ssl.SSLError) or isinstance(motivo, ssl.SSLError) or (
+                "CERTIFICATE_VERIFY_FAILED" in str(exc) or "SSL" in str(exc).upper()
+            )
+            if eh_ssl and not usar_sem_verif:
+                usar_sem_verif = True
+                print("[aviso] SSL local/CI sem CA válida do .gov.br; tentando sem verificação.", file=sys.stderr)
+                try:
+                    with urllib.request.urlopen(req, timeout=timeout, context=ctx_sem_verif) as resp:
+                        raw = resp.read()
+                    break
+                except Exception as exc2:
+                    ultimo_erro = exc2
+            else:
+                ultimo_erro = exc
+            if tentativa < tentativas:
+                time.sleep(2 * tentativa)
+
+    if raw is None:
+        raise RuntimeError(f"Não foi possível baixar o CSV do Tesouro após {tentativas} tentativas: {ultimo_erro}")
+
     for enc in ("latin-1", "utf-8-sig", "utf-8"):
         try:
             return raw.decode(enc)
         except UnicodeDecodeError:
             continue
     return raw.decode("latin-1", errors="replace")
+
+
+def ler_atualizado_existente(destino: Path = OUT) -> str | None:
+    if not destino.exists():
+        return None
+    try:
+        txt = destino.read_text(encoding="utf-8", errors="ignore")
+        m = re.search(r'"atualizado"\s*:\s*"(\d{4}-\d{2}-\d{2})"', txt)
+        return m.group(1) if m else None
+    except Exception:
+        return None
 
 
 def gravar_js(dados: dict, destino: Path = OUT) -> None:
@@ -179,8 +226,22 @@ def gravar_js(dados: dict, destino: Path = OUT) -> None:
 
 
 def main() -> int:
-    texto = baixar_csv()
-    dados = parse_csv_tesouro(texto)
+    try:
+        texto = baixar_csv()
+        dados = parse_csv_tesouro(texto)
+    except Exception as exc:
+        print(f"::warning::Falha ao atualizar dados/tesouro.js ({exc}); mantendo arquivo anterior.", flush=True)
+        return 1
+
+    anterior = ler_atualizado_existente(OUT)
+    if anterior and dados["atualizado"] < anterior:
+        print(
+            f"::warning::CSV do Tesouro trouxe base {dados['atualizado']}, mais antiga que {anterior}; "
+            "não sobrescrevendo dados/tesouro.js.",
+            flush=True,
+        )
+        return 0
+
     gravar_js(dados)
     print(
         f"OK dados/tesouro.js atualizado: base={dados['atualizado']} | "

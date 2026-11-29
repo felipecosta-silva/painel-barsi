@@ -75,6 +75,9 @@ return (async () => {
 
     // 5. Rebalanceamento: sugere fatia (R$ 40-50) quando taxa >= 7.5%, e NÃO sugere quando < 6.5%
     setCarteiraView('rebal');
+    if (window.FEHMIR_TESOURO && Array.isArray(window.FEHMIR_TESOURO.titulos)) {
+      window.FEHMIR_TESOURO.titulos.forEach(t => { if (t.nome === 'Tesouro IPCA+') t.taxaCompra = 7.75; });
+    }
     const inpAp = document.getElementById('smart-aporte-val');
     const apAnt = inpAp ? inpAp.value : '300';
     if (inpAp) inpAp.value = '250';

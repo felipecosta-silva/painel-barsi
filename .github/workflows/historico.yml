@@ -34,7 +34,7 @@ jobs:
         run: python tools/historico_mensal.py
         continue-on-error: true
       - name: Baixar taxas e PUs do Tesouro Direto
-        run: python tools/tesouro.py
+        run: python tools/tesouro.py || (echo "::warning::tools/tesouro.py falhou nesta execução (dados/tesouro.js anterior mantido)" && exit 1)
         continue-on-error: true
       - name: Salvar se mudou
         run: |

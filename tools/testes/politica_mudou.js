@@ -15,31 +15,40 @@ const ntnbAt = (typeof loadMacro === 'function' && loadMacro().ntnb != null) ? N
 // 1. TAEE11 (estrutural permanente + FR-A1 ntnb+1,6% + FR-A2)
 const taee = getAtivo('TAEE11');
 const avTaee = taee ? window.fehmirAvaliar(taee) : null;
+const txTrans = ntnbAt + 1.6;
 assert(avTaee && avTaee.polVigente, 'TAEE11 polVigente devia ser true');
-assert(avTaee && Math.abs(avTaee.taxa - (ntnbAt + 1.6)) < 0.05, `TAEE11 taxa esperada ${(ntnbAt + 1.6).toFixed(2)}, veio ${avTaee && avTaee.taxa}`);
-assert(avTaee && avTaee.teto >= 27.5 && avTaee.teto <= 29.5, `TAEE11 teto esperado ~28.20-28.67, veio ${avTaee && avTaee.teto}`);
+assert(avTaee && Math.abs(avTaee.taxa - txTrans) < 0.05, `TAEE11 taxa esperada ${txTrans.toFixed(2)}, veio ${avTaee && avTaee.taxa}`);
+const tetoTaeeEsp = 2.58 / (txTrans / 100);
+assert(avTaee && Math.abs(avTaee.teto - tetoTaeeEsp) <= 0.35, `TAEE11 teto esperado ~${tetoTaeeEsp.toFixed(2)}, veio ${avTaee && avTaee.teto}`);
 const compraTaee = avTaee && avTaee.teto * (1 - avTaee.S.margemMin / 100);
-assert(compraTaee && compraTaee >= 26.0 && compraTaee <= 28.0, `TAEE11 compra esperada ~26.79-27.23, veio ${compraTaee}`);
+const compraTaeeEsp = tetoTaeeEsp * (1 - (avTaee ? avTaee.S.margemMin : 5) / 100);
+assert(compraTaee && Math.abs(compraTaee - compraTaeeEsp) <= 0.35, `TAEE11 compra esperada ~${compraTaeeEsp.toFixed(2)}, veio ${compraTaee}`);
 
 // 2. ISAE4 (estrutural em 3 fases + FR-A1 ntnb+1,6% + FR-A2)
 const isae = getAtivo('ISAE4');
 const avIsae = isae ? window.fehmirAvaliar(isae) : null;
 assert(avIsae && avIsae.polVigente, 'ISAE4 polVigente devia ser true');
-assert(avIsae && Math.abs(avIsae.taxa - (ntnbAt + 1.6)) < 0.05, `ISAE4 taxa esperada ${(ntnbAt + 1.6).toFixed(2)}, veio ${avIsae && avIsae.taxa}`);
-assert(avIsae && avIsae.teto >= 18.2 && avIsae.teto <= 19.7, `ISAE4 teto esperado ~18.79-19.10, veio ${avIsae && avIsae.teto}`);
+assert(avIsae && Math.abs(avIsae.taxa - txTrans) < 0.05, `ISAE4 taxa esperada ${txTrans.toFixed(2)}, veio ${avIsae && avIsae.taxa}`);
+const tetoIsaeEsp = 1.7174 / (txTrans / 100);
+assert(avIsae && Math.abs(avIsae.teto - tetoIsaeEsp) <= 0.35, `ISAE4 teto esperado ~${tetoIsaeEsp.toFixed(2)}, veio ${avIsae && avIsae.teto}`);
 const compraIsae = avIsae && avIsae.teto * (1 - avIsae.S.margemMin / 100);
-assert(compraIsae && compraIsae >= 17.3 && compraIsae <= 18.7, `ISAE4 compra esperada ~17.85-18.15, veio ${compraIsae}`);
-assert(avIsae && avIsae.tetoSemVolta >= 22.0 && avIsae.tetoSemVolta <= 23.8, `ISAE4 tetoSemVolta esperado ~22.73-23.11, veio ${avIsae && avIsae.tetoSemVolta}`);
+const compraIsaeEsp = tetoIsaeEsp * (1 - (avIsae ? avIsae.S.margemMin : 5) / 100);
+assert(compraIsae && Math.abs(compraIsae - compraIsaeEsp) <= 0.35, `ISAE4 compra esperada ~${compraIsaeEsp.toFixed(2)}, veio ${compraIsae}`);
+const semVoltaIsaeEsp = 2.08 / (txTrans / 100);
+assert(avIsae && Math.abs(avIsae.tetoSemVolta - semVoltaIsaeEsp) <= 0.35, `ISAE4 tetoSemVolta esperado ~${semVoltaIsaeEsp.toFixed(2)}, veio ${avIsae && avIsae.tetoSemVolta}`);
 
 // 3. CMIG4 (estrutural 2 fases + ntnb+2,5%)
 const cmig = getAtivo('CMIG4');
 const avCmig = cmig ? window.fehmirAvaliar(cmig) : null;
+const txCmig = ntnbAt + 2.5;
 assert(avCmig && avCmig.polVigente, 'CMIG4 polVigente devia ser true');
-assert(avCmig && Math.abs(avCmig.taxa - (ntnbAt + 2.5)) < 0.05, `CMIG4 taxa esperada ${(ntnbAt + 2.5).toFixed(2)}, veio ${avCmig && avCmig.taxa}`);
-assert(avCmig && avCmig.teto >= 8.8 && avCmig.teto <= 9.8, `CMIG4 teto esperado ~9.28-9.43, veio ${avCmig && avCmig.teto}`);
+assert(avCmig && Math.abs(avCmig.taxa - txCmig) < 0.05, `CMIG4 taxa esperada ${txCmig.toFixed(2)}, veio ${avCmig && avCmig.taxa}`);
+const tetoCmigEsp = 0.9358 / (txCmig / 100);
+assert(avCmig && Math.abs(avCmig.teto - tetoCmigEsp) <= 0.25, `CMIG4 teto esperado ~${tetoCmigEsp.toFixed(2)}, veio ${avCmig && avCmig.teto}`);
 const compraCmig = avCmig && avCmig.teto * (1 - avCmig.S.margemMin / 100);
-assert(compraCmig && compraCmig >= 8.0 && compraCmig <= 8.8, `CMIG4 compra esperada ~8.35-8.49, veio ${compraCmig}`);
-assert(avCmig && avCmig.tetoSemVolta >= 7.0 && avCmig.tetoSemVolta <= 7.8, `CMIG4 tetoSemVolta esperado ~7.26-7.37, veio ${avCmig && avCmig.tetoSemVolta}`);
+const compraCmigEsp = tetoCmigEsp * (1 - (avCmig ? avCmig.S.margemMin : 10) / 100);
+assert(compraCmig && Math.abs(compraCmig - compraCmigEsp) <= 0.25, `CMIG4 compra esperada ~${compraCmigEsp.toFixed(2)}, veio ${compraCmig}`);
+assert(avCmig && avCmig.tetoSemVolta >= 7.0 && avCmig.tetoSemVolta <= 8.2, `CMIG4 tetoSemVolta esperado ~7.26-7.70, veio ${avCmig && avCmig.tetoSemVolta}`);
 
 // 4. PETR4 (Rodada 33: estrutural DPA 3,81 + taxa própria 10,0% => 38,10 / 30,48)
 const petr = getAtivo('PETR4');

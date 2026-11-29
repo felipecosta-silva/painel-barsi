@@ -109,11 +109,13 @@ def main() -> int:
     tok_fake = "123456789:AA" + ("B" * 33)
     assert any(p.search(tok_fake) for p in PADROES), "checar_segredos.py não detectou padrão Telegram"
 
-    # 7. Vigilância de tributação de dividendos de FII (Rodada 33-B)
+    # 7. Vigilância de tributação de dividendos de FII (Rodada 33-B + ressalva Rodada 41)
     for frase in (
         "Projeto propõe tributação de dividendos de FII",
         "Debate sobre o fim da isenção de FII em 2027",
         "Nota sobre IR sobre rendimentos de FII",
+        "Projeto prevê o fim da isenção dos FIIs",
+        "Nova regra para tributação dos FIIs na comissão",
     ):
         assert detecta_tributacao_fii({"titulo": frase}), f"Não detectou: {frase}"
     assert not detecta_tributacao_fii({"titulo": "Relatório gerencial mensal sem alteração fiscal"})
@@ -124,12 +126,114 @@ def main() -> int:
         "tipo": "fii_imposto",
         "prioridade": "alta",
         "estado": "ativo",
-        "texto": f"XPML11: {ALERTA_FII_IR_TEXTO} — Fim da isenção de FII",
+        "numeros": {"doc_id": "998877"},
+        "texto": f"XPML11: {ALERTA_FII_IR_TEXTO} — Fim da isenção dos FIIs",
     }]
     r7 = avaliar_alertas(d7, hoje=hoje)
     assert any(x["tipo"] == "fii_imposto" and ALERTA_FII_IR_TEXTO in x["texto"] for x in r7["novos"]), r7["novos"]
+    # 7b. Mesmo doc_id que some do snapshot e volta dias depois NÃO re-dispara (chave permanente)
+    d7_sumiu = copy.deepcopy(d1)
+    d7_sumiu["estado"] = r7["estado_novo"]
+    r7_sumiu = avaliar_alertas(d7_sumiu, hoje=hoje + dt.timedelta(days=1))
+    assert r7_sumiu["estado_novo"]["regras"].get("analista:XPML11:fii_imposto:998877", {}).get("ativo") is True
+    d7_voltou = copy.deepcopy(d7)
+    d7_voltou["estado"] = r7_sumiu["estado_novo"]
+    r7_voltou = avaliar_alertas(d7_voltou, hoje=hoje + dt.timedelta(days=2))
+    assert not any(x["tipo"] == "fii_imposto" for x in r7_voltou["novos"]), f"Re-disparou mesmo doc_id: {r7_voltou['novos']}"
+    # Novo doc_id dispara normalmente
+    d7_novo = copy.deepcopy(d7)
+    d7_novo["alertas_analista"][0]["numeros"] = {"doc_id": "998878"}
+    d7_novo["estado"] = r7_voltou["estado_novo"]
+    r7_novo = avaliar_alertas(d7_novo, hoje=hoje + dt.timedelta(days=2))
+    assert any(x["tipo"] == "fii_imposto" for x in r7_novo["novos"]), "Novo doc_id deveria disparar"
 
-    print("OK alertas_test: 7/7 cenários passaram (disparo, não disparo, anti-spam, histerese ida/volta, preço velho >3d, regex segredo Telegram, vigilância FII_AJUSTE_IR).")
+    # 8. Renda fixa no Telegram + histerese + degrau +0,25 p.p. + dedupe manual + Tesouro >3 dias úteis (Rodada 41)
+    regra_rf = {
+        "ipcaEsperado": 4.6,
+        "ipcaMinOportunidade": 7.0,
+        "ipcaMinRara": 7.5,
+        "folgaEmpatePre": 1.5,
+        "vencimentos": [2029, 2035],
+    }
+
+    def _fx_rf(taxa_ipca: float, taxa_pre: float, atualiz: str = "2026-11-27", com_manual: bool = False) -> dict:
+        d = {
+            "meta_mercado": {"gerado": "2026-11-27 18:00"},
+            "precos": {},
+            "tetos": {},
+            "carteira": {},
+            "vigiar": set(),
+            "silenciar": {},
+            "tesouro": {
+                "atualizado": atualiz,
+                "titulos": [
+                    {"nome": "Tesouro IPCA+", "ticker": "TESOURO-IPCA-2032", "vencimento": "2032-08-15", "taxaCompra": taxa_ipca},
+                    {"nome": "Tesouro Prefixado", "ticker": "TESOURO-PRE-2032", "vencimento": "2032-01-01", "taxaCompra": taxa_pre},
+                    {"nome": "Tesouro Educa+", "ticker": "TESOURO-EDUCA-2032", "vencimento": "2032-12-15", "taxaCompra": 9.00},
+                ],
+            },
+            "regras_manuais": (
+                [{"id": "manual:TESOURO-IPCA-2032:taxa", "ticker": "TESOURO-IPCA-2032", "tipo": "taxa", "condicao": ">=", "valor": 7.0, "texto": "regra manual"}]
+                if com_manual else []
+            ),
+            "renda_fixa_regra": regra_rf,
+            "alertas_analista": [],
+            "estado": {"atualizado": None, "regras": {}},
+        }
+        return d
+
+    hoje_rf = dt.date(2026, 11, 27)
+    # 8a. IPCA+ 2032 = 7,22% (e PRE < empate) dispara 1 vez; NÃO re-dispara a 7,25%; + dedupe manual
+    da = _fx_rf(7.22, 13.50, com_manual=True)
+    ra1 = avaliar_alertas(da, hoje=hoje_rf)
+    ids_ra1 = {x["id"] for x in ra1["novos"]}
+    assert "rf:TESOURO-IPCA-2032" in ids_ra1, ids_ra1
+    assert "rf:TESOURO-EDUCA-2032" not in ids_ra1, "Educa+ não pode disparar"
+    assert "manual:TESOURO-IPCA-2032:taxa" not in ids_ra1, f"Manual deveria ser dedupada por rf:*: {ids_ra1}"
+    assert "Prefixado é aposta (Léo: até ~1/4 da renda fixa); IPCA+ é o escudo. Levar até o vencimento." in (ra1["mensagem"] or ""), ra1["mensagem"]
+
+    da2 = _fx_rf(7.25, 13.50)
+    da2["estado"] = ra1["estado_novo"]
+    ra2 = avaliar_alertas(da2, hoje=hoje_rf + dt.timedelta(days=1))
+    assert not any(x["id"].startswith("rf:") for x in ra2["novos"]), f"Não deveria re-disparar a 7,25%: {ra2['novos']}"
+
+    # 8b. Subiu +0,28 p.p. para 7,50% (Rara) -> dispara novamente
+    db = _fx_rf(7.50, 13.50)
+    db["estado"] = ra2["estado_novo"]
+    rb = avaliar_alertas(db, hoje=hoje_rf + dt.timedelta(days=1))
+    assert any(x["id"] == "rf:TESOURO-IPCA-2032" and "Rara" in x["texto"] for x in rb["novos"]), rb["novos"]
+
+    # 8c. Cai para 6,96% (dentro da histerese >= 6,95) fica ativo; cai para 6,92% (< 6,95) sai
+    dc_in = _fx_rf(6.96, 13.50)
+    dc_in["estado"] = rb["estado_novo"]
+    rc_in = avaliar_alertas(dc_in, hoje=hoje_rf + dt.timedelta(days=1))
+    assert rc_in["estado_novo"]["regras"]["rf:TESOURO-IPCA-2032"]["ativo"] is True
+
+    dc_out = _fx_rf(6.92, 13.50)
+    dc_out["estado"] = rc_in["estado_novo"]
+    rc_out = avaliar_alertas(dc_out, hoje=hoje_rf + dt.timedelta(days=1))
+    assert rc_out["estado_novo"]["regras"]["rf:TESOURO-IPCA-2032"]["ativo"] is False
+
+    # 8d. Prefixado 2032 = 13,96% vs IPCA+ 2032 = 7,22% -> empate 6,29% >= 6,10% entra; a 13,70% -> empate 6,04% < 6,05% sai
+    dd1 = _fx_rf(7.22, 13.96)
+    rd1 = avaliar_alertas(dd1, hoje=hoje_rf)
+    assert any(x["id"] == "rf:TESOURO-PRE-2032" and "empate" in x["texto"] for x in rd1["novos"]), rd1["novos"]
+    dd2 = _fx_rf(7.22, 13.70)
+    dd2["estado"] = rd1["estado_novo"]
+    rd2 = avaliar_alertas(dd2, hoje=hoje_rf + dt.timedelta(days=1))
+    assert rd2["estado_novo"]["regras"]["rf:TESOURO-PRE-2032"]["ativo"] is False
+
+    # 8e. Tesouro com > 3 dias úteis sem atualizar não dispara rf:* e avisa "dados do Tesouro parados desde" 1 vez
+    de = _fx_rf(7.80, 14.50, atualiz="2026-11-20")  # 20 -> 27/11 = 5 dias úteis > 3
+    re1 = avaliar_alertas(de, hoje=hoje_rf)
+    assert not any(x["id"].startswith("rf:") for x in re1["novos"]), re1["novos"]
+    assert "dados do tesouro parados desde 20/11" in (re1["mensagem"] or "").lower(), re1["mensagem"]
+    de2 = _fx_rf(7.80, 14.50, atualiz="2026-11-20")
+    de2["estado"] = re1["estado_novo"]
+    re2 = avaliar_alertas(de2, hoje=hoje_rf)
+    assert re2["mensagem"] is None, f"Aviso Tesouro parado não deveria repetir: {re2['mensagem']}"
+
+    print("OK alertas_test: 8/8 cenários passaram (incluindo RF Oportunidades a-e, dedupe manual e fii_imposto por doc_id).")
     return 0
 
 

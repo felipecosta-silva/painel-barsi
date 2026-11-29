@@ -532,8 +532,9 @@ def main(argv):
         for doc in (docs or []):
             if detecta_tributacao_fii(doc):
                 titulo = (doc.get("titulo") or doc.get("tipo") or "documento").strip()
+                doc_id = str(doc.get("id") or f"{t}:{doc.get('data', '')}:{titulo}")
                 alerta(t, "fii_imposto", "alta", f"{t}: {ALERTA_FII_IR_TEXTO} — {titulo}",
-                       {"documento": titulo, "data": doc.get("data", "")},
+                       {"documento": titulo, "data": doc.get("data", ""), "doc_id": doc_id},
                        {"fonte": "CVM/Fundos.NET", "link": doc.get("url"), "data": doc.get("data")})
                 break
 

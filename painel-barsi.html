@@ -21,6 +21,7 @@ body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;ba
 <script src="dados/vendas_ativos.js"></script>
 <script src="dados/historico_investidor10.js"></script>
 <script src="dados/alertas.js"></script>
+<script src="dados/alertas_regras.js"></script>
 <script src="dados/tesouro.js"></script>
 <script>
 /* Aplica uma vez cada configuração contada ao assistente (dados/config_assistente.js) no formulário macro. */
@@ -20256,6 +20257,121 @@ initCollapsibleBlocks();
     return out.sort((a, b) => b.score - a.score).slice(0, 12);
   }
 
+  /* ---------- Oportunidades de Renda Fixa (Rodada 41 — fonte única FEHMIR_ALERTAS_REGRAS.rendaFixa) ---------- */
+  function fehmirOportunidadesRendaFixa(agora) {
+    const padrao = { ipcaEsperado: 4.6, ipcaMinOportunidade: 7.0, ipcaMinRara: 7.5, folgaEmpatePre: 1.5, vencimentos: [2029, 2035] };
+    const regrasObj = (typeof window !== "undefined" && window.FEHMIR_ALERTAS_REGRAS) ? window.FEHMIR_ALERTAS_REGRAS : {};
+    const cfg = Object.assign({}, padrao, regrasObj.rendaFixa || {});
+    const vencs = Array.isArray(cfg.vencimentos) && cfg.vencimentos.length === 2 ? cfg.vencimentos : [2029, 2035];
+    const vMin = Number(vencs[0]) || 2029, vMax = Number(vencs[1]) || 2035;
+    const ipcaEsp = Number(cfg.ipcaEsperado) || 4.6;
+    const minOp = Number(cfg.ipcaMinOportunidade) || 7.0;
+    const minRara = Number(cfg.ipcaMinRara) || 7.5;
+    const folgaPre = Number(cfg.folgaEmpatePre) || 1.5;
+
+    const T = (typeof window !== "undefined" && window.FEHMIR_TESOURO) ? window.FEHMIR_TESOURO : null;
+    const titulos = (T && Array.isArray(T.titulos)) ? T.titulos : [];
+    const atualizado = (T && T.atualizado) ? String(T.atualizado).slice(0, 10) : null;
+    let idadeUteis = null;
+    if (atualizado) {
+      if (typeof window.fehmirIdadeUteis === "function") {
+        idadeUteis = window.fehmirIdadeUteis(atualizado, agora);
+      } else {
+        const dtA = new Date(atualizado + "T12:00:00Z");
+        const ref = agora ? new Date(agora) : new Date();
+        let u = 0;
+        for (let cur = new Date(dtA.getTime() + 86400000); cur <= ref; cur = new Date(cur.getTime() + 86400000)) {
+          const dw = cur.getUTCDay();
+          if (dw !== 0 && dw !== 6) u++;
+        }
+        idadeUteis = u;
+      }
+    }
+    const velho = idadeUteis != null && idadeUteis > 3;
+
+    const ipcasTodos = titulos.filter(t => t && t.nome === "Tesouro IPCA+" && Number(t.taxaCompra) > 0 && t.vencimento);
+    const itens = [];
+    titulos.forEach(t => {
+      if (!t || (t.nome !== "Tesouro IPCA+" && t.nome !== "Tesouro Prefixado")) return;
+      const taxa = Number(t.taxaCompra);
+      if (!(taxa > 0)) return;
+      const venc = String(t.vencimento || "");
+      const ano = parseInt(venc.slice(0, 4), 10);
+      if (!(ano >= vMin && ano <= vMax)) return;
+
+      if (t.nome === "Tesouro IPCA+") {
+        if (taxa < minOp) return;
+        const rara = taxa >= minRara;
+        itens.push({
+          ticker: t.ticker,
+          titulo: `Tesouro IPCA+ ${ano}`,
+          nome: t.nome,
+          ano,
+          vencimento: venc,
+          taxa,
+          taxaTxt: `IPCA + ${fmtN(taxa, 2)}%`,
+          reguaTxt: rara ? `IPCA+ ≥ ${fmtN(minRara, 1)}%` : `IPCA+ ≥ ${fmtN(minOp, 1)}%`,
+          status: rara ? "Rara" : "Oportunidade",
+          rara,
+          tipo: "ipca"
+        });
+      } else {
+        if (!ipcasTodos.length) return;
+        const tMs = new Date(venc + "T12:00:00Z").getTime();
+        let par = ipcasTodos[0], bestDist = Infinity;
+        ipcasTodos.forEach(cand => {
+          const dist = Math.abs(new Date(String(cand.vencimento) + "T12:00:00Z").getTime() - tMs);
+          if (dist < bestDist) { bestDist = dist; par = cand; }
+        });
+        const taxaPar = Number(par.taxaCompra);
+        const empate = (((1 + taxa / 100) / (1 + taxaPar / 100)) - 1) * 100;
+        const limiteEmpate = ipcaEsp + folgaPre;
+        if (empate < limiteEmpate) return;
+        const realImplicito = (((1 + taxa / 100) / (1 + ipcaEsp / 100)) - 1) * 100;
+        const anoPar = String(par.vencimento || "").slice(0, 4);
+        itens.push({
+          ticker: t.ticker,
+          titulo: `Tesouro Prefixado ${ano}`,
+          nome: t.nome,
+          ano,
+          vencimento: venc,
+          taxa,
+          empate,
+          realImplicito,
+          parAno: anoPar,
+          parTaxa: taxaPar,
+          taxaTxt: `${fmtN(taxa, 2)}% a.a. (real impl. ${fmtN(realImplicito, 1)}%)`,
+          reguaTxt: `empate ${fmtN(empate, 2)}% ≥ ${fmtN(limiteEmpate, 1)}% (vs IPCA+ ${anoPar})`,
+          status: "Oportunidade (aposta em inflação)",
+          rara: false,
+          tipo: "pre"
+        });
+      }
+    });
+    itens.sort((a, b) => (a.tipo === b.tipo ? (b.taxa - a.taxa) : (a.tipo === "ipca" ? -1 : 1)));
+
+    const dAloc = (typeof window.obterDadosAlocacaoClasses === "function") ? window.obterDadosAlocacaoClasses() : null;
+    const pat = (dAloc && dAloc.totalPatrimonio > 0) ? dAloc.totalPatrimonio : 0;
+    const saldoRf = (dAloc && dAloc.saldoRf) ? dAloc.saldoRf : 0;
+    const metaRf = (typeof ALOCACAO_ALVO !== "undefined" && ALOCACAO_ALVO.rf != null) ? ALOCACAO_ALVO.rf : 5;
+    const pctRf = pat > 0 ? (saldoRf / pat) * 100 : 0;
+    const faltaPct = Math.max(0, metaRf - pctRf);
+    const faltaRS = Math.max(0, pat * (metaRf / 100) - saldoRf);
+
+    return {
+      itens,
+      atualizado,
+      idadeUteis,
+      velho,
+      pctRf,
+      metaRf,
+      faltaPct,
+      faltaRS,
+      cfg,
+      avisoFixo: "Prefixado é aposta (Léo: até ~1/4 da renda fixa); IPCA+ é o escudo. Levar até o vencimento."
+    };
+  }
+
   /* ---------- Alertas de Preço-Alvo (Backlog §20.4 item 6) ---------- */
   function loadAlertasPreco() {
     try {
@@ -20705,13 +20821,41 @@ initCollapsibleBlocks();
       </div>
       ${grupos.map((g, gi) => [g, gi]).filter(([g]) => g[1].length).map(([g, gi]) => `<div class="cb-group-title" id="cb-grp-${gi}">${g[0]} <span class="cb-pill">${g[1].length}</span></div><div class="cb-plan-grid">${g[1].map(card).join("")}</div>`).join("")}`;
 
+    const rfOps = fehmirOportunidadesRendaFixa();
+    const rfDtBr = rfOps.atualizado ? rfOps.atualizado.split("-").reverse().join("/") : "—";
+    const rfDtDdMm = rfOps.atualizado ? (rfOps.atualizado.slice(8, 10) + "/" + rfOps.atualizado.slice(5, 7)) : "—";
+    const rfMetaHtml = rfOps.faltaPct > 0.05
+      ? `atual <b>${fmtN(rfOps.pctRf, 1)}%</b> / meta <b>${fmtN(rfOps.metaRf, 0)}%</b> · faltam <b>${fmtN(rfOps.faltaPct, 1)} p.p.</b> (${fR(rfOps.faltaRS)})`
+      : `atual <b>${fmtN(rfOps.pctRf, 1)}%</b> / meta <b>${fmtN(rfOps.metaRf, 0)}%</b> (meta atingida)`;
+    const rfDataBadge = rfOps.velho
+      ? `<span class="cb-pill warn" style="background:rgba(245,158,11,0.18);color:#b45309;border:1px solid rgba(245,158,11,0.45);">⚠️ dados do Tesouro de ${rfDtDdMm}</span>`
+      : `<span class="cb-pill">base ${rfDtBr}</span>`;
+    const rfRowsHtml = rfOps.itens.map(x => `<tr>
+      <td data-l="Título"><b>${x.titulo}</b></td>
+      <td data-l="Taxa" class="m">${x.taxaTxt}</td>
+      <td data-l="Régua" style="color:var(--ink-2)">${x.reguaTxt}</td>
+      <td data-l="Status"><span class="cb-pill ${x.rara ? "good" : ""}" style="${x.rara ? "" : "background:var(--surface-2);color:var(--ink);"}">${x.status}</span></td>
+      <td data-l="Data-base" class="m">${rfDtBr}</td>
+    </tr>`).join("") || `<tr><td colspan="5">Nenhum Tesouro IPCA+ ou Prefixado (2029–2035) passa na régua hoje.</td></tr>`;
+
     document.getElementById("cb-oportunidades").innerHTML = `<h3>Radar de Oportunidades</h3>
       <p class="cb-sub">Ativos com margem acima da mínima do próprio setor (5% em transmissão até 30% em commodities), sem flag de armadilha e, se já estão na carteira, sub-alocados. Margem é condição necessária, nunca suficiente: confira a qualidade da empresa (lucro, dívida e dividendo) antes de comprar.</p>
       <div style="overflow-x:auto"><table class="cb-opp"><thead><tr><th>Ativo</th><th>Onde</th><th>Preço</th><th>Teto</th><th>Margem</th><th>Método</th></tr></thead><tbody>
       ${ops.map(o => `<tr><td data-l="Ativo"><span class="tk" onclick="typeof searchTickerGlobal==='function'&&searchTickerGlobal('${o.t}')">${o.t}</span> <span style="color:var(--muted);font-size:11.5px">${o.nome || ""}</span></td>
         <td data-l="Onde">${o.onde}</td><td data-l="Preço" class="m">${fR(o.preco)}</td><td data-l="Teto" class="m">${fR(o.teto)}</td>
         <td data-l="Margem" class="m" style="color:var(--good);font-weight:700">${sgn(o.margem)}</td><td data-l="Método" style="color:var(--ink-2)">${o.src}</td></tr>`).join("") || `<tr><td colspan="6">Nada passa no filtro agora — e isso é normal em euforia. Caixa também é posição.</td></tr>`}
-      </tbody></table></div>`;
+      </tbody></table></div>
+      <div id="cb-opp-renda-fixa" style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--rule);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <h4 style="margin:0;font-size:15px;">🏦 Renda fixa</h4>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);">
+            <span>Meta "Renda fixa longo prazo": ${rfMetaHtml}</span>
+            ${rfDataBadge}
+          </div>
+        </div>
+        <div style="overflow-x:auto"><table class="cb-opp"><thead><tr><th>Título</th><th>Taxa</th><th>Régua</th><th>Status</th><th>Data-base</th></tr></thead><tbody>${rfRowsHtml}</tbody></table></div>
+        <p class="cb-sub" style="margin:8px 0 0;font-size:12px;">${rfOps.avisoFixo}</p>
+      </div>`;
 
     const parecerAlertas = [];
     if (window.FEHMIR_PARECERES && typeof window.FEHMIR_PARECERES === "object") {
@@ -21104,6 +21248,7 @@ initCollapsibleBlocks();
 
   window.renderConselheiro = function () { try { render(); } catch (e) { console.error("Conselheiro:", e); } };
   window.fehmirHoldings = function () { return holdings(loadMacro()); };   // exposto para teste de coerência
+  window.fehmirOportunidadesRendaFixa = fehmirOportunidadesRendaFixa;
   window.renderConselheiro();
   if (typeof filterRadar === 'function') filterRadar();
 

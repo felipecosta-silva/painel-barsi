@@ -12,15 +12,19 @@ return (async () => {
   try {
     if (typeof window.limparCacheTetoOficial === 'function') window.limparCacheTetoOficial();
 
-    // Caso 1: TRXF11 com o arquivo real
+    // Caso 1: TRXF11, BTLG11 e VISC11 com o arquivo real (conferido: true)
     const avTrxf = window.tetoOficial('TRXF11');
     const reqTrxf = avTrxf.req || avTrxf.taxa;
-    const tetoEspTrxf = 8.10 / (reqTrxf / 100); // 20/11: média ago (0,72) e out/26 (0,63) = 0,675 × 12
+    const tetoEspTrxf = 7.56 / (reqTrxf / 100); // out/26 (id 1371440 pág. 13): R$ 0,63/cota × 12
     const recTrxf = avTrxf.recorrente;
+    const avBtlg = window.tetoOficial('BTLG11');
+    const avVisc = window.tetoOficial('VISC11');
     check(
-      '1. TRXF11 teto pelo recorrente e inflado 0,26',
-      avTrxf && Math.abs(avTrxf.teto - tetoEspTrxf) <= 0.02 && recTrxf && Math.abs(recTrxf.inflado - 0.255) <= 0.006,
-      `teto=${avTrxf?.teto?.toFixed(2)} (esp=${tetoEspTrxf.toFixed(2)}), inflado=${recTrxf?.inflado?.toFixed(2)}`
+      '1. TRXF11, BTLG11 e VISC11 usam resultado recorrente conferido (inflado TRXF11=0,30)',
+      avTrxf && Math.abs(avTrxf.teto - tetoEspTrxf) <= 0.02 && recTrxf && Math.abs(recTrxf.inflado - 0.30) <= 0.006 &&
+      avBtlg && avBtlg.recorrente && Math.abs(avBtlg.recorrente.recMes - 0.78) <= 0.001 &&
+      avVisc && avVisc.recorrente && Math.abs(avVisc.recorrente.recMes - 0.82) <= 0.001,
+      `TRXF teto=${avTrxf?.teto?.toFixed(2)} (esp=${tetoEspTrxf.toFixed(2)}), inflado=${recTrxf?.inflado?.toFixed(2)}, BTLG=${avBtlg?.recorrente?.recMes}, VISC=${avVisc?.recorrente?.recMes}`
     );
 
     // Caso 2: GARE11 sem dado continua pelo pago
@@ -66,8 +70,7 @@ return (async () => {
       `recMes=${rec2m?.recMes}`
     );
 
-    // Caso 6: texto da fonte do TRXF11 com R$ 0,26, ago–out/26 e os dois DY calculados pelo preço do dia
-    // (13/11/2026: antes fixava 12,8% e 16,1%, que só valiam com o TRXF11 a R$ 67,38)
+    // Caso 6: texto da fonte do TRXF11 com R$ 0,30, out/26 e os dois DY calculados pelo preço do dia
     const srcTxt = avTrxf?.src || '';
     const mDy = srcTxt.match(/DY no preço de hoje: ([\d,]+)% pelo recorrente, ([\d,]+)% pelo pago/);
     const pHoje = (() => { const h = (window.FEHMIR_HIST || {}).TRXF11; return h && h.c && h.c.length ? h.c[h.c.length - 1] : null; })();
@@ -75,10 +78,10 @@ return (async () => {
     const mPago = srcTxt.match(/pelo pago seria R\$ ([\d.,]+)\)/), mTaxa = srcTxt.match(/÷ ([\d,]+)% = R\$/);
     const taxaExata = avTrxf && (avTrxf.req || avTrxf.taxa) ? Number(avTrxf.req || avTrxf.taxa) : (mTaxa ? parseFloat(mTaxa[1].replace(',', '.')) : null);
     const pagoAno = (mPago && taxaExata) ? parseFloat(mPago[1].replace('.', '').replace(',', '.')) * taxaExata / 100 : null;
-    const dyRecEsp = pHoje ? br(0.675 * 12 / pHoje) : null, dyPagoEsp = (pHoje && pagoAno) ? br(pagoAno / pHoje) : null;
-    const temTokens = ['R$ 0,26', 'ago–out/26'].every(tok => srcTxt.includes(tok)) && mDy && (mDy[1] + '%') === dyRecEsp && (mDy[2] + '%') === dyPagoEsp;
+    const dyRecEsp = pHoje ? br(0.63 * 12 / pHoje) : null, dyPagoEsp = (pHoje && pagoAno) ? br(pagoAno / pHoje) : null;
+    const temTokens = ['R$ 0,30', 'out/26'].every(tok => srcTxt.includes(tok)) && mDy && (mDy[1] + '%') === dyRecEsp && (mDy[2] + '%') === dyPagoEsp;
     check(
-      `6. Texto da fonte do TRXF11 contém R$ 0,26, ago–out/26 e os DY do preço de hoje (${dyRecEsp} e ${dyPagoEsp} a R$ ${pHoje})`,
+      `6. Texto da fonte do TRXF11 contém R$ 0,30, out/26 e os DY do preço de hoje (${dyRecEsp} e ${dyPagoEsp} a R$ ${pHoje})`,
       temTokens,
       `src="${srcTxt}"`
     );
