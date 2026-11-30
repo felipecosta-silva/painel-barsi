@@ -1,0 +1,21 @@
+📋 Ordens de segunda (30/11) · preços de sexta 27/11
+
+A bolsa subiu forte na sexta e nenhuma ordem da semana executou. Limites novos:
+
+1) ITSA4: 3 ações, limite R$ 13,70 (fechou 13,99; compra do painel 14,38)
+2) PSSA3: 1 ação, limite R$ 42,99 (fechou 43,06; 1º degrau, o resto só depois do 4T26)
+3) BBSE3: 2 ações, limite R$ 35,50 (fechou 37,56; não subir)
+4) VISC11: 1 cota, limite R$ 97,50 (fechou 97,48; só se sobrar depois das ações)
+
+Total se tudo executar: ~R$ 252 + taxas (ITSA4 41,10 · PSSA3 42,99 · BBSE3 71,00 · VISC11 97,50).
+
+Fora hoje:
+• PETR4 43,19 (teto 38,10): manter as 7, não comprar pelo extraordinário
+• TAEE11, ISAE4 e CMIG4 acima da compra
+• GARE11 e GGRC11 já passam de 5% da carteira
+• TIMS3: manter, sem aporte
+
+🏦 Renda fixa: IPCA+ 2032 a 7,22% (oportunidade, não rara). Sua compra saiu a 7,35%.
+
+O que não executar fica no caixa para dezembro.
+🔗 https://felipecosta-silva.github.io/painel-barsi/

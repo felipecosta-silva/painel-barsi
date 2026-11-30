@@ -1,0 +1,33 @@
+# Fehmir · Mensagem avulsa no Telegram (ordens do dia, avisos do Claude).
+# Dispara quando dados/telegram_mensagem.txt muda num push (ou manualmente).
+# Segredos: TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID (nunca no código).
+name: Mensagem Telegram
+
+on:
+  push:
+    branches: [main]
+    paths: ["dados/telegram_mensagem.txt"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enviar texto ao Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "::warning::segredos do Telegram ausentes; nada enviado"; exit 0
+          fi
+          resp=$(curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text@dados/telegram_mensagem.txt" \
+            --data-urlencode "disable_web_page_preview=true")
+          echo "$resp" | grep -q '"ok":true' && echo "enviado" || { echo "::error::falha no envio"; echo "$resp" | sed 's/"chat":{[^}]*}//'; exit 1; }
