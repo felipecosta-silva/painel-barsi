@@ -4,7 +4,7 @@ window.FEHMIR_ALERTAS_REGRAS = {
   atualizado: "2026-11-29",
   // Regra de oportunidade em Renda Fixa longo prazo (Rodada 41 — fonte única para painel e alertas.py).
   rendaFixa: {
-    ipcaEsperado: 4.6,        // Focus/IPCA corrente; o Claude atualiza
+    ipcaEsperado: 5.2,        // Focus/IPCA corrente; o Claude atualiza (30/11/26: Focus IPCA 2027 5,19%, 7ª alta; era 4,6)
     ipcaMinOportunidade: 7.0, // IPCA+ real >= 7,0% = oportunidade
     ipcaMinRara: 7.5,         // >= 7,5% = "rara"
     folgaEmpatePre: 1.5,      // prefixado só se a inflação de empate >= ipcaEsperado + 1,5 p.p.
