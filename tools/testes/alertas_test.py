@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
-from alertas import avaliar_alertas  # noqa: E402
+from alertas import REGRAS_019 as ALERTAS_REGRAS_019, avaliar_alertas  # noqa: E402
+from analista import REGRAS_019 as ANALISTA_REGRAS_019  # noqa: E402
 from checar_segredos import PADROES  # noqa: E402
 from novidades import ALERTA_FII_IR_TEXTO, detecta_tributacao_fii  # noqa: E402
 
@@ -233,7 +234,46 @@ def main() -> int:
     re2 = avaliar_alertas(de2, hoje=hoje_rf)
     assert re2["mensagem"] is None, f"Aviso Tesouro parado não deveria repetir: {re2['mensagem']}"
 
-    print("OK alertas_test: 8/8 cenários passaram (incluindo RF Oportunidades a-e, dedupe manual e fii_imposto por doc_id).")
+    # 9. Spec 019 (T006): REGRAS_019 idêntico entre painel-barsi.html, tools/analista.py e tools/alertas.py
+    assert ANALISTA_REGRAS_019 == ALERTAS_REGRAS_019, f"Divergência analista vs alertas: {ANALISTA_REGRAS_019} vs {ALERTAS_REGRAS_019}"
+    painel_txt = (ROOT / "painel-barsi.html").read_text(encoding="utf-8")
+    import re as _re
+    m_r19 = _re.search(r"const REGRAS_019\s*=\s*\{(.*?)\};", painel_txt, _re.S)
+    assert m_r19, "const REGRAS_019 não encontrada em painel-barsi.html"
+    bloco = m_r19.group(1)
+    for k, v in ANALISTA_REGRAS_019.items():
+        if isinstance(v, str):
+            assert f"/{v}/i" in bloco, f"nucleoRe divergente no painel: esperado /{v}/i"
+        else:
+            mk = _re.search(rf"\b{k}\s*:\s*([0-9.]+)\b", bloco)
+            assert mk and abs(float(mk.group(1)) - float(v)) < 1e-9, f"Chave {k}={v} divergente em painel-barsi.html"
+
+    # 10. Spec 019 (T019): Regra de realizar (fora do núcleo >= 1,10x, não provisório, sem FII, isenção)
+    d_r = _fixture_base()
+    d_r["carteira"] = {"PETR4": 7, "BBSE3": 3, "ITSA4": 10, "EGIE3": 5, "TAEE11": 4, "SBSP3": 2, "VISC11": 5, "TIMS3": 7}
+    d_r["tetos"].update({
+        "BBSE3": {"teto": 50.0, "compra": 45.0, "setor": "Seguradoras", "metodo": "Bazin", "provisorio": False},
+        "ITSA4": {"teto": 15.0, "compra": 13.5, "setor": "Bancos", "metodo": "Bazin", "provisorio": False},
+        "EGIE3": {"teto": 30.0, "compra": 27.0, "setor": "Elétricas · Geração/Distribuição", "metodo": "Bazin", "provisorio": False},
+        "TAEE11": {"teto": 30.0, "compra": 28.5, "setor": "Elétricas · Transmissão", "metodo": "Bazin", "provisorio": False},
+        "SBSP3": {"teto": 20.0, "compra": 18.0, "setor": "Água & Saneamento", "metodo": "Gordon", "provisorio": False},
+        "VISC11": {"teto": 100.0, "compra": 95.0, "setor": "FII Tijolo · Shoppings", "metodo": "Bazin por rendimento", "provisorio": False},
+        "TIMS3": {"teto": 16.4, "compra": 13.94, "setor": "Telecom", "metodo": "Bazin", "provisorio": True},
+    })
+    d_r["precos"] = {
+        "PETR4": 38.0 * 1.115,  # 11,5% acima -> DISPARA com isenção restante R$ 2.000
+        "BBSE3": 75.0, "ITSA4": 22.5, "EGIE3": 45.0, "TAEE11": 45.0, "SBSP3": 30.0, "VISC11": 150.0, "TIMS3": 25.0,
+    }
+    d_r["regras_manuais"] = []
+    d_r["vendas_mes_acoes"] = 18000.0
+    rr = avaliar_alertas(d_r, hoje=hoje)
+    v_ids = {x["id"]: x["texto"] for x in rr["novos"] if x["id"].endswith(":venda")}
+    assert "auto:PETR4:venda" in v_ids, f"PETR4 1,115x deveria disparar: {rr['novos']}"
+    assert "11,5%" in v_ids["auto:PETR4:venda"] and "R$ 2.000" in v_ids["auto:PETR4:venda"], v_ids["auto:PETR4:venda"]
+    for blq in ("BBSE3", "ITSA4", "EGIE3", "TAEE11", "SBSP3", "VISC11", "TIMS3"):
+        assert f"auto:{blq}:venda" not in v_ids, f"{blq} não deveria disparar venda: {v_ids}"
+
+    print("OK alertas_test: 8/8 cenários + Spec 019 (paridade + realizar) passaram.")
     return 0
 
 

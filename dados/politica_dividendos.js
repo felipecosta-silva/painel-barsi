@@ -11,7 +11,17 @@ window.FEHMIR_POLITICA_DIV = {
     "data_cadastro": "2026-10-15",
     "rever_em": "2027-03-31",
     "acoes_cadastro": 2376774679,
-    "aprovado_por": "Felipe"
+    "aprovado_por": "Felipe",
+    "fcl12m": {
+      "valor": 5.528e9,
+      "fcol_bruto": 5.677e9,
+      "juros_emprestimos": 0.149e9,
+      "periodo": "4T25+9M26",
+      "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1586470&numSequencia=1111176&numVersao=1",
+      "fonte_4t25": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1475949&numSequencia=1000655&numVersao=1",
+      "data": "2026-11-09",
+      "nota": "FCOL 4T25 R$ 2.106 mi (Release 4T25 pág. 10) + FCOL 9M26 R$ 3.571 mi (Release 3T26 pág. 8) = R$ 5.677 mi após Capex, IR e Leases IFRS 16; descontando juros pagos s/ empréstimos na DFC (R$ 47 mi + R$ 102 mi = R$ 149 mi) = R$ 5.528 mi."
+    }
   },
   "TAEE11": {
     "tipo": "estrutural",
@@ -161,5 +171,21 @@ window.FEHMIR_POLITICA_DIV = {
     "rever_em": "2027-03-31",
     "acoes_cadastro": 380251928,
     "aprovado_por": "Felipe"
+  },
+  "ALOS3": {
+    "tipo": "estrutural",
+    "subtipo": "permanente",
+    "permitir_acima_hist": true,
+    "provisorio": true,
+    "provisorio_motivo": "até o FFO do 4T26",
+    "desde": "2026-10-01",
+    "dpa_projetado": 2.18,
+    "premissa": "Dividendo pago com venda de ativos não entra no teto: DPA 12m (R$ 3,51) dividido pelo payout do 3T26 (160,8% após venda de fatias de 7 shoppings ao Kinea ALLOS Malls FII em out/26) ⇒ DPA sustentável provisório R$ 2,18/ação até conferência do FFO do 4T26.",
+    "documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1579634&numSequencia=1104340&numVersao=1",
+    "fonte_fase2": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1584866&numSequencia=1109572&numVersao=1",
+    "data_cadastro": "2026-12-01",
+    "rever_em": "2027-03-31",
+    "acoes_cadastro": 500139358,
+    "aprovado_por": "Felipe (30/11/2026)"
   }
 };

@@ -29,7 +29,8 @@ const EXPR = `(() => {
     tetos[t] = { teto: +av.teto.toFixed(2), compra: +(av.teto * (1 - mMin / 100)).toFixed(2), margemMin: mMin,
       metodo: av.metodo || '', setor: av.setorNome || a.setor || '', src: String(av.src || '').slice(0, 500),
       preco: preco != null ? +(+preco).toFixed(2) : null, data: h && h.d ? h.d[h.d.length - 1] : null,
-      base_dpa: av.base_dpa || 'historico_5a' };
+      base_dpa: av.base_dpa || 'historico_5a',
+      provisorio: !!av.provisorio, provisorioMotivo: av.provisorioMotivo || null };
 
   }
   const pos = calcularPosicoesExtrato(carregarExtrato()), carteira = {};

@@ -1,11 +1,11 @@
 /* Gerado por tools/exportar_tetos.js — não editar à mão. */
 window.FEHMIR_TETOS_META = {
- "gerado": "2026-12-01 11:59",
+ "gerado": "2026-12-01 13:51",
  "ativos": 212,
  "carteira": 23,
  "fonte": "fehmirAvaliar do painel-barsi.html (mesma régua do Radar) · carteira = Extrato inicial + lançamentos do assistente"
 };
-window.FEHMIR_CARTEIRA = {"ETH":0.00794523,"BTC":0.00052531,"CMIG4":10,"TAEE11":4,"BBSE3":3,"PETR4":7,"LOGG3":1,"TRXF11":11,"RECR11":9,"GARE11":51,"MXRF11":50,"GGRC11":31,"KNCA11":2,"RZAG11":20,"HGRE11":1,"VTI":0.05209268,"SOL":0.14199095,"TIMS3":7,"SCHD":1.81669824,"ISAE4":7,"BBDC4":5,"BTLG11":2,"TESOURO-IPCA-2032":0.020151};
+window.FEHMIR_CARTEIRA = {"ETH":0.00981292,"BTC":0.00063294,"CMIG4":10,"TAEE11":4,"BBSE3":3,"PETR4":7,"LOGG3":1,"TRXF11":11,"RECR11":9,"GARE11":51,"MXRF11":50,"GGRC11":31,"KNCA11":2,"RZAG11":20,"HGRE11":1,"VTI":0.05209268,"SOL":0.20210896,"TIMS3":7,"SCHD":1.81669824,"ISAE4":7,"BBDC4":5,"BTLG11":2,"TESOURO-IPCA-2032":0.050151};
 window.FEHMIR_TETOS = {
  "BBSE3": {
   "teto": 51.57,
@@ -16,7 +16,9 @@ window.FEHMIR_TETOS = {
   "src": "Projetivo R$ 51,57 (LPA R$ 4,73 × payout realista 87% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (distribui quase tudo / sem onde reinvestir) · DPA 5A R$ 2,67 (robô)÷8,0% = R$ 33,49 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 51,57) diverge 54% do histórico (R$ 33,49): confira premissa de dividendos",
   "preco": 38.16,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "CXSE3": {
   "teto": 17.14,
@@ -27,7 +29,9 @@ window.FEHMIR_TETOS = {
   "src": "Projetivo R$ 17,14 (LPA R$ 1,52 × payout realista 90% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (distribui quase tudo / sem onde reinvestir) · DPA 4A R$ 1,00 (robô)÷8,0% = R$ 12,54 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 17,14) diverge 37% do histórico (R$ 12,54): confira premissa de dividendos",
   "preco": 20.58,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "PSSA3": {
   "teto": 51.96,
@@ -38,7 +42,9 @@ window.FEHMIR_TETOS = {
   "src": "Projetivo R$ 51,96 (LPA R$ 5,82 × payout realista 57% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · DPA 5A R$ 1,56 (robô)÷8,0% = R$ 19,53 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 51,96) diverge 166% do histórico (R$ 19,53): confira premissa de dividendos",
   "preco": 45.5,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "IRBR3": {
   "teto": 18,
@@ -49,7 +55,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin 5A R$ 18,00 → usa o menor (recuperação: ROE 5A -2,2% < 10%)",
   "preco": 66.96,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "ITUB4": {
   "teto": 39.81,
@@ -60,7 +68,9 @@ window.FEHMIR_TETOS = {
   "src": "Banco forte [ROE 2021 18,1% · 2022 18,5% · 2023 18,5% · 2024 20,5% · 2025 21,6%] → P/VP justo = (ROE 20,8% − g 4,6%) ÷ (k 13,1% − g) = 1,91 × VPA R$ 20,80 = R$ 39,81 · conferência Bazin (DPA 5A R$ 1,88 ÷ 8,5%) = R$ 22,14",
   "preco": 43.82,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "ITSA4": {
   "teto": 15.97,
@@ -71,7 +81,9 @@ window.FEHMIR_TETOS = {
   "src": "Projetivo R$ 15,97 (LPA R$ 1,69 × payout realista 65% (3A, com extras recorrentes) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · DPA pago 3A (2023, 2024, 2025) R$ 0,96 ÷ 8,5% = R$ 11,27 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 15,97) diverge 42% do histórico (R$ 11,27): confira premissa de dividendos",
   "preco": 14.45,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "SANB11": {
   "teto": 20.26,
@@ -82,7 +94,9 @@ window.FEHMIR_TETOS = {
   "src": "Projetivo R$ 22,00 (LPA R$ 3,52 × payout realista 53% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (recuperação) · DPA pago 3A (2023, 2024, 2025) R$ 1,72 ÷ 8,5% = R$ 20,26 → usa o menor (recuperação: ROE 5A 11,6% < 15%)",
   "preco": 27.5,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BBDC4": {
   "teto": 12.31,
@@ -93,7 +107,9 @@ window.FEHMIR_TETOS = {
   "src": "Projetivo R$ 17,64 (LPA R$ 2,47 × payout realista 82% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (recuperação) · DPA pago 3A (2023, 2024, 2025) R$ 1,41 ÷ 11,5% = R$ 12,31 → usa o menor (recuperação: ROE 5A 12,4% < 15%) · ⚠️ Projetivo (R$ 17,64) diverge 43% do histórico (R$ 12,31): confira premissa de dividendos · +3,0 p.p. risco da empresa (banco em recuperação)",
   "preco": 16.05,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BBAS3": {
   "teto": 7.33,
@@ -104,7 +120,9 @@ window.FEHMIR_TETOS = {
   "src": "Projetivo R$ 7,33 (LPA R$ 1,93 × payout realista 36% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (recuperação) · DPA pago 3A (2023, 2024, 2025) R$ 1,75 ÷ 9,5% = R$ 18,51 → usa o menor (recuperação: ROE 5A 14,5% < 15%) · ⚠️ Projetivo (R$ 7,33) diverge 60% do histórico (R$ 18,51): confira premissa de dividendos · +1,0 p.p. risco da empresa (estatal/capex > valor de mercado)",
   "preco": 16.68,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "EGIE3": {
   "teto": 29.91,
@@ -115,7 +133,9 @@ window.FEHMIR_TETOS = {
   "src": "Projetivo R$ 29,91 (LPA R$ 2,78 × payout realista 74% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · DPA 5A R$ 1,73 (robô)÷8,5% = R$ 20,44 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 29,91) diverge 46% do histórico (R$ 20,44): confira premissa de dividendos",
   "preco": 27.05,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "CPFE3": {
   "teto": 45.5,
@@ -126,7 +146,9 @@ window.FEHMIR_TETOS = {
   "src": "Projetivo R$ 45,50 (LPA R$ 5,13 × payout realista 61% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · DPA 5A R$ 3,08 (robô)÷8,5% = R$ 36,27 (conferência)",
   "preco": 44.55,
   "data": "2026-11-30",
-  "base_dpa": "projetivo_regulada"
+  "base_dpa": "projetivo_regulada",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "CMIG4": {
   "teto": 9.87,
@@ -137,7 +159,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo projetado em fases (2026–2028 (capex R$ 44 bi) R$ 0,73 · 2029+ (pós-revisão tarifária) R$ 1,00) a 9,5% = R$ 9,87 (sem volta: R$ 7,70) · DPA 5A R$ 1,26 (robô)÷9,5% = R$ 13,27 (só conferência) · +1,0 p.p. risco da empresa (estatal/capex > valor de mercado)",
   "preco": 11.47,
   "data": "2026-11-30",
-  "base_dpa": "estrutural_fases"
+  "base_dpa": "estrutural_fases",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "TAEE11": {
   "teto": 30.07,
@@ -148,7 +172,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo projetado estrutural (R$ 2,58 ÷ 8,6% = R$ 30,07) · DPA pago 3A (2023, 2024, 2025) R$ 3,23 ÷ 8,6% = R$ 37,59 (só conferência)",
   "preco": 41.53,
   "data": "2026-11-30",
-  "base_dpa": "estrutural_permanente"
+  "base_dpa": "estrutural_permanente",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "CPLE3": {
   "teto": 10.53,
@@ -159,7 +185,9 @@ window.FEHMIR_TETOS = {
   "src": "Projetivo R$ 10,53 (LPA R$ 1,16 × payout realista 77% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (retém pouco) · DPA 5A R$ 0,69 (robô)÷8,5% = R$ 8,19 (conferência)",
   "preco": 16.52,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "ISAE4": {
   "teto": 20.02,
@@ -170,7 +198,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo projetado em fases (2027 (RBSE integral) R$ 2,08 · 2028 (saída RBSE jul/28) R$ 1,76 · 2029+ (novas linhas) R$ 1,68) a 8,6% = R$ 20,02 (sem volta: R$ 24,24) · DPA pago 2A (2023, 2025) R$ 2,75 ÷ 8,6% = R$ 32,00 (só conferência) · ⚠️ Projetivo (R$ 20,02) diverge 37% do histórico (R$ 32,00): confira premissa de dividendos",
   "preco": 27.21,
   "data": "2026-11-30",
-  "base_dpa": "estrutural_fases"
+  "base_dpa": "estrutural_fases",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "ALUP11": {
   "teto": 18.98,
@@ -181,7 +211,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo projetado em fases (2027 (capex TAP/Peru) R$ 1,21 · 2028 (entrada TAP + Puno Sur) R$ 1,39 · 2029 (maturação TAP + Grupo 3 Peru) R$ 1,55 · 2030+ (pós-ciclo greenfield) R$ 1,70) a 8,6% = R$ 18,98 (sem volta: R$ 14,10) · DPA pago 3A (2023, 2024, 2025) R$ 1,44 ÷ 8,6% = R$ 16,74 (só conferência)",
   "preco": 34.89,
   "data": "2026-11-30",
-  "base_dpa": "estrutural_fases"
+  "base_dpa": "estrutural_fases",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "ALUP4": {
   "teto": 6.35,
@@ -192,7 +224,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo projetado em fases (2027 (capex TAP/Peru) R$ 0,40 · 2028 (entrada TAP + Puno Sur) R$ 0,46 · 2029 (maturação TAP + Grupo 3 Peru) R$ 0,52 · 2030+ (pós-ciclo greenfield) R$ 0,57) a 8,6% = R$ 6,35 (sem volta: R$ 4,66) · DPA pago 3A (2023, 2024, 2025) R$ 0,48 ÷ 8,6% = R$ 5,58 (só conferência)",
   "preco": 11.18,
   "data": "2026-11-30",
-  "base_dpa": "estrutural_fases"
+  "base_dpa": "estrutural_fases",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "ALUP3": {
   "teto": 6.35,
@@ -203,7 +237,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo projetado em fases (2027 (capex TAP/Peru) R$ 0,40 · 2028 (entrada TAP + Puno Sur) R$ 0,46 · 2029 (maturação TAP + Grupo 3 Peru) R$ 0,52 · 2030+ (pós-ciclo greenfield) R$ 0,57) a 8,6% = R$ 6,35 (sem volta: R$ 4,66) · DPA pago 3A (2023, 2024, 2025) R$ 0,48 ÷ 8,6% = R$ 5,58 (só conferência)",
   "preco": 12.3,
   "data": "2026-11-30",
-  "base_dpa": "estrutural_fases"
+  "base_dpa": "estrutural_fases",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "EQTL3": {
   "teto": 3.85,
@@ -214,7 +250,9 @@ window.FEHMIR_TETOS = {
   "src": "Projetivo R$ 3,85 (LPA R$ 0,99 × payout realista 33% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (recuperação) · DPA 5A R$ 0,90 (robô)÷8,5% = R$ 10,65 → usa o menor (recuperação: LPA 12m 43% abaixo da média 3A) · ⚠️ Projetivo (R$ 3,85) diverge 64% do histórico (R$ 10,65): confira premissa de dividendos",
   "preco": 38.85,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "ENGI11": {
   "teto": 17.41,
@@ -225,7 +263,9 @@ window.FEHMIR_TETOS = {
   "src": "Projetivo R$ 17,41 (LPA R$ 3,60 × payout realista 41% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (recuperação) · DPA 5A R$ 2,22 (robô)÷8,5% = R$ 26,18 → usa o menor (recuperação: LPA 12m 31% abaixo da média 3A)",
   "preco": 56,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "AURE3": {
   "teto": 13.59,
@@ -236,7 +276,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA 3A R$ 1,15 (robô)÷8,5% = R$ 13,59 → usa o menor (recuperação: ROE 5A 4,6% < 10%)",
   "preco": 13.28,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "CSMG3": {
   "teto": 33.76,
@@ -247,7 +289,9 @@ window.FEHMIR_TETOS = {
   "src": "Gordon / DDM [2 estágios: g1=2,7%, g2=3,5%, k=11,5%]: DDM R$ 33,76 · Histórico R$ 23,25 (só conferência) · ⚠️ Projetivo (R$ 33,80) diverge 45% do histórico (R$ 23,25): confira premissa de dividendos",
   "preco": 64.29,
   "data": "2026-11-30",
-  "base_dpa": "ddm_politica_nova"
+  "base_dpa": "ddm_politica_nova",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "SAPR11": {
   "teto": 30.34,
@@ -258,7 +302,9 @@ window.FEHMIR_TETOS = {
   "src": "Gordon / DDM [2 estágios: g1=9,7%, g2=3,5%, k=12,5%]: DDM R$ 30,34 (lucro normalizado pela mediana 3A: LPA R$ 5,11, ROE 16,2%) · Histórico R$ 16,84 (só conferência) · ⚠️ Projetivo (R$ 7,53) diverge 55% do histórico (R$ 16,84): confira premissa de dividendos · +1,0 p.p. risco da empresa (estatal/capex > valor de mercado)",
   "preco": 35.58,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "SBSP3": {
   "teto": 16.02,
@@ -269,7 +315,9 @@ window.FEHMIR_TETOS = {
   "src": "Gordon / DDM [2 estágios: g1=7,8%, g2=3,5%, k=11,5%]: DDM R$ 16,02 · Histórico R$ 5,11 (só conferência) · ⚠️ Projetivo (R$ 16,21) diverge 217% do histórico (R$ 5,11): confira premissa de dividendos",
   "preco": 30.18,
   "data": "2026-11-30",
-  "base_dpa": "ddm_politica_nova"
+  "base_dpa": "ddm_politica_nova",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "SAPR4": {
   "teto": 6.07,
@@ -280,7 +328,9 @@ window.FEHMIR_TETOS = {
   "src": "Gordon / DDM [2 estágios: g1=9,7%, g2=3,5%, k=12,5%]: DDM R$ 6,07 (lucro normalizado pela mediana 3A: LPA R$ 1,02, ROE 16,2%) · Histórico R$ 3,43 (só conferência) · ⚠️ Projetivo (R$ 1,51) diverge 56% do histórico (R$ 3,43): confira premissa de dividendos · +1,0 p.p. risco da empresa (estatal/capex > valor de mercado)",
   "preco": 6.89,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "VIVT3": {
   "teto": 16.3,
@@ -291,18 +341,22 @@ window.FEHMIR_TETOS = {
   "src": "Projetivo R$ 22,45 (LPA R$ 2,24 × payout realista 90% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (recuperação) · DPA 5A R$ 1,46 (robô)÷9,0% = R$ 16,30 → usa o menor (recuperação: ROE 5A 7,8% < 10%) · ⚠️ Projetivo (R$ 22,45) diverge 38% do histórico (R$ 16,30): confira premissa de dividendos",
   "preco": 35.39,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "TIMS3": {
-  "teto": 16.4,
-  "compra": 13.94,
+  "teto": 24.83,
+  "compra": 21.11,
   "margemMin": 15,
   "metodo": "Bazin projetivo",
   "setor": "Telecom",
-  "src": "Política nova [guidance R$ 2,23 limitado ao DPA 12m pago (caixa livre não conferido)] ÷ 9,0% = R$ 16,40",
+  "src": "Política nova [guidance piso 2026 R$ 2,23 coberto por caixa livre (https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1586470&numSequencia=1111176&numVersao=1, 4T25+9M26)] ÷ 9,0% = R$ 24,83",
   "preco": 22.61,
   "data": "2026-11-30",
-  "base_dpa": "guidance_piso"
+  "base_dpa": "guidance_piso",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "FIQE3": {
   "teto": 3.5,
@@ -313,7 +367,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA 4A R$ 0,31 (robô)÷9,0% = R$ 3,50",
   "preco": 6.89,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "DIRR3": {
   "teto": 8.2,
@@ -324,7 +380,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham √[22,5 × LPA R$ 1,59 × VPA R$ 4,84] = R$ 13,16 · Bazin 5A R$ 6,07 (conferência) · limitado pelo P/VP justo = (ROE 24,0% − g 4,6%) ÷ (k 16,1% − g) = 1,69 × VPA R$ 4,84 = R$ 8,20 (incorporadora: lucro de obras antigas infla o Graham)",
   "preco": 10.17,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "LAVV3": {
   "teto": 10.04,
@@ -335,7 +393,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham √[22,5 × LPA R$ 1,78 × VPA R$ 7,88] = R$ 17,76 · Bazin 5A R$ 7,43 (conferência) · ⚠️ Teto do método (R$ 17,76) bem acima do que o crescimento pessimista sustenta (R$ 7,56): confira se o lucro é recorrente · limitado pelo P/VP justo = (ROE 19,2% − g 4,6%) ÷ (k 16,1% − g) = 1,27 × VPA R$ 7,88 = R$ 10,04 (incorporadora: lucro de obras antigas infla o Graham)",
   "preco": 9.06,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "CYRE3": {
   "teto": 25.83,
@@ -346,7 +406,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham √[22,5 × LPA R$ 4,22 × VPA R$ 25,40] = R$ 49,11 · Bazin 5A R$ 10,21 (conferência) · ⚠️ Teto do método (R$ 49,11) bem acima do que o crescimento pessimista sustenta (R$ 14,11): confira se o lucro é recorrente · limitado pelo P/VP justo = (ROE 16,3% − g 4,6%) ÷ (k 16,1% − g) = 1,02 × VPA R$ 25,40 = R$ 25,83 (incorporadora: lucro de obras antigas infla o Graham)",
   "preco": 22.99,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "CURY3": {
   "teto": 22.09,
@@ -357,7 +419,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham √[22,5 × LPA R$ 3,76 × VPA R$ 5,77] = R$ 22,09 · Bazin 5A R$ 14,50 (conferência)",
   "preco": 28.86,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "MTRE3": {
   "teto": 0.4,
@@ -368,7 +432,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham √[22,5 × LPA R$ 0,69 × VPA R$ 9,76] = R$ 12,31 · Bazin 5A R$ 3,50 (conferência) · limitado pelo P/VP justo = (ROE 5,1% − g 4,6%) ÷ (k 16,1% − g) = 0,04 × VPA R$ 9,76 = R$ 0,40 (incorporadora: lucro de obras antigas infla o Graham)",
   "preco": 3.48,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "PRIO3": {
   "teto": 48.64,
@@ -379,7 +445,9 @@ window.FEHMIR_TETOS = {
   "src": "P/L normalizado [LPA R$ 7,77 × (1 − 25%) ÷ 12,0%] = R$ 48,64",
   "preco": 63.05,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "VBBR3": {
   "teto": 52.54,
@@ -390,7 +458,9 @@ window.FEHMIR_TETOS = {
   "src": "P/L normalizado [LPA R$ 5,94 × (1 − 25%) ÷ 8,5%] = R$ 52,54 · Bazin 5A R$ 15,26 (conferência)",
   "preco": 34.31,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "PETR4": {
   "teto": 38.1,
@@ -401,7 +471,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo projetado estrutural (R$ 3,81 ÷ 10,0% = R$ 38,10) · DPA 5A R$ 7,88 (robô)÷10,0% = R$ 59,06 (só conferência)",
   "preco": 41.83,
   "data": "2026-11-30",
-  "base_dpa": "estrutural_permanente"
+  "base_dpa": "estrutural_permanente",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RECV3": {
   "teto": 5.64,
@@ -412,7 +484,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 0,90 × 0,75 = R$ 0,68 ÷ 12,0% = R$ 5,64] · Proj R$ 8,11 (conferência) · ⚠️ Projetivo (R$ 8,11) diverge 44% do meio de ciclo (R$ 5,64): ciclo de commodities pode estar revertendo",
   "preco": 10.43,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RANI3": {
   "teto": 4,
@@ -423,7 +497,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 0,64 × 0,75 = R$ 0,48 ÷ 12,0% = R$ 4,00] · Proj R$ 1,81 (conferência) · ⚠️ Projetivo (R$ 1,81) diverge 55% do meio de ciclo (R$ 4,00): ciclo de commodities pode estar revertendo",
   "preco": 8.11,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "SUZB3": {
   "teto": 42.26,
@@ -434,7 +510,9 @@ window.FEHMIR_TETOS = {
   "src": "P/L normalizado [LPA R$ 6,75 × (1 − 25%) ÷ 12,0%] = R$ 42,26 · Bazin 5A R$ 11,62 (conferência)",
   "preco": 53.06,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "KLBN4": {
   "teto": 1.65,
@@ -445,7 +523,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 0,26 × 0,75 = R$ 0,20 ÷ 12,0% = R$ 1,65] · Proj R$ 0,28 (conferência) · ⚠️ Projetivo (R$ 0,28) diverge 83% do meio de ciclo (R$ 1,65): ciclo de commodities pode estar revertendo",
   "preco": 3.37,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "POMO4": {
   "teto": 8.16,
@@ -456,7 +536,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham √[22,5 × LPA R$ 0,86 × VPA R$ 3,44] = R$ 8,16 · Bazin 5A R$ 4,03 (conferência)",
   "preco": 3.74,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "VULC3": {
   "teto": 12.85,
@@ -467,7 +549,9 @@ window.FEHMIR_TETOS = {
   "src": "P/L normalizado [LPA R$ 1,66 × (1 − 15%) ÷ 11,0%] = R$ 12,85 · Bazin 5A R$ 18,41 (conferência)",
   "preco": 11.42,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "WEGE3": {
   "teto": 36.53,
@@ -478,7 +562,9 @@ window.FEHMIR_TETOS = {
   "src": "Compounder TIR 10A [g 12,1% = menor entre lucro 3A 14,9%, 5A 22,2% e ROE × retenção 12,1%] · pessimista 3,1% / base 8,1% / otimista 12,9% · entrada = base rende 12,0% ao ano · régua do setor seria R$ 12,63",
   "preco": 50.43,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "LEVE3": {
   "teto": 30.17,
@@ -489,7 +575,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham √[22,5 × LPA R$ 4,92 × VPA R$ 8,22] = R$ 30,17 · Bazin 5A R$ 39,68 (conferência)",
   "preco": 33,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "TUPY3": {
   "teto": 7.04,
@@ -500,7 +588,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (LPA negativo): usando Bazin projetivo · DPA 5A R$ 0,74 (robô)÷10,5% = R$ 7,04 → usa o menor",
   "preco": 22.26,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "VAMO3": {
   "teto": 4.65,
@@ -511,7 +601,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham √[22,5 × LPA R$ 0,34 × VPA R$ 2,83] = R$ 4,65 · Bazin 5A R$ 2,39 (conferência)",
   "preco": 3.42,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "VALE3": {
   "teto": 61.68,
@@ -522,7 +614,9 @@ window.FEHMIR_TETOS = {
   "src": "DCF Léo [LL R$ 31,1 bi × (1 + 5,0%) ÷ (18,0% − 5,0%) ÷ 4,072 bi ações = R$ 61,68] · DPA 5A R$ 8,26 (robô)÷12,0% = R$ 51,69 (só conferência)",
   "preco": 57.6,
   "data": "2026-11-30",
-  "base_dpa": "dcf_leo"
+  "base_dpa": "dcf_leo",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "GGBR4": {
   "teto": 8.35,
@@ -533,7 +627,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 1,33 × 0,75 = R$ 1,00 ÷ 12,0% = R$ 8,35] · Proj R$ 1,99 (conferência) · ⚠️ Projetivo (R$ 1,99) diverge 76% do meio de ciclo (R$ 8,35): ciclo de commodities pode estar revertendo",
   "preco": 26.29,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "AXIA3": {
   "teto": 21.7,
@@ -544,7 +640,9 @@ window.FEHMIR_TETOS = {
   "src": "Projetivo R$ 50,59 (LPA R$ 6,60 × payout realista 65% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (recuperação) · DPA 5A R$ 1,84 (robô)÷8,5% = R$ 21,70 → usa o menor (recuperação: ROE 5A 6,0% < 10%) · ⚠️ Projetivo (R$ 50,59) diverge 133% do histórico (R$ 21,70): confira premissa de dividendos",
   "preco": 50.97,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "XPLG11": {
   "teto": 112.68,
@@ -555,7 +653,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 9,84 (robô) ÷ 8,73% = R$ 112,68 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Logística) = 8,73%",
   "preco": 92,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "VILG11": {
   "teto": 110.39,
@@ -566,7 +666,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 9,64 (robô) ÷ 8,73% = R$ 110,39 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Logística) = 8,73%",
   "preco": 91.99,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "HGLG11": {
   "teto": 154.36,
@@ -577,7 +679,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 13,48 (robô) ÷ 8,73% = R$ 154,36 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Logística) = 8,73%",
   "preco": 147.1,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BTLG11": {
   "teto": 107.18,
@@ -588,7 +692,9 @@ window.FEHMIR_TETOS = {
   "src": "Rendimento inflado por sem reserva acumulada (resultado acumulado R$ 0,00/cota; diferença sem lastro recorrente no mês): R$ 0,03 por cota em set/26 (pagou R$ 0,81, gerou R$ 0,78). Teto pelo recorrente: R$ 0,78 × 12 = R$ 9,36 ÷ 8,73% = R$ 107,18 (pelo pago seria R$ 110,51). DY no preço de hoje: 9,6% pelo recorrente, 9,8% pelo pago. · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Logística) = 8,73%",
   "preco": 98,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "GARE11": {
   "teto": 10.45,
@@ -599,7 +705,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 0,91 (robô) ÷ 8,73% = R$ 10,45 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Logística) = 8,73%",
   "preco": 8.23,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "VISC11": {
   "teto": 112.68,
@@ -610,7 +718,9 @@ window.FEHMIR_TETOS = {
   "src": "Rendimento inflado por não recorrente / reserva na média 2026 (média mensal recorrente 2026: R$ 0,90 − R$ 0,08 = R$ 0,82/cota; out/26 isolado 1,32 − 0,48 = 0,84; set/26 0,99 − 0,37 = 0,62; ago/26 0,76): R$ 0,02 por cota em out/26 (pagou R$ 0,84, gerou R$ 0,82). Teto pelo recorrente: R$ 0,82 × 12 = R$ 9,84 ÷ 8,73% = R$ 112,68 (pelo pago seria R$ 114,74). DY no preço de hoje: 9,3% pelo recorrente, 9,5% pelo pago. · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Shoppings) = 8,73%",
   "preco": 105.66,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "PMLL11": {
   "teto": 105.81,
@@ -621,7 +731,9 @@ window.FEHMIR_TETOS = {
   "src": "Rendimento inflado por extraordinárias VISC11 (R$ 0,04) + Park Sul (R$ 0,03) líquidas de descasamento temporário (−R$ 0,05) = +R$ 0,02; restante (+R$ 0,21) via consumo de reserva acumulada: R$ 0,23 por cota em out/26 (pagou R$ 1,00, gerou R$ 0,77). Teto pelo recorrente: R$ 0,77 × 12 = R$ 9,24 ÷ 8,73% = R$ 105,81 (pelo pago seria R$ 134,20). DY no preço de hoje: 9,2% pelo recorrente, 11,7% pelo pago. · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Shoppings) = 8,73%",
   "preco": 99.95,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "HSML11": {
   "teto": 99.74,
@@ -632,7 +744,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 8,71 (robô) ÷ 8,73% = R$ 99,74 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Shoppings) = 8,73%",
   "preco": 83,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "XPML11": {
   "teto": 68.7,
@@ -643,7 +757,9 @@ window.FEHMIR_TETOS = {
   "src": "Rendimento inflado por reserva acumulada: R$ 0,42 por cota em set/26 (pagou R$ 0,92, gerou R$ 0,50). Teto pelo recorrente: R$ 0,50 × 12 = R$ 6,00 ÷ 8,73% = R$ 68,70 (pelo pago seria R$ 125,38). DY no preço de hoje: 6,7% pelo recorrente, 12,1% pelo pago. Fonte: vídeo, conferir no relatório gerencial. · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Shoppings) = 8,73%",
   "preco": 90.16,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "KNCA11": {
   "teto": 81.11,
@@ -654,7 +770,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 11,42 (robô) ÷ 14,1% = R$ 81,11",
   "preco": 86.2,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "KNIP11": {
   "teto": 77.98,
@@ -665,7 +783,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 10,20 (robô) ÷ 13,1% = R$ 77,98",
   "preco": 89.62,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RZTR11": {
   "teto": 103.81,
@@ -676,7 +796,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 11,35 (robô) ÷ 10,93% = R$ 103,81 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,0% (· Terras agrícolas (arrendamento)) + 2,0% (DY > 13%) = 10,93%",
   "preco": 70.16,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RZAG11": {
   "teto": 8.83,
@@ -687,7 +809,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,38 (robô) ÷ 15,6% = R$ 8,83",
   "preco": 7.86,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RBRR11": {
   "teto": 74.54,
@@ -698,7 +822,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 9,75 (robô) ÷ 13,1% = R$ 74,54",
   "preco": 63,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RECR11": {
   "teto": 81.65,
@@ -709,7 +835,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 10,68 (robô) ÷ 13,1% = R$ 81,65",
   "preco": 70.5,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "PORD11": {
   "teto": 9.05,
@@ -720,7 +848,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,18 (robô) ÷ 13,1% = R$ 9,05",
   "preco": 7.98,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "MXRF11": {
   "teto": 9.09,
@@ -731,7 +861,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,19 (robô) ÷ 13,1% = R$ 9,09",
   "preco": 8.96,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "PCIP11": {
   "teto": 78.13,
@@ -742,7 +874,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 10,22 (robô) ÷ 13,1% = R$ 78,13",
   "preco": 70.01,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "VGHF11": {
   "teto": 5.24,
@@ -753,7 +887,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 0,79 (robô) ÷ 15,1% = R$ 5,24",
   "preco": 4.37,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "KFOF11": {
   "teto": 70.69,
@@ -764,7 +900,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 9,60 (robô) ÷ 13,6% = R$ 70,69",
   "preco": 76,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "XPSF11": {
   "teto": 6.19,
@@ -775,7 +913,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 0,84 (robô) ÷ 13,6% = R$ 6,19",
   "preco": 6.1,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "HFOF11": {
   "teto": 5.24,
@@ -786,7 +926,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 0,71 (robô) ÷ 13,6% = R$ 5,24",
   "preco": 5.95,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "ALZR11": {
   "teto": 10.9,
@@ -797,7 +939,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,01 (robô) ÷ 9,23% = R$ 10,90 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,3% (Híbrido) = 9,23%",
   "preco": 9.93,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "TRXF11": {
   "teto": 70.44,
@@ -808,7 +952,9 @@ window.FEHMIR_TETOS = {
   "src": "Rendimento inflado por consumo de reserva acumulada (caiu de R$ 0,51 para R$ 0,04/cota em out/26; média 3m recorrente R$ 0,62): R$ 0,30 por cota em out/26 (pagou R$ 0,93, gerou R$ 0,63). Teto pelo recorrente: R$ 0,63 × 12 = R$ 7,56 ÷ 10,73% = R$ 70,44 (pelo pago seria R$ 101,28). DY no preço de hoje: 13,3% pelo recorrente, 19,1% pelo pago. · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Logística) + 2,0% (DY > 13%) = 10,73%",
   "preco": 57,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "GGRC11": {
   "teto": 10.73,
@@ -819,7 +965,9 @@ window.FEHMIR_TETOS = {
   "src": "Rendimento inflado por reserva acumulada: R$ 0,00 por cota em set/26 (pagou R$ 0,10, gerou R$ 0,10). Teto pelo recorrente: R$ 0,10 × 12 = R$ 1,15 ÷ 10,73% = R$ 10,73 (pelo pago seria R$ 11,18). DY no preço de hoje: 13,4% pelo recorrente, 14,0% pelo pago. Fonte: vídeo, conferir no relatório gerencial. · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Logística) + 2,0% (DY > 13%) = 10,73%",
   "preco": 8.58,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "LOGG3": {
   "teto": 15.46,
@@ -830,7 +978,9 @@ window.FEHMIR_TETOS = {
   "src": "P/VP c/ desconto + Bazin 5A [menor entre VPA×0,9 R$ 37,07 e Bazin 5A R$ 15,46] = R$ 15,46 · ⚠️ Patrimônio (R$ 37,07) diverge 140% da renda 5A (R$ 15,46): laudos de reavaliação inflaram VPA · patrimônio não comprovado: falta venda registrada a ≥ 90% do valor contábil",
   "preco": 22.26,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "MELK3": {
   "teto": 1.48,
@@ -841,7 +991,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham √[22,5 × LPA R$ 0,49 × VPA R$ 5,40] = R$ 7,72 · Bazin 5A R$ 4,81 (conferência) · limitado pelo P/VP justo = (ROE 7,7% − g 4,6%) ÷ (k 16,1% − g) = 0,27 × VPA R$ 5,40 = R$ 1,48 (incorporadora: lucro de obras antigas infla o Graham)",
   "preco": 2.27,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "HGRE11": {
   "teto": 118.15,
@@ -852,7 +1004,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 11,50 (robô) ÷ 9,73% = R$ 118,15 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,8% (Lajes corporativas) = 9,73%",
   "preco": 116,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "B3SA3": {
   "teto": 4.45,
@@ -863,7 +1017,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 4,45",
   "preco": 17.25,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "MOTV3": {
   "teto": 2.7,
@@ -874,7 +1030,9 @@ window.FEHMIR_TETOS = {
   "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 2,70",
   "preco": 17.74,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": true,
+  "provisorioMotivo": "sem VPA / Bazin 5A"
  },
  "CSAN3": {
   "teto": 2.43,
@@ -885,7 +1043,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 0,39 × 0,75 = R$ 0,29 ÷ 12,0% = R$ 2,43]",
   "preco": 3.95,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BBDC3": {
   "teto": 11.19,
@@ -896,7 +1056,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA pago 3A (2023, 2024, 2025) R$ 1,28 ÷ 11,5% = R$ 11,19 → usa o menor (recuperação: ROE 5A 12,4% < 15%) · +3,0 p.p. risco da empresa (banco em recuperação)",
   "preco": 14.63,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "PETR3": {
   "teto": 51.31,
@@ -907,7 +1069,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 8,20 × 0,75 = R$ 6,15 ÷ 12,0% = R$ 51,31]",
   "preco": 46.98,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "UGPA3": {
   "teto": 4.68,
@@ -918,7 +1082,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 0,75 × 0,75 = R$ 0,56 ÷ 12,0% = R$ 4,68]",
   "preco": 32.68,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "MRVE3": {
   "teto": 1.53,
@@ -929,7 +1095,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/11,5% R$ 1,53 → usa o menor",
   "preco": 5.82,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "MOVI3": {
   "teto": 5.63,
@@ -940,7 +1108,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,5% R$ 5,63 → usa o menor",
   "preco": 8.06,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BPAC11": {
   "teto": 11.93,
@@ -951,7 +1121,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA pago 3A (2023, 2024, 2025) R$ 1,01 ÷ 8,5% = R$ 11,93",
   "preco": 61.15,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BEEF3": {
   "teto": 3.35,
@@ -962,7 +1134,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 0,54 × 0,75 = R$ 0,40 ÷ 12,0% = R$ 3,35]",
   "preco": 4.03,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "USIM5": {
   "teto": 3.34,
@@ -973,7 +1147,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 0,53 × 0,75 = R$ 0,40 ÷ 12,0% = R$ 3,34]",
   "preco": 5.21,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RAIL3": {
   "teto": 2.94,
@@ -984,7 +1160,9 @@ window.FEHMIR_TETOS = {
   "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 2,94",
   "preco": 17.97,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": true,
+  "provisorioMotivo": "sem VPA / Bazin 5A"
  },
  "ECOR3": {
   "teto": 1.35,
@@ -995,7 +1173,9 @@ window.FEHMIR_TETOS = {
   "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 1,35",
   "preco": 8.24,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": true,
+  "provisorioMotivo": "sem VPA / Bazin 5A"
  },
  "RENT3": {
   "teto": 13.03,
@@ -1006,7 +1186,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,5% R$ 13,03 → usa o menor",
   "preco": 34.87,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "MULT3": {
   "teto": 7.77,
@@ -1017,7 +1199,9 @@ window.FEHMIR_TETOS = {
   "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 7,77",
   "preco": 30.87,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": true,
+  "provisorioMotivo": "sem VPA / Bazin 5A"
  },
  "GOAU4": {
   "teto": 5.64,
@@ -1028,18 +1212,22 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 0,90 × 0,75 = R$ 0,68 ÷ 12,0% = R$ 5,64]",
   "preco": 11.97,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "ALOS3": {
-  "teto": 8.25,
-  "compra": 6.6,
+  "teto": 19.85,
+  "compra": 15.88,
   "margemMin": 20,
-  "metodo": "P/VP com desconto + Bazin 5A",
+  "metodo": "Bazin projetivo (estrutural)",
   "setor": "Outros",
-  "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 8,25",
+  "src": "Dividendo projetado estrutural (R$ 2,18 ÷ 11,0% = R$ 19,85) · DPA/11,0% R$ 8,25 (só conferência) · ⚠️ Projetivo (R$ 19,85) diverge 141% do histórico (R$ 8,25): confira premissa de dividendos",
   "preco": 29.63,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "estrutural_permanente",
+  "provisorio": true,
+  "provisorioMotivo": "até o FFO do 4T26"
  },
  "SIMH3": {
   "teto": 4.17,
@@ -1050,7 +1238,9 @@ window.FEHMIR_TETOS = {
   "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 4,17",
   "preco": 8.12,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": true,
+  "provisorioMotivo": "sem VPA / Bazin 5A"
  },
  "KLBN11": {
   "teto": 7.39,
@@ -1061,7 +1251,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 1,18 × 0,75 = R$ 0,89 ÷ 12,0% = R$ 7,39]",
   "preco": 16.76,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "ITUB3": {
   "teto": 22.14,
@@ -1072,7 +1264,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/8,5% R$ 22,14",
   "preco": 48.3,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "EMBJ3": {
   "teto": 7.15,
@@ -1083,7 +1277,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 7,15",
   "preco": 107.02,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "EZTC3": {
   "teto": 4.71,
@@ -1094,7 +1290,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/11,5% R$ 4,71 → usa o menor",
   "preco": 11.3,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RAPT4": {
   "teto": 4.78,
@@ -1105,7 +1303,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,5% R$ 4,78 → usa o menor",
   "preco": 4.54,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "TOTS3": {
   "teto": 3.86,
@@ -1116,7 +1316,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 3,86",
   "preco": 37.55,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "IGTI11": {
   "teto": 5.2,
@@ -1127,7 +1329,9 @@ window.FEHMIR_TETOS = {
   "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 5,20",
   "preco": 25.13,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": true,
+  "provisorioMotivo": "sem VPA / Bazin 5A"
  },
  "CMIN3": {
   "teto": 4.51,
@@ -1138,7 +1342,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 0,72 × 0,75 = R$ 0,54 ÷ 12,0% = R$ 4,51]",
   "preco": 5.29,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "INTB3": {
   "teto": 6.8,
@@ -1149,7 +1355,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 6,80",
   "preco": 16.93,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "GGPS3": {
   "teto": 3.46,
@@ -1160,7 +1368,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 3,46",
   "preco": 12.27,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "KEPL3": {
   "teto": 10.2,
@@ -1171,7 +1381,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,5% R$ 10,20 → usa o menor",
   "preco": 7.64,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "JHSF3": {
   "teto": 2.62,
@@ -1182,7 +1394,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA 5A R$ 0,35 (robô)÷11,5% = R$ 2,62 → usa o menor",
   "preco": 10.93,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "PLPL3": {
   "teto": 4.3,
@@ -1193,7 +1407,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/11,5% R$ 4,30 → usa o menor",
   "preco": 4.88,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "CBAV3": {
   "teto": 2.16,
@@ -1204,7 +1420,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 0,35 × 0,75 = R$ 0,26 ÷ 12,0% = R$ 2,16]",
   "preco": 11.4,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "PASS3": {
   "teto": 6.15,
@@ -1215,7 +1433,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 0,70 × 0,75 = R$ 0,52 ÷ 8,5% = R$ 6,15]",
   "preco": 24.53,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RIAA3": {
   "teto": 8.71,
@@ -1226,7 +1446,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 8,71",
   "preco": 6.65,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BRAP4": {
   "teto": 41.04,
@@ -1237,7 +1459,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 41,04",
   "preco": 16.66,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "LIGT3": {
   "teto": 1.21,
@@ -1248,7 +1472,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/8,5% R$ 1,21",
   "preco": 2.63,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "AUAU3": {
   "teto": 0.29,
@@ -1259,7 +1485,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,5% R$ 0,29 → usa o menor",
   "preco": 4.67,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "LWSA3": {
   "teto": 0.53,
@@ -1270,7 +1498,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 0,53",
   "preco": 3.5,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "SLCE3": {
   "teto": 8.45,
@@ -1281,7 +1511,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 8,45",
   "preco": 16.78,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "SMTO3": {
   "teto": 11.86,
@@ -1292,7 +1524,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 11,86",
   "preco": 16.63,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "MLAS3": {
   "teto": 0.46,
@@ -1303,7 +1537,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 0,46",
   "preco": 2.3,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "DXCO3": {
   "teto": 3.7,
@@ -1314,7 +1550,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,5% R$ 3,70 → usa o menor",
   "preco": 5.45,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "POMO3": {
   "teto": 3.98,
@@ -1325,7 +1563,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,5% R$ 3,98 → usa o menor",
   "preco": 3.53,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "TTEN3": {
   "teto": 1.35,
@@ -1336,7 +1576,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,5% R$ 1,35 → usa o menor",
   "preco": 11.78,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "ARML3": {
   "teto": 2.65,
@@ -1347,7 +1589,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,5% R$ 2,65 → usa o menor",
   "preco": 5.11,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "MILS3": {
   "teto": 3.96,
@@ -1358,7 +1602,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,5% R$ 3,96 → usa o menor",
   "preco": 16.46,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BMGB4": {
   "teto": 4.59,
@@ -1369,7 +1615,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/8,5% R$ 4,59",
   "preco": 5.23,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "MDNE3": {
   "teto": 8.76,
@@ -1380,7 +1628,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/11,5% R$ 8,76 → usa o menor",
   "preco": 20.33,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BRSR6": {
   "teto": 9.89,
@@ -1391,7 +1641,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA 5A R$ 1,09 (robô)÷11,0% = R$ 9,89",
   "preco": 13.63,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "PINE4": {
   "teto": 3.48,
@@ -1402,7 +1654,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 3,48",
   "preco": 11.72,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "EVEN3": {
   "teto": 4.67,
@@ -1413,7 +1667,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/11,5% R$ 4,67 → usa o menor",
   "preco": 3.57,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "ABCB4": {
   "teto": 23.93,
@@ -1424,7 +1680,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA pago 3A (2023, 2024, 2025) R$ 2,03 ÷ 8,5% = R$ 23,93 → usa o menor (recuperação: ROE 5A 14,7% < 15%)",
   "preco": 25.62,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "FRAS3": {
   "teto": 4.72,
@@ -1435,7 +1693,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,5% R$ 4,72 → usa o menor",
   "preco": 19.96,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "FESA4": {
   "teto": 4.4,
@@ -1446,7 +1706,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 0,70 × 0,75 = R$ 0,53 ÷ 12,0% = R$ 4,40]",
   "preco": 5.13,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "OPCT3": {
   "teto": 0.89,
@@ -1457,7 +1719,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 0,89",
   "preco": 8.89,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "JALL3": {
   "teto": 2.18,
@@ -1468,7 +1732,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,5% R$ 2,18 → usa o menor",
   "preco": 2.4,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "SOJA3": {
   "teto": 4.53,
@@ -1479,7 +1745,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 4,53",
   "preco": 5.22,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "TASA4": {
   "teto": 5.25,
@@ -1490,7 +1758,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 5,25",
   "preco": 4.95,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "WIZC3": {
   "teto": 4.47,
@@ -1501,7 +1771,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 4,47",
   "preco": 6.27,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "POSI3": {
   "teto": 4.06,
@@ -1512,7 +1784,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 4,06",
   "preco": 3.5,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "TRIS3": {
   "teto": 2.52,
@@ -1523,7 +1797,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/11,5% R$ 2,52 → usa o menor",
   "preco": 5.15,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "JSLG3": {
   "teto": 6.18,
@@ -1534,7 +1810,9 @@ window.FEHMIR_TETOS = {
   "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 6,18",
   "preco": 7.24,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": true,
+  "provisorioMotivo": "sem VPA / Bazin 5A"
  },
  "PRNR3": {
   "teto": 1.33,
@@ -1545,7 +1823,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,5% R$ 1,33 → usa o menor",
   "preco": 13.26,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "USIM3": {
   "teto": 3.04,
@@ -1556,7 +1836,9 @@ window.FEHMIR_TETOS = {
   "src": "Bazin de meio de ciclo [mediana 5A R$ 0,48 × 0,75 = R$ 0,36 ÷ 12,0% = R$ 3,04]",
   "preco": 5.08,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "SHUL4": {
   "teto": 3.26,
@@ -1567,7 +1849,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,5% R$ 3,26 → usa o menor",
   "preco": 4.2,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BMOB3": {
   "teto": 12.26,
@@ -1578,7 +1862,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 12,26",
   "preco": 27.35,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "TGMA3": {
   "teto": 19.59,
@@ -1589,7 +1875,9 @@ window.FEHMIR_TETOS = {
   "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 19,59",
   "preco": 34.17,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": true,
+  "provisorioMotivo": "sem VPA / Bazin 5A"
  },
  "BRBI11": {
   "teto": 20.17,
@@ -1600,7 +1888,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/8,5% R$ 20,17",
   "preco": 11.65,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "DESK3": {
   "teto": 0.75,
@@ -1611,7 +1901,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/9,0% R$ 0,75",
   "preco": 20.13,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "UNIP6": {
   "teto": 86.21,
@@ -1622,7 +1914,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,5% R$ 86,21 → usa o menor",
   "preco": 51.5,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "VLID3": {
   "teto": 14.5,
@@ -1633,7 +1927,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 14,50",
   "preco": 16.45,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RENT4": {
   "teto": 14.7,
@@ -1644,7 +1940,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 14,70",
   "preco": 33.78,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "AGRO3": {
   "teto": 24.4,
@@ -1655,7 +1953,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/11,0% R$ 24,40",
   "preco": 17.03,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "TAEE4": {
   "teto": 14.79,
@@ -1666,7 +1966,9 @@ window.FEHMIR_TETOS = {
   "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/8,6% R$ 14,79 → usa o menor",
   "preco": 13.98,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "CLSC4": {
   "teto": 77.18,
@@ -1677,7 +1979,9 @@ window.FEHMIR_TETOS = {
   "src": "DPA/8,5% R$ 77,18",
   "preco": 173.81,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "SNME11": {
   "teto": 13.09,
@@ -1688,7 +1992,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,47 (dividendo do cadastro, não do robô — conferir) ÷ 11,23% = R$ 13,09 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,23%",
   "preco": 9.4,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "CPTS11": {
   "teto": 8.26,
@@ -1699,7 +2005,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,08 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 8,26",
   "preco": 7.04,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "KNSC11": {
   "teto": 8.55,
@@ -1710,7 +2018,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,12 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 8,55",
   "preco": 8.62,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "HREC11": {
   "teto": 8.18,
@@ -1721,7 +2031,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,07 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 8,18",
   "preco": 8.38,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "VGIR11": {
   "teto": 10.28,
@@ -1732,7 +2044,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,50 (dividendo do cadastro, não do robô — conferir) ÷ 14,6% = R$ 10,28",
   "preco": 8.71,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BTHF11": {
   "teto": 8.9,
@@ -1743,7 +2057,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,21 (dividendo do cadastro, não do robô — conferir) ÷ 13,6% = R$ 8,90",
   "preco": 8.44,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "MCRE11": {
   "teto": 11.39,
@@ -1754,7 +2070,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,28 (dividendo do cadastro, não do robô — conferir) ÷ 11,23% = R$ 11,39 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,23%",
   "preco": 7.07,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "HGBS11": {
   "teto": 16.9,
@@ -1765,7 +2083,9 @@ window.FEHMIR_TETOS = {
   "src": "Rendimento inflado por lucro de vendas acumulado (Jardim Sul 19%, I Fashion Outlet): R$ 0,05 por cota em out/26 (pagou R$ 0,17, gerou R$ 0,12). Teto pelo recorrente: R$ 0,12 × 12 = R$ 1,48 ÷ 8,73% = R$ 16,90 (pelo pago seria R$ 22,79). DY no preço de hoje: 8,3% pelo recorrente, 11,1% pelo pago. · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Shoppings) = 8,73%",
   "preco": 17.88,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "MANA11": {
   "teto": 11.26,
@@ -1776,7 +2096,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,27 (dividendo do cadastro, não do robô — conferir) ÷ 11,23% = R$ 11,26 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,23%",
   "preco": 8.8,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "SPXS11": {
   "teto": 10.56,
@@ -1787,7 +2109,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,19 (dividendo do cadastro, não do robô — conferir) ÷ 11,23% = R$ 10,56 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,23%",
   "preco": 7.25,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "CPSH11": {
   "teto": 12.67,
@@ -1798,7 +2122,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,36 (dividendo do cadastro, não do robô — conferir) ÷ 10,73% = R$ 12,67 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Shoppings) + 2,0% (DY > 13%) = 10,73%",
   "preco": 9.76,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "KNCR11": {
   "teto": 104.61,
@@ -1809,7 +2135,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 13,68 (robô) ÷ 13,1% = R$ 104,61",
   "preco": 104.61,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RBRX11": {
   "teto": 7.88,
@@ -1820,7 +2148,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,07 (dividendo do cadastro, não do robô — conferir) ÷ 13,6% = R$ 7,88",
   "preco": 6.88,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "SNAG11": {
   "teto": 10.08,
@@ -1831,7 +2161,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,57 (robô) ÷ 15,6% = R$ 10,08",
   "preco": 9.57,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RURA11": {
   "teto": 8.51,
@@ -1842,7 +2174,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,20 (robô) ÷ 14,1% = R$ 8,51",
   "preco": 7.75,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "TEPP11": {
   "teto": 9.86,
@@ -1853,7 +2187,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,16 (dividendo do cadastro, não do robô — conferir) ÷ 11,73% = R$ 9,86 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,8% (Lajes corporativas) + 2,0% (DY > 13%) = 11,73%",
   "preco": 6.9,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "MIDW11": {
   "teto": 4.68,
@@ -1864,7 +2200,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 0,64 (dividendo do cadastro, não do robô — conferir) ÷ 13,6% = R$ 4,68",
   "preco": 11,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "VGIA11": {
   "teto": 10.21,
@@ -1875,7 +2213,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,59 (robô) ÷ 15,6% = R$ 10,21",
   "preco": 8.31,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BTCI11": {
   "teto": 8.88,
@@ -1886,7 +2226,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,16 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 8,88",
   "preco": 8.54,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "JSAF11": {
   "teto": 7.07,
@@ -1897,7 +2239,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 0,96 (dividendo do cadastro, não do robô — conferir) ÷ 13,6% = R$ 7,07",
   "preco": 6.8,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RBVA11": {
   "teto": 10.06,
@@ -1908,7 +2252,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,08 (dividendo do cadastro, não do robô — conferir) ÷ 10,73% = R$ 10,06 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Logística) + 2,0% (DY > 13%) = 10,73%",
   "preco": 8.21,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BODB11": {
   "teto": 8.64,
@@ -1919,7 +2265,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 1,13 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 8,64",
   "preco": 7.27,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "SEED11": {
   "teto": 121.52,
@@ -1930,7 +2278,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 11,22 (dividendo do cadastro, não do robô — conferir) ÷ 9,23% = R$ 121,52 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,3% (Híbrido) = 9,23%",
   "preco": 100.53,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "CDII11": {
   "teto": 106.88,
@@ -1941,7 +2291,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 13,98 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 106,88",
   "preco": 91.6,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "PVBI11": {
   "teto": 50.45,
@@ -1952,7 +2304,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 4,91 (dividendo do cadastro, não do robô — conferir) ÷ 9,73% = R$ 50,45 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,8% (Lajes corporativas) = 9,73%",
   "preco": 68,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "LVBI11": {
   "teto": 104.77,
@@ -1963,7 +2317,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 9,15 (dividendo do cadastro, não do robô — conferir) ÷ 8,73% = R$ 104,77 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Logística) = 8,73%",
   "preco": 104.69,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "JURO11": {
   "teto": 72.63,
@@ -1974,7 +2330,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 9,50 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 72,63",
   "preco": 93.05,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "KNHF11": {
   "teto": 88.37,
@@ -1985,7 +2343,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 12,00 (dividendo do cadastro, não do robô — conferir) ÷ 13,6% = R$ 88,37",
   "preco": 90.71,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "IRIM11": {
   "teto": 68.72,
@@ -1996,7 +2356,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 10,02 (dividendo do cadastro, não do robô — conferir) ÷ 14,6% = R$ 68,72",
   "preco": 62.07,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "HSLG11": {
   "teto": 99.74,
@@ -2007,7 +2369,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 8,71 (dividendo do cadastro, não do robô — conferir) ÷ 8,73% = R$ 99,74 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Logística) = 8,73%",
   "preco": 77,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "MCCI11": {
   "teto": 91.74,
@@ -2018,7 +2382,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 12,00 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 91,74",
   "preco": 91.6,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BINC11": {
   "teto": 104.28,
@@ -2029,7 +2395,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 13,64 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 104,28",
   "preco": 94.51,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "HGRU11": {
   "teto": 125.34,
@@ -2040,7 +2408,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 10,95 (dividendo do cadastro, não do robô — conferir) ÷ 8,73% = R$ 125,34 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Logística) = 8,73%",
   "preco": 118.15,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "KNUQ11": {
   "teto": 127.05,
@@ -2051,7 +2421,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 14,27 (dividendo do cadastro, não do robô — conferir) ÷ 11,23% = R$ 127,05 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,23%",
   "preco": 98.89,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "IFRI11": {
   "teto": 97.09,
@@ -2062,7 +2434,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 12,70 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 97,09",
   "preco": 89.62,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "JSRE11": {
   "teto": 60,
@@ -2073,7 +2447,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 5,84 (dividendo do cadastro, não do robô — conferir) ÷ 9,73% = R$ 60,00 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,8% (Lajes corporativas) = 9,73%",
   "preco": 59.84,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BRCO11": {
   "teto": 126.42,
@@ -2084,7 +2460,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 11,04 (dividendo do cadastro, não do robô — conferir) ÷ 8,73% = R$ 126,42 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Logística) = 8,73%",
   "preco": 108.08,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "KNHY11": {
   "teto": 93.58,
@@ -2095,7 +2473,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 12,24 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 93,58",
   "preco": 94.15,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "KNRI11": {
   "teto": 144.16,
@@ -2106,7 +2486,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 13,31 (dividendo do cadastro, não do robô — conferir) ÷ 9,23% = R$ 144,16 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,3% (Híbrido) = 9,23%",
   "preco": 154,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BRCR11": {
   "teto": 50.55,
@@ -2117,7 +2499,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 4,92 (dividendo do cadastro, não do robô — conferir) ÷ 9,73% = R$ 50,55 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,8% (Lajes corporativas) = 9,73%",
   "preco": 43.55,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "KDIF11": {
   "teto": 107.03,
@@ -2128,7 +2512,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 14,00 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 107,03",
   "preco": 111.1,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RBRY11": {
   "teto": 87.79,
@@ -2139,7 +2525,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 12,80 (dividendo do cadastro, não do robô — conferir) ÷ 14,6% = R$ 87,79",
   "preco": 77.8,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "EGAF11": {
   "teto": 103.4,
@@ -2150,7 +2538,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 16,11 (dividendo do cadastro, não do robô — conferir) ÷ 15,6% = R$ 103,40",
   "preco": 75.8,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BDIF11": {
   "teto": 75.69,
@@ -2161,7 +2551,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 9,90 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 75,69",
   "preco": 66.86,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "PSEC11": {
   "teto": 35.93,
@@ -2172,7 +2564,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 4,70 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 35,93",
   "preco": 48.4,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "CPTI11": {
   "teto": 85.24,
@@ -2183,7 +2577,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 11,15 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 85,24",
   "preco": 78.36,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "HGCR11": {
   "teto": 89.45,
@@ -2194,7 +2590,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 11,70 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 89,45",
   "preco": 91.5,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "VRTA11": {
   "teto": 77.98,
@@ -2205,7 +2603,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 10,20 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 77,98",
   "preco": 68.31,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "KORE11": {
   "teto": 75.67,
@@ -2216,7 +2616,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 8,50 (dividendo do cadastro, não do robô — conferir) ÷ 11,23% = R$ 75,67 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,23%",
   "preco": 65.28,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BPML11": {
   "teto": 126.42,
@@ -2227,7 +2629,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 11,04 (dividendo do cadastro, não do robô — conferir) ÷ 8,73% = R$ 126,42 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Shoppings) = 8,73%",
   "preco": 92.89,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "GTWR11": {
   "teto": 96.15,
@@ -2238,7 +2642,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 10,80 (dividendo do cadastro, não do robô — conferir) ÷ 11,23% = R$ 96,15 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,23%",
   "preco": 78.5,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "FATN11": {
   "teto": 109.93,
@@ -2249,7 +2655,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 9,60 (dividendo do cadastro, não do robô — conferir) ÷ 8,73% = R$ 109,93 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Logística) = 8,73%",
   "preco": 80.02,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "JMBI11": {
   "teto": 51.22,
@@ -2260,7 +2668,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 6,70 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 51,22",
   "preco": 71.56,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "XPCI11": {
   "teto": 81.12,
@@ -2271,7 +2681,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 10,61 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 81,12",
   "preco": 76.4,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "VGIP11": {
   "teto": 77.91,
@@ -2282,7 +2694,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 10,19 (dividendo do cadastro, não do robô — conferir) ÷ 13,1% = R$ 77,91",
   "preco": 65.47,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RZAK11": {
   "teto": 88.13,
@@ -2293,7 +2707,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 12,85 (dividendo do cadastro, não do robô — conferir) ÷ 14,6% = R$ 88,13",
   "preco": 69.27,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "GLPF11": {
   "teto": 103.57,
@@ -2304,7 +2720,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 9,05 (dividendo do cadastro, não do robô — conferir) ÷ 8,73% = R$ 103,57 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 2,8% (Logística) = 8,73%",
   "preco": 111.09,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "DIVS11": {
   "teto": 98.77,
@@ -2315,7 +2733,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 14,40 (dividendo do cadastro, não do robô — conferir) ÷ 14,6% = R$ 98,77",
   "preco": 88.11,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "TVRI11": {
   "teto": 112.17,
@@ -2326,7 +2746,9 @@ window.FEHMIR_TETOS = {
   "src": "Dividendo 12m R$ 12,60 (dividendo do cadastro, não do robô — conferir) ÷ 11,23% = R$ 112,17 · Tesouro IPCA+ 6,98% − IR 15% = 5,93% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,23%",
   "preco": 83.46,
   "data": null,
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BRST3": {
   "teto": 0.46,
@@ -2337,6 +2759,8 @@ window.FEHMIR_TETOS = {
   "src": "Projetivo R$ 0,46 (LPA R$ 0,15 × payout da empresa 27% × (1 + g) ÷ (taxa − g)) · g 0 (sem ROE) · DPA/9,0% R$ 1,89 (conferência) · ⚠️ Projetivo (R$ 0,46) diverge 76% do histórico (R$ 1,89): confira premissa de dividendos",
   "preco": 2.7,
   "data": "2026-11-30",
-  "base_dpa": "historico_5a"
+  "base_dpa": "historico_5a",
+  "provisorio": false,
+  "provisorioMotivo": null
  }
 };

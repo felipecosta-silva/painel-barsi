@@ -28,8 +28,20 @@ PARECERES_PATH = DADOS / "pareceres.js"
 LICOES_CANDIDATAS_PATH = DADOS / "licoes_candidatas.js"
 LICOES_ANALISTA_PATH = DADOS / "licoes_analista.js"
 
-LIMIARES = {"movimento_pp": 8, "janela": 5, "provento_pct": 15, "lucro_pct": 15, "realizacao": 1.2,
+LIMIARES = {"movimento_pp": 8, "janela": 5, "provento_pct": 15, "lucro_pct": 15, "realizacao": 1.10,
             "documento_dias": 3, "resolvido_dias": 5, "pareceres_dia": 8}
+# espelho do painel — Spec 019
+REGRAS_019 = {
+    "coberturaMin": 0.95,
+    "folegoAmarelo": 6,
+    "folegoVermelho": 3,
+    "concentracaoMax": 7,
+    "realizarFator": 1.10,
+    "trocaGanhoMinPP": 1.5,
+    "isencaoMes": 20000,
+    "irFii": 0.20,
+    "nucleoRe": r"^(Bancos|Seguradora|El[ée]tric|Transmiss|[ÁA]gua\s*(?:&|\/|e)?\s*Saneamento|Saneamento)",
+}
 SETORES_BASE = ("Bancos", "Seguradoras", "Elétricas", "Água", "Telecom", "Saneamento")       # radar da B.A.S.E. sobe para prioridade alta
 PRIORIDADE = {"alta": 0, "media": 1, "info": 2}
 
@@ -99,6 +111,31 @@ MAPA_SETOR_TAGS = {
     "internacional": "internacional",
     "cripto": "cripto"
 }
+
+
+def vendas_acoes_mes(mes_iso: str) -> float:
+    """Soma vendas de AÇÕES no mês (YYYY-MM) registradas em lancamentos_assistente.js."""
+    p = DADOS / "lancamentos_assistente.js"
+    if not p.exists():
+        return 0.0
+    txt = p.read_text(encoding="utf-8", errors="ignore")
+    total = 0.0
+    for blk in re.findall(r"\{[^{}]+\}", txt):
+        if not re.search(rf'data\s*:\s*["\']{re.escape(mes_iso)}-', blk):
+            continue
+        if not re.search(r'tipo\s*:\s*["\']Venda["\']', blk, re.I):
+            continue
+        if not re.search(r'cat\s*:\s*["\']A', blk, re.I):
+            continue
+        mt = re.search(r'total\s*:\s*([0-9]+(?:\.[0-9]+)?)', blk)
+        if mt:
+            total += float(mt.group(1))
+        else:
+            mq = re.search(r'quant\s*:\s*([0-9]+(?:\.[0-9]+)?)', blk)
+            mp = re.search(r'preco\s*:\s*([0-9]+(?:\.[0-9]+)?)', blk)
+            if mq and mp:
+                total += float(mq.group(1)) * float(mp.group(1))
+    return total
 
 
 def ler_var(arquivo, nome, padrao=None):
@@ -455,14 +492,15 @@ def main(argv):
                 alerta(t, "zona_compra", prio,
                        f"{t} abaixo do preço de compra: R$ {br(preco)} ≤ R$ {br(tt['compra'])} (teto R$ {br(tt['teto'])}, {tt.get('metodo', '')}){aviso}",
                        {"preco": preco, "compra": tt["compra"], "teto": tt["teto"]}, origem_preco)
-            elif na_cart and preco >= tt["teto"] * LIMIARES["realizacao"]:
-                alerta(t, "zona_realizacao", "media",
-                       f"{t} na zona de realização: R$ {br(preco)} ≥ teto × {br(LIMIARES['realizacao'], 1)} (R$ {br(tt['teto'] * LIMIARES['realizacao'])}). "
-                       + ("Cíclica: realizar parte em escada (até 60%; metade a mercado, metade com ordem +5%); "
-                          "vendas de ações até R$ 20 mil/mês são isentas e o que sobra segue pagando dividendos."
-                          if (setor.startswith("Commodities") or "Construção" in setor or "Varejo" in setor)
-                          else "B.A.S.E. só se vende por fundamento; FII nunca por rebalanceamento."),
-                       {"preco": preco, "teto": tt["teto"]}, origem_preco)
+            elif na_cart and not eh_fii(t) and tt.get("teto") and preco >= float(tt["teto"]) * REGRAS_019["realizarFator"]:
+                setor_s = str(setor or "").strip()
+                if setor_s and setor_s.lower() != "outros" and not re.search(REGRAS_019["nucleoRe"], setor_s, re.I) and not tt.get("provisorio"):
+                    acima = (preco / float(tt["teto"]) - 1.0) * 100.0
+                    isencao = max(0.0, REGRAS_019["isencaoMes"] - vendas_acoes_mes(hoje[:7]))
+                    alerta(t, "zona_realizacao", "media",
+                           f"{t} na zona de realização (realizar parte: preço {br(acima, 1)}% acima do teto): R$ {br(preco)} ≥ teto × {br(REGRAS_019['realizarFator'], 2)} (R$ {br(float(tt['teto']) * REGRAS_019['realizarFator'])}). "
+                           f"Isenção restante no mês: R$ {br(isencao, 0)} (vendas de ações até R$ {br(REGRAS_019['isencaoMes'], 0)}/mês).",
+                           {"preco": preco, "teto": tt["teto"], "acima_pct": round(acima, 2), "isencao_restante": round(isencao, 2)}, origem_preco)
 
     # 7. Gatilho de aporte no exterior (regra do Léo, 19/11/2026): dólar do mês ≥ 5% abaixo do maior
     #    fechamento mensal dos últimos 12 meses ⇒ usar a reserva de exterior guardada em CDI.

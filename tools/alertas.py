@@ -31,6 +31,18 @@ RF_DEFAULTS = {
 RF_TEXTO_FIXO = "Prefixado é aposta (Léo: até ~1/4 da renda fixa); IPCA+ é o escudo. Levar até o vencimento."
 FERIADOS_FIXOS_B3 = {"01-01", "04-21", "05-01", "09-07", "10-12", "11-02", "11-15", "11-20", "12-24", "12-25", "12-31"}
 CICLICO_RE = re.compile(r"commod|petr|miner|sider|papel|celul|constru|incorpor|varejo|consumo", re.IGNORECASE)
+# espelho do painel — Spec 019
+REGRAS_019 = {
+    "coberturaMin": 0.95,
+    "folegoAmarelo": 6,
+    "folegoVermelho": 3,
+    "concentracaoMax": 7,
+    "realizarFator": 1.10,
+    "trocaGanhoMinPP": 1.5,
+    "isencaoMes": 20000,
+    "irFii": 0.20,
+    "nucleoRe": r"^(Bancos|Seguradora|El[ée]tric|Transmiss|[ÁA]gua\s*(?:&|\/|e)?\s*Saneamento|Saneamento)",
+}
 
 
 def br(num: float | int, casas: int = 2) -> str:
@@ -128,6 +140,40 @@ def ler_objeto_js_flex(trecho: str, default=None):
     return json.loads(corrigido)
 
 
+def _vendas_acoes_mes(mes_iso: str, dados_dir: Path = DADOS) -> float:
+    p = dados_dir / "lancamentos_assistente.js"
+    if not p.exists():
+        return 0.0
+    txt = p.read_text(encoding="utf-8", errors="ignore")
+    total = 0.0
+    for blk in re.findall(r"\{[^{}]+\}", txt):
+        if not re.search(rf'data\s*:\s*["\']{re.escape(mes_iso)}-', blk):
+            continue
+        if not re.search(r'tipo\s*:\s*["\']Venda["\']', blk, re.I):
+            continue
+        if not re.search(r'cat\s*:\s*["\']A', blk, re.I):
+            continue
+        mt = re.search(r'total\s*:\s*([0-9]+(?:\.[0-9]+)?)', blk)
+        if mt:
+            total += float(mt.group(1))
+        else:
+            mq = re.search(r'quant\s*:\s*([0-9]+(?:\.[0-9]+)?)', blk)
+            mp = re.search(r'preco\s*:\s*([0-9]+(?:\.[0-9]+)?)', blk)
+            if mq and mp:
+                total += float(mq.group(1)) * float(mp.group(1))
+    return total
+
+
+def _eh_fii_teto(ticker: str, tt: dict) -> bool:
+    s = str(tt.get("setor") or "")
+    m = str(tt.get("metodo") or "")
+    if re.search(r"\b(FII|Fiagro|FOF)\b|P/VP perto de 1|Bazin por rendimento", f"{m} {s}", re.I):
+        return True
+    if ticker.endswith("11") and re.search(r"Shopping|Laje|Log[íi]st|Papel|CRI|Receb|Terras|Desenvolv|Renda urbana", s, re.I):
+        return True
+    return False
+
+
 def carregar_dados(dados_dir: Path = DADOS) -> dict:
     meta_merc = ler_js_json(dados_dir / "mercado.js", "FEHMIR_MERCADO_META", {}) or {}
     lista_merc = ler_js_json(dados_dir / "mercado.js", "FEHMIR_MERCADO", []) or []
@@ -159,6 +205,7 @@ def carregar_dados(dados_dir: Path = DADOS) -> dict:
         "vigiar": {str(t).upper() for t in (regras_obj.get("vigiar") or [])},
         "silenciar": {str(k).upper(): v for k, v in (regras_obj.get("silenciar") or {}).items()},
         "alertas_analista": alertas_analista.get("itens") or [],
+        "vendas_mes_acoes": _vendas_acoes_mes(dt.date.today().strftime("%Y-%m"), dados_dir),
         "estado": estado,
     }
 
@@ -303,6 +350,12 @@ def _formatar_linha(regra: dict, atual: float, dados: dict) -> str:
     if tipo == "venda":
         teto = tt.get("teto")
         extra_teto = f" (teto R$ {br(teto)})" if teto else ""
+        if teto and float(teto) > 0:
+            acima = (atual / float(teto) - 1.0) * 100.0
+            vendido = float(dados.get("vendas_mes_acoes") or 0.0)
+            isencao = max(0.0, float(REGRAS_019["isencaoMes"]) - vendido)
+            info_019 = f"realizar parte: preço {br(acima, 1)}% acima do teto · isenção restante no mês: R$ {br(isencao, 0)}"
+            return f"🔴 {ticker} R$ {br(atual)} (≥ R$ {br(alvo)}){extra_teto} · {info_019}"
         return f"🔴 {ticker} R$ {br(atual)} (≥ R$ {br(alvo)}){extra_teto}" + (f" · {nota}" if nota else "")
 
     teto = tt.get("teto")
@@ -462,7 +515,7 @@ def avaliar_alertas(dados: dict, hoje: dt.date | None = None) -> dict:
             "fonte": "automática (tetos.js)",
         })
 
-    # Regra automática de venda: cíclica em carteira com p >= teto * 1.2
+    # Regra automática de venda (Spec 019): ação em carteira, fora do núcleo B.A.S.E., teto definitivo, p >= teto * 1,10
     for tk, qtd in sorted(dados["carteira"].items()):
         t_up = tk.upper()
         if not isinstance(qtd, (int, float)) or qtd <= 0:
@@ -470,12 +523,16 @@ def avaliar_alertas(dados: dict, hoje: dt.date | None = None) -> dict:
         tt = dados["tetos"].get(t_up)
         if not tt or not isinstance(tt.get("teto"), (int, float)) or tt["teto"] <= 0:
             continue
-        setor = str(tt.get("setor") or "")
-        if not CICLICO_RE.search(setor):
+        if _eh_fii_teto(t_up, tt) or tt.get("provisorio"):
+            continue
+        setor = str(tt.get("setor") or "").strip()
+        if not setor or setor.lower() == "outros":
+            continue
+        if re.search(REGRAS_019["nucleoRe"], setor, re.IGNORECASE):
             continue
         if t_up in silenciar or f"{t_up}:VENDA" in silenciar:
             continue
-        gatilho = round(float(tt["teto"]) * 1.2, 2)
+        gatilho = round(float(tt["teto"]) * float(REGRAS_019["realizarFator"]), 2)
         vendas_emitidas.add(t_up)
         candidatas.append({
             "id": f"auto:{t_up}:venda",
@@ -483,7 +540,7 @@ def avaliar_alertas(dados: dict, hoje: dt.date | None = None) -> dict:
             "tipo": "venda",
             "condicao": ">=",
             "valor": gatilho,
-            "texto": "cíclica ≥ teto × 1,2 (realizar em escada)",
+            "texto": "fora do núcleo ≥ teto × 1,10 (realizar parte)",
             "fonte": "automática (tetos.js)",
         })
 
