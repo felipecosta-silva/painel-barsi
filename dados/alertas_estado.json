@@ -9,10 +9,11 @@
       "saiu": "2026-11-28"
     },
     "manual:TESOURO-IPCA-2032:taxa": {
-      "ativo": true,
-      "valor": 7.82,
+      "ativo": false,
+      "valor": 7.22,
       "desde": "2026-11-25",
-      "ultimoEnvio": "2026-11-25"
+      "ultimoEnvio": "2026-11-25",
+      "saiu": "2026-12-01"
     },
     "auto:GARE11:compra": {
       "ativo": true,
