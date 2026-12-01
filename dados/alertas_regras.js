@@ -23,9 +23,9 @@ window.FEHMIR_ALERTAS_REGRAS = {
       ticker: "ITSA4",
       tipo: "compra",
       condicao: "<=",
-      valor: 13.00,
-      texto: "compra 2–3 ações (Felipe já comprou 2 a R$ 12,99 em 24/11)",
-      fonte: "decisão Felipe / Rodada 31-32"
+      valor: 14.38,
+      texto: "compra 2–3 ações a ≤ R$ 14,38 (compra do painel; tem 2 a R$ 12,99 de 24/11)",
+      fonte: "decisão Felipe 01/12/2026 (era 13,00)"
     },
     {
       id: "manual:VISC11:compra",
