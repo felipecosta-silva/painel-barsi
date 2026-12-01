@@ -413,6 +413,65 @@ window.FEHMIR_NOVIDADES = {
   ],
   "GARE11": [
     {
+      "id": "fnet_1397612",
+      "data": "2026-11-30",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397612",
+      "resumo": [
+        "Celebração de CCV para venda de portfólio de 9 imóveis ao FII Riza Master por R$ 791,7 milhões, com lucro bruto estimado em R$ 177 milhões e redução de alavancagem de R$ 328 milhões.",
+        "Conclusão da aquisição do Complexo Logístico Nova Santa Rita por R$ 155,87 milhões, 100% locado para BRF e Reiter Log, já contribuindo nos resultados de outubro.",
+        "Guidance de distribuição de rendimentos mantido na faixa entre R$ 0,083 e R$ 0,090 por cota para os 12 meses de 2026.",
+        "Distribuição de R$ 0,083 por cota referente a outubro de 2026, equivalente a um dividend yield anualizado de 12,1% a.a. sobre a cota de mercado de R$ 8,20.",
+        "Carteira permanece com 100% de adimplência e vacância física e financeira zeradas (0,0%), com 80% dos contratos atípicos e WAULT de 8,7 anos."
+      ],
+      "mudancas": [
+        "O resultado por cota caiu de R$ 0,086 em setembro para R$ 0,083 em outubro, igualando-se exatamente ao valor distribuído por cota (R$ 0,083).",
+        "Fotografia do portfólio ajustada para 31 imóveis e 11 locatários com a primeira fase da transação Riza (saída de 3 lojas Mix Mateus e ativo logístico Almanara), encerrando a exposição ao Grupo Mateus.",
+        "Aumento temporário da concentração da receita no Grupo Carrefour de 38% para 42%, reflexo da saída antecipada dos ativos não-Carrefour da carteira antes da conclusão da segunda fase em janeiro de 2027.",
+        "Entrada do resultado imobiliário do Complexo Logístico Nova Santa Rita, impulsionando a receita imobiliária logística de R$ 5,207 milhões para R$ 5,827 milhões."
+      ],
+      "alertas": [
+        "Alta concentração temporária na contraparte Carrefour (42% da receita total do fundo) até a liquidação da fase 2 da venda ao FII Riza Master prevista para janeiro de 2027.",
+        "Exposição relevante ao GPA (Grupo Pão de Açúcar), que responde por 12% a 14% da receita contratada e possui rating de crédito frágil classificado como CCC pela Fitch.",
+        "Obrigação financeira de R$ 171 milhões a desembolsar no curto/médio prazo referente à segunda parcela do Carrefour Itapevi e à parcela única do Nova Santa Rita (apesar de haver caixa provisionado)."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": -6.0,
+        "provento_por_cota": 0.083,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.083,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
+      },
+      "gravidade": "atencao",
+      "resumido_ia": true
+    },
+    {
+      "id": "fnet_1397719",
+      "data": "2026-11-30",
+      "tipo": "Fato Relevante",
+      "titulo": "Fato Relevante",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397719",
+      "resumo": [
+        "Fato Relevante publicado em 2026-11-30."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
       "id": "fnet_1370249",
       "data": "2026-11-05",
       "tipo": "Fato Relevante",
@@ -549,42 +608,6 @@ window.FEHMIR_NOVIDADES = {
         "provento_por_cota": 0.083,
         "reserva_por_cota": 0.014,
         "resultado_por_cota": 0.085,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
-      },
-      "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1306188",
-      "data": "2026-08-31",
-      "tipo": "Relatório Gerencial",
-      "titulo": "Relatório Gerencial",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1306188",
-      "resumo": [
-        "Conclusão da aquisição do ativo logístico Carrefour Itapevi por R$ 119,81 milhões (R$ 101,7M quitados e R$ 18M para jul/2028).",
-        "Avanço na venda de 10 imóveis ao FII Riza Master após o Riza Feeder captar R$ 428 milhões, com liquidação inicial prevista para o mês seguinte.",
-        "Distribuição mantida em R$ 0,083 por cota (DY anualizado de 12,1%), em linha com o guidance anual mantido entre R$ 0,083 e R$ 0,090.",
-        "Portfólio permanece com 0% de vacância física e financeira, com 100% de adimplência e prazo médio contratual (WAULT) de 9,4 anos.",
-        "Reajuste inflacionário anual (IPCA de +4,39%) aplicado aos contratos de todas as lojas locadas ao GPA no portfólio."
-      ],
-      "mudancas": [
-        "Resultado por cota passou de R$ 0,086 para R$ 0,083, igualando exatamente o provento distribuído no mês.",
-        "Alavancagem líquida (LTV líquido sobre ativos) passou de -6,0% para -7,0%, com disponibilidades de R$ 1.022 milhões superando as obrigações financeiras.",
-        "Adição de compromisso a prazo de R$ 18 milhões para julho de 2028 decorrente da compra do Carrefour Itapevi.",
-        "Inclusão provisória do imóvel logístico Carrefour Itapevi no portfólio, elevando temporariamente a exposição ao Carrefour para 41% da receita."
-      ],
-      "alertas": [
-        "Elevada concentração de receita no Grupo Carrefour (41%) e na BAT (19%), totalizando 60% da receita do fundo em dois locatários.",
-        "O contrato recém-adquirido de Itapevi é típico e possui vencimento mais curto (dezembro de 2029 / ~4 anos), diferindo do padrão atípico de longo prazo da maior parte do fundo.",
-        "Obrigação futura de R$ 18 milhões a pagar em 2028 com correção por IPCA referente à segunda parcela da aquisição de Itapevi."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": -7.0,
-        "provento_por_cota": 0.083,
-        "reserva_por_cota": 0.0,
-        "resultado_por_cota": 0.083,
         "vacancia_financeira": 0.0,
         "vacancia_fisica": 0.0
       },
@@ -816,6 +839,29 @@ window.FEHMIR_NOVIDADES = {
   ],
   "HGRE11": [
     {
+      "id": "fnet_1397977",
+      "data": "2026-11-30",
+      "tipo": "Fato Relevante",
+      "titulo": "Fato Relevante",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397977",
+      "resumo": [
+        "Fato Relevante publicado em 2026-11-30."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
       "id": "fnet_1393468",
       "data": "2026-11-26",
       "tipo": "Fato Relevante",
@@ -982,39 +1028,6 @@ window.FEHMIR_NOVIDADES = {
         "vacancia_fisica": 5.9
       },
       "gravidade": "info",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1327264",
-      "data": "2026-09-23",
-      "tipo": "Fato Relevante",
-      "titulo": "Fato Relevante",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1327264",
-      "resumo": [
-        "Nova versão do Fato Relevante detalhando os termos da 10ª emissão de cotas do Fundo sob a Resolução CVM 160, destinada a investidores profissionais.",
-        "Oferta no montante inicial de até R$ 699.999.970,80 (4.773.595 novas cotas), admitindo distribuição parcial a partir de R$ 1.000.084,80 (6.820 cotas).",
-        "Preço de emissão fixado em R$ 146,64 acrescido de taxa de distribuição primária de R$ 0,07, totalizando preço de subscrição de R$ 146,71 por cota.",
-        "Fator de proporção para o exercício do direito de preferência estabelecido em 0,40393375499, vedada a cessão de direitos a terceiros.",
-        "Abertura de período de desistência de 24/09/2026 a 01/10/2026 devido à supressão da cláusula que permitia integralização via compensação de ativos."
-      ],
-      "mudancas": [
-        "Modificação na Oferta com a exclusão da previsão de utilização/integralização de novas cotas mediante compensação de obrigações decorrentes de aquisição de ativos pelo Fundo.",
-        "Abertura de prazo prudencial de 5 dias úteis para desistência sem ônus aos cotistas que já haviam exercido ou aderido à Oferta."
-      ],
-      "alertas": [
-        "Risco de diluição relevante para os cotistas que não exercerem seu direito de preferência (proporção de ~40,39%).",
-        "Risco de captação abaixo do montante inicial pretendido, visto que o piso mínimo para eficácia da oferta é baixo (R$ 1.000.084,80)."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 2.0,
-        "provento_por_cota": 0.85,
-        "reserva_por_cota": 3.03,
-        "resultado_por_cota": 1.03,
-        "vacancia_financeira": 6.3,
-        "vacancia_fisica": 5.9
-      },
-      "gravidade": "atencao",
       "resumido_ia": true
     }
   ],
@@ -1402,6 +1415,75 @@ window.FEHMIR_NOVIDADES = {
   ],
   "PETR4": [
     {
+      "id": "cvm_009512IPE231120260140470306-42",
+      "data": "2026-11-23",
+      "tipo": "Fato Relevante",
+      "titulo": "Petrobras informa sobre remuneração extraordinária aos acionistas",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1592677&numSequencia=1117383&numVersao=1",
+      "resumo": [
+        "Fato Relevante publicado em 2026-11-23."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
+      "id": "cvm_009512IPE231120260100075645-23",
+      "data": "2026-11-23",
+      "tipo": "Fato Relevante",
+      "titulo": "Petrobras retorna ao setor de etanol com aquisição de participação em produtora no Centro-Oeste",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1592757&numSequencia=1117463&numVersao=1",
+      "resumo": [
+        "Fato Relevante publicado em 2026-11-23."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
+      "id": "cvm_009512IPE231120260295479886-51",
+      "data": "2026-11-23",
+      "tipo": "Fato Relevante",
+      "titulo": "Petrobras aprova Plano de Negócios 2027-2031",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1592762&numSequencia=1117468&numVersao=2",
+      "resumo": [
+        "Fato Relevante publicado em 2026-11-23."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
       "id": "cvm_009512IPE101120260183459808-97",
       "data": "2026-11-10",
       "tipo": "Fato Relevante",
@@ -1505,103 +1587,6 @@ window.FEHMIR_NOVIDADES = {
         "vacancia_fisica": -1
       },
       "gravidade": "info",
-      "resumido_ia": true
-    },
-    {
-      "id": "cvm_009512IPE131020260134742550-39",
-      "data": "2026-10-13",
-      "tipo": "Fato Relevante",
-      "titulo": "Petrobras assina acordos de equalizações referentes às Jazidas Compartilhadas de Berbigão e Sururu",
-      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1576827&numSequencia=1101533&numVersao=1",
-      "resumo": [
-        "Assinatura dos Acordos de Equalização de Gastos e Volumes (AEGVs) de Berbigão, Sururu e Ativos Compartilhados com Shell, TotalEnergies e Petrogal.",
-        "Petrobras receberá valor líquido de aproximadamente US$ 859 milhões dos parceiros do Consórcio BM-S-11A.",
-        "Liquidação financeira do montante prevista para ocorrer até novembro de 2026.",
-        "Definição da participação nos AIPs: 45,394% para Petrobras em Sururu e 62,913% em Berbigão.",
-        "Acordo reconcilia receitas de produção, investimentos, despesas operacionais e royalties entre 15/09/2000 e 30/04/2026."
-      ],
-      "mudancas": [
-        "Formalização dos AEGVs após aprovação dos Acordos de Individualização da Produção (AIPs) pela ANP.",
-        "Direito a recebimento líquido de aproximadamente US$ 859 milhões até novembro de 2026."
-      ],
-      "alertas": [
-        "Risco de descumprimento ou atraso na liquidação financeira do valor de US$ 859 milhões pelos consorciados até novembro de 2026."
-      ],
-      "metricas": {
-        "inadimplencia": -1,
-        "ltv": -1,
-        "provento_por_cota": -1,
-        "reserva_por_cota": -1,
-        "resultado_por_cota": -1,
-        "vacancia_financeira": -1,
-        "vacancia_fisica": -1
-      },
-      "gravidade": "info",
-      "resumido_ia": true
-    },
-    {
-      "id": "cvm_009512IPE081020260138678668-06",
-      "data": "2026-10-08",
-      "tipo": "Fato Relevante",
-      "titulo": "Fato Relevante",
-      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1575304&numSequencia=1100010&numVersao=1",
-      "resumo": [
-        "A Petrobras participou com sucesso do 4º Ciclo de Oferta Permanente de Partilha e do 6º Ciclo de Concessão da ANP.",
-        "No regime de partilha, adquiriu 100% de participação nos blocos Azurita (Campos) e Cruzeiro do Sul (Santos), com bônus de R$ 232,40 milhões.",
-        "No regime de concessão, arrematou 12 blocos na Bacia de Campos (100%) e 7 blocos na Bacia do Ceará (70% em parceria com QatarEnergy 30%), com bônus de R$ 2,99 bilhões.",
-        "O compromisso total de pagamento de bônus de assinatura soma R$ 3.219.251.245,60 a ser quitado até 30 de dezembro de 2026.",
-        "A aquisição adiciona mais de 18 mil km² ao portfólio exploratório com foco em recomposição de reservas em águas ultraprofundas."
-      ],
-      "mudancas": [
-        "Incorporação de 21 novos blocos exploratórios ao portfólio da companhia.",
-        "Novo compromisso financeiro de desembolso de bônus de assinatura no montante de R$ 3,22 bilhões com vencimento até 30 de dezembro de 2026, além de compromissos de Programa Exploratório Mínimo (PEM)."
-      ],
-      "alertas": [
-        "Desembolso de caixa relevante no valor de R$ 3,22 bilhões até o final de 2026.",
-        "Risco geológico e de execução inerente à fase de exploração e cumprimento do Programa Exploratório Mínimo (PEM)."
-      ],
-      "metricas": {
-        "inadimplencia": -1,
-        "ltv": -1,
-        "provento_por_cota": -1,
-        "reserva_por_cota": -1,
-        "resultado_por_cota": -1,
-        "vacancia_financeira": -1,
-        "vacancia_fisica": -1
-      },
-      "gravidade": "info",
-      "resumido_ia": true
-    },
-    {
-      "id": "cvm_009512IPE190920260100853886-76",
-      "data": "2026-09-19",
-      "tipo": "Fato Relevante",
-      "titulo": "Petrobras informa sobre adesão à nova subvenção econômica",
-      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1569745&numSequencia=1094451&numVersao=1",
-      "resumo": [
-        "Aprovação pelo Conselho de Administração da adesão à nova subvenção econômica a produtores e importadores de óleo diesel, instituída pela Medida Provisória nº 1.391/2026.",
-        "Valor unitário da subvenção estabelecido em R$ 1,00 por litro de óleo diesel 'A' rodoviário pela Portaria MF nº 2.813, com vigência de 30 dias prorrogáveis por igual período.",
-        "Os benefícios são cumulativos com a subvenção da MP nº 1.363/2026 (R$ 1,12 por litro de óleo diesel 'A'), preservando os direitos aos valores anteriores.",
-        "A assinatura efetiva do termo de adesão permanece condicionada à publicação e à análise do regulamento operacional da MP nº 1.391/2026.",
-        "Reiteração da estratégia comercial de não repassar de forma imediata aos preços internos a volatilidade internacional de cotações e do câmbio."
-      ],
-      "mudancas": [
-        "Adesão a um novo mecanismo de subvenção econômica temporário de R$ 1,00 por litro de diesel 'A', somando-se cumulativamente ao programa vigente da MP nº 1.363/2026 de R$ 1,12 por litro."
-      ],
-      "alertas": [
-        "Condicionamento da adesão à publicação e análise de regulamento ainda pendente para operacionalização do subsídio.",
-        "Risco regulatório e governamental associado à adoção de subvenções econômicas de preços de combustíveis e manutenção da diretriz de não repasse imediato da volatilidade de cotações internacionais."
-      ],
-      "metricas": {
-        "inadimplencia": 1,
-        "ltv": -1,
-        "provento_por_cota": -1,
-        "reserva_por_cota": -1,
-        "resultado_por_cota": -1,
-        "vacancia_financeira": -1,
-        "vacancia_fisica": -1
-      },
-      "gravidade": "atencao",
       "resumido_ia": true
     }
   ],
@@ -1886,6 +1871,29 @@ window.FEHMIR_NOVIDADES = {
   ],
   "RZAG11": [
     {
+      "id": "fnet_1395920",
+      "data": "2026-11-30",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1395920",
+      "resumo": [
+        "Relatório Gerencial publicado em 2026-11-30."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
       "id": "fnet_1357806",
       "data": "2026-10-23",
       "tipo": "Relatório Gerencial",
@@ -2025,6 +2033,29 @@ window.FEHMIR_NOVIDADES = {
     }
   ],
   "RZTR11": [
+    {
+      "id": "fnet_1395494",
+      "data": "2026-11-30",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1395494",
+      "resumo": [
+        "Relatório Gerencial publicado em 2026-11-30."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
     {
       "id": "fnet_1386032",
       "data": "2026-11-13",
@@ -2197,45 +2228,32 @@ window.FEHMIR_NOVIDADES = {
       },
       "gravidade": "info",
       "resumido_ia": true
-    },
-    {
-      "id": "fnet_1303778",
-      "data": "2026-08-28",
-      "tipo": "Relatório Gerencial",
-      "titulo": "Relatório Gerencial",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1303778",
-      "resumo": [
-        "Rescisão do contrato de arrendamento da Fazenda Bom Jardim (Montividiu/GO) em decorrência de inadimplência da parcela de abril/2026 não sanada pelo arrendatário.",
-        "A rescisão acarreta perda de receita estimada em R$ 5,60 milhões no período de maio a dezembro de 2026, impactando negativamente em cerca de R$ 0,30 por cota o exercício.",
-        "Distribuição de rendimentos referente a julho de 2026 de R$ 0,90 por cota, com resultado por cota de R$ 0,90 e saldo acumulado de reserva em R$ 0,01 por cota.",
-        "Expectativa de distribuição para o segundo semestre de 2026 revisada para baixo, com projeção indicando piso de R$ 0,80 por cota.",
-        "Potencial ganho patrimonial futuro estimado em R$ 22,13 milhões (R$ 1,17 por cota) na Fazenda Bom Jardim, decorrente de reavaliação a valor de liquidação (R$ 82,13 milhões contra custo de R$ 60 milhões)."
-      ],
-      "mudancas": [
-        "Materialização de inadimplência e rescisão contratual com perda de opção de compra na Fazenda Bom Jardim.",
-        "Provento por cota distribuído aumentou de R$ 0,85 para R$ 0,90 no período analisado.",
-        "Resultado por cota avançou de R$ 0,85 para R$ 0,90.",
-        "Revisão formal da perspectiva de proventos futuros para baixo para o segundo semestre de 2026."
-      ],
-      "alertas": [
-        "Inadimplência contratual e rescisão com perda de R$ 5,60 milhões em receitas de arrendamento até o final de 2026.",
-        "Risco de corte na distribuição mensal para patamares de até R$ 0,80 por cota.",
-        "Risco de litígio e demora no processo de reintegração/retomada de posse da Fazenda Bom Jardim e cobrança dos débitos pendentes."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 0.0,
-        "provento_por_cota": 0.9,
-        "reserva_por_cota": 0.01,
-        "resultado_por_cota": 0.9,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
-      },
-      "gravidade": "critico",
-      "resumido_ia": true
     }
   ],
   "TAEE11": [
+    {
+      "id": "cvm_020257IPE261120260140270963-59",
+      "data": "2026-11-26",
+      "tipo": "Comunicado ao Mercado",
+      "titulo": "Eleição de Presidente do Conselho de Administração",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1594267&numSequencia=1118973&numVersao=1",
+      "resumo": [
+        "Comunicado ao Mercado publicado em 2026-11-26."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
     {
       "id": "cvm_020257IPE121120260113727689-54",
       "data": "2026-11-12",
