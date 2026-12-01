@@ -188,30 +188,32 @@ return (async () => {
     check('T020(c) cópia 2.1 sem ordens importa sem erro', !erro4 && r4 && r4.ok, `erro=${erro4}`);
 
     // ---------- T027: aporte do mês ----------
+    const hojeData = typeof hojeISO === 'function' ? hojeISO() : new Date().toISOString().slice(0, 10);
+    const mesAtual = hojeData.slice(0, 7);
     check('T027(a) aporte out/26 = 300 e nov/26 = 400',
       fehmirAporteDoMes('2026-10') === 300 && fehmirAporteDoMes('2026-11') === 400,
       `${fehmirAporteDoMes('2026-10')} / ${fehmirAporteDoMes('2026-11')}`);
     fehmirGravarOrdens([]);
-    const rb = fehmirResumoAporteMes('2026-11');
-    const am = fehmirAportesMes('2026-11');
+    const rb = fehmirResumoAporteMes(mesAtual);
+    const am = fehmirAportesMes(mesAtual);
     const daReservaB = rb.daReserva;
     check('T027(b) usado = compras do mês menos as da reserva',
-      perto(rb.usado + daReservaB, am.compras, 0.01), `usado=${rb.usado} daReserva=${daReservaB} compras=${am.compras}`);
-    renderCardAporteMes('2026-11');
-    adicionarTransacao({ id: 'teste-aporte-100', data: '2026-11-11', tipo: 'Compra', ticker: 'ITSA4', cat: 'AÇÕES', quant: 1, preco: 100, taxa: 0, total: 100, moeda: 'BRL' });
+      perto(rb.usado + daReservaB, am.compras, 0.01), `mes=${mesAtual} usado=${rb.usado} daReserva=${daReservaB} compras=${am.compras}`);
+    renderCardAporteMes(mesAtual);
+    adicionarTransacao({ id: 'teste-aporte-100', data: hojeData, tipo: 'Compra', ticker: 'ITSA4', cat: 'AÇÕES', quant: 1, preco: 100, taxa: 0, total: 100, moeda: 'BRL' });
     await espera(100);
-    const rc = fehmirResumoAporteMes('2026-11');
+    const rc = fehmirResumoAporteMes(mesAtual);
     const cardAp = (document.getElementById('card-aporte-mes') || {}).textContent || '';
     check('T027(c) compra de R$ 100 ⇒ sobra cai 100 e o cartão muda sem recarregar',
       perto(rb.sobra - rc.sobra, 100, 0.001) && cardAp.includes(fmtR(rc.sobra)),
-      `sobra ${rb.sobra}→${rc.sobra}, cartão="${cardAp.replace(/\s+/g, ' ').slice(0, 160)}"`);
-    adicionarTransacao({ id: 'teste-reserva-50', data: '2026-11-11', tipo: 'Compra', ticker: 'ITSA4', cat: 'AÇÕES', quant: 1, preco: 50, taxa: 0, total: 50, moeda: 'BRL', pagoCom: 'reserva' });
-    const rd = fehmirResumoAporteMes('2026-11');
+      `mes=${mesAtual} sobra ${rb.sobra}→${rc.sobra}, cartão="${cardAp.replace(/\s+/g, ' ').slice(0, 160)}"`);
+    adicionarTransacao({ id: 'teste-reserva-50', data: hojeData, tipo: 'Compra', ticker: 'ITSA4', cat: 'AÇÕES', quant: 1, preco: 50, taxa: 0, total: 50, moeda: 'BRL', pagoCom: 'reserva' });
+    const rd = fehmirResumoAporteMes(mesAtual);
     check('T027(d) compra pela reserva ⇒ usado igual e daReserva +50',
       perto(rd.usado, rc.usado, 0.001) && perto(rd.daReserva - rc.daReserva, 50, 0.001),
       `usado ${rc.usado}→${rd.usado} daReserva ${rc.daReserva}→${rd.daReserva}`);
     fehmirOrdemSalvar({ t: 'TAEE11', quant: 1, limite: 48.82, origem: 'aporte' });
-    const re2 = fehmirResumoAporteMes('2026-11');
+    const re2 = fehmirResumoAporteMes(mesAtual);
     check('T027(e) ordem de aporte R$ 48,82 ⇒ livre = sobra − 48,82',
       perto(re2.livre, re2.sobra - 48.82, 0.001), `sobra=${re2.sobra} livre=${re2.livre}`);
     const cx = calcularResumoCaixa();
