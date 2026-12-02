@@ -590,9 +590,9 @@ window.FEHMIR_LANC_ASSIST = [
     taxa: 0.00,
     total: 95.54,
     moeda: "BRL",
-    taxaContratada: 7.44,
+    taxaContratada: 7.47,
     vencimento: "2032-08-15",
-    nota: "Solicitada 02/12 (em processamento): 0,03 × R$ 3.184,67 = R$ 95,54 (dados do app). Taxa ~7,44% estimada pelo PU (01/12 estava 7,51% a R$ 3.171,69); confirmar no CSV oficial de 02/12"
+    nota: "Solicitada 02/12: 0,03 × R$ 3.184,67 = R$ 95,54 a IPCA + 7,47% a.a. (taxa mostrada no app, informada pelo Felipe em 02/12)"
   },
   {
     id: "2026-11-24-ITSA4-C-1",
