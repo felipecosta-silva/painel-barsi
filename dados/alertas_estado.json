@@ -9,11 +9,10 @@
       "saiu": "2026-11-28"
     },
     "manual:TESOURO-IPCA-2032:taxa": {
-      "ativo": false,
-      "valor": 7.22,
-      "desde": "2026-11-25",
-      "ultimoEnvio": "2026-11-25",
-      "saiu": "2026-12-01"
+      "ativo": true,
+      "valor": 7.51,
+      "desde": "2026-12-02",
+      "ultimoEnvio": "2026-12-02"
     },
     "auto:GARE11:compra": {
       "ativo": true,
@@ -69,6 +68,12 @@
     "auto:PETR4:venda": {
       "ativo": true,
       "valor": 41.91,
+      "desde": "2026-12-02",
+      "ultimoEnvio": "2026-12-02"
+    },
+    "auto:ITSA4:compra": {
+      "ativo": true,
+      "valor": 13.73,
       "desde": "2026-12-02",
       "ultimoEnvio": "2026-12-02"
     }
