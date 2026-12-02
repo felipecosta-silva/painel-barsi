@@ -839,6 +839,40 @@ window.FEHMIR_NOVIDADES = {
   ],
   "HGRE11": [
     {
+      "id": "fnet_1399096",
+      "data": "2026-12-01",
+      "tipo": "Fato Relevante",
+      "titulo": "Fato Relevante",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1399096",
+      "resumo": [
+        "O Fundo concluiu a aquisição de participação adicional de aproximadamente 14,7% (1.507 m² de ABL) do Edifício Módulo Rebouças pelo valor total de R$ 33.668.038,28.",
+        "Com a operação, o HGRE11 eleva sua participação total no edifício corporativo Classe A para 67,8% (6.951 m² de ABL).",
+        "O ativo encontra-se 100% locado para o Nubank (Nu Pagamentos S.A., rating AAA.br), com contrato renovado até 2030 (WALE de 3,9 anos) e revisional em 2029.",
+        "A transação foi realizada a um cap rate de entrada de 8,0% a.a. (8,4% a.a. consolidado para a participação do fundo no ativo), gerando receita de aluguel imediata ao fundo (R$ 136/m²).",
+        "Estrutura de pagamento: R$ 20,75 milhões à vista, R$ 918 mil em 12 parcelas mensais e R$ 12,00 milhões em 12 parcelas mensais subsequentes corrigidas pelo IPCA."
+      ],
+      "mudancas": [
+        "Aumento da participação no Edifício Módulo Rebouças de 53,1% para 67,8% (+1.507 m² de ABL própria, totalizando 6.951 m²).",
+        "Assunção de obrigações de pagamento a prazo no total de R$ 12,92 milhões distribuídas ao longo de 24 meses."
+      ],
+      "alertas": [
+        "Compromisso de desembolso futuro parcelado em 24 meses, com parcela de R$ 12 milhões exposta à correção monetária pelo IPCA.",
+        "Concentração locatícia no ativo: 100% locado a um único ocupante (Nubank), com revisional contratual em 2029 e vencimento em setembro de 2030.",
+        "Celebração da escritura definitiva de compra e venda condicionada à quitação integral de todas as parcelas do preço."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.0,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
+      },
+      "gravidade": "atencao",
+      "resumido_ia": true
+    },
+    {
       "id": "fnet_1397977",
       "data": "2026-11-30",
       "tipo": "Fato Relevante",
@@ -998,36 +1032,6 @@ window.FEHMIR_NOVIDADES = {
         "vacancia_fisica": 5.9
       },
       "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1338094",
-      "data": "2026-10-01",
-      "tipo": "Fato Relevante",
-      "titulo": "Fato Relevante",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1338094",
-      "resumo": [
-        "Reorganização societária do Grupo Genial transfere a administração fiduciária do Fundo do Banco Genial S.A. para a Genial Investimentos CVM S.A.",
-        "A alteração entra em vigor a partir de 01 de outubro de 2026, juntamente com a vigência do Novo Regulamento.",
-        "A transferência foi autorizada com dispensa de assembleia de cotistas pela CVM no âmbito do Processo 19957.007007/2025-48.",
-        "A mudança tem caráter estritamente organizacional e não altera gestor, taxas, equipe técnica, sistemas nem a política de investimento.",
-        "Serviços de custódia, escrituração e controladoria passam a ser do Novo Administrador ou terceiro credenciado, sem custos adicionais."
-      ],
-      "mudancas": [
-        "Substituição do Administrador Fiduciário do Fundo: sai Banco Genial S.A. e entra Genial Investimentos Corretora de Valores Mobiliários S.A.",
-        "Adoção de Novo Regulamento do Fundo a partir de 01/10/2026."
-      ],
-      "alertas": [],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 2.0,
-        "provento_por_cota": 0.85,
-        "reserva_por_cota": 3.03,
-        "resultado_por_cota": 1.03,
-        "vacancia_financeira": 6.3,
-        "vacancia_fisica": 5.9
-      },
-      "gravidade": "info",
       "resumido_ia": true
     }
   ],
