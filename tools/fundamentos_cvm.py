@@ -150,9 +150,29 @@ def buscar_lucro(tabela_rows, dt_ref, dti, dtf):
     return cand_cons
 
 
-def roe_anual(cnpjs, ano_atual):
+def buscar_lair_e_ir(tabela_rows, dt_ref, dti, dtf):
+    """Retorna (LAIR, IR/CSLL) da DRE oficial da CVM (padrão 3.07/3.08 ou seguradoras SUSEP 3.09/3.10)."""
+    for cd_lair, cd_ir in (("3.07", "3.08"), ("3.09", "3.10")):
+        lair = buscar_conta_periodo(tabela_rows, dt_ref, dti, dtf, cd_lair, "ANTES DOS TRIBUTOS")
+        ir = buscar_conta_periodo(tabela_rows, dt_ref, dti, dtf, cd_ir, "IMPOSTO DE RENDA")
+        if lair is not None:
+            return lair, ir
+    return None, None
+
+
+def buscar_lucro_consolidado(tabela_rows, dt_ref, dti, dtf):
+    """Retorna o lucro líquido consolidado (3.11 ou 3.13), antes da exclusão de não controladores."""
+    for cd in ("3.11", "3.13"):
+        val = buscar_conta_periodo(tabela_rows, dt_ref, dti, dtf, cd, "CONSOLIDADO")
+        if val is not None:
+            return val
+    return buscar_lucro(tabela_rows, dt_ref, dti, dtf)
+
+
+def roe_anual(cnpjs, ano_atual, saida_aliquota=None):
     """ROE anual (lucro do ano ÷ PL médio dos controladores no ano) e Lucro Líquido anual (controladores) dos 5 anos fechados, pelas DFPs da CVM.
     Devolve ({cnpj: {"2021": 23.4, ...}}, {cnpj: {"2020": 3601000000.0, ...}}).
+    Quando saida_aliquota é passado, preenche também {cnpj: {"2023": 34.66, ...}} via LAIR/IR da DRE.
     O lucro vem de 6 DFPs (o payout próprio pareia o lucro de Y com o DPA pago em Y+1, ambos fechados);
     o ROE fica nos 5 anos de sempre (régua dos bancos)."""
     saida_roe = {c: {} for c in cnpjs}
@@ -172,6 +192,11 @@ def roe_anual(cnpjs, ano_atual):
                     lucro = buscar_lucro(dre.get(cnpj, []), dt, f"{ano}-01-01", dt)
                     if lucro is not None:
                         saida_lucro[cnpj][str(ano)] = lucro
+                if saida_aliquota is not None and str(ano) not in saida_aliquota.get(cnpj, {}) and cnpj in dre:
+                    lair_a, ir_a = buscar_lair_e_ir(dre.get(cnpj, []), dt, f"{ano}-01-01", dt)
+                    if lair_a is not None and lair_a > 0 and ir_a is not None:
+                        aliq = max(0.0, min(60.0, (-ir_a / lair_a) * 100.0))
+                        saida_aliquota.setdefault(cnpj, {})[str(ano)] = round(aliq, 2)
 
                 if ano < ano_atual - 5 or str(ano) in saida_roe[cnpj] or cnpj not in bpp or cnpj not in dre:
                     continue
@@ -431,6 +456,33 @@ def main():
             falhas.append({"t": ticker, "motivo": f"Sem lucro na DRE para {dt_refer}"})
             continue
 
+        # LAIR e IR/CSLL de 12 meses (para normalização de alíquota efetiva em seguradoras/empresas com diferido atípico)
+        lair_ytd, ir_ytd = buscar_lair_e_ir(tab_dre_atual, dt_refer, dti_ytd, dtf_ytd)
+        lair_dfp, ir_dfp = buscar_lair_e_ir(tab_dfp_ant, dt_dfp_ant, dti_ant_ytd, dt_dfp_ant)
+        lair_ytd_ant, ir_ytd_ant = buscar_lair_e_ir(tab_dre_ant, dt_ant_ytd, dti_ant_ytd, dt_ant_ytd)
+        lair12m = ir12m = aliquota12m = None
+        if lair_dfp is not None and lair_ytd is not None and lair_ytd_ant is not None:
+            lair12m = lair_dfp + lair_ytd - lair_ytd_ant
+            if ir_dfp is not None and ir_ytd is not None and ir_ytd_ant is not None:
+                ir12m = ir_dfp + ir_ytd - ir_ytd_ant
+        elif lair_ytd is not None:
+            mes_ref = int(dt_refer[5:7])
+            lair12m = (lair_ytd / mes_ref) * 12
+            if ir_ytd is not None:
+                ir12m = (ir_ytd / mes_ref) * 12
+        if lair12m is not None and lair12m > 0 and ir12m is not None:
+            aliquota12m = round(max(0.0, min(60.0, (-ir12m / lair12m) * 100.0)), 2)
+
+        lc_ytd = buscar_lucro_consolidado(tab_dre_atual, dt_refer, dti_ytd, dtf_ytd)
+        lc_dfp = buscar_lucro_consolidado(tab_dfp_ant, dt_dfp_ant, dti_ant_ytd, dt_dfp_ant)
+        lc_ytd_ant = buscar_lucro_consolidado(tab_dre_ant, dt_ant_ytd, dti_ant_ytd, dt_ant_ytd)
+        lucro12m_cons = None
+        if lc_dfp is not None and lc_ytd is not None and lc_ytd_ant is not None:
+            lucro12m_cons = lc_dfp + lc_ytd - lc_ytd_ant
+        elif lc_ytd is not None:
+            mes_ref = int(dt_refer[5:7])
+            lucro12m_cons = (lc_ytd / mes_ref) * 12
+
         # Dívida líquida (último balanço) e EBITDA de 12 meses
         divida_liquida = ebitda12m = dl_ebitda = None
         bpa_idx = bpa_con_atual_idx if tipo_demo == "con" else bpa_ind_atual_idx
@@ -488,6 +540,9 @@ def main():
             "roe": round(roe, 2),
             "pl_liquido": round(pl_controladores, 0),
             "lucro12m": round(lucro12m, 0),
+            "lucro12mCons": round(lucro12m_cons, 0) if lucro12m_cons is not None else None,
+            "lair12m": round(lair12m, 0) if lair12m is not None else None,
+            "aliquota12m": aliquota12m,
             "acoes": int(acoes_para_calculo),
             "ref": ref_label,
             "demo": tipo_demo,
@@ -497,8 +552,9 @@ def main():
             "dlEbitda": round(dl_ebitda, 2) if dl_ebitda is not None else None
         }
 
-    # ROE anual e Lucro anual dos 5 anos fechados
-    hist_roe, hist_lucro = roe_anual({info["cnpj"] for info in mapa.values()}, ano_atual)
+    # ROE anual, Lucro anual e alíquota efetiva anual dos exercícios fechados
+    hist_aliq = {info["cnpj"]: {} for info in mapa.values()}
+    hist_roe, hist_lucro = roe_anual({info["cnpj"] for info in mapa.values()}, ano_atual, saida_aliquota=hist_aliq)
     for ticker, info in mapa.items():
         if ticker in dados:
             cnpj = info["cnpj"]
@@ -512,6 +568,22 @@ def main():
                         ano: round(lucro / acoes, 4)
                         for ano, lucro in hist_lucro[cnpj].items()
                     }
+            aliqs_cnpj = hist_aliq.get(cnpj) or {}
+            anos3 = [str(y) for y in range(ano_atual - 3, ano_atual) if str(y) in aliqs_cnpj]
+            if anos3:
+                dados[ticker]["aliquotaAnual"] = {y: aliqs_cnpj[y] for y in anos3}
+            if len(anos3) >= 2:
+                al_med3 = round(sum(aliqs_cnpj[y] for y in anos3) / len(anos3), 2)
+                dados[ticker]["aliquotaMedia3a"] = al_med3
+                lair12 = dados[ticker].get("lair12m")
+                acoes = dados[ticker].get("acoes")
+                ll12 = dados[ticker].get("lucro12m") or 0
+                ll12_c = dados[ticker].get("lucro12mCons") or 0
+                if lair12 and lair12 > 0 and acoes and acoes > 0:
+                    ratio_ctrl = (ll12 / ll12_c) if (ll12_c > 0 and ll12 > 0 and ll12_c >= ll12) else 1.0
+                    ll_norm = lair12 * (1.0 - al_med3 / 100.0) * ratio_ctrl
+                    dados[ticker]["lucro12mNorm"] = round(ll_norm, 0)
+                    dados[ticker]["lpaNorm"] = round(ll_norm / acoes, 2)
 
     meta = {
         "gerado": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),

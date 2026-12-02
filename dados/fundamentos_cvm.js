@@ -1,11 +1,11 @@
 /* Gerado por tools/fundamentos_cvm.py — não editar à mão. */
 window.FEHMIR_FUND_CVM_META = {
-  "gerado": "2026-11-28 19:11",
+  "gerado": "2026-12-02 14:26",
   "fonte": "CVM Dados Abertos (ITR/DFP consolidado/individual 2026/2025)",
   "total_ativos": 64,
   "ok": 64,
   "falhas": [],
-  "sanidade_auditada": 56,
+  "sanidade_auditada": 55,
   "sem_referencia": [
     "ALUP11",
     "ALUP3",
@@ -14,6 +14,7 @@ window.FEHMIR_FUND_CVM_META = {
     "BRIT3",
     "ENGI11",
     "MELK3",
+    "SANB11",
     "VITT3"
   ],
   "ajustes_escala": [
@@ -58,6 +59,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 13.79,
     "pl_liquido": 7520365000.0,
     "lucro12m": 1036748000.0,
+    "lucro12mCons": 1036748000.0,
+    "lair12m": null,
+    "aliquota12m": null,
     "acoes": 258292023,
     "ref": "3T26",
     "demo": "ind",
@@ -95,6 +99,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 10.66,
     "pl_liquido": 9668525000.0,
     "lucro12m": 1030741000.0,
+    "lucro12mCons": 1692623000.0,
+    "lair12m": 2066365000.0,
+    "aliquota12m": 18.09,
     "acoes": 329626867,
     "ref": "3T26",
     "demo": "con",
@@ -124,7 +131,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 2.1056,
       "2024": 3.2949,
       "2025": 3.6877
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 22.24,
+      "2024": 4.2,
+      "2025": 22.72
+    },
+    "aliquotaMedia3a": 16.39,
+    "lucro12mNorm": 1052094073.0,
+    "lpaNorm": 3.19
   },
   "ALUP3": {
     "lpa": 1.04,
@@ -132,6 +147,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 10.66,
     "pl_liquido": 9668525000.0,
     "lucro12m": 1030741000.0,
+    "lucro12mCons": 1692623000.0,
+    "lair12m": 2066365000.0,
+    "aliquota12m": 18.09,
     "acoes": 988880601,
     "ref": "3T26",
     "demo": "con",
@@ -161,7 +179,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.7019,
       "2024": 1.0983,
       "2025": 1.2292
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 22.24,
+      "2024": 4.2,
+      "2025": 22.72
+    },
+    "aliquotaMedia3a": 16.39,
+    "lucro12mNorm": 1052094073.0,
+    "lpaNorm": 1.06
   },
   "ALUP4": {
     "lpa": 1.04,
@@ -169,6 +195,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 10.66,
     "pl_liquido": 9668525000.0,
     "lucro12m": 1030741000.0,
+    "lucro12mCons": 1692623000.0,
+    "lair12m": 2066365000.0,
+    "aliquota12m": 18.09,
     "acoes": 988880601,
     "ref": "3T26",
     "demo": "con",
@@ -198,7 +227,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.7019,
       "2024": 1.0983,
       "2025": 1.2292
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 22.24,
+      "2024": 4.2,
+      "2025": 22.72
+    },
+    "aliquotaMedia3a": 16.39,
+    "lucro12mNorm": 1052094073.0,
+    "lpaNorm": 1.06
   },
   "AURE3": {
     "lpa": -0.62,
@@ -206,6 +243,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": -5.65,
     "pl_liquido": 11557190000.0,
     "lucro12m": -652881000.0,
+    "lucro12mCons": -475576000.0,
+    "lair12m": -217747000.0,
+    "aliquota12m": null,
     "acoes": 1044635000,
     "ref": "3T26",
     "demo": "con",
@@ -233,7 +273,12 @@ window.FEHMIR_FUND_CVM = {
       "2023": -0.3041,
       "2024": 0.2402,
       "2025": -0.6357
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 60.0,
+      "2024": 48.74
+    },
+    "aliquotaMedia3a": 54.37
   },
   "AXIA3": {
     "lpa": 6.6,
@@ -241,6 +286,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 15.74,
     "pl_liquido": 118289932000.0,
     "lucro12m": 18616976000.0,
+    "lucro12mCons": 18620753000.0,
+    "lair12m": 5945412000.0,
+    "aliquota12m": 0.0,
     "acoes": 2821966000,
     "ref": "3T26",
     "demo": "con",
@@ -270,7 +318,14 @@ window.FEHMIR_FUND_CVM = {
       "2023": 1.6123,
       "2024": 3.6776,
       "2025": 2.3241
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 0.0,
+      "2024": 2.26
+    },
+    "aliquotaMedia3a": 1.13,
+    "lucro12mNorm": 5877036515.0,
+    "lpaNorm": 2.08
   },
   "BBAS3": {
     "lpa": 1.93,
@@ -278,6 +333,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 5.92,
     "pl_liquido": 186146636000.0,
     "lucro12m": 11016424000.0,
+    "lucro12mCons": 14148828000.0,
+    "lair12m": null,
+    "aliquota12m": null,
     "acoes": 5709020778,
     "ref": "3T26",
     "demo": "con",
@@ -315,6 +373,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 13.41,
     "pl_liquido": 195045587000.0,
     "lucro12m": 26148439000.0,
+    "lucro12mCons": 26453793000.0,
+    "lair12m": null,
+    "aliquota12m": null,
     "acoes": 10570712028,
     "ref": "3T26",
     "demo": "con",
@@ -352,6 +413,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 13.41,
     "pl_liquido": 195045587000.0,
     "lucro12m": 26148439000.0,
+    "lucro12mCons": 26453793000.0,
+    "lair12m": null,
+    "aliquota12m": null,
     "acoes": 10570712028,
     "ref": "3T26",
     "demo": "con",
@@ -389,6 +453,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 68.17,
     "pl_liquido": 13478585000.0,
     "lucro12m": 9188294000.0,
+    "lucro12mCons": 9188294000.0,
+    "lair12m": 11118740000.0,
+    "aliquota12m": 17.36,
     "acoes": 1941248544,
     "ref": "3T26",
     "demo": "con",
@@ -418,18 +485,29 @@ window.FEHMIR_FUND_CVM = {
       "2023": 4.0939,
       "2024": 4.4834,
       "2025": 4.6451
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 16.29,
+      "2024": 16.4,
+      "2025": 17.58
+    },
+    "aliquotaMedia3a": 16.76,
+    "lucro12mNorm": 9255239176.0,
+    "lpaNorm": 4.77
   },
   "BPAC11": {
-    "lpa": 4.78,
-    "vpa": 21.52,
-    "roe": 22.2,
-    "pl_liquido": 83132955000.0,
-    "lucro12m": 18458126000.0,
+    "lpa": 4.93,
+    "vpa": 22.05,
+    "roe": 22.38,
+    "pl_liquido": 85158757000.0,
+    "lucro12m": 19060840000.0,
+    "lucro12mCons": 19060840000.0,
+    "lair12m": null,
+    "aliquota12m": null,
     "acoes": 3862551555,
-    "ref": "2T26",
+    "ref": "3T26",
     "demo": "con",
-    "fonte": "ITR/DFP CVM (2T26)",
+    "fonte": "ITR/DFP CVM (3T26)",
     "dividaLiquida": null,
     "ebitda12m": null,
     "dlEbitda": null,
@@ -463,6 +541,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": -1.83,
     "pl_liquido": 12136395000.0,
     "lucro12m": -221923000.0,
+    "lucro12mCons": -221923000.0,
+    "lair12m": -638549000.0,
+    "aliquota12m": null,
     "acoes": 464543102,
     "ref": "3T26",
     "demo": "con",
@@ -492,7 +573,12 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.8723,
       "2024": -1.9582,
       "2025": 3.0379
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 28.03,
+      "2025": 2.9
+    },
+    "aliquotaMedia3a": 15.46
   },
   "BRIT3": {
     "lpa": 0.15,
@@ -500,6 +586,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 3.97,
     "pl_liquido": 1622170000.0,
     "lucro12m": 64480000.0,
+    "lucro12mCons": 64427000.0,
+    "lair12m": 54369000.0,
+    "aliquota12m": 0.0,
     "acoes": 438007537,
     "ref": "3T26",
     "demo": "con",
@@ -521,7 +610,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.3938,
       "2024": 0.1388,
       "2025": 0.0932
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 3.95,
+      "2024": 23.0,
+      "2025": 10.49
+    },
+    "aliquotaMedia3a": 12.48,
+    "lucro12mNorm": 47583749.0,
+    "lpaNorm": 0.11
   },
   "BRSR6": {
     "lpa": 3.48,
@@ -529,6 +626,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 11.95,
     "pl_liquido": 11903716000.0,
     "lucro12m": 1422457000.0,
+    "lucro12mCons": 1423263000.0,
+    "lair12m": null,
+    "aliquota12m": null,
     "acoes": 408974000,
     "ref": "3T26",
     "demo": "con",
@@ -566,6 +666,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 17.95,
     "pl_liquido": 30717969000.0,
     "lucro12m": 5515346000.0,
+    "lucro12mCons": 5517232000.0,
+    "lair12m": 6625444000.0,
+    "aliquota12m": 16.73,
     "acoes": 2860682000,
     "ref": "3T26",
     "demo": "con",
@@ -595,7 +698,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 2.015,
       "2024": 2.4879,
       "2025": 1.712
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 15.83,
+      "2024": 23.92,
+      "2025": 13.61
+    },
+    "aliquotaMedia3a": 17.79,
+    "lucro12mNorm": 5444915596.0,
+    "lpaNorm": 1.9
   },
   "CPFE3": {
     "lpa": 5.13,
@@ -603,6 +714,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 24.7,
     "pl_liquido": 23904570000.0,
     "lucro12m": 5905499000.0,
+    "lucro12mCons": 6201187000.0,
+    "lair12m": 8276257000.0,
+    "aliquota12m": 25.07,
     "acoes": 1152254440,
     "ref": "3T26",
     "demo": "con",
@@ -632,7 +746,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 4.7968,
       "2024": 4.7365,
       "2025": 4.7596
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 30.98,
+      "2024": 28.77,
+      "2025": 29.03
+    },
+    "aliquotaMedia3a": 29.59,
+    "lucro12mNorm": 5549451816.0,
+    "lpaNorm": 4.82
   },
   "CPLE3": {
     "lpa": 1.16,
@@ -640,6 +762,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 13.84,
     "pl_liquido": 24835849000.0,
     "lucro12m": 3436827000.0,
+    "lucro12mCons": 3496569000.0,
+    "lair12m": 4213762000.0,
+    "aliquota12m": 17.02,
     "acoes": 2970119787,
     "ref": "3T26",
     "demo": "con",
@@ -669,7 +794,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.7605,
       "2024": 0.946,
       "2025": 0.9052
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 14.22,
+      "2024": 20.62,
+      "2025": 17.79
+    },
+    "aliquotaMedia3a": 17.54,
+    "lucro12mNorm": 3415300341.0,
+    "lpaNorm": 1.15
   },
   "CSMG3": {
     "lpa": 3.33,
@@ -677,6 +810,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 13.95,
     "pl_liquido": 9092225000.0,
     "lucro12m": 1267950000.0,
+    "lucro12mCons": 1267950000.0,
+    "lair12m": 1559640000.0,
+    "aliquota12m": 18.7,
     "acoes": 380251928,
     "ref": "3T26",
     "demo": "con",
@@ -706,7 +842,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 3.6275,
       "2024": 3.4633,
       "2025": 3.7232
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 22.78,
+      "2024": 21.28,
+      "2025": 19.06
+    },
+    "aliquotaMedia3a": 21.04,
+    "lucro12mNorm": 1231491744.0,
+    "lpaNorm": 3.24
   },
   "CSNA3": {
     "lpa": -2.72,
@@ -714,6 +858,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": -33.47,
     "pl_liquido": 10782827000.0,
     "lucro12m": -3608943000.0,
+    "lucro12mCons": -3296584000.0,
+    "lair12m": -4763571000.0,
+    "aliquota12m": null,
     "acoes": 1326093947,
     "ref": "3T26",
     "demo": "con",
@@ -743,6 +890,9 @@ window.FEHMIR_FUND_CVM = {
       "2023": -0.24,
       "2024": -1.9545,
       "2025": -1.51
+    },
+    "aliquotaAnual": {
+      "2023": 60.0
     }
   },
   "CURY3": {
@@ -751,6 +901,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 65.06,
     "pl_liquido": 1778937000.0,
     "lucro12m": 1157308000.0,
+    "lucro12mCons": 1329189000.0,
+    "lair12m": 1504869000.0,
+    "aliquota12m": 11.67,
     "acoes": 308047594,
     "ref": "3T26",
     "demo": "con",
@@ -780,7 +933,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 1.5639,
       "2024": 2.1096,
       "2025": 3.1668
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 12.75,
+      "2024": 11.39,
+      "2025": 11.39
+    },
+    "aliquotaMedia3a": 11.84,
+    "lucro12mNorm": 1155134338.0,
+    "lpaNorm": 3.75
   },
   "CXSE3": {
     "lpa": 1.52,
@@ -788,6 +949,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 32.56,
     "pl_liquido": 14010008000.0,
     "lucro12m": 4561660000.0,
+    "lucro12mCons": 4561660000.0,
+    "lair12m": 5098574000.0,
+    "aliquota12m": 10.53,
     "acoes": 3000000000,
     "ref": "3T26",
     "demo": "con",
@@ -817,7 +981,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 1.1941,
       "2024": 1.2551,
       "2025": 1.4305
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 11.88,
+      "2024": 13.17,
+      "2025": 11.14
+    },
+    "aliquotaMedia3a": 12.06,
+    "lucro12mNorm": 4483685976.0,
+    "lpaNorm": 1.49
   },
   "CYRE3": {
     "lpa": 4.22,
@@ -825,6 +997,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 16.6,
     "pl_liquido": 11518193000.0,
     "lucro12m": 1912006000.0,
+    "lucro12mCons": 2274986000.0,
+    "lair12m": 2437942000.0,
+    "aliquota12m": 6.68,
     "acoes": 453421718,
     "ref": "3T26",
     "demo": "con",
@@ -854,7 +1029,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 2.0777,
       "2024": 3.6368,
       "2025": 4.4258
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 12.4,
+      "2024": 8.8,
+      "2025": 5.82
+    },
+    "aliquotaMedia3a": 9.01,
+    "lucro12mNorm": 1864350471.0,
+    "lpaNorm": 4.11
   },
   "DIRR3": {
     "lpa": 1.59,
@@ -862,6 +1045,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 32.92,
     "pl_liquido": 2511965000.0,
     "lucro12m": 826977000.0,
+    "lucro12mCons": 1077760000.0,
+    "lair12m": 1175374000.0,
+    "aliquota12m": 8.3,
     "acoes": 518898690,
     "ref": "3T26",
     "demo": "con",
@@ -891,7 +1077,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.639,
       "2024": 1.2303,
       "2025": 1.5212
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 11.44,
+      "2024": 8.16,
+      "2025": 9.16
+    },
+    "aliquotaMedia3a": 9.59,
+    "lucro12mNorm": 815387255.0,
+    "lpaNorm": 1.57
   },
   "EGIE3": {
     "lpa": 2.78,
@@ -899,6 +1093,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 18.46,
     "pl_liquido": 21317608000.0,
     "lucro12m": 3935787000.0,
+    "lucro12mCons": 4191110000.0,
+    "lair12m": 5585464000.0,
+    "aliquota12m": 24.96,
     "acoes": 1416381520,
     "ref": "3T26",
     "demo": "con",
@@ -928,7 +1125,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 2.4213,
       "2024": 3.0213,
       "2025": 1.8235
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 22.02,
+      "2024": 24.59,
+      "2025": 21.19
+    },
+    "aliquotaMedia3a": 22.6,
+    "lucro12mNorm": 4059782294.0,
+    "lpaNorm": 2.87
   },
   "ENEV3": {
     "lpa": 0.48,
@@ -936,6 +1141,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 4.45,
     "pl_liquido": 20709757000.0,
     "lucro12m": 921511000.0,
+    "lucro12mCons": 1438759000.0,
+    "lair12m": 1511192000.0,
+    "aliquota12m": 5.61,
     "acoes": 1920366000,
     "ref": "3T26",
     "demo": "con",
@@ -965,7 +1173,14 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.1134,
       "2024": 0.0219,
       "2025": 0.6028
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 0.0,
+      "2025": 30.44
+    },
+    "aliquotaMedia3a": 15.22,
+    "lucro12mNorm": 820588693.0,
+    "lpaNorm": 0.43
   },
   "ENGI11": {
     "lpa": 3.6,
@@ -973,6 +1188,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 9.07,
     "pl_liquido": 19970196000.0,
     "lucro12m": 1811041000.0,
+    "lucro12mCons": 2461607000.0,
+    "lair12m": 2419233000.0,
+    "aliquota12m": 0.0,
     "acoes": 503066277,
     "ref": "3T26",
     "demo": "con",
@@ -1002,7 +1220,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 3.7653,
       "2024": 7.5332,
       "2025": 4.4019
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 27.63,
+      "2024": 0.0,
+      "2025": 5.84
+    },
+    "aliquotaMedia3a": 11.16,
+    "lucro12mNorm": 1581232791.0,
+    "lpaNorm": 3.14
   },
   "EQTL3": {
     "lpa": 0.99,
@@ -1010,6 +1236,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 4.64,
     "pl_liquido": 26898916000.0,
     "lucro12m": 1247005000.0,
+    "lucro12mCons": 2091968000.0,
+    "lair12m": 1865193000.0,
+    "aliquota12m": 13.08,
     "acoes": 1253302001,
     "ref": "3T26",
     "demo": "con",
@@ -1039,7 +1268,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 1.6561,
       "2024": 2.2434,
       "2025": 1.3391
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 5.22,
+      "2024": 3.28,
+      "2025": 17.18
+    },
+    "aliquotaMedia3a": 8.56,
+    "lucro12mNorm": 1016653949.0,
+    "lpaNorm": 0.81
   },
   "FIQE3": {
     "lpa": 0.58,
@@ -1047,6 +1284,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 18.06,
     "pl_liquido": 1253242000.0,
     "lucro12m": 226373000.0,
+    "lucro12mCons": 227240000.0,
+    "lair12m": 309223000.0,
+    "aliquota12m": 26.51,
     "acoes": 389443694,
     "ref": "3T26",
     "demo": "con",
@@ -1076,7 +1316,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.3726,
       "2024": 0.4482,
       "2025": 0.5367
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 24.25,
+      "2024": 19.01,
+      "2025": 27.84
+    },
+    "aliquotaMedia3a": 23.7,
+    "lucro12mNorm": 235036966.0,
+    "lpaNorm": 0.6
   },
   "GGBR4": {
     "lpa": 1.38,
@@ -1084,6 +1332,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 4.96,
     "pl_liquido": 54655020000.0,
     "lucro12m": 2711842000.0,
+    "lucro12mCons": 2748755000.0,
+    "lair12m": 4682928000.0,
+    "aliquota12m": 41.3,
     "acoes": 1961737639,
     "ref": "3T26",
     "demo": "con",
@@ -1113,7 +1364,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 3.8239,
       "2024": 2.3277,
       "2025": 0.707
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 19.36,
+      "2024": 15.83,
+      "2025": 43.81
+    },
+    "aliquotaMedia3a": 26.33,
+    "lucro12mNorm": 3403584214.0,
+    "lpaNorm": 1.73
   },
   "GMAT3": {
     "lpa": 0.47,
@@ -1121,6 +1380,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 9.35,
     "pl_liquido": 11484075000.0,
     "lucro12m": 1073869000.0,
+    "lucro12mCons": 1098242000.0,
+    "lair12m": 912929000.0,
+    "aliquota12m": 0.0,
     "acoes": 2296781840,
     "ref": "3T26",
     "demo": "con",
@@ -1150,7 +1412,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.5316,
       "2024": 0.5739,
       "2025": 0.798
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 3.34,
+      "2024": 12.11,
+      "2025": 0.0
+    },
+    "aliquotaMedia3a": 5.15,
+    "lucro12mNorm": 846696170.0,
+    "lpaNorm": 0.37
   },
   "IRBR3": {
     "lpa": -3.67,
@@ -1158,6 +1428,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": -6.17,
     "pl_liquido": 4833257000.0,
     "lucro12m": -298034000.0,
+    "lucro12mCons": -298034000.0,
+    "lair12m": 282670000.0,
+    "aliquota12m": 60.0,
     "acoes": 81168797,
     "ref": "3T26",
     "demo": "con",
@@ -1187,7 +1460,14 @@ window.FEHMIR_FUND_CVM = {
       "2023": -1.5259,
       "2024": 9.9267,
       "2025": 4.8164
-    }
+    },
+    "aliquotaAnual": {
+      "2024": 32.66,
+      "2025": 35.12
+    },
+    "aliquotaMedia3a": 33.89,
+    "lucro12mNorm": 186873137.0,
+    "lpaNorm": 2.3
   },
   "ISAE4": {
     "lpa": 4.19,
@@ -1195,6 +1475,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 12.35,
     "pl_liquido": 23852584000.0,
     "lucro12m": 2946198000.0,
+    "lucro12mCons": 2995443000.0,
+    "lair12m": 3452181000.0,
+    "aliquota12m": 13.23,
     "acoes": 703327748,
     "ref": "3T26",
     "demo": "con",
@@ -1224,7 +1507,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 4.0395,
       "2024": 4.9741,
       "2025": 3.4805
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 7.33,
+      "2024": 14.78,
+      "2025": 9.69
+    },
+    "aliquotaMedia3a": 10.6,
+    "lucro12mNorm": 3035511952.0,
+    "lpaNorm": 4.32
   },
   "ITSA4": {
     "lpa": 1.69,
@@ -1232,6 +1523,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 19.3,
     "pl_liquido": 97973000000.0,
     "lucro12m": 18909000000.0,
+    "lucro12mCons": 18884000000.0,
+    "lair12m": 19104000000.0,
+    "aliquota12m": 1.15,
     "acoes": 11207350000,
     "ref": "3T26",
     "demo": "con",
@@ -1261,7 +1555,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 1.2015,
       "2024": 1.3186,
       "2025": 1.4711
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 0.0,
+      "2024": 0.92,
+      "2025": 0.0
+    },
+    "aliquotaMedia3a": 0.31,
+    "lucro12mNorm": 19044777600.0,
+    "lpaNorm": 1.7
   },
   "ITUB4": {
     "lpa": 4.33,
@@ -1269,6 +1571,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 20.83,
     "pl_liquido": 229270000000.0,
     "lucro12m": 47749000000.0,
+    "lucro12mCons": 47749000000.0,
+    "lair12m": null,
+    "aliquota12m": null,
     "acoes": 11022026000,
     "ref": "3T26",
     "demo": "con",
@@ -1306,6 +1611,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 27.16,
     "pl_liquido": 7804095000.0,
     "lucro12m": 2119537000.0,
+    "lucro12mCons": 2185774000.0,
+    "lair12m": 2323840000.0,
+    "aliquota12m": 5.94,
     "acoes": 662749556,
     "ref": "3T26",
     "demo": "con",
@@ -1335,7 +1643,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.6828,
       "2024": 1.2892,
       "2025": 2.8575
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 30.46,
+      "2024": 13.45,
+      "2025": 11.71
+    },
+    "aliquotaMedia3a": 18.54,
+    "lucro12mNorm": 1835635192.0,
+    "lpaNorm": 2.77
   },
   "KLBN4": {
     "lpa": 0.07,
@@ -1343,6 +1659,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 4.57,
     "pl_liquido": 9882846000.0,
     "lucro12m": 451225000.0,
+    "lucro12mCons": 451225000.0,
+    "lair12m": 517781000.0,
+    "aliquota12m": 12.85,
     "acoes": 6116676833,
     "ref": "3T26",
     "demo": "con",
@@ -1372,7 +1691,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.4405,
       "2024": 0.2993,
       "2025": 0.2744
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 25.34,
+      "2024": 9.81,
+      "2025": 29.47
+    },
+    "aliquotaMedia3a": 21.54,
+    "lucro12mNorm": 406250973.0,
+    "lpaNorm": 0.07
   },
   "LAVV3": {
     "lpa": 1.78,
@@ -1380,6 +1707,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 22.61,
     "pl_liquido": 1538438000.0,
     "lucro12m": 347787000.0,
+    "lucro12mCons": 419950000.0,
+    "lair12m": 465768000.0,
+    "aliquota12m": 9.84,
     "acoes": 195184352,
     "ref": "3T26",
     "demo": "con",
@@ -1409,7 +1739,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 1.1858,
       "2024": 1.7548,
       "2025": 2.1214
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 10.24,
+      "2024": 9.74,
+      "2025": 10.51
+    },
+    "aliquotaMedia3a": 10.16,
+    "lucro12mNorm": 346541419.0,
+    "lpaNorm": 1.78
   },
   "LEVE3": {
     "lpa": 4.92,
@@ -1417,6 +1755,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 59.93,
     "pl_liquido": 1113501000.0,
     "lucro12m": 667275000.0,
+    "lucro12mCons": 667343000.0,
+    "lair12m": 890749000.0,
+    "aliquota12m": 25.08,
     "acoes": 135539000,
     "ref": "3T26",
     "demo": "con",
@@ -1446,7 +1787,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 5.5205,
       "2024": 3.9943,
       "2025": 4.4906
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 20.27,
+      "2024": 22.59,
+      "2025": 23.12
+    },
+    "aliquotaMedia3a": 21.99,
+    "lucro12mNorm": 694802490.0,
+    "lpaNorm": 5.13
   },
   "LOGG3": {
     "lpa": 4.37,
@@ -1454,6 +1803,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 10.62,
     "pl_liquido": 3618699000.0,
     "lucro12m": 384330000.0,
+    "lucro12mCons": 393018000.0,
+    "lair12m": 418332000.0,
+    "aliquota12m": 6.05,
     "acoes": 87858190,
     "ref": "3T26",
     "demo": "con",
@@ -1483,7 +1835,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 2.1873,
       "2024": 3.9084,
       "2025": 4.0361
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 0.0,
+      "2024": 13.22,
+      "2025": 14.61
+    },
+    "aliquotaMedia3a": 9.28,
+    "lucro12mNorm": 371121379.0,
+    "lpaNorm": 4.22
   },
   "MELK3": {
     "lpa": 0.49,
@@ -1491,6 +1851,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 9.08,
     "pl_liquido": 1095458000.0,
     "lucro12m": 99495000.0,
+    "lucro12mCons": 143531000.0,
+    "lair12m": 174559000.0,
+    "aliquota12m": 17.78,
     "acoes": 203035451,
     "ref": "3T26",
     "demo": "con",
@@ -1520,7 +1883,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.5117,
       "2024": 0.3515,
       "2025": 0.5519
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 16.67,
+      "2024": 16.79,
+      "2025": 18.52
+    },
+    "aliquotaMedia3a": 17.33,
+    "lucro12mNorm": 100033561.0,
+    "lpaNorm": 0.49
   },
   "MTRE3": {
     "lpa": 0.69,
@@ -1528,6 +1899,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 7.04,
     "pl_liquido": 1031899000.0,
     "lucro12m": 72693000.0,
+    "lucro12mCons": 114134000.0,
+    "lair12m": 141059000.0,
+    "aliquota12m": 19.09,
     "acoes": 105774820,
     "ref": "3T26",
     "demo": "con",
@@ -1557,7 +1931,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.8545,
       "2024": 0.465,
       "2025": 0.5082
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 18.05,
+      "2024": 27.3,
+      "2025": 23.84
+    },
+    "aliquotaMedia3a": 23.06,
+    "lucro12mNorm": 69124267.0,
+    "lpaNorm": 0.65
   },
   "PETR4": {
     "lpa": 10.89,
@@ -1565,6 +1947,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 27.82,
     "pl_liquido": 504698000000.0,
     "lucro12m": 140421000000.0,
+    "lucro12mCons": 140692000000.0,
+    "lair12m": 192349000000.0,
+    "aliquota12m": 26.86,
     "acoes": 12888732761,
     "ref": "3T26",
     "demo": "con",
@@ -1594,7 +1979,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 9.6678,
       "2024": 2.8402,
       "2025": 8.5446
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 29.48,
+      "2024": 32.38,
+      "2025": 26.56
+    },
+    "aliquotaMedia3a": 29.47,
+    "lucro12mNorm": 135402435082.0,
+    "lpaNorm": 10.51
   },
   "POMO4": {
     "lpa": 0.86,
@@ -1602,6 +1995,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 24.98,
     "pl_liquido": 4260792000.0,
     "lucro12m": 1064331000.0,
+    "lucro12mCons": 1064100000.0,
+    "lair12m": 1320753000.0,
+    "aliquota12m": 19.43,
     "acoes": 1238712245,
     "ref": "3T26",
     "demo": "con",
@@ -1631,7 +2027,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.6589,
       "2024": 0.9688,
       "2025": 0.9876
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 6.32,
+      "2024": 16.88,
+      "2025": 21.18
+    },
+    "aliquotaMedia3a": 14.79,
+    "lucro12mNorm": 1125413631.0,
+    "lpaNorm": 0.91
   },
   "PRIO3": {
     "lpa": 7.77,
@@ -1639,6 +2043,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 19.95,
     "pl_liquido": 30852862000.0,
     "lucro12m": 6156242000.0,
+    "lucro12mCons": 6156242000.0,
+    "lair12m": 7253213000.0,
+    "aliquota12m": 15.12,
     "acoes": 792111206,
     "ref": "3T26",
     "demo": "con",
@@ -1668,7 +2075,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 6.5394,
       "2024": 13.0053,
       "2025": 2.8424
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 15.15,
+      "2024": 0.0,
+      "2025": 0.31
+    },
+    "aliquotaMedia3a": 5.15,
+    "lucro12mNorm": 6879672530.0,
+    "lpaNorm": 8.69
   },
   "PSSA3": {
     "lpa": 5.82,
@@ -1676,6 +2091,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 22.09,
     "pl_liquido": 16710470000.0,
     "lucro12m": 3691122000.0,
+    "lucro12mCons": 3720956000.0,
+    "lair12m": 4386265000.0,
+    "aliquota12m": 15.17,
     "acoes": 634218260,
     "ref": "3T26",
     "demo": "con",
@@ -1705,7 +2123,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 3.5731,
       "2024": 4.1702,
       "2025": 5.3308
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 34.66,
+      "2024": 31.79,
+      "2025": 26.2
+    },
+    "aliquotaMedia3a": 30.88,
+    "lucro12mNorm": 3007478014.0,
+    "lpaNorm": 4.74
   },
   "RANI3": {
     "lpa": 0.63,
@@ -1713,6 +2139,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 9.82,
     "pl_liquido": 1475148000.0,
     "lucro12m": 144853000.0,
+    "lucro12mCons": 144853000.0,
+    "lair12m": 204660000.0,
+    "aliquota12m": 28.72,
     "acoes": 230499535,
     "ref": "3T26",
     "demo": "con",
@@ -1742,7 +2171,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 1.6635,
       "2024": 1.3211,
       "2025": 1.0501
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 24.2,
+      "2024": 0.0,
+      "2025": 19.87
+    },
+    "aliquotaMedia3a": 14.69,
+    "lucro12mNorm": 174595446.0,
+    "lpaNorm": 0.76
   },
   "RECV3": {
     "lpa": 2.09,
@@ -1750,6 +2187,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 13.86,
     "pl_liquido": 4423815000.0,
     "lucro12m": 613310000.0,
+    "lucro12mCons": 613310000.0,
+    "lair12m": 701906000.0,
+    "aliquota12m": 12.62,
     "acoes": 293482126,
     "ref": "3T26",
     "demo": "con",
@@ -1779,7 +2219,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 2.4156,
       "2024": 1.4907,
       "2025": 2.1751
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 2.73,
+      "2024": 0.0,
+      "2025": 17.76
+    },
+    "aliquotaMedia3a": 6.83,
+    "lucro12mNorm": 653965820.0,
+    "lpaNorm": 2.23
   },
   "SANB11": {
     "lpa": 3.52,
@@ -1787,6 +2235,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 10.26,
     "pl_liquido": 128314351000.0,
     "lucro12m": 13160769000.0,
+    "lucro12mCons": 13359857000.0,
+    "lair12m": null,
+    "aliquota12m": null,
     "acoes": 3743846500,
     "ref": "3T26",
     "demo": "con",
@@ -1824,6 +2275,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 4.12,
     "pl_liquido": 12406407000.0,
     "lucro12m": 511382000.0,
+    "lucro12mCons": 511382000.0,
+    "lair12m": 1318998000.0,
+    "aliquota12m": 60.0,
     "acoes": 302241103,
     "ref": "3T26",
     "demo": "ind",
@@ -1853,7 +2307,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 4.9741,
       "2024": 5.113,
       "2025": 6.8805
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 25.73,
+      "2024": 25.78,
+      "2025": 9.69
+    },
+    "aliquotaMedia3a": 20.4,
+    "lucro12mNorm": 1049922408.0,
+    "lpaNorm": 3.47
   },
   "SAPR4": {
     "lpa": 0.34,
@@ -1861,6 +2323,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 4.12,
     "pl_liquido": 12406407000.0,
     "lucro12m": 511382000.0,
+    "lucro12mCons": 511382000.0,
+    "lair12m": 1318998000.0,
+    "aliquota12m": 60.0,
     "acoes": 1511205519,
     "ref": "3T26",
     "demo": "ind",
@@ -1890,7 +2355,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.9948,
       "2024": 1.0226,
       "2025": 1.3761
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 25.73,
+      "2024": 25.78,
+      "2025": 9.69
+    },
+    "aliquotaMedia3a": 20.4,
+    "lucro12mNorm": 1049922408.0,
+    "lpaNorm": 0.69
   },
   "SBSP3": {
     "lpa": 2.07,
@@ -1898,6 +2371,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 15.55,
     "pl_liquido": 46719527000.0,
     "lucro12m": 7265443000.0,
+    "lucro12mCons": 7286639000.0,
+    "lair12m": 9515233000.0,
+    "aliquota12m": 23.42,
     "acoes": 3506717977,
     "ref": "3T26",
     "demo": "con",
@@ -1927,7 +2403,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 1.0048,
       "2024": 2.7318,
       "2025": 2.4131
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 25.88,
+      "2024": 29.78,
+      "2025": 27.69
+    },
+    "aliquotaMedia3a": 27.78,
+    "lucro12mNorm": 6851911697.0,
+    "lpaNorm": 1.95
   },
   "SUZB3": {
     "lpa": 6.75,
@@ -1935,6 +2419,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 16.11,
     "pl_liquido": 51627853000.0,
     "lucro12m": 8319120000.0,
+    "lucro12mCons": 8319581000.0,
+    "lair12m": 12053793000.0,
+    "aliquota12m": 30.98,
     "acoes": 1231560722,
     "ref": "3T26",
     "demo": "con",
@@ -1964,7 +2451,14 @@ window.FEHMIR_FUND_CVM = {
       "2023": 11.4366,
       "2024": -5.7441,
       "2025": 10.8872
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 21.62,
+      "2025": 34.17
+    },
+    "aliquotaMedia3a": 27.9,
+    "lucro12mNorm": 8690303184.0,
+    "lpaNorm": 7.06
   },
   "TAEE11": {
     "lpa": 4.78,
@@ -1972,6 +2466,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 20.01,
     "pl_liquido": 8224860000.0,
     "lucro12m": 1645594000.0,
+    "lucro12mCons": 1645594000.0,
+    "lair12m": 1836100000.0,
+    "aliquota12m": 10.38,
     "acoes": 344499000,
     "ref": "3T26",
     "demo": "con",
@@ -2001,7 +2498,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 3.9705,
       "2024": 4.917,
       "2025": 4.586
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 4.43,
+      "2024": 9.05,
+      "2025": 7.01
+    },
+    "aliquotaMedia3a": 6.83,
+    "lucro12mNorm": 1710694370.0,
+    "lpaNorm": 4.97
   },
   "TEND3": {
     "lpa": 4.28,
@@ -2009,6 +2514,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 34.37,
     "pl_liquido": 1525707000.0,
     "lucro12m": 524416000.0,
+    "lucro12mCons": 721062000.0,
+    "lair12m": 778799000.0,
+    "aliquota12m": 7.41,
     "acoes": 122578000,
     "ref": "3T26",
     "demo": "con",
@@ -2038,7 +2546,14 @@ window.FEHMIR_FUND_CVM = {
       "2023": -0.7819,
       "2024": 0.8681,
       "2025": 4.1253
-    }
+    },
+    "aliquotaAnual": {
+      "2024": 18.97,
+      "2025": 7.39
+    },
+    "aliquotaMedia3a": 13.18,
+    "lucro12mNorm": 491754668.0,
+    "lpaNorm": 4.01
   },
   "TIMS3": {
     "lpa": 1.56,
@@ -2046,6 +2561,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 14.67,
     "pl_liquido": 25243214000.0,
     "lucro12m": 3703212000.0,
+    "lucro12mCons": 3703212000.0,
+    "lair12m": 4236585333.0,
+    "aliquota12m": 12.59,
     "acoes": 2376774679,
     "ref": "3T26",
     "demo": "con",
@@ -2073,7 +2591,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 1.1938,
       "2024": 0.0,
       "2025": 0.0
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 10.89,
+      "2024": 12.94,
+      "2025": 5.44
+    },
+    "aliquotaMedia3a": 9.76,
+    "lucro12mNorm": 3823094604.0,
+    "lpaNorm": 1.61
   },
   "TRPL4": {
     "lpa": 4.19,
@@ -2081,6 +2607,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 12.35,
     "pl_liquido": 23852584000.0,
     "lucro12m": 2946198000.0,
+    "lucro12mCons": 2995443000.0,
+    "lair12m": 3452181000.0,
+    "aliquota12m": 13.23,
     "acoes": 703327748,
     "ref": "3T26",
     "demo": "con",
@@ -2110,7 +2639,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 4.0395,
       "2024": 4.9741,
       "2025": 3.4805
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 7.33,
+      "2024": 14.78,
+      "2025": 9.69
+    },
+    "aliquotaMedia3a": 10.6,
+    "lucro12mNorm": 3035511952.0,
+    "lpaNorm": 4.32
   },
   "TUPY3": {
     "lpa": -5.11,
@@ -2118,6 +2655,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": -28.95,
     "pl_liquido": 2339913000.0,
     "lucro12m": -677359000.0,
+    "lucro12mCons": -677980000.0,
+    "lair12m": -432128000.0,
+    "aliquota12m": null,
     "acoes": 132448709,
     "ref": "3T26",
     "demo": "con",
@@ -2147,7 +2687,12 @@ window.FEHMIR_FUND_CVM = {
       "2023": 3.8365,
       "2024": 0.6003,
       "2025": -4.959
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 3.93,
+      "2024": 60.0
+    },
+    "aliquotaMedia3a": 31.96
   },
   "VALE3": {
     "lpa": 0.54,
@@ -2155,6 +2700,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 1.12,
     "pl_liquido": 194758000000.0,
     "lucro12m": 2188000000.0,
+    "lucro12mCons": 556000000.0,
+    "lair12m": 18060000000.0,
+    "aliquota12m": 60.0,
     "acoes": 4072366000,
     "ref": "3T26",
     "demo": "con",
@@ -2184,7 +2732,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 9.8076,
       "2024": 7.7577,
       "2025": 3.3921
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 27.0,
+      "2024": 11.08,
+      "2025": 55.75
+    },
+    "aliquotaMedia3a": 31.28,
+    "lucro12mNorm": 12410832000.0,
+    "lpaNorm": 3.05
   },
   "VAMO3": {
     "lpa": 0.34,
@@ -2192,6 +2748,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 12.06,
     "pl_liquido": 3452428000.0,
     "lucro12m": 416275000.0,
+    "lucro12mCons": 416275000.0,
+    "lair12m": 555876000.0,
+    "aliquota12m": 25.11,
     "acoes": 1221740534,
     "ref": "3T26",
     "demo": "con",
@@ -2221,7 +2780,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.4804,
       "2024": 0.3118,
       "2025": 0.269
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 0.0,
+      "2024": 23.09,
+      "2025": 24.16
+    },
+    "aliquotaMedia3a": 15.75,
+    "lucro12mNorm": 468325530.0,
+    "lpaNorm": 0.38
   },
   "VBBR3": {
     "lpa": 5.94,
@@ -2229,6 +2796,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 28.0,
     "pl_liquido": 25379000000.0,
     "lucro12m": 7106000000.0,
+    "lucro12mCons": 7104000000.0,
+    "lair12m": 9054000000.0,
+    "aliquota12m": 21.54,
     "acoes": 1196574000,
     "ref": "3T26",
     "demo": "con",
@@ -2258,7 +2828,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 3.983,
       "2024": 5.321,
       "2025": 1.6748
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 26.21,
+      "2024": 25.43,
+      "2025": 19.29
+    },
+    "aliquotaMedia3a": 23.64,
+    "lucro12mNorm": 6913634400.0,
+    "lpaNorm": 5.78
   },
   "VITT3": {
     "lpa": 0.38,
@@ -2266,6 +2844,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 9.63,
     "pl_liquido": 622504000.0,
     "lucro12m": 59943000.0,
+    "lucro12mCons": 59505000.0,
+    "lair12m": 66572000.0,
+    "aliquota12m": 10.62,
     "acoes": 155835836,
     "ref": "3T26",
     "demo": "con",
@@ -2295,7 +2876,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 0.6248,
       "2024": 0.4847,
       "2025": 0.4269
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 0.0,
+      "2024": 19.0,
+      "2025": 9.14
+    },
+    "aliquotaMedia3a": 9.38,
+    "lucro12mNorm": 60327546.0,
+    "lpaNorm": 0.39
   },
   "VIVT3": {
     "lpa": 2.24,
@@ -2303,6 +2892,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 10.74,
     "pl_liquido": 66759879000.0,
     "lucro12m": 7166941000.0,
+    "lucro12mCons": 7176661000.0,
+    "lair12m": 8457773000.0,
+    "aliquota12m": 15.15,
     "acoes": 3195606352,
     "ref": "3T26",
     "demo": "con",
@@ -2332,7 +2924,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 1.5738,
       "2024": 1.7361,
       "2025": 1.9301
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 9.58,
+      "2024": 17.84,
+      "2025": 15.04
+    },
+    "aliquotaMedia3a": 14.15,
+    "lucro12mNorm": 7251163895.0,
+    "lpaNorm": 2.27
   },
   "VULC3": {
     "lpa": 1.66,
@@ -2340,6 +2940,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 18.82,
     "pl_liquido": 2799583000.0,
     "lucro12m": 527004000.0,
+    "lucro12mCons": 527031000.0,
+    "lair12m": 560599000.0,
+    "aliquota12m": 5.99,
     "acoes": 317978131,
     "ref": "3T26",
     "demo": "con",
@@ -2369,7 +2972,15 @@ window.FEHMIR_FUND_CVM = {
       "2023": 1.5564,
       "2024": 1.7922,
       "2025": 3.6648
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 7.97,
+      "2024": 5.52,
+      "2025": 0.0
+    },
+    "aliquotaMedia3a": 4.5,
+    "lucro12mNorm": 535344618.0,
+    "lpaNorm": 1.68
   },
   "WEGE3": {
     "lpa": 1.49,
@@ -2377,6 +2988,9 @@ window.FEHMIR_FUND_CVM = {
     "roe": 31.41,
     "pl_liquido": 19956834000.0,
     "lucro12m": 6268804000.0,
+    "lucro12mCons": 6690278000.0,
+    "lair12m": 8039731000.0,
+    "aliquota12m": 16.78,
     "acoes": 4195829691,
     "ref": "3T26",
     "demo": "con",
@@ -2406,6 +3020,14 @@ window.FEHMIR_FUND_CVM = {
       "2023": 1.366,
       "2024": 1.4401,
       "2025": 1.5197
-    }
+    },
+    "aliquotaAnual": {
+      "2023": 10.97,
+      "2024": 20.1,
+      "2025": 16.84
+    },
+    "aliquotaMedia3a": 15.97,
+    "lucro12mNorm": 6330185090.0,
+    "lpaNorm": 1.51
   }
 };

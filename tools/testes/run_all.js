@@ -19,7 +19,8 @@ const TESTES = [
   { arq: 'politica_mudou.js', nome: 'Política mudou, estrutural, saneamento e realismo 60m', ok: v => v && v.falhas === 0 },
   { arq: 'renda_fixa.js', nome: 'Renda fixa longo prazo (Tesouro IPCA+) e robô da taxa', ok: v => v && v.falhas === 0 },
   { arq: 'renda_fixa_oportunidades.js', nome: 'Renda fixa no Radar de Oportunidades (Rodada 41)', ok: v => v && v.falhas === 0 },
-  { arq: 'cobertura_realizar_troca.js', nome: 'Cobertura de FII, sinal de realizar e troca de FII (Spec 019)', ok: v => v && v.falhas === 0 }
+  { arq: 'cobertura_realizar_troca.js', nome: 'Cobertura de FII, sinal de realizar e troca de FII (Spec 019)', ok: v => v && v.falhas === 0 },
+  { arq: 'seguradoras_leo.js', nome: 'Tetos de seguradoras pela régua do Léo (Rodada 43)', ok: v => v && v.falhas === 0 }
 ];
 
 (async () => {

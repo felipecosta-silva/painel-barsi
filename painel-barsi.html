@@ -18920,8 +18920,8 @@ initCollapsibleBlocks();
       metodo: "Gordon com g do capex regulado + EV/EBITDA vs. pares",
       chave: "Revisão tarifária, base de ativos regulatória, capex/receita, Dív.Líq/EBITDA até 3x",
       armadilha: "Interferência política na tarifa; DY baixo em fase de capex não é defeito" },
-    { id: "seguro", margemMin: 10, nome: "Seguradoras", base: true, premio: 1.0, payout: 85,
-      match: /segur/i, tickers: [],
+    { id: "seguro", margemMin: 10, nome: "Seguradoras", base: true, premio: 1.0, taxaFixa: 9.0, taxaFonte: "9% (régua do Léo)", payout: 85,
+      match: /segur/i, tickers: ["BBSE3", "PSSA3", "CXSE3"],
       metodo: "Bazin projetivo + P/L",
       chave: "Índice combinado < 100%, ROE, payout, peso do resultado financeiro (Selic)",
       armadilha: "Lucro turbinado por Selic alta: normalizar quando os juros caírem" },
@@ -19184,7 +19184,8 @@ initCollapsibleBlocks();
     m = m || (typeof loadMacro === "function" ? loadMacro() : { ntnb: 6.5, ipca12: 4.6 });
     const ipca = (m && m.ipca12 != null) ? (numBR(m.ipca12) / 100) : 0.046;
     const S = setorDe(a);
-    const taxa = (m.ntnb + S.premio + fehmirPremioEmpresa(a.t).pp) / 100;
+    const baseTaxaRet = (S && S.taxaFixa != null && Number(S.taxaFixa) > 0) ? Number(S.taxaFixa) : (m.ntnb + S.premio);
+    const taxa = (baseTaxaRet + fehmirPremioEmpresa(a.t).pp) / 100;
 
     // Entradas conforme B2:
     // DY_proj = dyProj/100 (se faltar, dpa / preço; se faltar, dy/100)
@@ -19318,15 +19319,20 @@ initCollapsibleBlocks();
     const polEmValida = !!(polEm && /^https?:\/\/\S+/i.test(String(polEm.documento || "").trim()));
     const taxaProp = (polEmValida && polEm.taxa != null && Number(polEm.taxa) > 0) ? Number(polEm.taxa) : null;
     const taxaFonteProp = (taxaProp != null) ? (polEm.taxa_fonte ? String(polEm.taxa_fonte).trim() : "taxa própria cadastrada") : null;
-    const req = taxaProp != null ? taxaProp : (m.ntnb + S.premio + pe.pp);
+    const taxaSetorFixa = (S && S.taxaFixa != null && Number(S.taxaFixa) > 0) ? (Number(S.taxaFixa) + pe.pp) : null;
+    const taxaSetorFonte = (taxaProp == null && taxaSetorFixa != null) ? (S.taxaFonte || `${fmtN(S.taxaFixa, 1)}%`) : null;
+    const req = taxaProp != null ? taxaProp : (taxaSetorFixa != null ? taxaSetorFixa : (m.ntnb + S.premio + pe.pp));
     let taxaExplicada = taxaProp != null
       ? `${fmtN(req, 1)}% (${taxaFonteProp})`
-      : `${fmtN(req, 1)}% = Tesouro IPCA+ ${fmtN(m.ntnb, 1)}% + prêmio ${fmtN(S.premio, 1)}% (${S.nome})${pe.pp > 0 ? ` + ${fmtN(pe.pp, 1)} p.p. risco da empresa (${pe.motivo})` : ""}`;
+      : (taxaSetorFixa != null
+          ? `${taxaSetorFonte}${pe.pp > 0 ? ` + ${fmtN(pe.pp, 1)} p.p. risco da empresa (${pe.motivo})` : ""}`
+          : `${fmtN(req, 1)}% = Tesouro IPCA+ ${fmtN(m.ntnb, 1)}% + prêmio ${fmtN(S.premio, 1)}% (${S.nome})${pe.pp > 0 ? ` + ${fmtN(pe.pp, 1)} p.p. risco da empresa (${pe.motivo})` : ""}`);
     const retMetodo = (metodo, motivo, taxaCustom, taxaExpCustom) => ({
       metodo, motivo,
       taxa: taxaCustom != null ? taxaCustom : req,
       taxaExplicada: taxaExpCustom != null ? taxaExpCustom : taxaExplicada,
-      taxaFonte: taxaCustom != null ? null : taxaFonteProp
+      taxaFonte: taxaCustom != null ? null : taxaFonteProp,
+      taxaSetorFonte: taxaCustom != null ? null : taxaSetorFonte
     });
 
     // Regra 3: Commodities (cíclico - Rodada 9 Parte A & D; Rodada 33 Léo DCF)
@@ -19551,6 +19557,50 @@ initCollapsibleBlocks();
   }
   window.fehmirChecarReguladaEstavel = fehmirChecarReguladaEstavel;
 
+  // Rodada 43: normaliza LPA de seguradora com alíquota efetiva distorcida (ex.: PSSA3 3T26 com IR diferido positivo)
+  function fehmirNormalizarLpaSeguradora(a, S, lpaBruto, m) {
+    if (!S || S.id !== "seguro" || !a || !a.t) return { lpa: lpaBruto, normalizado: false, src: "" };
+    const CVM = (typeof window !== "undefined" && window.FEHMIR_FUND_CVM) ? window.FEHMIR_FUND_CVM[a.t] : null;
+    const quedaAliq = (CVM && CVM.aliquotaMedia3a != null && CVM.aliquota12m != null)
+      ? (Number(CVM.aliquotaMedia3a) - Number(CVM.aliquota12m))
+      : 0;
+    const precisaNorm = (a.t === "PSSA3") || (quedaAliq >= 5);
+    if (!precisaNorm) return { lpa: lpaBruto, normalizado: false, src: "" };
+
+    if (CVM && CVM.lair12m > 0 && CVM.aliquotaMedia3a > 0 && CVM.acoes > 0) {
+      const llNorm = (CVM.lucro12mNorm > 0)
+        ? Number(CVM.lucro12mNorm)
+        : (Number(CVM.lair12m) * (1 - Number(CVM.aliquotaMedia3a) / 100));
+      const lpaN = (CVM.lpaNorm > 0) ? Number(CVM.lpaNorm) : Number((llNorm / Number(CVM.acoes)).toFixed(2));
+      if (lpaN > 0) {
+        const aliq12Txt = CVM.aliquota12m != null ? (" vs 12m " + fmtN(Number(CVM.aliquota12m), 1) + "%") : "";
+        const srcNorm = "LPA normalizado " + fR(lpaN) + " [LAIR 12m R$ " + fmtN(Number(CVM.lair12m) / 1e9, 2) +
+          " bi × (1 − alíquota média 3A " + fmtN(Number(CVM.aliquotaMedia3a), 1) + "%)" + aliq12Txt + " · CVM" +
+          (lpaBruto > 0 ? "; bruto " + fR(lpaBruto) : "") + "]";
+        return { lpa: lpaN, normalizado: true, caminho: "lair_aliquota_3a", src: srcNorm };
+      }
+    }
+
+    if (CVM && CVM.lpaAnual) {
+      const ult = new Date().getFullYear() - 1;
+      const vals = [ult - 2, ult - 1, ult]
+        .map(y => CVM.lpaAnual[String(y)] != null ? Number(CVM.lpaAnual[String(y)]) : null)
+        .filter(v => v != null && v > 0);
+      if (vals.length >= 2) {
+        const media3 = vals.reduce((x, y) => x + y, 0) / vals.length;
+        const ipca = (m && m.ipca12 != null) ? numBR(m.ipca12) : 4.6;
+        const lpaN = Number((media3 * (1 + ipca / 100)).toFixed(2));
+        if (lpaN > 0) {
+          const srcNorm = "LPA normalizado " + fR(lpaN) + " [média LPA " + vals.length + "A " + fR(media3) +
+            " × (1 + IPCA " + fmtN(ipca, 1) + "%)" + (lpaBruto > 0 ? "; bruto " + fR(lpaBruto) : "") + "]";
+          return { lpa: lpaN, normalizado: true, caminho: "media_lpa_3a_ipca", src: srcNorm };
+        }
+      }
+    }
+    return { lpa: lpaBruto, normalizado: false, src: "" };
+  }
+  window.fehmirNormalizarLpaSeguradora = fehmirNormalizarLpaSeguradora;
+
   // Preço-teto de ação: resultado do método recomendado pelo setor (§21.9)
   function tetoAcao(a, m) {
     const split = !!a.splitSuspeito;
@@ -19559,7 +19609,9 @@ initCollapsibleBlocks();
     const req = em.taxa;
     const pl = !split ? numBR(a.pl) : null;
     const pvp = !split ? numBR(a.pvp) : null;
-    const lpa = !split ? (a.lpa > 0 ? a.lpa : (pl > 0 && a.preco ? a.preco / pl : null)) : null;
+    const lpaBruto = !split ? (a.lpa > 0 ? a.lpa : (pl > 0 && a.preco ? a.preco / pl : null)) : null;
+    const normLpaInfo = fehmirNormalizarLpaSeguradora(a, S, lpaBruto, m);
+    const lpa = normLpaInfo.lpa;
     const HY = typeof fehmirObterHist === "function" ? fehmirObterHist(a.t) : (window.FEHMIR_HIST && window.FEHMIR_HIST[a.t]);
     const vpa = (a.vpa > 0) ? a.vpa : (HY && HY.vpa > 0 ? HY.vpa : (pvp > 0 && a.preco > 0 ? a.preco / pvp : null));
 
@@ -20049,13 +20101,15 @@ initCollapsibleBlocks();
             aviso30 = " · ⚠️ projetivo 30%+ acima do pago — confirmar";
           }
           src = "Projetivo " + fR(proj) + " (LPA " + fR(lpa) + " × " + payLabel + (S.haircut ? " × " + fmtN(S.haircut * 100, 0) + "%" : "") + " × (1 + g) ÷ (taxa − g)) · " + gTxt +
+            (em.taxaSetorFonte ? " · taxa " + em.taxaSetorFonte : "") +
+            (normLpaInfo.normalizado ? " · " + normLpaInfo.src : "") +
             (paySrcAviso ? " [" + paySrcAviso + "]" : "") +
             (hist ? " · " + histSrc + " (conferência)" : "") + aviso30;
         } else {
           teto = hist;
           baseTeto = "historico";
           motivoBase = "qualidade";
-          src = (projMotivo ? "Projetivo indisponível " + projMotivo + " · " : "") + (hist ? histSrc : "Sem dados para teto");
+          src = (projMotivo ? "Projetivo indisponível " + projMotivo + " · " : "") + (em.taxaSetorFonte ? "taxa " + em.taxaSetorFonte + " · " : "") + (hist ? histSrc : "Sem dados para teto");
         }
       }
     }
@@ -20228,6 +20282,9 @@ initCollapsibleBlocks();
       taxa: req,
       taxaExplicada: em.taxaExplicada,
       taxaFonte: em.taxaFonte || null,
+      taxaSetorFonte: em.taxaSetorFonte || null,
+      lpaBruto: lpaBruto,
+      lpaNormSrc: normLpaInfo.src || null,
       metodo: metodoOut,
       motivo: motivoOut,
       S,
@@ -21593,6 +21650,8 @@ initCollapsibleBlocks();
       taxa: tv.taxa,
       taxaExplicada: tv.taxaExplicada,
       taxaFonte: tv.taxaFonte || null,
+      taxaSetorFonte: tv.taxaSetorFonte || null,
+      lpaNormSrc: tv.lpaNormSrc || null,
       setorNome: tv.S.nome,
       proj: tv.proj,
       hist: tv.hist,
@@ -23748,7 +23807,7 @@ window.fehmirUsarGSetorCalc = function(t) {
       ${(av.proj != null || av.hist != null) ? `<div class="an-val-box" style="margin:12px 0 8px;padding:10px 14px;background:var(--surface-2);border-radius:8px;font-size:13px;border-left:3px solid var(--accent)">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <span><b>Valuation explicado:</b> ${av.proj != null ? `Projetivo <b>${R(av.proj)}</b> · ` : ""}${av.hist != null ? `Histórico <b>${R(av.hist)}</b>` : ""}${av.proj != null && av.hist != null ? (Math.abs(teto - Math.min(av.proj, av.hist)) < 0.01 ? ` → <b>vale o menor (${R(teto)})</b>` : ` → <b>teto pelo projetivo (${R(teto)})</b>; o histórico só confere`) : ""}</span>
-          ${av.req ? `<span style="font-family:var(--font-mono);color:var(--muted)">DY exigido: ${fmt(av.req, (ehFii && av.taxaExplicada && /IR 15%/.test(av.taxaExplicada)) ? 2 : 1)}%</span>` : ""}
+          ${av.req ? `<span style="font-family:var(--font-mono);color:var(--muted)">DY exigido: ${av.taxaSetorFonte ? av.taxaSetorFonte : fmt(av.req, (ehFii && av.taxaExplicada && /IR 15%/.test(av.taxaExplicada)) ? 2 : 1) + '%'}</span>` : ""}
         </div>
         ${av.src ? `<div class="cb-sub" style="margin:4px 0 0;font-size:11.5px">${av.src}</div>` : ""}
       </div>` : ""}
@@ -24073,7 +24132,7 @@ window.fehmirUsarGSetorCalc = function(t) {
     const seloMetodoHtml = av.metodo ? `
       <div style="margin:14px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="an-metodo-badge" title="${metodoSeloTooltip}" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;background:rgba(99,102,241,0.12);color:var(--accent);border:1px solid var(--accent);cursor:help;">
-          <span>🎯 Método: ${av.metodo} · taxa ${taxaFormatada}</span>
+          <span>🎯 Método: ${av.metodo} · taxa ${av.taxaSetorFonte || taxaFormatada}</span>
           <span style="font-size:10.5px;opacity:0.8;">ⓘ</span>
           ${temDiverg ? `<span style="color:var(--warning);margin-left:4px;" title="Modelos divergem (${av.diverg_par || 'conferência'}): confira o lucro (pode haver não recorrente)">⚠️</span>` : ''}
         </span>

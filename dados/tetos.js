@@ -1,6 +1,6 @@
 /* Gerado por tools/exportar_tetos.js — não editar à mão. */
 window.FEHMIR_TETOS_META = {
- "gerado": "2026-12-02 18:23",
+ "gerado": "2026-12-02 18:28",
  "ativos": 183,
  "carteira": 24,
  "fonte": "fehmirAvaliar do painel-barsi.html (mesma régua do Radar) · carteira = Extrato inicial + lançamentos do assistente"
@@ -8,12 +8,12 @@ window.FEHMIR_TETOS_META = {
 window.FEHMIR_CARTEIRA = {"ETH":0.00981292,"BTC":0.00063294,"CMIG4":10,"TAEE11":4,"BBSE3":3,"PETR4":7,"LOGG3":1,"TRXF11":11,"RECR11":9,"GARE11":51,"MXRF11":50,"GGRC11":31,"KNCA11":2,"RZAG11":20,"HGRE11":1,"VTI":0.05209268,"SOL":0.20210896,"TIMS3":7,"SCHD":1.81669824,"ISAE4":7,"BBDC4":5,"BTLG11":2,"ITSA4":5,"TESOURO-IPCA-2032":0.080177};
 window.FEHMIR_TETOS = {
  "BBSE3": {
-  "teto": 50.06,
-  "compra": 45.06,
+  "teto": 45.72,
+  "compra": 41.15,
   "margemMin": 10,
   "metodo": "Bazin projetivo",
   "setor": "Seguradoras",
-  "src": "Projetivo R$ 50,06 (LPA R$ 4,73 × payout realista 87% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (distribui quase tudo / sem onde reinvestir) · DPA 5A R$ 2,67 (robô)÷8,2% = R$ 32,52 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 50,06) diverge 54% do histórico (R$ 32,52): confira premissa de dividendos",
+  "src": "Projetivo R$ 45,72 (LPA R$ 4,73 × payout realista 87% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (distribui quase tudo / sem onde reinvestir) · taxa 9% (régua do Léo) · DPA 5A R$ 2,67 (robô)÷9,0% = R$ 29,70 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 45,72) diverge 54% do histórico (R$ 29,70): confira premissa de dividendos",
   "preco": 36.48,
   "data": "2026-12-02",
   "base_dpa": "historico_5a",
@@ -21,12 +21,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "CXSE3": {
-  "teto": 16.64,
-  "compra": 14.98,
+  "teto": 15.2,
+  "compra": 13.68,
   "margemMin": 10,
   "metodo": "Bazin projetivo",
   "setor": "Seguradoras",
-  "src": "Projetivo R$ 16,64 (LPA R$ 1,52 × payout realista 90% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (distribui quase tudo / sem onde reinvestir) · DPA 4A R$ 1,00 (robô)÷8,2% = R$ 12,17 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 16,64) diverge 37% do histórico (R$ 12,17): confira premissa de dividendos",
+  "src": "Projetivo R$ 15,20 (LPA R$ 1,52 × payout realista 90% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (distribui quase tudo / sem onde reinvestir) · taxa 9% (régua do Léo) · DPA 4A R$ 1,00 (robô)÷9,0% = R$ 11,11 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 15,20) diverge 37% do histórico (R$ 11,11): confira premissa de dividendos",
   "preco": 19.59,
   "data": "2026-12-02",
   "base_dpa": "historico_5a",
@@ -34,12 +34,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "PSSA3": {
-  "teto": 50.11,
-  "compra": 45.1,
+  "teto": 36.56,
+  "compra": 32.91,
   "margemMin": 10,
   "metodo": "Bazin projetivo",
   "setor": "Seguradoras",
-  "src": "Projetivo R$ 50,11 (LPA R$ 5,82 × payout realista 57% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · DPA 5A R$ 1,56 (robô)÷8,2% = R$ 18,95 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 50,11) diverge 164% do histórico (R$ 18,95): confira premissa de dividendos",
+  "src": "Projetivo R$ 36,56 (LPA R$ 4,74 × payout realista 57% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · taxa 9% (régua do Léo) · LPA normalizado R$ 4,74 [LAIR 12m R$ 4,39 bi × (1 − alíquota média 3A 30,9%) vs 12m 15,2% · CVM; bruto R$ 5,82] · DPA 5A R$ 1,56 (robô)÷9,0% = R$ 17,31 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 36,56) diverge 111% do histórico (R$ 17,31): confira premissa de dividendos",
   "preco": 43.76,
   "data": "2026-12-02",
   "base_dpa": "historico_5a",
