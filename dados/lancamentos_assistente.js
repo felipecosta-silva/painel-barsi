@@ -503,29 +503,29 @@ window.FEHMIR_LANC_ASSIST = [
     tipo: "Compra",
     ticker: "TESOURO-IPCA-2032",
     cat: "RENDA FIXA",
-    quant: 0.020151,
-    preco: 3110.97,
+    quant: 0.020177,
+    preco: 3107.05,
     taxa: 0.00,
     total: 62.69,
     moeda: "BRL",
-    taxaContratada: 7.88,
+    taxaContratada: 7.86,
     vencimento: "2032-08-15",
-    nota: "Compra inicial Tesouro IPCA+ 2032 (venc. oficial CSV 15/08/2032 · taxa 7,88% a.a. + IPCA; quant. calculada pelo PU base 19/11 R$ 3.110,97 aguardando CSV de 24/11)"
+    nota: "Compra inicial Tesouro IPCA+ 2032 (venc. 15/08/2032): R$ 62,69 ÷ PU R$ 3.107,05 = 0,020177 a IPCA + 7,86% a.a. — conferido no CSV oficial de 24/11 (antes: PU de 19/11)"
   },
   {
-    id: "2026-12-01-TESOURO-IPCA-2032-C-1",
-    data: "2026-12-01",
+    id: "2026-11-30-TESOURO-IPCA-2032-C-1",
+    data: "2026-11-30",
     tipo: "Compra",
     ticker: "TESOURO-IPCA-2032",
     cat: "RENDA FIXA",
     quant: 0.03,
-    preco: 3182.00,
+    preco: 3182.16,
     taxa: 0.00,
     total: 95.46,
     moeda: "BRL",
-    taxaContratada: 7.6,
+    taxaContratada: 7.44,
     vencimento: "2032-08-15",
-    nota: "Ordem de 30/11 executada no fim de 01/12: R$ 95,46 (valor aplicado confirmado pelo Felipe). Quant. 0,03 e PU R$ 3.182,00 deduzidos do valor; taxa ~7,6% estimada pelo PU — conferir no extrato"
+    nota: "Ordem de 30/11 (liquidou no fim de 01/12): 0,03 × PU R$ 3.182,16 = R$ 95,46 a IPCA + 7,44% a.a. — PU e taxa conferidos no CSV oficial do Tesouro (data base 30/11)"
   },
   {
     id: "2026-12-02-TESOURO-IPCA-2032-C-1",
@@ -534,12 +534,12 @@ window.FEHMIR_LANC_ASSIST = [
     ticker: "TESOURO-IPCA-2032",
     cat: "RENDA FIXA",
     quant: 0.03,
-    preco: 3205.00,
+    preco: 3184.67,
     taxa: 0.00,
-    total: 96.15,
+    total: 95.54,
     moeda: "BRL",
-    taxaContratada: 7.5,
+    taxaContratada: 7.44,
     vencimento: "2032-08-15",
-    nota: "Ordem da noite de 01/12 a IPCA + 7,5% a.a., R$ 96,15 (em processamento; executa na abertura de 02/12). Quant. 0,03 e PU R$ 3.205,00 deduzidos do valor — conferir no extrato"
+    nota: "Solicitada 02/12 (em processamento): 0,03 × R$ 3.184,67 = R$ 95,54 (dados do app). Taxa ~7,44% estimada pelo PU (01/12 estava 7,51% a R$ 3.171,69); confirmar no CSV oficial de 02/12"
   }
 ];
