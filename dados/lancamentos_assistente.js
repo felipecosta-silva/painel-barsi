@@ -511,5 +511,35 @@ window.FEHMIR_LANC_ASSIST = [
     taxaContratada: 7.88,
     vencimento: "2032-08-15",
     nota: "Compra inicial Tesouro IPCA+ 2032 (venc. oficial CSV 15/08/2032 · taxa 7,88% a.a. + IPCA; quant. calculada pelo PU base 19/11 R$ 3.110,97 aguardando CSV de 24/11)"
+  },
+  {
+    id: "2026-12-01-TESOURO-IPCA-2032-C-1",
+    data: "2026-12-01",
+    tipo: "Compra",
+    ticker: "TESOURO-IPCA-2032",
+    cat: "RENDA FIXA",
+    quant: 0.03,
+    preco: 3182.00,
+    taxa: 0.00,
+    total: 95.46,
+    moeda: "BRL",
+    taxaContratada: 7.6,
+    vencimento: "2032-08-15",
+    nota: "Ordem de 30/11 executada no fim de 01/12: R$ 95,46 (valor aplicado confirmado pelo Felipe). Quant. 0,03 e PU R$ 3.182,00 deduzidos do valor; taxa ~7,6% estimada pelo PU — conferir no extrato"
+  },
+  {
+    id: "2026-12-02-TESOURO-IPCA-2032-C-1",
+    data: "2026-12-02",
+    tipo: "Compra",
+    ticker: "TESOURO-IPCA-2032",
+    cat: "RENDA FIXA",
+    quant: 0.03,
+    preco: 3205.00,
+    taxa: 0.00,
+    total: 96.15,
+    moeda: "BRL",
+    taxaContratada: 7.5,
+    vencimento: "2032-08-15",
+    nota: "Ordem da noite de 01/12 a IPCA + 7,5% a.a., R$ 96,15 (em processamento; executa na abertura de 02/12). Quant. 0,03 e PU R$ 3.205,00 deduzidos do valor — conferir no extrato"
   }
 ];
