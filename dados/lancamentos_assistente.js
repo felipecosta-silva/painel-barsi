@@ -60,12 +60,64 @@ window.FEHMIR_LANC_ASSIST = [
     tipo: "Compra",
     ticker: "SOL",
     cat: "CRIPTO",
-    quant: 0.04655338,
-    preco: 634.97,
+    quant: 0.06038614,
+    preco: 489.52,
     taxa: 0.00,
     total: 29.56,
     moeda: "BRL",
-    nota: "Nubank (Investidor 10): 0,04655338 SOL × R$ 634,97 = R$ 29,56 (quantidade calculada pelo valor; taxa não informada)"
+    nota: "Nubank: R$ 29,56. Quantidade corrigida em 17/11 pelo saldo do app (0,155823705 SOL no total menos as compras de 05/10 e 20/10); o Investidor 10 tinha repetido a quantidade de 20/10"
+  },
+  {
+    id: "2026-11-17-SOL-C-1",
+    data: "2026-11-17",
+    tipo: "Compra",
+    ticker: "SOL",
+    cat: "CRIPTO",
+    quant: 0.03477457,
+    preco: 429.62,
+    taxa: 0.06,
+    total: 15.00,
+    moeda: "BRL",
+    nota: "Nubank: 0,03477457 SOL × R$ 429,62 = R$ 14,94 + R$ 0,06 de taxa (parcela 1 da compra extra com a reserva de oportunidade)"
+  },
+  {
+    id: "2026-11-17-SOL-C-2",
+    data: "2026-11-17",
+    tipo: "Compra",
+    ticker: "SOL",
+    cat: "CRIPTO",
+    quant: 0.01151068,
+    preco: 432.64,
+    taxa: 0.02,
+    total: 5.00,
+    moeda: "BRL",
+    nota: "Nubank: 0,01151068 SOL × R$ 432,64 = R$ 4,98 + R$ 0,02 de taxa (compra extra com a reserva de oportunidade)"
+  },
+  {
+    id: "2026-11-18-BTC-C-1",
+    data: "2026-11-18",
+    tipo: "Compra",
+    ticker: "BTC",
+    cat: "CRIPTO",
+    quant: 0.00010763,
+    preco: 370157.01,
+    taxa: 0.16,
+    total: 40.00,
+    moeda: "BRL",
+    nota: "Nubank: 0,00010763 BTC × R$ 370.157,01 = R$ 39,84 + R$ 0,16 de taxa (compra extra com a reserva de oportunidade)"
+  },
+  {
+    id: "2026-11-17-ETH-C-1",
+    data: "2026-11-17",
+    tipo: "Compra",
+    ticker: "ETH",
+    cat: "CRIPTO",
+    quant: 0.00186769,
+    preco: 10665.58,
+    taxa: 0.08,
+    total: 20.00,
+    moeda: "BRL",
+    nota: "Nubank: 0,00186769 ETH × R$ 10.665,58 = R$ 19,92 + R$ 0,08 de taxa (compra extra com a reserva de oportunidade)"
   },
   {
     id: "2026-11-08-BTC-C-1",
@@ -541,5 +593,31 @@ window.FEHMIR_LANC_ASSIST = [
     taxaContratada: 7.44,
     vencimento: "2032-08-15",
     nota: "Solicitada 02/12 (em processamento): 0,03 × R$ 3.184,67 = R$ 95,54 (dados do app). Taxa ~7,44% estimada pelo PU (01/12 estava 7,51% a R$ 3.171,69); confirmar no CSV oficial de 02/12"
+  },
+  {
+    id: "2026-11-24-ITSA4-C-1",
+    data: "2026-11-24",
+    tipo: "Compra",
+    ticker: "ITSA4",
+    cat: "AÇÕES",
+    quant: 2,
+    preco: 12.99,
+    taxa: 0.00,
+    total: 25.98,
+    moeda: "BRL",
+    nota: "Nubank: 2 × R$ 12,99 (compra ≤ 13,00 da Rodada 31; taxa não informada). Faltava no arquivo: só existia no navegador do PC"
+  },
+  {
+    id: "2026-12-02-ITSA4-C-1",
+    data: "2026-12-02",
+    tipo: "Compra",
+    ticker: "ITSA4",
+    cat: "AÇÕES",
+    quant: 3,
+    preco: 13.70,
+    taxa: 0.02,
+    total: 41.12,
+    moeda: "BRL",
+    nota: "Nubank: 3 × R$ 13,70 = R$ 41,10 + R$ 0,02 de taxa (régua do Léo: ≤ 13,80; plano de 2–3 ações concluído)"
   }
 ];

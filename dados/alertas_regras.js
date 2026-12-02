@@ -19,24 +19,6 @@ window.FEHMIR_ALERTAS_REGRAS = {
   },
   regras: [
     {
-      id: "manual:ITSA4:compra",
-      ticker: "ITSA4",
-      tipo: "compra",
-      condicao: "<=",
-      valor: 14.38,
-      texto: "compra 2 ações a ≤ R$ 14,38 (compra do painel; tem 2 a R$ 12,99 de 24/11)",
-      fonte: "decisão Felipe 01/12/2026 (era 13,00)"
-    },
-    {
-      id: "manual:ITSA4:compra-3a",
-      ticker: "ITSA4",
-      tipo: "compra",
-      condicao: "<=",
-      valor: 13.80,
-      texto: "3ª ação só a ≤ R$ 13,80 (desconto de holding de 22%, regra do Léo)",
-      fonte: "decisão Felipe 02/12/2026 (régua do Léo)"
-    },
-    {
       id: "manual:VISC11:compra",
       ticker: "VISC11",
       tipo: "compra",
