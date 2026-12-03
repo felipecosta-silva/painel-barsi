@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-02",
+  "atualizado": "2026-12-03",
   "regras": {
     "manual:ITSA4:compra": {
       "ativo": false,
@@ -9,52 +9,53 @@
       "saiu": "2026-11-28"
     },
     "manual:TESOURO-IPCA-2032:taxa": {
-      "ativo": true,
-      "valor": 7.51,
+      "ativo": false,
+      "valor": 7.44,
       "desde": "2026-12-02",
-      "ultimoEnvio": "2026-12-02"
+      "ultimoEnvio": "2026-12-02",
+      "saiu": "2026-12-03"
     },
     "auto:GARE11:compra": {
       "ativo": true,
-      "valor": 8.0,
+      "valor": 7.94,
       "desde": "2026-11-25",
       "ultimoEnvio": "2026-11-25"
     },
     "auto:GGRC11:compra": {
       "ativo": true,
-      "valor": 8.16,
+      "valor": 8.09,
       "desde": "2026-11-25",
       "ultimoEnvio": "2026-11-25"
     },
     "auto:BTLG11:compra": {
       "ativo": true,
-      "valor": 98.04,
+      "valor": 96.36,
       "desde": "2026-11-26",
       "ultimoEnvio": "2026-11-26"
     },
     "auto:RECR11:compra": {
       "ativo": true,
-      "valor": 70.16,
+      "valor": 69.55,
       "desde": "2026-11-27",
       "ultimoEnvio": "2026-11-27"
     },
     "rf:TESOURO-IPCA-2032": {
       "ativo": true,
-      "valor": 7.51,
+      "valor": 7.44,
       "ultimoAlertaValor": 7.51,
       "desde": "2026-12-01",
       "ultimoEnvio": "2026-12-02"
     },
     "rf:TESOURO-IPCA-2035": {
       "ativo": true,
-      "valor": 7.47,
+      "valor": 7.4,
       "ultimoAlertaValor": 7.47,
       "desde": "2026-12-01",
       "ultimoEnvio": "2026-12-02"
     },
     "auto:PMLL11:compra": {
       "ativo": true,
-      "valor": 97.14,
+      "valor": 96.02,
       "desde": "2026-12-01",
       "ultimoEnvio": "2026-12-01"
     },
@@ -66,16 +67,23 @@
       "ultimoEnvio": "2026-12-02"
     },
     "auto:PETR4:venda": {
-      "ativo": true,
-      "valor": 41.91,
+      "ativo": false,
+      "valor": 41.39,
       "desde": "2026-12-02",
-      "ultimoEnvio": "2026-12-02"
+      "ultimoEnvio": "2026-12-02",
+      "saiu": "2026-12-03"
     },
     "auto:ITSA4:compra": {
       "ativo": true,
-      "valor": 13.73,
+      "valor": 13.39,
       "desde": "2026-12-02",
       "ultimoEnvio": "2026-12-02"
+    },
+    "manual:PSSA3:compra": {
+      "ativo": true,
+      "valor": 42.72,
+      "desde": "2026-12-03",
+      "ultimoEnvio": "2026-12-03"
     }
   }
 }
