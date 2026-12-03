@@ -33,6 +33,8 @@ if Path(sys.executable).resolve() != VENV_PY.resolve():
     sys.exit(subprocess.call([str(VENV_PY), "-X", "utf8", __file__, *sys.argv[1:]]))
 
 import yt_dlp  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fichas  # noqa: E402
 
 SAIDA.mkdir(parents=True, exist_ok=True)
 
@@ -209,7 +211,8 @@ def transcrever(vid, motivo="pedido manual", dica_canal=None):
     carteira, radar = vocabulario()
     dica = dica_canal or ("Vídeo sobre investimentos em ações e fundos imobiliários: dividendos, dividend yield, P/VP, Selic, CDI, IPCA, "
             "preço teto, Bazin, Barsi. Tickers: " + ", ".join(carteira + radar[:60]) + ".")
-    with yt_dlp.YoutubeDL(opcoes_base()) as y:
+    # só precisamos do áudio/legenda: pedir o formato padrão (vídeo) falha em vídeos com dublagem automática
+    with yt_dlp.YoutubeDL(opcoes_base() | {"format": "bestaudio[ext=m4a]/bestaudio/best", "ignore_no_formats_error": True}) as y:
         info = y.extract_info(vid, download=False)
     log(f"▶ {info.get('title')} ({mmss(info.get('duration') or 0)})")
     segs, fonte = (None, None) if FORCAR_WHISPER else legenda(info)
@@ -226,7 +229,11 @@ def transcrever(vid, motivo="pedido manual", dica_canal=None):
                      "quando": f"{dt.datetime.now():%Y-%m-%d %H:%M}", "motivo": motivo}
     salvar_registro(r)
     para_fila(info, arq, motivo)
-    log(f"  ✔ {arq.relative_to(RAIZ)} ({fonte})")
+    try:
+        fp, _ = fichas.gerar_ficha_para_arquivo(arq)
+        log(f"  ✔ {arq.relative_to(RAIZ)} ({fonte}) · ficha: {fp.name}")
+    except Exception as ex:
+        log(f"  ✔ {arq.relative_to(RAIZ)} ({fonte}) · aviso ficha: {str(ex)[:100]}")
     return arq
 
 
@@ -289,7 +296,8 @@ def radar(so_listar=False, marcar=False, so_publicos=False):
         except Exception as ex:
             log(f"  ✖ {vid}: {str(ex)[:200]}")
     if not so_listar:
-        log(f"radar concluído: {len(fazer)} vídeo(s) para transcrever nesta rodada.")
+        res_idx = fichas.reconstruir_indice_e_importantes(gerar_fichas_faltantes=True)
+        log(f"radar concluído: {len(fazer)} vídeo(s) transcritos · índice={res_idx['total_videos']} · importantes={res_idx['importantes']}.")
 
 
 # ---------- busca por ativo ----------
@@ -348,7 +356,7 @@ def buscar_ativos(dias=30, por_ativo=2, so_listar=False):
     corte = (dt.date.today() - dt.timedelta(days=dias)).strftime("%Y%m%d")
     cache_meta = {}
     o_flat = opcoes_base() | {"extract_flat": True, "playlistend": 20}
-    o_meta = opcoes_base()
+    o_meta = opcoes_base() | {"format": "bestaudio/best", "ignore_no_formats_error": True}
     transcritos_rodada = set()
 
     for ticker in ativos:
@@ -429,6 +437,7 @@ if __name__ == "__main__":
         for v in a[1:]:
             if not v.startswith("--"):
                 transcrever(v)
+        fichas.reconstruir_indice_e_importantes(gerar_fichas_faltantes=True)
     elif a[0] == "radar":
         radar(so_listar="--listar" in a)
     elif a[0] == "buscar-ativos":
@@ -439,7 +448,20 @@ if __name__ == "__main__":
         p.add_argument("--listar", action="store_true")
         ns = p.parse_args(a[1:])
         buscar_ativos(dias=ns.dias, por_ativo=ns.por_ativo, so_listar=ns.listar)
+        if not ns.listar:
+            fichas.reconstruir_indice_e_importantes(gerar_fichas_faltantes=True)
     elif a[0] == "marcar-vistos":
         radar(marcar=True, so_publicos="--publicos" in a)
+    elif a[0] == "fichas":
+        res = fichas.reconstruir_indice_e_importantes(gerar_fichas_faltantes=True, regenerar_todas_fichas=("--todas" in a))
+        print(f"OK fichas/índice: videos={res['total_videos']} | gravadas={res['fichas_gravadas']} | importantes={res['importantes']}")
+    elif a[0] == "compactar":
+        import argparse
+        p = argparse.ArgumentParser(prog="videos.py compactar")
+        p.add_argument("--dias", type=int, default=60)
+        p.add_argument("--dry-run", action="store_true")
+        ns = p.parse_args(a[1:])
+        res = fichas.compactar_antigas(dias=ns.dias, dry_run=ns.dry_run)
+        print("OK compactar:", res)
     else:
         print(__doc__)
