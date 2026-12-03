@@ -455,21 +455,33 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Fato Relevante",
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397719",
       "resumo": [
-        "Fato Relevante publicado em 2026-11-30."
+        "Consumado o primeiro fechamento da venda de 4 imóveis ao FII Riza Master pelo valor total de R$ 392,0 milhões.",
+        "Os imóveis alienados foram três unidades Mix Mateus (Itabuna/BA, Maceió/AL Tabuleiro e Maceió/AL Antares) e o imóvel Almanara (Jandira/SP).",
+        "A operação gera um lucro bruto superior a R$ 92 milhões para o GARE11.",
+        "Houve quitação integral de R$ 166,3 milhões em CRIs atrelados aos ativos, além de saldo de R$ 11,8 milhões em caixa a ser recebido.",
+        "A segunda fase da transação, envolvendo imóveis locados ao Carrefour/Atacadão, está prevista para liquidação a partir de janeiro de 2027."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Alienação efetivada de 4 ativos operacionais do portfólio.",
+        "Desalavancagem com amortização/quitação integral de R$ 166,3 milhões em dívidas de CRI.",
+        "Reconhecimento de lucro extraordinário de mais de R$ 92 milhões decorrente da venda."
+      ],
+      "alertas": [
+        "Risco de reinvestimento: necessidade de alocação eficiente dos recursos para recompor a renda recorrente gerada pelos imóveis vendidos.",
+        "Perda de receita de locação dos 4 imóveis alienados antes da alocação do caixa excedente.",
+        "Condições de conclusão pendentes para a segunda fase da venda (ativos Carrefour/Atacadão)."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": -6.0,
+        "provento_por_cota": 0.083,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.083,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "fnet_1370249",
@@ -1306,6 +1318,29 @@ window.FEHMIR_NOVIDADES = {
     }
   ],
   "MXRF11": [
+    {
+      "id": "fnet_1399950",
+      "data": "2026-12-02",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1399950",
+      "resumo": [
+        "Relatório Gerencial publicado em 2026-12-02."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
     {
       "id": "fnet_1367646",
       "data": "2026-11-03",
