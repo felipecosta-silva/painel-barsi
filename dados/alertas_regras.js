@@ -61,7 +61,7 @@ window.FEHMIR_ALERTAS_REGRAS = {
       condicao: "<=",
       valor: 42.99,
       texto: "1 ação a ≤ R$ 42,99 (ordem; Léo: teto por dividendo R$ 42,20, comprou a R$ 42)",
-      fonte: "decisão Felipe 02/12/2026 (régua do Léo; era 36,08)"
+      fonte: "decisão Felipe 02/12/2026, confirmada 03/12 (segue o Léo mesmo com o painel em 32,91; era 36,08)"
     },
     {
       id: "manual:WEGE3:compra",
