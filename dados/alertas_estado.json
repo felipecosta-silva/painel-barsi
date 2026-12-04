@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-03",
+  "atualizado": "2026-12-04",
   "regras": {
     "manual:ITSA4:compra": {
       "ativo": false,
@@ -10,7 +10,7 @@
     },
     "manual:TESOURO-IPCA-2032:taxa": {
       "ativo": false,
-      "valor": 7.44,
+      "valor": 7.46,
       "desde": "2026-12-02",
       "ultimoEnvio": "2026-12-02",
       "saiu": "2026-12-03"
@@ -41,14 +41,14 @@
     },
     "rf:TESOURO-IPCA-2032": {
       "ativo": true,
-      "valor": 7.44,
+      "valor": 7.46,
       "ultimoAlertaValor": 7.51,
       "desde": "2026-12-01",
       "ultimoEnvio": "2026-12-02"
     },
     "rf:TESOURO-IPCA-2035": {
       "ativo": true,
-      "valor": 7.4,
+      "valor": 7.42,
       "ultimoAlertaValor": 7.47,
       "desde": "2026-12-01",
       "ultimoEnvio": "2026-12-02"
@@ -61,7 +61,7 @@
     },
     "rf:TESOURO-IPCA-2029": {
       "ativo": true,
-      "valor": 7.23,
+      "valor": 7.26,
       "ultimoAlertaValor": 7.23,
       "desde": "2026-12-02",
       "ultimoEnvio": "2026-12-02"
