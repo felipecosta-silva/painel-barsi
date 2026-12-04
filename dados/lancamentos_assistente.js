@@ -1,6 +1,45 @@
 /* Gerado pelo Assistente — lançamentos registrados nas conversas com o Felipe. */
 window.FEHMIR_LANC_ASSIST = [
   {
+    id: "2026-12-04-BTC-C-1",
+    data: "2026-12-04",
+    tipo: "Compra",
+    ticker: "BTC",
+    cat: "CRIPTO",
+    quant: 0.00016877,
+    preco: 295076.14,
+    taxa: 0.20,
+    total: 50.00,
+    moeda: "BRL",
+    nota: "Nubank: 0,00016877 BTC × R$ 295.076,14 = R$ 49,80 + R$ 0,20 de taxa (aporte de dezembro, antecipado por o Nubank não operar em 05/12)"
+  },
+  {
+    id: "2026-12-04-ETH-C-1",
+    data: "2026-12-04",
+    tipo: "Compra",
+    ticker: "ETH",
+    cat: "CRIPTO",
+    quant: 0.00274565,
+    preco: 9068.89,
+    taxa: 0.10,
+    total: 25.00,
+    moeda: "BRL",
+    nota: "Nubank: 0,00274565 ETH × R$ 9.068,89 = R$ 24,90 + R$ 0,10 de taxa (aporte de dezembro, antecipado por o Nubank não operar em 05/12)"
+  },
+  {
+    id: "2026-12-04-SOL-C-1",
+    data: "2026-12-04",
+    tipo: "Compra",
+    ticker: "SOL",
+    cat: "CRIPTO",
+    quant: 0.06606786,
+    preco: 376.89,
+    taxa: 0.10,
+    total: 25.00,
+    moeda: "BRL",
+    nota: "Nubank: 0,06606786 SOL × R$ 376,89 = R$ 24,90 + R$ 0,10 de taxa (aporte de dezembro, antecipado por o Nubank não operar em 05/12)"
+  },
+  {
     id: "2026-10-16-RECV3-V-1",
     data: "2026-10-16",
     tipo: "Venda",
