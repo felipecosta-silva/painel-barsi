@@ -891,21 +891,32 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Fato Relevante",
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397977",
       "resumo": [
-        "Fato Relevante publicado em 2026-11-30."
+        "O HGRE11 concluiu a aquisição de 3 ativos corporativos pelo valor total de R$ 475.047.810,23 (data-base maio/2026).",
+        "Aquisição de 100% do JMA Corporate Boutique (Pinheiros/SP, 7.600 m² de ABL, 100% locado) por R$ 205.048.929 e cap rate de 8,0% a.a., deduzindo dívida imobiliária de ~R$ 31,9 mi.",
+        "Aquisição de 100% do IPO Corporate Boutique (Itaim Bibi/SP, 5.768 m² de ABL, recém-entregue e 100% vago) por R$ 177.042.949 e cap rate de 8,0% a.a.",
+        "Aquisição de futura área (7º e 8º andares, 3.760 m² de ABL) no edifício em construção Pátio São Paulo por R$ 92.955.931 com entrega prevista para 2028.",
+        "Pagamento de R$ 217,2 mi à vista na aquisição e parcela restante a ser paga em 31/08/2027, corrigida por IPCA + juros de 8% a 9% a.a.; conta com RMG de 12 meses para JMA e IPO."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Incorporação de 3 novos empreendimentos ao portfólio corporativo do fundo.",
+        "Aumento do endividamento e compromissos futuros com saldo devedor a prazo para agosto/2027 corrigido por IPCA + juros e assunção de dívida imobiliária de R$ 31,9 mi."
+      ],
+      "alertas": [
+        "Risco de vacância: o ativo IPO Corporate Boutique encontra-se 100% vago; haverá RMG por 12 meses, finda a qual haverá impacto na renda caso não seja locado.",
+        "Risco de desenvolvimento/prazo: a fração adquirida no Pátio São Paulo está em construção, com entrega estimada apenas para o final de 2028.",
+        "Risco de alavancagem: expressivo saldo parcelado a pagar em 31 de agosto de 2027 corrigido por IPCA acrescido de até 9% a.a. de juros, além de dívida bancária assumida a TR + 9,3% a.a."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.0,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "fnet_1393468",
@@ -1460,21 +1471,30 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Petrobras informa sobre remuneração extraordinária aos acionistas",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1592677&numSequencia=1117383&numVersao=1",
       "resumo": [
-        "Fato Relevante publicado em 2026-11-23."
+        "Aprovação pelo Conselho de Administração de pagamento de remuneração extraordinária no total de R$ 15,60 bilhões sob a forma de dividendos intercalares.",
+        "Valor estipulado de R$ 1,21035949 por ação ordinária e preferencial em circulação.",
+        "Data de corte (data com) para detentores de ações na B3 em 07 de dezembro de 2026, tornando-se ex-direitos em 08 de dezembro de 2026.",
+        "Pagamento previsto em parcela única no dia 23 de dezembro de 2026 para a B3 e a partir de 31 de dezembro de 2026 para detentores de ADRs na NYSE.",
+        "O montante distribuído será descontado da remuneração a ser aprovada na Assembleia Geral Ordinária de 2027 (exercício de 2026), corrigido pela taxa Selic."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Aprovação de distribuição extraordinária de dividendos de R$ 1,21035949 por ação (anteriormente null)."
+      ],
+      "alertas": [
+        "O valor pago será descontado do montante final de remuneração aos acionistas a ser deliberado na AGO de 2027, corrigido pela taxa Selic, reduzindo eventuais dividendos futuros relativos ao exercício de 2026.",
+        "Sujeição à retenção de imposto de renda sobre o valor a ser pago, conforme legislação tributária aplicável."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 1.21035949,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
       "gravidade": "info",
-      "resumido_ia": false
+      "resumido_ia": true
     },
     {
       "id": "cvm_009512IPE231120260100075645-23",
@@ -1506,21 +1526,36 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Petrobras aprova Plano de Negócios 2027-2031",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1592762&numSequencia=1117468&numVersao=2",
       "resumo": [
-        "Fato Relevante publicado em 2026-11-23."
+        "Aprovação do Plano de Negócios 2027-2031 com previsão de Capex total de US$ 122 bilhões (US$ 113 bi em implantação e US$ 9 bi em avaliação).",
+        "Segmento de E&P concentra mais de 70% dos investimentos, visando sustentar produção de 2,9 milhões de bpd de óleo e LGN e 3,2 milhões de boed a partir de 2028.",
+        "Estimativa de geração de Fluxo de Caixa Operacional entre US$ 230 bilhões e US$ 250 bilhões para o quinquênio.",
+        "Projeção de distribuição de dividendos ordinários entre US$ 55 bilhões e US$ 60 bilhões no período 2027-2031.",
+        "Premissas financeiras mantêm caixa mínimo de US$ 6 bilhões e limite de dívida bruta de US$ 75 bilhões, convergindo para US$ 65 bilhões."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Aumento de US$ 10 bilhões na estimativa de dividendos ordinários para o quinquênio (US$ 55-60 bilhões) frente ao mesmo período do plano anterior.",
+        "Incremento de 200 a 300 mil bpd na média diária de produção de óleo e LGN em relação ao plano anterior.",
+        "Geração de Fluxo de Caixa Operacional prevista superior à do plano anterior, impulsionada pelo crescimento da curva de produção.",
+        "Descontinuação da divulgação da projeção anual de Gastos Operacionais Gerenciáveis (GOG), agora consolidados diretamente no FCO.",
+        "Atualização de compromissos de emissões de escopos 1 e 2 para 2030 e adição de metas para 2035."
+      ],
+      "alertas": [
+        "Volume elevado de investimentos (US$ 122 bilhões) demanda execução disciplinada para evitar estouros orçamentários ou pressão no fluxo de caixa livre.",
+        "Sensibilidade do plano às premissas macroeconômicas de Brent (US$ 74/barril em 2027 e US$ 70/barril de 2028 a 2031) e câmbio.",
+        "Necessidade de manter a dívida bruta abaixo do teto de US$ 75 bilhões para assegurar a convergência ao patamar de US$ 65 bilhões e a sustentabilidade dos dividendos projetados.",
+        "Riscos de execução e cronograma na entrada de 9 novos sistemas de produção de E&P e na retomada/expansão de refino e fertilizantes (ex.: RNEST e UFN-III)."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 1.21035949,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "cvm_009512IPE101120260183459808-97",
@@ -2079,21 +2114,35 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Relatório Gerencial",
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1395494",
       "resumo": [
-        "Relatório Gerencial publicado em 2026-11-30."
+        "Distribuição mantida em R$ 0,85 por cota em outubro de 2026, com resultado mensal também de R$ 0,85 por cota e saldo acumulado de reserva em R$ 0,01 por cota.",
+        "A gestão emitiu alerta indicando que poderá haver redução nas distribuições ao longo do próximo semestre devido à menor expectativa de recebimentos recorrentes.",
+        "Conclusão de acordo judicial (Instrumento de Transação) encerrando litígios da Fazenda Bom Jardim com o Grupo Macedo, celebrando novo arrendamento até 2030 com novo arrendatário pós-concursal.",
+        "Remarcação do valor da Fazenda Bom Jardim para R$ 68,4 milhões acarretará redução estimada de R$ 49,87 milhões no patrimônio líquido (impacto negativo de R$ 2,65 por cota contábil).",
+        "A cota contábil foi inicialmente reavaliada para R$ 100,30 no exercício de 2026, enquanto a cota a mercado recuou de R$ 84,36 para R$ 72,78 no mês (-12,72% de retorno bruto total)."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Sinalização formal da gestão de potencial redução de dividendos no próximo semestre, quebrando a expectativa de estabilidade em R$ 0,85/cota.",
+        "Encerramento de litígios e novo arranjo contratual para a Fazenda Bom Jardim com fluxo de pagamentos anuais previstos apenas a partir de abril de 2027.",
+        "Previsão de ajuste redutor de R$ 2,65/cota no valor patrimonial decorrente da remarcação contábil da Fazenda Bom Jardim.",
+        "Forte desvalorização da cota no mercado secundário, caindo de R$ 84,36 para R$ 72,78 no período."
+      ],
+      "alertas": [
+        "Risco de corte no patamar de dividendos para o próximo semestre em virtude do menor fluxo projetado de caixa recorrente.",
+        "Ajuste patrimonial negativo iminente de R$ 49,87 milhões (R$ 2,65 por cota) pela readequação contábil da Fazenda Bom Jardim ao valor da opção de compra.",
+        "Receitas do novo arrendamento da Fazenda Bom Jardim passarão a ser auferidas anualmente apenas a partir de abril de 2027.",
+        "Necessidade de desinvestimentos na tese de Land Equity para compensar e recompor fluxo de caixa via ganhos de capital."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.85,
+        "reserva_por_cota": 0.01,
+        "resultado_por_cota": 0.85,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "fnet_1386032",
@@ -2277,21 +2326,26 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Eleição de Presidente do Conselho de Administração",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1594267&numSequencia=1118973&numVersao=1",
       "resumo": [
-        "Comunicado ao Mercado publicado em 2026-11-26."
+        "Eleição do Sr. Marco Aurélio Martins da Costa Vasconcelos para o cargo de Presidente do Conselho de Administração da TAESA.",
+        "O executivo eleito é atualmente Diretor Presidente da Companhia Energética de Minas Gerais (CEMIG) desde setembro de 2026.",
+        "Marco Aurélio possui graduação em Direito pela PUC-Minas e especializações pela Fundação Dom Cabral e Escola de Gestão Áquila.",
+        "Histórico profissional prévio inclui atuação como Diretor Adjunto da COPASA MG (2022 a 2026) e Assessor na Prefeitura de Belo Horizonte (2019 a 2022)."
       ],
-      "mudancas": [],
+      "mudancas": [
+        "Alteração na liderança da governança corporativa com a posse do novo Presidente do Conselho de Administração."
+      ],
       "alertas": [],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0,
+        "ltv": 0,
+        "provento_por_cota": 0,
+        "reserva_por_cota": 0,
+        "resultado_por_cota": 0,
+        "vacancia_financeira": 0,
+        "vacancia_fisica": 0
       },
       "gravidade": "info",
-      "resumido_ia": false
+      "resumido_ia": true
     },
     {
       "id": "cvm_020257IPE121120260113727689-54",
