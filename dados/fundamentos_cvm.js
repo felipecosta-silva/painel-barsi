@@ -1,11 +1,11 @@
 /* Gerado por tools/fundamentos_cvm.py — não editar à mão. */
 window.FEHMIR_FUND_CVM_META = {
-  "gerado": "2026-12-02 14:26",
+  "gerado": "2026-12-05 19:35",
   "fonte": "CVM Dados Abertos (ITR/DFP consolidado/individual 2026/2025)",
   "total_ativos": 64,
   "ok": 64,
   "falhas": [],
-  "sanidade_auditada": 55,
+  "sanidade_auditada": 56,
   "sem_referencia": [
     "ALUP11",
     "ALUP3",
@@ -14,7 +14,6 @@ window.FEHMIR_FUND_CVM_META = {
     "BRIT3",
     "ENGI11",
     "MELK3",
-    "SANB11",
     "VITT3"
   ],
   "ajustes_escala": [
