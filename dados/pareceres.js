@@ -2,69 +2,61 @@
 window.FEHMIR_PARECERES = {
   "RZAG11": {
     "fatos": [
-      "Distribuição mensal mantida em R$ 0,125 por cota apesar de resultado gerado inferior em agosto (R$ 0,1166) e setembro (R$ 0,1239), consumindo reservas de caixa.",
-      "Elevação do caixa para 21,09% do PL após pré-liquidação de R$ 112 milhões da Sementes Produtiva e amortização de R$ 10 milhões do Grupo Richart.",
-      "Identificação de inconsistências no valor do Patrimônio Líquido divulgado referente ao 3T26, demandando correções na cota patrimonial para a faixa de R$ 9,70 a R$ 9,75.",
-      "Consulta formal em andamento para aprovar 4ª emissão de cotas com incorporação da carteira do LSAG11 (mesma gestora) e renúncia de direito de preferência."
+      "Inadimplência de 8,1% do PL decorrente do CRA Uniggel Sementes, empresa em recuperação judicial com stay period estendido judicialmente e garantias em execução.",
+      "Liquidação antecipada de R$ 112 milhões pela Sementes Produtiva e R$ 10 milhões pelo Grupo Richart, elevando a posição em caixa para 21,09% do PL.",
+      "Resultado mensal caiu para R$ 0,11 por cota em outubro de 2026, gerando payout de 117% frente ao provento mantido em R$ 0,125 por cota.",
+      "Convocação de consulta formal para aprovar a 4ª emissão com integralização de ativos do LSAG11, renúncia de direito de preferência e aprovação de conflito de interesses.",
+      "Detecção de inconsistências contábeis no cálculo e divulgação do Patrimônio Líquido no 3T26."
     ],
-    "atribuicao": "ativo: dominam os eventos idiossincráticos da carteira de crédito e governança, incluindo inadimplência de 8,1%, erro contábil no cálculo do PL e proposta de incorporação de ativos de partes relacionadas.",
+    "atribuicao": "ativo domina: default devedor relevante (Uniggel, 8,1% do PL) combinado com desbalanceamento de portfólio por pré-pagamentos expressivos gerando perda de spread.",
     "risco": "estrutural",
-    "risco_motivo": "Inadimplência relevante com devedor em recuperação judicial (Uniggel), fragilidades nos controles internos evidenciadas por erro no cálculo do PL e risco de conflito de interesses na incorporação de fundo da mesma gestora.",
-    "caixa_vs_contabil": "O fundo distribuiu R$ 0,125 por cota utilizando reservas de caixa acumuladas para compensar a geração de resultado inferior, enquanto o caixa livre disparou para 21,09% via amortizações antecipadas, impondo risco de arrasto de rendimento.",
+    "risco_motivo": "Inadimplência crônica judicializada em fatia substancial da carteira somada a descompasso de governança na incorporação de ativos de partes relacionadas e cash drag severo.",
+    "caixa_vs_contabil": "O caixa real recebeu aporte extraordinário de principal (R$ 112 mi), mas a receita contábil/operacional recorrente caiu para R$ 0,11/cota, exigindo consumo de reservas para pagar R$ 0,125.",
     "gatilhos": [
-      "Perda permanente de capital na execução de garantias da Uniggel Sementes com deságio excessivo.",
-      "Aprovação da incorporação dos ativos do LSAG11 em bases prejudiciais à rentabilidade ou governança do fundo.",
-      "Queda persistente na geração de caixa operacional decorrente do represamento de 21% do PL em caixa.",
-      "Constatação de novos erros ou distorções na apuração contábil do Patrimônio Líquido."
+      "Recuperação efetiva do crédito ou execução das garantias de alienação fiduciária da Uniggel Sementes.",
+      "Reinvestimento dos 21,09% de caixa em operações de crédito com spreads equivalentes aos originais da carteira.",
+      "Alinhamento da distribuição ao resultado gerado sem queima continuada de reservas acumuladas.",
+      "Esclarecimento e mitigação dos riscos de conflito na transação de incorporação dos ativos do LSAG11."
     ],
     "parecer": "reavaliar_tese",
     "confianca": "alta",
-    "licao_generica": "Em fundos de crédito, alerte-se quando inadimplência relevante se somar a fragilidades contábeis e incorporação de ativos de partes relacionadas.",
-    "data": "2026-10-24",
+    "licao_generica": "Yield elevado mascarado por consumo de reservas com calote relevante e caixa ocioso sinaliza descompasso estrutural entre provento e geração real.",
+    "data": "2026-12-05",
     "fontes": [
+      "fnet_1395920",
       "fnet_1357806",
       "fnet_1338101",
-      "fnet_1328924"
-    ],
-    "gatilhos_mudanca": [],
-    "completo": false,
-    "motivo_parcial": "Número sem lastro na ficha: 8,1%",
-    "veredito": "estudo",
-    "regua": {
-      "teto": 10.33,
-      "compra": 8.78,
-      "preco": 8.86,
-      "margem": 14.2,
-      "metodo": "P/VP perto de 1 + spread",
-      "setor": "Fiagro · Crédito agro"
-    },
-    "antigo": true
+      "fnet_1328924",
+      "fnet_1304738"
+    ]
   },
   "GARE11": {
     "fatos": [
-      "Alienação de 9 imóveis ao FII Riza Master por R$ 791,7 milhões com projeção de lucro bruto de R$ 177 milhões e quitação de R$ 328 milhões em CRIs.",
-      "Estruturação do recebimento da venda composta por R$ 382,2 milhões em caixa, R$ 250,0 milhões em cotas subordinadas do comprador e R$ 159,5 milhões em Seller's Finance.",
-      "Aquisição do Complexo Logístico Nova Santa Rita por R$ 155,87 milhões com pagamento diferido em 18 meses, elevando a exposição logística para 41%.",
-      "Manutenção de 0% de vacância física e financeira, inadimplência zero e distribuição de proventos estável em R$ 0,083 por cota, com guidance reiterado entre R$ 0,083 e R$ 0,090."
+      "Assinado Memorando de Entendimentos para alienação das 7 lojas remanescentes locadas ao GPA por no mínimo R$ 490 milhões, com lucro bruto estimado de R$ 245 milhões e redução de R$ 230 milhões em CRI.",
+      "Celebrado CCV e consumado o primeiro fechamento da venda de imóveis ao FII Riza Master por R$ 791,7 milhões no total, com liquidação da primeira fase (4 imóveis) por R$ 392 milhões e quitação de R$ 166,3 milhões em CRIs.",
+      "Estrutura de pagamento da transação Riza envolve R$ 250 milhões retidos em cotas subordinadas do comprador por até 6 anos e R$ 159,5 milhões em Seller's Finance condicionado a desinvestimentos futuros.",
+      "Concluída a aquisição do Complexo Logístico Nova Santa Rita por R$ 155,87 milhões locado para BRF e Reiter Log, com desembolso a ser feito em até 18 meses.",
+      "Portfólio mantém vacância física e financeira em 0,0%, 100% de adimplência e dividendo mantido em R$ 0,083 por cota dentro do guidance."
     ],
-    "atribuicao": "ativo (reciclagem estrutural profunda do portfólio físico, migrando de varejo de renda para ativos logísticos, recebíveis parcelados e cotas subordinadas)",
+    "atribuicao": "ativo",
     "risco": "idiossincratico",
-    "risco_motivo": "A substituição de imóveis físicos com contratos atípicos por R$ 250 milhões em cotas subordinadas e R$ 159,5 milhões em Seller's Finance insere risco de cauda e dependência de crédito do comprador.",
-    "caixa_vs_contabil": "Embora haja lucro contábil projetado de R$ 177 milhões, a entrada de caixa livre é mitigada pela quitação de CRIs (R$ 328M), retenção em cotas subordinadas (R$ 250M) e diferimento no recebimento a prazo (R$ 159,5M).",
+    "risco_motivo": "Profunda reestruturação do portfólio com alienação expressiva de ativos geradores de renda e aceitação de contraprestações ilíquidas/com risco de crédito (cotas subordinadas, prazos de até 4 a 6 anos e seller's finance).",
+    "caixa_vs_contabil": "Reconhecimento contábil expressivo de lucros de capital superiores a R$ 400 milhões somados, porém o fluxo de caixa real é diferido por parcelamentos, retenção em cotas subordinadas e amortização de dívidas, com perda da receita de locação recorrente.",
     "gatilhos": [
-      "Inadimplência ou perda de valor nas cotas subordinadas e no Seller's Finance vinculados ao FII comprador",
-      "Redução do provento mensal abaixo do guidance mínimo de R$ 0,083 por atraso ou ineficiência no reinvestimento de caixa",
-      "Aumento relevante da vacância nos ativos remanescentes ou nos recém-adquiridos"
+      "Inadimplência ou perda de valor nas cotas subordinadas do FII Riza Master ou no Seller's Finance.",
+      "Fracasso na conclusão do MOU das lojas GPA ou exercício desfavorável do direito de preferência.",
+      "Queda sustentada do dividendo abaixo do piso do guidance (R$ 0,083) devido à perda de receitas de aluguel não compensadas por novas alocações."
     ],
     "parecer": "atencao",
     "confianca": "alta",
-    "licao_generica": "Vendas de imóveis pagas com cotas subordinadas e parcelamentos trocam ativos reais por risco de crédito, exigindo análise rigorosa do caixa efetivo.",
-    "data": "2026-11-21",
+    "licao_generica": "Vendas com lucro contábil relevante exigem cautela quando a liquidação envolve cotas subordinadas, parcelamento longo e risco de reinvestimento.",
+    "data": "2026-12-05",
     "fontes": [
+      "fnet_1401255",
+      "fnet_1397612",
+      "fnet_1397719",
       "fnet_1370249",
-      "fnet_1366160",
-      "fnet_1339182",
-      "fnet_1331301"
+      "fnet_1366160"
     ]
   },
   "GGRC11": {
@@ -124,58 +116,63 @@ window.FEHMIR_PARECERES = {
   },
   "MXRF11": {
     "fatos": [
-      "Resultado caixa gerado por cota foi de R$ 0,094 em agosto e R$ 0,099 em setembro de 2026, ambos inferiores ao provento distribuído de R$ 0,100",
-      "Reserva de correção monetária reduziu-se de R$ 19,23 milhões (R$ 0,0339/cota) para R$ 12,00 milhões (R$ 0,0212/cota) para sustentar a distribuição",
-      "O LTV médio do portfólio de CRIs elevou-se de 57% para 59%",
-      "Eventos de estresse em CRIs específicos: execução formal e consolidação de garantias no CRI Arquiplan/Beside, concessão de carência no CRI AIZ/Pesa e entrega de chaves com cobrança jurídica no CRI Cogna Educação",
-      "Gestão reduziu temporariamente aportes em permutas financeiras diante de juros altos e compressão de margens no setor imobiliário"
+      "Redução do provento mensal distribuído de R$ 0,100 para R$ 0,095 por cota em outubro de 2026.",
+      "O resultado de caixa mensal oscilou entre R$ 0,092 e R$ 0,099 por cota no período, situando-se em R$ 0,098 em outubro de 2026.",
+      "Queda progressiva da reserva acumulada de correção monetária de R$ 0,0480 para R$ 0,0183 por cota entre julho e outubro de 2026.",
+      "Conclusão da 12ª emissão de cotas com captação de R$ 1,0 bilhão e subsequente alocação da maior parte dos recursos.",
+      "Aumento do LTV médio da carteira de CRIs e Permutas de 56% para 60% ao longo do quadrimestre.",
+      "CRI Arquiplan/Beside teve execução formal de garantias e consolidação da propriedade para alienação de unidades após negociações amigáveis infrutíferas.",
+      "CRI Cogna Educação teve entrega de chaves do campus com abertura de medidas jurídicas para recompra compulsória e cobrança de multa.",
+      "CRI AIZ/Pesa enfrentou estresse financeiro, recebendo carência temporária enquanto se busca a venda ordenada do imóvel em garantia.",
+      "Gestão reduziu temporariamente novos aportes em permutas financeiras frente ao cenário de juros altos e compressão de margens na incorporação."
     ],
-    "atribuicao": "ativo | Desafios de crédito concentrados em devedores específicos (Arquiplan, AIZ/Pesa e Cogna) pressionando a geração de caixa e exigindo consumo de reservas",
+    "atribuicao": "macro | O IPCA brando no curto prazo pressionou as receitas de correção monetária, enquanto juros altos elevaram a inadimplência e o risco de crédito em operações específicas.",
     "risco": "idiossincratico",
-    "risco_motivo": "Estresse operacional e jurídico em operações de crédito específicas da carteira, demandando renegociações, carências e execução de garantias",
-    "caixa_vs_contabil": "A distribuição anunciada de R$ 0,10 por cota excede a geração de caixa real (R$ 0,094 e R$ 0,099), sustentando-se via queima da reserva de correção monetária",
+    "risco_motivo": "Estresse concentrado em operações específicas da carteira (Arquiplan, AIZ/Pesa e Cogna) com execuções de garantia e judicialização, além de queima da reserva acumulada para sustentar proventos.",
+    "caixa_vs_contabil": "O fundo vinha distribuindo R$ 0,100 por cota enquanto gerava entre R$ 0,092 e R$ 0,099 em caixa, consumindo a reserva de correção monetária para amortecer o resultado contábil/caixa até o corte para R$ 0,095.",
     "gatilhos": [
-      "Prejuízo definitivo (haircut) na liquidação das garantias dos CRIs Arquiplan/Beside ou AIZ/Pesa",
-      "Esgotamento total da reserva de correção monetária resultando em redução obrigatória do dividendo",
-      "Aumento da taxa de inadimplência contábil formal no portfólio de CRIs"
+      "Perda de capital definitiva ou frustração na recuperação das garantias dos CRIs Arquiplan/Beside, AIZ/Pesa e Cogna.",
+      "Esgotamento total da reserva de correção monetária levando a novo corte relevante nos proventos.",
+      "Aumento da inadimplência efetiva acima de 0% ou deterioração adicional do LTV médio da carteira além de 65%."
     ],
     "parecer": "atencao",
     "confianca": "alta",
-    "licao_generica": "Distribuições mantidas acima do caixa efetivo mascaram fragilidades temporárias e consomem o colchão de segurança do fundo.",
-    "data": "2026-11-07",
+    "licao_generica": "Distribuir proventos acima do resultado de caixa esgota reservas e antecipa cortes quando o cenário macro e o crédito pressionam os fluxos.",
+    "data": "2026-12-05",
     "fontes": [
+      "fnet_1399950",
       "fnet_1367646",
-      "fnet_1339341"
+      "fnet_1339341",
+      "fnet_1307338"
     ]
   },
   "PETR4": {
     "fatos": [
-      "Revisão para cima da projeção de produção de óleo e gás em 2026 para 3,3 a 3,4 milhões de boed e geração de caixa operacional para US$ 45 a 50 bilhões.",
-      "Aumento das projeções de Capex para US$ 24 a 25,5 bilhões, Investimento Caixa para US$ 21 a 22 bilhões e Gastos Operacionais Gerenciáveis (GOG) para US$ 24,2 a 25,5 bilhões em 2026.",
-      "Produção total própria recorde de 3,512 MMboed no 3T26 (+5,3% vs 2T26 e +11,7% vs 3T25), impulsionada pelos FPSOs P-78, P-79 e Alexandre de Gusmão.",
-      "Recebimento líquido de aproximadamente US$ 859 milhões decorrente de acordos de equalização de gastos e volumes em Berbigão e Sururu previsto até novembro de 2026.",
-      "Arrematação de 21 blocos exploratórios em leilões da ANP com compromisso de desembolso de R$ 3,22 bilhões em bônus de assinatura até 30 de dezembro de 2026.",
-      "Adesão à subvenção econômica temporária de R$ 1,00/litro de diesel (MP nº 1.391/2026), reiterando a política de não repasse imediato de volatilidade de preços internacionais."
+      "Aprovação de pagamento de dividendos extraordinários de R$ 15,60 bilhões (R$ 1,21035949 por ação) com corte em 07/12/2026 e liquidação em 23/12/2026, a ser descontado da remuneração da AGO 2027 corrigido pela Selic.",
+      "Aprovação de remuneração aos acionistas relativa ao 3T26 no valor de R$ 15,3 bilhões (R$ 1,18732774 por ação), calculada sobre 45% do fluxo de caixa livre, com corte em 21/12/2026 e pagamento em parcelas em fev/27 e mar/27.",
+      "Acordo para aquisição de 42% da Neomille S.A. (etanol de milho) por R$ 2,8 bilhões, sendo R$ 1,8 bilhão em aporte primário mais secundária e earn-out de até R$ 397 milhões.",
+      "Aprovação do Plano de Negócios 2027-2031 com Capex total de US$ 122 bilhões, previsão de fluxo de caixa operacional de US$ 230-250 bilhões e dividendos ordinários projetados entre US$ 55 e 60 bilhões, com teto de dívida bruta em US$ 75 bilhões.",
+      "Revisão para cima das estimativas de 2026: produção total para 3,3-3,4 milhões de boed, caixa operacional para US$ 45-50 bilhões, Capex de implantação para US$ 21-22 bilhões e GOG para US$ 24,2-25,5 bilhões."
     ],
-    "atribuicao": "ativo (expansão operacional e recorde de produção no pré-sal com ramp-up de FPSOs superam oscilações de curto prazo, embora custos e capex tenham subido)",
+    "atribuicao": "ativo: decisões internas de alocação de capital dominam a dinâmica, refletidas na expansão de Capex, retomada de M&A em biocombustíveis e fortes declarações de proventos ordinários e extraordinários.",
     "risco": "idiossincratico",
-    "risco_motivo": "Aumento simultâneo de Capex, Investimento Caixa e GOG, combinado com intervenções via subvenção de combustíveis e política de preços, pode comprimir o Fluxo de Caixa Livre e os proventos.",
-    "caixa_vs_contabil": "O recebimento de US$ 859 milhões de equalização e a elevação da geração operacional têm entrada real de caixa, mas serão contrabalançados pelo desembolso de R$ 3,22 bi de bônus e capex caixa ampliado em até US$ 5,1 bi.",
+    "risco_motivo": "Aumento expressivo do volume de Capex projetado (US$ 122 bilhões no quinquênio e até US$ 25,5 bilhões em 2026), somado à dispersão de capital em negócios fora do core de E&P e pressão inflacionária nos custos operacionais (GOG), o que pode comprimir o fluxo de caixa livre disponível para proventos.",
+    "caixa_vs_contabil": "A declaração de mais de R$ 30 bilhões em proventos somados gerará saída efetiva de caixa entre dezembro de 2026 e março de 2027; o montante extraordinário deduzirá futuras distribuições do exercício de 2026 a valor corrigido pela Selic. Em contrapartida, desembolsos de investimentos e M&A (R$ 2,8 bilhões) reduzirão a liquidez imediata.",
     "gatilhos": [
-      "Redução sustentada do preço do petróleo Brent que comprometa a meta de US$ 45-50 bilhões de geração de caixa operacional com Capex elevado.",
-      "Aumento da dívida bruta além dos limites de prudência em virtude de gastos com investimentos e afretamentos de FPSOs.",
-      "Alteração na política de remuneração aos acionistas que reduza o payout mínimo ou suspenda proventos em prol de investimentos de baixo retorno."
+      "Elevação da dívida bruta acima do teto regulamentar de US$ 75 bilhões.",
+      "Redução do fluxo de caixa livre gerado pelas operações devido a custos de Capex/GOG fora do orçamento ou queda acentuada na cotação do barril de petróleo.",
+      "Aceleração de projetos e aquisições fora do core business com retorno financeiro inferior ao custo de capital da companhia."
     ],
     "parecer": "atencao",
     "confianca": "alta",
-    "licao_generica": "Elevações substanciais de Capex e custos operacionais exigem vigilância redobrada sobre o fluxo de caixa livre disponível para proventos.",
-    "data": "2026-11-21",
+    "licao_generica": "Altas distribuições de dividendos não anulam o risco de compressão futura do fluxo de caixa decorrente da elevação expressiva de Capex e M&A.",
+    "data": "2026-12-05",
     "fontes": [
-      "cvm_009512IPE101120260123667596-54",
-      "cvm_009512IPE281020260169680874-88",
-      "cvm_009512IPE131020260134742550-39",
-      "cvm_009512IPE081020260138678668-06",
-      "cvm_009512IPE190920260100853886-76"
+      "cvm_009512IPE231120260140470306-42",
+      "cvm_009512IPE231120260100075645-23",
+      "cvm_009512IPE231120260295479886-51",
+      "cvm_009512IPE101120260183459808-97",
+      "cvm_009512IPE101120260123667596-54"
     ]
   },
   "RECR11": {
@@ -259,90 +256,91 @@ window.FEHMIR_PARECERES = {
   },
   "RZTR11": {
     "fatos": [
-      "Acordo judicial sobre a Fazenda Bom Jardim confirmou a propriedade do Fundo fora da RJ do Grupo Macedo, mas reduziu o valor contábil do ativo em R$ 49,87 milhões (-R$ 2,65/cota) e adiou o início dos pagamentos de arrendamento para abril de 2027.",
-      "Alienação da Fazenda Vale do Rio Celeste concluída à vista por R$ 109 milhões após o arrendatário (Grupo Lermen) não exercer a opção de recompra.",
-      "Alienada a Fazenda São Francisco I por R$ 200 milhões, recebendo R$ 40 milhões em imóvel permutado de baixo yield (3% a.a.) e R$ 118 milhões parcelados em 4 anos.",
-      "Exercício de recompra antecipada pelo Grupo Cereal Ouro (R$ 48,8 milhões), encerrando o respectivo contrato de arrendamento recorrente.",
-      "Gestão emitiu alerta formal de redução potencial nas distribuições de rendimentos no semestre, situando o guidance entre R$ 0,80 e R$ 1,00 por cota.",
-      "Identificação e correção de erro operacional do administrador que havia superavaliado o valor patrimonial em R$ 195,67 por cota, ajustado para a faixa de R$ 99,00 a R$ 100,00."
+      "Acordo judicial encerrou litígio da Fazenda Bom Jardim com o Grupo Macedo, firmando novo arrendamento até 2030, porém com primeiro pagamento previsto apenas para abril de 2027.",
+      "Remarcação contábil da Fazenda Bom Jardim reduz o patrimônio líquido em R$ 49,87 milhões (-R$ 2,65 por cota).",
+      "Gestão formalizou alerta de potencial redução nas distribuições de rendimentos no próximo semestre devido à menor expectativa de fluxo de recebimentos recorrentes.",
+      "Reserva acumulada de rendimentos está em nível residual de R$ 0,01 por cota.",
+      "Alienação da Fazenda São Francisco I por R$ 200 milhões, recebendo R$ 42 milhões à vista, R$ 40 milhões em permuta (imóvel com yield de 3% a.a.) e R$ 118 milhões parcelados em 4 anos.",
+      "Alienação da Fazenda Vale do Rio Celeste concluída por R$ 109 milhões à vista a terceiro após o Grupo Lermen não exercer a recompra."
     ],
-    "atribuicao": "fluxo",
+    "atribuicao": "fluxo (domina o hiato temporário de receitas recorrentes decorrente de desinvestimentos, carência até 2027 em Bom Jardim e reserva esgotada)",
     "risco": "idiossincratico",
-    "risco_motivo": "Concentração de estresse de crédito e liquidez em múltiplos arrendatários (Macedo, Lermen), resultando em renegociações com diferimento de fluxo e desinvestimentos que reduzem a receita recorrente de arrendamento.",
-    "caixa_vs_contabil": "Contabilmente houve baixa de R$ 49,87 mi na Fazenda Bom Jardim e retificação do PL de R$ 195 para ~R$ 100/cota; no caixa, a entrada pontual de vendas mascara o hiato de receitas recorrentes até 2027, comprimindo os proventos futuros.",
+    "risco_motivo": "Concentração de risco de crédito e capacidade financeira em contrapartes específicas do agronegócio, evidenciada por litígios passados e reestruturações contratuais.",
+    "caixa_vs_contabil": "Contabilmente há baixa de R$ 49,87 milhões no PL por ajuste de valor da Fazenda Bom Jardim; em caixa, o impacto é a interrupção da receita corrente do imóvel até abril de 2027, sem reserva para amortecer cortes.",
     "gatilhos": [
-      "Distribuição de rendimentos caindo abaixo do piso do guidance de R$ 0,80 por cota por período prolongado.",
-      "Inadimplência ou renegociação desfavorável nas 4 parcelas anuais de R$ 118 milhões da Fazenda São Francisco I.",
-      "Não cumprimento do cronograma de pagamentos da Fazenda Bom Jardim com início previsto para abril de 2027."
+      "Corte de dividendos para patamar abaixo do guidance inferior de R$ 0,80 por cota.",
+      "Inadimplência ou renegociação no recebimento das parcelas anuais de R$ 118 milhões da Fazenda São Francisco I.",
+      "Não cumprimento do pagamento inicial de arrendamento da Fazenda Bom Jardim em abril de 2027."
     ],
     "parecer": "atencao",
     "confianca": "alta",
-    "licao_generica": "Em ativos imobiliários rurais, recompras antecipadas e renegociações de crédito podem corroer a previsibilidade do dividendo recorrente.",
-    "data": "2026-11-21",
+    "licao_generica": "Desinvestimentos e recompras aceleram ganho de capital, mas reduzem a receita recorrente e criam vazios de caixa sem reservas.",
+    "data": "2026-12-05",
     "fontes": [
+      "fnet_1395494",
       "fnet_1386032",
       "fnet_1358017",
       "fnet_1348111",
-      "fnet_1343384",
-      "fnet_1338028"
+      "fnet_1343384"
     ]
   },
   "HGRE11": {
     "fatos": [
-      "Aquisicao de 100% do Edificio Spot Leblon por R$ 100,38 milhoes e de 53,1% do Edificio Modulo Reboucas por R$ 105,00 milhoes, adicionando 8.044 m² de ABL.",
-      "Aquisicao de 84% do Condominio One Eleven por R$ 73,50 milhoes (3.831 m² de ABL), 100% locado para a WeWork ate 2038.",
-      "Assuncao de compromissos a prazo pelas aquisicoes somando R$ 114,13 milhoes, sendo R$ 67,98 milhoes com vencimento em ate 180 dias e R$ 46,15 milhoes ate dez/2027.",
-      "Andamento da 10ª emissao de cotas no montante total de R$ 700 milhoes.",
-      "Vacancia fisica e financeira estaveis em 5,9%, inadimplencia zerada, provento mantido em R$ 0,85/cota e reserva acumulada em R$ 3,03/cota."
+      "Aquisição adicional de 14,7% do Edifício Módulo Rebouças por R$ 33,67 milhões, elevando participação a 67,8%, locado para o Nubank até 2030, com parcelamento em 24 meses.",
+      "Aquisição de 3 ativos corporativos por R$ 475,05 milhões: JMA Corporate (100% locado), IPO Corporate (100% vago, com RMG de 12 meses) e fração em obras no Pátio São Paulo (entrega em 2028), com saldo residual para ago/2027 corrigido por IPCA + 8% a 9% a.a.",
+      "Aquisição de 100% do Edifício Spot Leblon (R$ 100,38 mi) e 53,1% do Edifício Módulo Rebouças (R$ 105,00 mi), gerando desembolsos a prazo de R$ 45,93 mi em 180 dias e R$ 46,15 mi até dez/2027.",
+      "Aquisição de 67 salas no Edifício One Eleven por R$ 73,50 milhões, 100% locado à WeWork até 2038, com R$ 22,05 milhões a pagar em até 180 dias.",
+      "Relatório gerencial reportou rendimento de R$ 0,85/cota, reserva de lucros de R$ 3,03/cota, vacância de 5,9%, LTV anterior de 1,9% e andamento da 10ª emissão de cotas de R$ 700 milhões."
     ],
-    "atribuicao": "ativo | O fundo realiza forte reciclagem e expansao do portfólio fisico com mais de R$ 278 milhoes em compras, impactando a composicao imobiliaria e o passivo financeiro.",
+    "atribuicao": "ativo | Forte expansão da carteira imobiliária com aquisições de mais de R$ 680 milhões, adicionando risco de obras, vacância e alavancagem estruturada aos ativos.",
     "risco": "idiossincratico",
-    "risco_motivo": "Assuncao de obrigacoes financeiras a prazo expressivas (R$ 114M) concomitante a exposicao de contraparte relevante (WeWork) e concentracao locaticia em ativos monousuario.",
-    "caixa_vs_contabil": "Os incrementos operacionais de R$ 0,12/cota no resultado projetado dependem da integridade dos fluxos, enquanto o caixa sofrera saidas relevantes de curto e medio prazo para quitar as parcelas das aquisicoes.",
+    "risco_motivo": "Aumento substancial de passivos com parcelas corrigidas por IPCA e juros elevados (até 9% a.a.), somado a risco de vacância pós-RMG no IPO Corporate e risco de crédito/inquilino (WeWork).",
+    "caixa_vs_contabil": "A RMG mascara a vacância física inicial de ativo recém-adquirido sustentando a distribuição contábil, enquanto o caixa assumiu volumosos compromissos de desembolso futuro parcelado.",
     "gatilhos": [
-      "Fracasso ou captacao insuficiente da 10ª emissao gerando estresse de liquidez para liquidar as parcelas a prazo de R$ 114 milhoes.",
-      "Inadimplencia, revisao judicial ou rescisao contratual por parte da WeWork no Edificio One Eleven.",
-      "Elevacao da vacancia fisica do fundo para niveis acima de 10% decorrente das revisionais de 2026/2027."
+      "Fracasso na captação da 10ª emissão de cotas para honrar as parcelas de aquisição de 180 dias e 2027.",
+      "Incapacidade de locar o IPO Corporate Boutique antes do término dos 12 meses de RMG.",
+      "Inadimplência ou renegociação desfavorável com inquilinos concentrados (WeWork ou Nubank)."
     ],
     "parecer": "atencao",
     "confianca": "alta",
-    "licao_generica": "Aquisicoes parceladas exigem checar se o fundo possui caixa ou captacao garantida para honrar compromissos sem comprometer dividendos.",
-    "data": "2026-11-28",
+    "licao_generica": "Aquisições a prazo com renda garantida mascaram vacância real imediata e criam pressão severa de desembolso futuro sobre o fluxo de caixa.",
+    "data": "2026-12-05",
     "fontes": [
+      "fnet_1399096",
+      "fnet_1397977",
       "fnet_1393468",
       "fnet_1390198",
-      "fnet_1384732",
-      "fnet_1348103",
-      "fnet_1338094"
+      "fnet_1384732"
     ]
   },
   "TRXF11": {
     "fatos": [
-      "Conclusão da venda do imóvel locado à DASA por R$ 77 milhões à vista, gerando ganho de capital estimado de R$ 3,6 milhões (R$ 0,04 por cota) a um cap rate de 7,03%.",
-      "Aprovação de programa de recompra de até 10% das cotas em circulação (9.591.509 cotas) a preço de mercado inferior ao VP, com cancelamento imediato.",
-      "Contratação da Suno S.A. como formadora de mercado na B3 por 12 meses.",
-      "Rescisão amigável do compromisso de venda de 3 ativos locados ao GPA por não cumprimento de condições suspensivas, retornando os imóveis à carteira.",
-      "Compromisso de investimento de R$ 250 milhões no desenvolvimento de BTS logístico para o Mercado Livre em Campinas/SP com contrato de 16 anos, elevando a concentração do inquilino para 16,66% da receita."
+      "Resultado operacional de novembro/2026 foi de R$ 1,04 por cota, com provento mantido em R$ 0,93 por cota e reserva recomposta para R$ 0,14 por cota.",
+      "Alavancagem registrou LTV de 31,77% (alavancagem líquida de 19,54%), com 59,91% do saldo de dívida indexado ao CDI a custo médio de CDI + 1,88% a.a.",
+      "Conclusão da alienação do imóvel locado à DASA por R$ 77 milhões à vista, gerando ganho de capital estimado em R$ 0,04 por cota.",
+      "Compromissos futuros de aquisições totalizam R$ 947,82 milhões, exigindo reciclagem contínua de portfólio.",
+      "Aprovação de programa de recompra de até 10% das cotas, ainda não iniciado no aguardo de eventos de liquidez.",
+      "Vacância física reportada em 0,5% e financeira em 0,3%."
     ],
-    "atribuicao": "ativo - predomina a gestão ativa de reciclagem e alocação de portfólio com alienação à vista, assunção de risco de desenvolvimento BTS e programa de recompra de cotas",
+    "atribuicao": "fluxo",
     "risco": "idiossincratico",
-    "risco_motivo": "Risco de engenharia/desenvolvimento de obra com cronograma de desembolso escalonado de R$ 250 milhões até 2028 e aumento da concentração de receita em um único locatário (Mercado Livre a 16,66%).",
-    "caixa_vs_contabil": "Impacto positivo imediato de caixa de R$ 77 milhões com a venda DASA versus lucro contábil a distribuir de R$ 0,04/cota, contraposto a compromisso de desembolso de caixa futuro de R$ 250 milhões no projeto BTS remunerado a CRI de 8,50% + INCC.",
+    "risco_motivo": "Elevado endividamento e compromissos futuros de R$ 947,82 milhões combinados à sensibilidade a juros altos (indexação ao CDI), exigindo constantes reciclagens para sustentar proventos e liquidez.",
+    "caixa_vs_contabil": "O resultado operacional de R$ 1,04/cota foi inflado por ganhos de capital na reciclagem (como os R$ 77 milhões à vista da DASA), enquanto no mês anterior o resultado recorrente puro foi de apenas R$ 0,63/cota, exigindo queima de reservas para bancar os R$ 0,93 pagos.",
     "gatilhos": [
-      "Atrasos relevantes ou estouro de custos nas obras de desenvolvimento do galpão de Campinas",
-      "Aumento de alavancagem financeira do fundo sem correspondente geração operacional de caixa",
-      "Inadimplência ou revisão litigiosa nos contratos atípicos dos principais locatários"
+      "LTV ultrapassar 35% sem plano concreto de desalavancagem via vendas com lucro.",
+      "Reserva acumulada ser zerada e resultar em corte forçado na distribuição linear de proventos.",
+      "Incapacidade de honrar os compromissos de R$ 947,82 milhões em aquisições sem emissões com forte desconto patrimonial."
     ],
     "parecer": "atencao",
     "confianca": "alta",
-    "licao_generica": "Projetos built to suit trazem previsibilidade de longo prazo, mas embutem risco de execução e exigência de caixa durante a fase de desenvolvimento.",
-    "data": "2026-11-07",
+    "licao_generica": "Alavancagem alta atrelada ao CDI exige monitorar se os proventos dependem de reciclagem constante de ativos ou de renda de locação real.",
+    "data": "2026-12-05",
     "fontes": [
+      "fnet_1402479",
+      "fnet_1371440",
       "fnet_1360869",
       "fnet_1356811",
-      "fnet_1354667",
-      "fnet_1353805",
-      "fnet_1353900"
+      "fnet_1354667"
     ]
   },
   "VILG11": {
@@ -476,6 +474,58 @@ window.FEHMIR_PARECERES = {
     "fontes": [
       "cvm_020257IPE121120260113727689-54",
       "cvm_020257IPE160920260119278711-06"
+    ]
+  },
+  "CPLE3": {
+    "fatos": [
+      "Aprovação pelo Conselho de Administração de programa de investimentos (Capex) de R$ 21,1 bilhões para o ciclo 2027-2030, sendo R$ 5,45 bilhões alocados para 2027.",
+      "Destinação do Capex plurianual distribuída em 67% para distribuição, 24% para geração, 7% para transmissão e 2% para outros projetos, com foco na expansão das UHEs Foz do Areia e Segredo.",
+      "Conclusão do processo de deslistagem das ações negociadas no mercado Latibex (Bolsa de Madri) visando simplificação corporativa e redução de custos, mantendo negociação na B3 e na NYSE."
+    ],
+    "atribuicao": "fluxo (o forte direcionamento de recursos operacionais para Capex plurianual altera a dinâmica de fluxo de caixa livre e alocação de capital da companhia)",
+    "risco": "idiossincratico",
+    "risco_motivo": "O volume expressivo de investimentos previstos pode pressionar o endividamento e limitar o payout de dividendos durante a fase mais intensa de desembolso das obras.",
+    "caixa_vs_contabil": "O Capex exige saída direta e imediata de caixa (R$ 5,45 bi em 2027), enquanto contabilmente o valor é ativado no imobilizado e depreciado ao longo dos anos, não reduzindo de imediato o lucro contábil proporcionalmente à queima de liquidez.",
+    "gatilhos": [
+      "Aumento acelerado da relação Dívida Líquida/EBITDA para patamares restritivos decorrente da execução do Capex.",
+      "Redução severa no payout de proventos abaixo da política esperada de remuneração aos acionistas.",
+      "Atrasos relevantes de cronograma ou estouros expressivos de orçamento nas obras de ampliação das UHEs Foz do Areia e Segredo."
+    ],
+    "parecer": "atencao",
+    "confianca": "alta",
+    "licao_generica": "Grandes ciclos de Capex pressionam o fluxo de caixa livre e dividendos de curto prazo, demandando vigilância estrita sobre alavancagem.",
+    "data": "2026-12-05",
+    "fontes": [
+      "cvm_014311IPE191120260107046150-34",
+      "cvm_014311IPE031120260152764723-08",
+      "cvm_014311IPE170920260172258071-85"
+    ]
+  },
+  "LOGG3": {
+    "fatos": [
+      "Conclusão da alienação do ativo LOG Recife II por R$ 210 milhões, com margem bruta de 41% e TIR de 26,1%, atingindo R$ 1,3 bilhão em reciclagem de ativos em 2026.",
+      "Estrutura de pagamento da venda do ativo composta por R$ 55 milhões em dinheiro, R$ 75 milhões em cotas de FII e 38% diferidos em duas parcelas indexadas ao IPCA.",
+      "Alienações de participações minoritárias por FMR LLC (para 4,888%) e FIP Multisetorial Plus (para 4,80%), ficando abaixo de 5% de participação.",
+      "Reorganização interna de veículos do bloco de controle pelo Challenger FIA (redução para 12,44%), mantendo controle consolidado em 34,72% sem alteração administrativa."
+    ],
+    "atribuicao": "ativo: execução operacional da estratégia de reciclagem de galpões logísticos com margens elevadas supera os movimentos normais de fluxo de investidores.",
+    "risco": "idiossincratico",
+    "risco_motivo": "Dependência da solvência do comprador para as parcelas diferidas e risco de oscilação a mercado das cotas de FII recebidas como pagamento.",
+    "caixa_vs_contabil": "A alienação reconhece valor contábil total de R$ 210 milhões e margem de 41%, mas a entrada imediata de caixa é de apenas R$ 55 milhões, sendo R$ 75 milhões em cotas e 38% a prazo.",
+    "gatilhos": [
+      "Inadimplência ou renegociação com desconto nas parcelas a prazo das vendas de ativos.",
+      "Desaceleração estrutural da demanda ou compressão relevante das margens brutas de desenvolvimento (abaixo do custo de capital).",
+      "Deterioração relevante de liquidez decorrente de incapacidade de monetizar ativos ou cotas recebidas."
+    ],
+    "parecer": "manter",
+    "confianca": "alta",
+    "licao_generica": "Em teses de reciclagem de capital, dividendos elevados refletem vendas de ativos cujo fluxo de caixa real pode ser parcelado ou pago em cotas.",
+    "data": "2026-12-05",
+    "fontes": [
+      "cvm_023272IPE101120260129664985-61",
+      "cvm_023272IPE081020260161275986-82",
+      "cvm_023272IPE230920260184517428-30",
+      "cvm_023272IPE210920260142288480-55"
     ]
   }
 };

@@ -209,5 +209,68 @@ window.FEHMIR_LICOES = [
     "data": "2026-11-28",
     "contagem": 1,
     "status": "candidata"
+  },
+  {
+    "texto": "Grandes ciclos de Capex pressionam o fluxo de caixa livre e dividendos de curto prazo, demandando vigilância estrita sobre alavancagem.",
+    "ticker": "CPLE3",
+    "data": "2026-12-05",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Vendas com lucro contábil relevante exigem cautela quando a liquidação envolve cotas subordinadas, parcelamento longo e risco de reinvestimento.",
+    "ticker": "GARE11",
+    "data": "2026-12-05",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Aquisições a prazo com renda garantida mascaram vacância real imediata e criam pressão severa de desembolso futuro sobre o fluxo de caixa.",
+    "ticker": "HGRE11",
+    "data": "2026-12-05",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Distribuir proventos acima do resultado de caixa esgota reservas e antecipa cortes quando o cenário macro e o crédito pressionam os fluxos.",
+    "ticker": "MXRF11",
+    "data": "2026-12-05",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Altas distribuições de dividendos não anulam o risco de compressão futura do fluxo de caixa decorrente da elevação expressiva de Capex e M&A.",
+    "ticker": "PETR4",
+    "data": "2026-12-05",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Yield elevado mascarado por consumo de reservas com calote relevante e caixa ocioso sinaliza descompasso estrutural entre provento e geração real.",
+    "ticker": "RZAG11",
+    "data": "2026-12-05",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Desinvestimentos e recompras aceleram ganho de capital, mas reduzem a receita recorrente e criam vazios de caixa sem reservas.",
+    "ticker": "RZTR11",
+    "data": "2026-12-05",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Em teses de reciclagem de capital, dividendos elevados refletem vendas de ativos cujo fluxo de caixa real pode ser parcelado ou pago em cotas.",
+    "ticker": "LOGG3",
+    "data": "2026-12-05",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Alavancagem alta atrelada ao CDI exige monitorar se os proventos dependem de reciclagem constante de ativos ou de renda de locação real.",
+    "ticker": "TRXF11",
+    "data": "2026-12-05",
+    "contagem": 1,
+    "status": "candidata"
   }
 ];
