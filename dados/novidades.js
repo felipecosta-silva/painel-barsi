@@ -413,6 +413,41 @@ window.FEHMIR_NOVIDADES = {
   ],
   "GARE11": [
     {
+      "id": "fnet_1401255",
+      "data": "2026-12-04",
+      "tipo": "Fato Relevante",
+      "titulo": "Fato Relevante",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1401255",
+      "resumo": [
+        "Celebração de Memorando de Entendimentos (MOU) para a venda das 7 lojas remanescentes locadas ao GPA.",
+        "Comprador é fundo estruturado pelo Ouribank com participação da incorporadora Lavvi (Grupo Cyrela).",
+        "Preço mínimo de venda fixado em R$ 490 milhões, sendo R$ 395 milhões à vista e R$ 95 milhões em 4 anos (com potencial de ganho adicional atrelado ao VGV).",
+        "Operação prevê lucro bruto aproximado de R$ 245 milhões para o GARE11.",
+        "Redução estimada da alavancagem em R$ 230 milhões com a quitação/saída de CRI lastreado nos contratos dos imóveis."
+      ],
+      "mudancas": [
+        "Início do desinvestimento da totalidade das lojas remanescentes locadas ao GPA, encerrando a exposição a esse locatário após a liquidação.",
+        "Perspectiva de desalavancagem com eliminação de aproximadamente R$ 230 milhões em dívida de CRI do passivo.",
+        "Expectativa de apuração de lucro bruto de R$ 245 milhões."
+      ],
+      "alertas": [
+        "A conclusão do negócio ainda depende da formalização contratual e do cumprimento de condições precedentes, incluindo o direito de preferência do GPA.",
+        "Recebimento a prazo de R$ 95 milhões (parcela única em 4 anos), sujeito ao risco de crédito/desempenho da incorporação.",
+        "Cessação das receitas de aluguel geradas pelas 7 lojas após a conclusão da alienação."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": -6.0,
+        "provento_por_cota": 0.083,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.083,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
+      },
+      "gravidade": "atencao",
+      "resumido_ia": true
+    },
+    {
       "id": "fnet_1397612",
       "data": "2026-11-30",
       "tipo": "Relatório Gerencial",
@@ -585,41 +620,6 @@ window.FEHMIR_NOVIDADES = {
         "provento_por_cota": 0.0,
         "reserva_por_cota": 0.0,
         "resultado_por_cota": 0.0,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
-      },
-      "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1331301",
-      "data": "2026-09-28",
-      "tipo": "Relatório Gerencial",
-      "titulo": "Relatório Gerencial",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331301",
-      "resumo": [
-        "Distribuição de rendimentos referente ao mês de agosto mantida em R$ 0,083 por cota (DY anualizado de 11,8%), com guidance confirmado entre R$ 0,083 e R$ 0,090 por cota.",
-        "Conclusão da aquisição do ativo logístico Carrefour Itapevi (34,2 mil m² de ABL) por R$ 119,81 milhões, sendo R$ 101,7 milhões à vista e R$ 18 milhões para julho de 2028.",
-        "A venda de 10 ativos ao FII Riza Master teve a captação do fundo comprador (R$ 428 milhões) concluída, mas a liquidação da 1ª tranche foi postergada de agosto para outubro devido a questões operacionais.",
-        "Carteira composta por 34 imóveis, 100% ocupada (vacância zero) e 100% adimplente, com 88% da receita vinda de contratos atípicos e prazo médio remanescente de 9,33 anos.",
-        "Colchão de disponibilidades de R$ 1.014 milhões cobre a totalidade das obrigações financeiras consolidadas (R$ 847 milhões), resultando em alavancagem líquida de -7%."
-      ],
-      "mudancas": [
-        "Provento distribuído no período de R$ 0,083 por cota e resultado apurado de R$ 0,085 por cota.",
-        "Atraso no cronograma de liquidação da primeira tranche da venda ao FII Riza Master, transferida de agosto para outubro.",
-        "Adição de R$ 18 milhões em obrigações financeiras no cronograma de amortização (para 2028), referente à segunda parcela de aquisição do ativo Carrefour Itapevi."
-      ],
-      "alertas": [
-        "Elevada concentração de receita no Grupo Carrefour (41%) e na British American Tobacco - BAT (19%).",
-        "Risco operacional e de execução na liquidação da venda de 10 ativos ao FII Riza Master, que já registrou postergação.",
-        "Ativo recém-adquirido Carrefour Itapevi possui contrato na modalidade típica e vencimento relativamente próximo (dezembro de 2029)."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": -7.0,
-        "provento_por_cota": 0.083,
-        "reserva_por_cota": 0.014,
-        "resultado_por_cota": 0.085,
         "vacancia_financeira": 0.0,
         "vacancia_fisica": 0.0
       },
@@ -1336,21 +1336,36 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Relatório Gerencial",
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1399950",
       "resumo": [
-        "Relatório Gerencial publicado em 2026-12-02."
+        "O fundo distribuiu R$ 0,095 por cota em outubro de 2026, gerando um dividend yield mensal de 1,07% (117,41% do CDI com gross-up).",
+        "O resultado pelo regime de caixa foi de R$ 0,098 por cota (total de R$ 55,40 milhões), sendo pressionado pela baixa média do IPCA nos meses anteriores.",
+        "A reserva acumulada de correção monetária encerrou o período em R$ 10,38 milhões, equivalente a R$ 0,0183 por cota.",
+        "A gestão realizou R$ 56,25 milhões em alienações de CRIs (com ganho de capital de R$ 3,7 milhões) e alocou R$ 71,47 milhões em duas novas operações de CRI.",
+        "A gestão sinalizou cautela adicional e redução temporária do volume de novos investimentos em permutas financeiras devido ao cenário de juros altos e perda de capacidade de compra no setor residencial."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Redução do provento distribuído por cota de R$ 0,100 para R$ 0,095.",
+        "Leve queda no resultado caixa por cota, que passou de R$ 0,099 para R$ 0,098.",
+        "Redução na reserva acumulada de correção monetária de R$ 0,0212 para R$ 0,0183 por cota.",
+        "Aumento do LTV médio da carteira de CRIs e Permutas de 59% para 60%."
+      ],
+      "alertas": [
+        "Corte na distribuição de rendimentos por cota em relação ao mês anterior.",
+        "CRI Cogna Educação: entrega de chaves com acionamento de multa rescisória e abertura de trâmites jurídicos via AGT para recompra compulsória.",
+        "CRI Arquiplan/Beside: negociação amigável infrutífera, com execução formal de garantias e consolidação da propriedade para venda de unidades pela gestão.",
+        "CRI AIZ/Pesa: dificuldades financeiras da devedora levaram à concessão de carência temporária e tentativa de liquidação ordenada do imóvel em garantia.",
+        "Pressão nos empreendimentos de permutas financeiras decorrente de juros elevados, compressão de margens e aumento de estoques no mercado imobiliário."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.6,
+        "provento_por_cota": 0.095,
+        "reserva_por_cota": 0.0183,
+        "resultado_por_cota": 0.098,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "fnet_1367646",
@@ -1503,21 +1518,32 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Petrobras retorna ao setor de etanol com aquisição de participação em produtora no Centro-Oeste",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1592757&numSequencia=1117463&numVersao=1",
       "resumo": [
-        "Fato Relevante publicado em 2026-11-23."
+        "A Petrobras celebrou acordo para adquirir 42% de participação na Neomille S.A., produtora de etanol de milho do Grupo CerradinhoBio.",
+        "O valor total da transação é de R$ 2,8 bilhões, compreendendo R$ 1,8 bilhão em aporte primário e o restante em aquisição secundária com earn-out contingente de até R$ 397 milhões.",
+        "A aquisição marca o retorno da Petrobras à produção de etanol e visa alavancar projetos de combustíveis sustentáveis de aviação (SAF) e matérias-primas de baixo carbono.",
+        "A operação complementa a recente aquisição integral da Logum Logística, fortalecendo a cadeia integrada de produção e escoamento dutoviário de biocombustíveis.",
+        "A conclusão da operação está sujeita ao cumprimento de condições precedentes habituais previstas no contrato."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Retorno formal da Petrobras à produção de etanol com a compra de 42% da Neomille por R$ 2,8 bilhões.",
+        "Compromisso de desembolso de capital relevante (R$ 1,8 bilhão via subscrição primária de ações mais aquisição secundária com earn-out de até R$ 397 milhões)."
+      ],
+      "alertas": [
+        "Desembolso expressivo de capital em M&A fora do core business tradicional de exploração e produção de petróleo, podendo impactar o caixa disponível para proventos futuros.",
+        "Existência de pagamentos contingentes de até R$ 397 milhões a título de earn-out sujeitos a metas/condições contratuais.",
+        "Risco de não fechamento da operação devido à pendência de cumprimento de condições precedentes contratuais."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 1.21035949,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "cvm_009512IPE231120260295479886-51",
@@ -1951,21 +1977,35 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Relatório Gerencial",
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1395920",
       "resumo": [
-        "Relatório Gerencial publicado em 2026-11-30."
+        "O fundo distribuiu R$ 0,125 por cota em outubro de 2026, com dividend yield mensal de 1,50% e acumulado de 19,54% em 12 meses.",
+        "O resultado contábil por cota foi de R$ 0,11 no mês, cobrindo apenas parcialmente a distribuição de R$ 0,125 (payout de 117%).",
+        "A alocação do patrimônio líquido caiu para 78,91% (21,09% em caixa) devido à devolução antecipada de R$ 112 milhões de principal pela Sementes Produtiva.",
+        "O caixa elevado, remunerado a 90% do CDI, gerou perda de spread e reduziu a geração de receitas em outubro.",
+        "Gestão convocou Consulta Formal para aprovar a 4ª emissão com integralização de carteira de ativos do LSAG11 e renúncia do direito de preferência."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Queda no resultado contábil por cota para R$ 0,11 (frente a R$ 0,1239 no documento anterior), ficando abaixo do provento distribuído.",
+        "Aumento significativo do caixa para 21,09% do PL após o recebimento antecipado de R$ 112 milhões da Sementes Produtiva em setembro.",
+        "Despesas com alavancagem zeradas no mês de outubro (contra R$ 107.940 em setembro e R$ 43.755 em agosto).",
+        "Início do processo de incorporação dos ativos do fundo LSAG11 mediante emissão de cotas com laudo independente e tratamento de conflito de interesses."
+      ],
+      "alertas": [
+        "Descompasso temporário entre geração e distribuição: o provento de R$ 0,125 superou o resultado gerado de R$ 0,11 (payout de 117%).",
+        "Risco de arrasto de rentabilidade ('cash drag') enquanto os R$ 136,87 milhões em caixa não forem totalmente reinvestidos à taxa média de crédito (CDI + 4,43%).",
+        "Permanência do processo de execução das garantias da Uniggel Sementes, empresa em recuperação judicial que representa cerca de 8,1% do PL.",
+        "Operação de reorganização com potencial conflito de interesses na incorporação de ativos de fundos geridos pela própria casa (LSAG11)."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 8.1,
+        "ltv": 0.0,
+        "provento_por_cota": 0.125,
+        "reserva_por_cota": 0.0624,
+        "resultado_por_cota": 0.11,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "fnet_1357806",
@@ -2409,6 +2449,44 @@ window.FEHMIR_NOVIDADES = {
   ],
   "TRXF11": [
     {
+      "id": "fnet_1402479",
+      "data": "2026-12-04",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1402479",
+      "resumo": [
+        "O resultado operacional alcançou R$ 99,32 milhões (R$ 1,04 por cota), impulsionado por ganhos de capital e reciclagem de portfólio.",
+        "A distribuição de rendimentos foi mantida em R$ 0,93 por cota, permitindo que a reserva de lucros acumulada subisse para R$ 0,14 por cota.",
+        "A alavancagem (Dívida Total / Ativo) fechou em 31,77% (alavancagem líquida de 19,54%), com índice de liquidez corrente confortável de 20,49x.",
+        "Realizada operação de securitização (CRI de R$ 140,64 milhões) referente ao Hospital Sírio-Libanês, alongando pagamentos de aquisição para novembro de 2027 a CDI + 2,50% a.a.",
+        "A gestão prestou esclarecimentos sobre os mecanismos de ajuste de preço da 13ª Emissão e informou avanço na negociação para venda de três lojas por cerca de R$ 75 milhões."
+      ],
+      "mudancas": [
+        "O resultado operacional por cota aumentou de R$ 0,63 para R$ 1,04.",
+        "A reserva acumulada de lucros por cota foi recomposta de R$ 0,04 para R$ 0,14.",
+        "O LTV (Dívida Total/Ativo) recuou levemente de 32,46% para 31,77%.",
+        "Emissão de novo CRI securitizado pela Opea no valor de R$ 140,64 milhões com vencimento em novembro de 2027.",
+        "Esclarecimento sobre a retenção de cotas da 13ª emissão pelos vendedores dos imóveis, restando 67,97% da posição original."
+      ],
+      "alertas": [
+        "Mecanismo de ajuste de preço em 6 operações da 13ª emissão prevê potencial desembolso de cerca de 10% do valor investido em prazo de 6 a 18 meses.",
+        "Compromissos futuros com aquisições de imóveis totalizam R$ 947,82 milhões, exigindo geração contínua de liquidez via reciclagem.",
+        "Custo financeiro sensível aos juros elevados, uma vez que 59,91% do saldo das securitizações está indexado ao CDI (custo médio de CDI + 1,88% a.a.).",
+        "O programa de recompra de cotas aberto em 03/11/2026 ainda não foi iniciado por depender da conclusão de eventos de liquidez."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": 31.77,
+        "provento_por_cota": 0.93,
+        "reserva_por_cota": 0.14,
+        "resultado_por_cota": 1.04,
+        "vacancia_financeira": 0.3,
+        "vacancia_fisica": 0.5
+      },
+      "gravidade": "info",
+      "resumido_ia": true
+    },
+    {
       "id": "fnet_1371440",
       "data": "2026-11-06",
       "tipo": "Relatório Gerencial",
@@ -2558,43 +2636,6 @@ window.FEHMIR_NOVIDADES = {
       ],
       "alertas": [
         "Frustração de expectativa de reciclagem de portfólio e eventual apuração de ganho de capital com a venda dos ativos."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 0.0,
-        "provento_por_cota": 0.0,
-        "reserva_por_cota": 0.0,
-        "resultado_por_cota": 0.0,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
-      },
-      "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1353900",
-      "data": "2026-10-16",
-      "tipo": "Fato Relevante",
-      "titulo": "Fato Relevante",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1353900",
-      "resumo": [
-        "TRXF11 concluiu investimento de R$ 250 milhões no desenvolvimento de empreendimento logístico em Campinas/SP (Meli Campinas), locado ao Mercado Livre na modalidade built to suit.",
-        "A operação ocorre via CRI emitido pela Leverage Securitizadora, com remuneração de 8,50% ao ano + INCC durante a fase de obras.",
-        "Após a entrega da 1ª etapa (prevista para outubro de 2027), o CRI será amortizado por dação em pagamento de cotas de fundo com direito a 14,57% do imóvel (67.161,60 m² de ABL equivalente).",
-        "O contrato de locação é atípico, com prazo de 16 anos, reajuste por IPCA após a entrega e penalidade rescisória no valor integral do saldo devedor remanescente.",
-        "A estimativa de distribuição de rendimentos por cota do fundo foi mantida na faixa de R$ 0,90 a R$ 0,93."
-      ],
-      "mudancas": [
-        "Acréscimo de 1 imóvel ao portfólio (de 131 para 132 ativos).",
-        "Aumento do valor investido em imóveis de R$ 12,64 bilhões para R$ 12,89 bilhões (+1,98%).",
-        "ABL total do fundo aumentou de 2.059.608,69 m² para 2.126.770,29 m² (+3,26%).",
-        "Prazo médio da carteira de locação subiu de 10,72 anos para 10,86 anos (+1,31%).",
-        "Mercado Livre torna-se o locatário de maior exposição da receita, alcançando 16,66%."
-      ],
-      "alertas": [
-        "Risco de desenvolvimento e engenharia civil com conclusão prevista em etapas até setembro de 2028.",
-        "Compromisso financeiro de desembolso futuro de R$ 250 milhões escalonado até julho de 2028.",
-        "Aumento da concentração em um único locatário (Mercado Livre respondendo por 16,66% das receitas)."
       ],
       "metricas": {
         "inadimplencia": 0.0,
