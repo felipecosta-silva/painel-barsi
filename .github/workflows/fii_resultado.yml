@@ -1,0 +1,30 @@
+# Fehmir · robô mensal de rendimentos e resultado de FIIs via Dados Abertos da CVM.
+# Roda todo dia 20 às 07h de Brasília (após o prazo do informe mensal da CVM) sem segredos.
+name: Atualizar resultados de FIIs (CVM)
+
+on:
+  schedule:
+    - cron: "0 10 20 * *"     # 07h de Brasília no dia 20 de cada mês (10h UTC)
+  workflow_dispatch: {}        # botão "Run workflow" para rodar manualmente
+
+permissions:
+  contents: write
+
+jobs:
+  fii-resultado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Executar robô mensal CVM FII
+        run: python tools/fii_resultado.py
+      - name: Salvar se mudou
+        run: |
+          git config user.name "fehmir-robo"
+          git config user.email "fehmir-robo@users.noreply.github.com"
+          git add dados/fii_resultado.js
+          git diff --cached --quiet || git commit -m "dados: fii_resultado CVM $(date +%Y-%m-%d)"
+          git pull --rebase origin main && git push

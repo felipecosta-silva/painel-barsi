@@ -20,7 +20,9 @@ const TESTES = [
   { arq: 'renda_fixa.js', nome: 'Renda fixa longo prazo (Tesouro IPCA+) e robô da taxa', ok: v => v && v.falhas === 0 },
   { arq: 'renda_fixa_oportunidades.js', nome: 'Renda fixa no Radar de Oportunidades (Rodada 41)', ok: v => v && v.falhas === 0 },
   { arq: 'cobertura_realizar_troca.js', nome: 'Cobertura de FII, sinal de realizar e troca de FII (Spec 019)', ok: v => v && v.falhas === 0 },
-  { arq: 'seguradoras_leo.js', nome: 'Tetos de seguradoras pela régua do Léo (Rodada 43)', ok: v => v && v.falhas === 0 }
+  { arq: 'seguradoras_leo.js', nome: 'Tetos de seguradoras pela régua do Léo (Rodada 43)', ok: v => v && v.falhas === 0 },
+  { arq: 'robo_recorrente_fii.js', nome: 'Robô CVM de FIIs e fallback recorrente null (Rodada 34)', ok: v => v && v.falhas === 0 },
+  { arq: 'premissa_dpa.js', nome: 'Premissas de DPA e regra de lucro atual (Rodada 44)', ok: v => v && v.falhas === 0 }
 ];
 
 (async () => {

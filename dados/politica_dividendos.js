@@ -187,5 +187,21 @@ window.FEHMIR_POLITICA_DIV = {
     "rever_em": "2027-03-31",
     "acoes_cadastro": 500139358,
     "aprovado_por": "Felipe (30/11/2026)"
+  },
+  "JHSF3": {
+    "tipo": "estrutural",
+    "subtipo": "permanente",
+    "permitir_acima_hist": true,
+    "provisorio": true,
+    "provisorio_motivo": "programa de dividendos 2026 encerrado; aguardando aviso de 2027",
+    "desde": "2026-01-01",
+    "dpa_projetado": 0.83,
+    "premissa": "Dividendos intermediários mensais aprovados para 2026 no total de R$ 550 milhões em 12 parcelas (Aviso aos Acionistas de 22/12/2025; R$ 0,8255/ação originais e ~R$ 0,83/ação após recompras, com foco nas receitas recorrentes de shoppings/hotelaria/aeroporto e incorporação).",
+    "documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1460026&numSequencia=984732&numVersao=1",
+    "fonte_fase2": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1510931&numSequencia=1035637&numVersao=3",
+    "data_cadastro": "2026-12-03",
+    "rever_em": "2027-01-15",
+    "acoes_cadastro": 662749556,
+    "aprovado_por": "Felipe (03/12/2026)"
   }
 };
