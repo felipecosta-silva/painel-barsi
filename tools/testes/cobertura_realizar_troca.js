@@ -15,14 +15,20 @@ ok(tTim && tTim.provisorio === false && Math.abs(tTim.teto - (2.23 / (reqTim / 1
   'TIMS3 com fcl12m falhou: ' + JSON.stringify(tTim && { teto: tTim.teto, req: reqTim, prov: tTim.provisorio, src: tTim.src }));
 
 const origPolTim = JSON.parse(JSON.stringify(window.FEHMIR_POLITICA_DIV['TIMS3']));
+const origFundTim = (window.FEHMIR_FUND && window.FEHMIR_FUND['TIMS3']) ? JSON.parse(JSON.stringify(window.FEHMIR_FUND['TIMS3'])) : undefined;
 try {
   delete window.FEHMIR_POLITICA_DIV['TIMS3'].fcl12m;
+  if (window.FEHMIR_FUND && window.FEHMIR_FUND['TIMS3']) delete window.FEHMIR_FUND['TIMS3'].fcf;
   if (typeof window.limparCacheTetoOficial === 'function') window.limparCacheTetoOficial();
   const tTimSem = window.tetoOficial('TIMS3');
   ok(tTimSem && tTimSem.provisorio === true && /caixa livre/i.test(String(tTimSem.provisorioMotivo || '')),
     'TIMS3 sem fcl12m deveria voltar a provisorio=true: ' + JSON.stringify(tTimSem && { teto: tTimSem.teto, prov: tTimSem.provisorio, m: tTimSem.provisorioMotivo }));
 } finally {
   window.FEHMIR_POLITICA_DIV['TIMS3'] = origPolTim;
+  if (window.FEHMIR_FUND) {
+    if (origFundTim === undefined) delete window.FEHMIR_FUND['TIMS3'];
+    else window.FEHMIR_FUND['TIMS3'] = origFundTim;
+  }
   if (typeof window.limparCacheTetoOficial === 'function') window.limparCacheTetoOficial();
 }
 

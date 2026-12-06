@@ -18959,7 +18959,7 @@ initCollapsibleBlocks();
       chave: "VSO, lançamentos em 12m, landbank, distratos, caixa líquido, exposição ao MCMV",
       armadilha: "Inércia contábil (POC): lucro bom sem lançamentos novos, caso LAVV3" },
     { id: "commodity", margemMin: 20, nome: "Commodities (petróleo, mineração, siderurgia, celulose, agro)", base: false, premio: 5.0, payout: 50, ciclico: true, haircut: 0.75,
-      match: /petr[oó]leo|miner|sider|celulose|agroneg|qu[íi]mic/i, tickers: ["PETR4", "PETR3", "PRIO3", "VALE3", "RECV3", "BRAV3", "SUZB3", "KLBN4", "GGBR4", "CSNA3", "UNIP6", "UNIP3"],
+      match: /petr[oó]leo|miner|sider|celulose|agroneg|\bagro\b|qu[íi]mic/i, tickers: ["PETR4", "PETR3", "PRIO3", "VALE3", "RECV3", "BRAV3", "SUZB3", "KLBN4", "GGBR4", "CSNA3", "UNIP6", "UNIP3"],
       metodo: "EV/EBITDA de meio de ciclo + Bazin com lucro normalizado (−25%)",
       chave: "Custo de produção na curva global, preço da commodity vs. média de 5 anos, Dív.Líq/EBITDA ≤ 1,5x",
       armadilha: "P/L baixo = topo de ciclo (lógica invertida): comprar quando o setor está odiado" }
@@ -20237,23 +20237,48 @@ initCollapsibleBlocks();
       (em.metodo === "Graham" && /usando Bazin/.test(src) && hist > 0 && !(proj > 0 && proj < hist)) ||
       (em.metodo === "P/VP com desconto + Bazin 5A" && hist > 0 && !/comprovado/.test(src))
     );
-    if (usaDpaHistNoTeto && teto > 0 && req > 0 && lpaRegraDpa > 0 && pay > 0) {
+    if (usaDpaHistNoTeto && teto > 0 && req > 0) {
       const dpaUsado = teto * (req / 100);
-      const dpaSust = lpaRegraDpa * (pay / 100);
-      if (dpaUsado > 1.5 * dpaSust) {
-        const tetoSust = dpaSust / (req / 100);
-        teto = Math.min(teto, tetoSust);
-        const precoRegra = (HY && HY.c && HY.c.length) ? HY.c[HY.c.length - 1] : a.preco;
-        const lpaPl = (lpa12mRegra > 0) ? lpa12mRegra : lpaRegraDpa;
-        const plRegraTxt = (precoRegra > 0 && lpaPl > 0) ? fmtN(precoRegra / lpaPl, 1) : "n/d";
-        const refLpaTxt = usandoMeioCiclo ? ("LPA de meio de ciclo (mediana 5A) " + fR(lpaRegraDpa)) : ("LPA " + fR(lpaRegraDpa));
-        provisorio = true;
-        motivosProvExtra.push("DPA histórico acima do lucro atual (P/L " + plRegraTxt + ")");
-        src += " · ⚠️ DPA histórico (" + fR(dpaUsado) + ") > 1,5× lucro sustentável (" + refLpaTxt +
-          " × payout " + fmtN(pay, 0) + "% = " + fR(dpaSust) + ") ⇒ teto reduzido para " + fR(teto) + " (P/L " + plRegraTxt + ")";
-      } else if (usandoMeioCiclo && lpa12mRegra > 0 && dpaUsado > 1.5 * (lpa12mRegra * (pay / 100))) {
-        src += " · DPA validado por LPA de meio de ciclo (mediana 5A) " + fR(lpaRegraDpa) +
-          " × payout " + fmtN(pay, 0) + "% = " + fR(dpaSust) + " (LPA 12m " + fR(lpa12mRegra) + " no fundo do ciclo)";
+      if (lpaRegraDpa > 0 && pay > 0) {
+        const dpaSust = lpaRegraDpa * (pay / 100);
+        if (dpaUsado > 1.5 * dpaSust) {
+          const tetoSust = dpaSust / (req / 100);
+          teto = Math.min(teto, tetoSust);
+          const precoRegra = (HY && HY.c && HY.c.length) ? HY.c[HY.c.length - 1] : a.preco;
+          const lpaPl = (lpa12mRegra > 0) ? lpa12mRegra : lpaRegraDpa;
+          const plRegraTxt = (precoRegra > 0 && lpaPl > 0) ? fmtN(precoRegra / lpaPl, 1) : "n/d";
+          const refLpaTxt = usandoMeioCiclo ? ("LPA de meio de ciclo (mediana 5A) " + fR(lpaRegraDpa)) : ("LPA " + fR(lpaRegraDpa));
+          provisorio = true;
+          motivosProvExtra.push("DPA histórico acima do lucro atual (P/L " + plRegraTxt + ")");
+          src += " · ⚠️ DPA histórico (" + fR(dpaUsado) + ") > 1,5× lucro sustentável (" + refLpaTxt +
+            " × payout " + fmtN(pay, 0) + "% = " + fR(dpaSust) + ") ⇒ teto reduzido para " + fR(teto) + " (P/L " + plRegraTxt + ")";
+        } else if (usandoMeioCiclo && lpa12mRegra > 0 && dpaUsado > 1.5 * (lpa12mRegra * (pay / 100))) {
+          src += " · DPA validado por LPA de meio de ciclo (mediana 5A) " + fR(lpaRegraDpa) +
+            " × payout " + fmtN(pay, 0) + "% = " + fR(dpaSust) + " (LPA 12m " + fR(lpa12mRegra) + " no fundo do ciclo)";
+        }
+      } else if (!(lpaRegraDpa > 0) && !ehFiiAtivo && !S.ciclico) {
+        // Rodada 45: sem LPA para conferir lucro e dividendo 12m < 50% da média usada no teto ⇒ reduz teto ao DPA 12m e marca provisório
+        const temLpaInformado = (a.lpa != null && isFinite(Number(a.lpa))) ||
+          (CV_T && CV_T.lpa != null && isFinite(Number(CV_T.lpa))) ||
+          (pl != null && isFinite(pl) && pl !== 0);
+        if (!temLpaInformado) {
+          const MK_T = (typeof window !== "undefined" && Array.isArray(window.FEHMIR_MERCADO))
+            ? window.FEHMIR_MERCADO.find(x => x && x.t === a.t)
+            : null;
+          const dpa12Regra = (a.dpa12 != null && isFinite(Number(a.dpa12))) ? Number(a.dpa12)
+            : ((HY && HY.dpa12 != null && isFinite(Number(HY.dpa12))) ? Number(HY.dpa12)
+            : ((MK_T && MK_T.dpa12 != null && isFinite(Number(MK_T.dpa12))) ? Number(MK_T.dpa12)
+            : ((a.dpa != null && isFinite(Number(a.dpa)) && a.dpa5a > 0) ? Number(a.dpa) : null)));
+          if (dpa12Regra != null && dpa12Regra >= 0 && dpaUsado > 0 && dpa12Regra < 0.5 * dpaUsado) {
+            const teto12m = dpa12Regra / (req / 100);
+            teto = Math.min(teto, teto12m);
+            const quedaPct = Math.round((1 - dpa12Regra / dpaUsado) * 100);
+            provisorio = true;
+            motivosProvExtra.push("dividendo de 12 meses " + quedaPct + "% abaixo da média; sem lucro para conferir");
+            src += " · ⚠️ Dividendo de 12 meses (" + fR(dpa12Regra) + ") " + quedaPct + "% abaixo da média (" + fR(dpaUsado) +
+              ") e sem LPA para conferir ⇒ teto reduzido para " + fR(teto);
+          }
+        }
       }
     }
 

@@ -20,10 +20,16 @@ const proc = spawn(chrome, ['--headless=new', `--remote-debugging-port=${porta}`
 const EXPR = `(() => {
   const U = window.fehmirUniverso(), H = window.FEHMIR_HIST || {};
   const tetos = {};
+  const semDividendo12m = [];
   for (const t of Object.keys(U)) {
     const a = U[t]; if (!a) continue;
     let av = null; try { av = window.fehmirAvaliar(a); } catch (e) { continue; }
-    if (!av || !(av.teto > 0)) continue;                       // sem teto ⇒ ausente (nunca 0)
+    if (!av || !(av.teto > 0)) {
+      if (av && av.teto === 0 && String(av.provisorioMotivo || '').includes('sem lucro para conferir')) {
+        semDividendo12m.push(t);
+      }
+      continue;
+    }                       // sem teto ⇒ ausente (nunca 0)
     const h = H[t]; const preco = h && h.c && h.c.length ? h.c[h.c.length - 1] : (a.preco || null);
     const mMin = av.margemMin != null ? av.margemMin : 10;
     tetos[t] = { teto: +av.teto.toFixed(2), compra: +(av.teto * (1 - mMin / 100)).toFixed(2), margemMin: mMin,
@@ -35,7 +41,7 @@ const EXPR = `(() => {
   }
   const pos = calcularPosicoesExtrato(carregarExtrato()), carteira = {};
   for (const [t, p] of Object.entries(pos)) if (p && p.quant > 1e-9) carteira[t] = +p.quant.toFixed(8);
-  return { tetos, carteira };
+  return { tetos, carteira, sem_dividendo_12m: semDividendo12m.sort() };
 })()`;
 
 (async () => {
@@ -61,8 +67,9 @@ const EXPR = `(() => {
   await new Promise(r => setTimeout(r, 4000));
   const res = await send('Runtime.evaluate', { expression: EXPR, returnByValue: true });
   if (res.exceptionDetails || !res.result || !res.result.value) throw new Error('Falha ao avaliar o painel: ' + JSON.stringify(res.exceptionDetails || res).slice(0, 400));
-  const { tetos, carteira } = res.result.value;
+  const { tetos, carteira, sem_dividendo_12m } = res.result.value;
   const meta = { gerado: new Date().toISOString().slice(0, 16).replace('T', ' '), ativos: Object.keys(tetos).length, carteira: Object.keys(carteira).length,
+    sem_dividendo_12m: sem_dividendo_12m || [],
     fonte: 'fehmirAvaliar do painel-barsi.html (mesma régua do Radar) · carteira = Extrato inicial + lançamentos do assistente' };
   fs.writeFileSync(SAIDA, '/* Gerado por tools/exportar_tetos.js — não editar à mão. */\n' +
     'window.FEHMIR_TETOS_META = ' + JSON.stringify(meta, null, 1) + ';\n' +

@@ -1,8 +1,14 @@
 /* Gerado por tools/exportar_tetos.js — não editar à mão. */
 window.FEHMIR_TETOS_META = {
- "gerado": "2026-12-06 03:18",
- "ativos": 205,
+ "gerado": "2026-12-06 12:41",
+ "ativos": 202,
  "carteira": 24,
+ "sem_dividendo_12m": [
+  "DXCO3",
+  "LIGT3",
+  "PRNR3",
+  "RAPT4"
+ ],
  "fonte": "fehmirAvaliar do painel-barsi.html (mesma régua do Radar) · carteira = Extrato inicial + lançamentos do assistente"
 };
 window.FEHMIR_CARTEIRA = {"ETH":0.01255857,"BTC":0.00080171,"CMIG4":10,"TAEE11":4,"BBSE3":3,"PETR4":7,"LOGG3":1,"TRXF11":11,"RECR11":9,"GARE11":51,"MXRF11":50,"GGRC11":31,"KNCA11":2,"RZAG11":20,"HGRE11":1,"VTI":0.05209268,"SOL":0.26817682,"TIMS3":7,"SCHD":1.81669824,"ISAE4":7,"BBDC4":5,"BTLG11":2,"ITSA4":5,"TESOURO-IPCA-2032":0.080177};
@@ -554,12 +560,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "WEGE3": {
-  "teto": 12.63,
-  "compra": 10.11,
-  "margemMin": 20,
-  "metodo": "Graham",
+  "teto": 36.53,
+  "compra": 36.53,
+  "margemMin": 0,
+  "metodo": "Compounder (TIR 10A)",
   "setor": "Industrial & Bens de capital",
-  "src": "Graham √[22,5 × LPA R$ 1,49 × VPA R$ 4,76] = R$ 12,63 · Bazin 5A R$ 8,97 (conferência)",
+  "src": "Compounder TIR 10A [g 12,1% = menor entre lucro 3A 14,9%, 5A 22,2% e ROE × retenção 12,1%] · pessimista 3,4% / base 8,4% / otimista 13,3% · entrada = base rende 12,0% ao ano · régua do setor seria R$ 12,63",
   "preco": 48.95,
   "data": "2026-12-03",
   "base_dpa": "historico_5a",
@@ -1061,17 +1067,17 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "RAIL3": {
-  "teto": 2.91,
-  "compra": 2.33,
+  "teto": 0.98,
+  "compra": 0.78,
   "margemMin": 20,
   "metodo": "P/VP com desconto + Bazin 5A",
   "setor": "Industrial & Bens de capital",
-  "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 2,91",
+  "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 2,91 · ⚠️ Dividendo de 12 meses (R$ 0,11) 66% abaixo da média (R$ 0,32) e sem LPA para conferir ⇒ teto reduzido para R$ 0,98",
   "preco": 16.96,
   "data": null,
   "base_dpa": "historico_5a",
   "provisorio": true,
-  "provisorioMotivo": "sem VPA / Bazin 5A"
+  "provisorioMotivo": "sem VPA / Bazin 5A; dividendo de 12 meses 66% abaixo da média; sem lucro para conferir"
  },
  "RENT3": {
   "teto": 12.87,
@@ -1190,19 +1196,6 @@ window.FEHMIR_TETOS = {
   "provisorio": true,
   "provisorioMotivo": "sem VPA / Bazin 5A"
  },
- "LIGT3": {
-  "teto": 1.19,
-  "compra": 1.07,
-  "margemMin": 10,
-  "metodo": "Bazin projetivo",
-  "setor": "Elétricas · Geração/Distribuição",
-  "src": "DPA/8,6% R$ 1,19",
-  "preco": 2.33,
-  "data": null,
-  "base_dpa": "historico_5a",
-  "provisorio": false,
-  "provisorioMotivo": null
- },
  "PETR3": {
   "teto": 50.76,
   "compra": 40.6,
@@ -1217,17 +1210,17 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "SIMH3": {
-  "teto": 4.12,
-  "compra": 3.3,
+  "teto": 1.54,
+  "compra": 1.23,
   "margemMin": 20,
   "metodo": "P/VP com desconto + Bazin 5A",
   "setor": "Industrial & Bens de capital",
-  "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 4,12",
+  "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 4,12 · ⚠️ Dividendo de 12 meses (R$ 0,17) 63% abaixo da média (R$ 0,46) e sem LPA para conferir ⇒ teto reduzido para R$ 1,54",
   "preco": 6.63,
   "data": null,
   "base_dpa": "historico_5a",
   "provisorio": true,
-  "provisorioMotivo": "sem VPA / Bazin 5A"
+  "provisorioMotivo": "sem VPA / Bazin 5A; dividendo de 12 meses 63% abaixo da média; sem lucro para conferir"
  },
  "POMO3": {
   "teto": 3.93,
@@ -1263,19 +1256,6 @@ window.FEHMIR_TETOS = {
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
   "src": "Bazin de meio de ciclo [mediana 5A R$ 0,75 × 0,75 = R$ 0,56 ÷ 12,1% = R$ 4,63]",
   "preco": 30.23,
-  "data": null,
-  "base_dpa": "historico_5a",
-  "provisorio": false,
-  "provisorioMotivo": null
- },
- "RAPT4": {
-  "teto": 4.72,
-  "compra": 3.78,
-  "margemMin": 20,
-  "metodo": "Graham",
-  "setor": "Industrial & Bens de capital",
-  "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,6% R$ 4,72 → usa o menor",
-  "preco": 4.1,
   "data": null,
   "base_dpa": "historico_5a",
   "provisorio": false,
@@ -1385,19 +1365,6 @@ window.FEHMIR_TETOS = {
   "provisorio": false,
   "provisorioMotivo": null
  },
- "DXCO3": {
-  "teto": 3.66,
-  "compra": 2.92,
-  "margemMin": 20,
-  "metodo": "Graham",
-  "setor": "Industrial & Bens de capital",
-  "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,6% R$ 3,66 → usa o menor",
-  "preco": 5.06,
-  "data": null,
-  "base_dpa": "historico_5a",
-  "provisorio": false,
-  "provisorioMotivo": null
- },
  "TOTS3": {
   "teto": 3.82,
   "compra": 3.05,
@@ -1425,12 +1392,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "SLCE3": {
-  "teto": 8.35,
-  "compra": 6.68,
+  "teto": 5.74,
+  "compra": 4.59,
   "margemMin": 20,
-  "metodo": "Bazin projetivo",
-  "setor": "Outros",
-  "src": "DPA/11,1% R$ 8,35",
+  "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
+  "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
+  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,93 × 0,75 = R$ 0,70 ÷ 12,1% = R$ 5,74]",
   "preco": 17.76,
   "data": null,
   "base_dpa": "historico_5a",
@@ -1568,17 +1535,17 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "KEPL3": {
-  "teto": 10.08,
-  "compra": 8.06,
+  "teto": 1.36,
+  "compra": 1.09,
   "margemMin": 20,
   "metodo": "Graham",
   "setor": "Industrial & Bens de capital",
-  "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,6% R$ 10,08 → usa o menor",
+  "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,6% R$ 10,08 → usa o menor · ⚠️ Dividendo de 12 meses (R$ 0,14) 87% abaixo da média (R$ 1,07) e sem LPA para conferir ⇒ teto reduzido para R$ 1,36",
   "preco": 7.57,
   "data": null,
   "base_dpa": "historico_5a",
-  "provisorio": false,
-  "provisorioMotivo": null
+  "provisorio": true,
+  "provisorioMotivo": "dividendo de 12 meses 87% abaixo da média; sem lucro para conferir"
  },
  "ITUB3": {
   "teto": 21.81,
@@ -1684,6 +1651,19 @@ window.FEHMIR_TETOS = {
   "provisorio": false,
   "provisorioMotivo": null
  },
+ "SYNE3": {
+  "teto": 3.77,
+  "compra": 3.02,
+  "margemMin": 20,
+  "metodo": "Bazin projetivo",
+  "setor": "Outros",
+  "src": "DPA/11,1% R$ 33,11 · ⚠️ Dividendo de 12 meses (R$ 0,42) 89% abaixo da média (R$ 3,68) e sem LPA para conferir ⇒ teto reduzido para R$ 3,77",
+  "preco": 2.66,
+  "data": null,
+  "base_dpa": "historico_5a",
+  "provisorio": true,
+  "provisorioMotivo": "dividendo de 12 meses 89% abaixo da média; sem lucro para conferir"
+ },
  "BMOB3": {
   "teto": 12.12,
   "compra": 9.7,
@@ -1698,12 +1678,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "SMTO3": {
-  "teto": 11.72,
-  "compra": 9.38,
+  "teto": 8.06,
+  "compra": 6.45,
   "margemMin": 20,
-  "metodo": "Bazin projetivo",
-  "setor": "Outros",
-  "src": "DPA/11,1% R$ 11,72",
+  "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
+  "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
+  "src": "Bazin de meio de ciclo [mediana 5A R$ 1,30 × 0,75 = R$ 0,98 ÷ 12,1% = R$ 8,06]",
   "preco": 16.22,
   "data": null,
   "base_dpa": "historico_5a",
@@ -1776,12 +1756,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "SOJA3": {
-  "teto": 4.48,
-  "compra": 3.58,
+  "teto": 3.08,
+  "compra": 2.46,
   "margemMin": 20,
-  "metodo": "Bazin projetivo",
-  "setor": "Outros",
-  "src": "DPA/11,1% R$ 4,48",
+  "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
+  "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
+  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,50 × 0,75 = R$ 0,37 ÷ 12,1% = R$ 3,08]",
   "preco": 4.77,
   "data": null,
   "base_dpa": "historico_5a",
@@ -1789,17 +1769,17 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "TASA4": {
-  "teto": 5.19,
-  "compra": 4.15,
+  "teto": 0.03,
+  "compra": 0.02,
   "margemMin": 20,
   "metodo": "Bazin projetivo",
   "setor": "Outros",
-  "src": "DPA/11,1% R$ 5,19",
+  "src": "DPA/11,1% R$ 5,19 · ⚠️ Dividendo de 12 meses (R$ 0,00) 99% abaixo da média (R$ 0,58) e sem LPA para conferir ⇒ teto reduzido para R$ 0,03",
   "preco": 4.92,
   "data": null,
   "base_dpa": "historico_5a",
-  "provisorio": false,
-  "provisorioMotivo": null
+  "provisorio": true,
+  "provisorioMotivo": "dividendo de 12 meses 99% abaixo da média; sem lucro para conferir"
  },
  "ABCB4": {
   "teto": 23.57,
@@ -1810,19 +1790,6 @@ window.FEHMIR_TETOS = {
   "src": "DPA pago 3A (2023, 2024, 2025) R$ 2,03 ÷ 8,6% = R$ 23,57 → usa o menor (recuperação: ROE 5A 14,7% < 15%)",
   "preco": 23.97,
   "data": "2026-12-03",
-  "base_dpa": "historico_5a",
-  "provisorio": false,
-  "provisorioMotivo": null
- },
- "PRNR3": {
-  "teto": 1.32,
-  "compra": 1.05,
-  "margemMin": 20,
-  "metodo": "Graham",
-  "setor": "Industrial & Bens de capital",
-  "src": "Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,6% R$ 1,32 → usa o menor",
-  "preco": 12.48,
-  "data": null,
   "base_dpa": "historico_5a",
   "provisorio": false,
   "provisorioMotivo": null
@@ -1854,17 +1821,17 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": "DPA histórico acima do lucro atual (P/L 38,1)"
  },
  "BRBI11": {
-  "teto": 19.86,
-  "compra": 17.87,
+  "teto": 5.57,
+  "compra": 5.02,
   "margemMin": 10,
   "metodo": "Bazin projetivo",
   "setor": "Bancos",
-  "src": "DPA/8,6% R$ 19,86",
+  "src": "DPA/8,6% R$ 19,86 · ⚠️ Dividendo de 12 meses (R$ 0,48) 72% abaixo da média (R$ 1,71) e sem LPA para conferir ⇒ teto reduzido para R$ 5,57",
   "preco": 10.37,
   "data": null,
   "base_dpa": "historico_5a",
-  "provisorio": false,
-  "provisorioMotivo": null
+  "provisorio": true,
+  "provisorioMotivo": "dividendo de 12 meses 72% abaixo da média; sem lucro para conferir"
  },
  "FRAS3": {
   "teto": 4.66,
@@ -1880,17 +1847,17 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "VLID3": {
-  "teto": 14.33,
-  "compra": 11.47,
+  "teto": 4.86,
+  "compra": 3.89,
   "margemMin": 20,
   "metodo": "Bazin projetivo",
   "setor": "Outros",
-  "src": "DPA/11,1% R$ 14,33",
+  "src": "DPA/11,1% R$ 14,33 · ⚠️ Dividendo de 12 meses (R$ 0,54) 66% abaixo da média (R$ 1,59) e sem LPA para conferir ⇒ teto reduzido para R$ 4,86",
   "preco": 15.85,
   "data": null,
   "base_dpa": "historico_5a",
-  "provisorio": false,
-  "provisorioMotivo": null
+  "provisorio": true,
+  "provisorioMotivo": "dividendo de 12 meses 66% abaixo da média; sem lucro para conferir"
  },
  "TGMA3": {
   "teto": 19.37,

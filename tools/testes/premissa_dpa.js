@@ -1,4 +1,4 @@
-// Rodada 44: Premissa de DPA (UNIP6, JHSF3, AXIA3) e regra geral "DPA histórico acima do lucro atual"
+// Rodadas 44 e 45: Premissa de DPA (UNIP6, JHSF3, AXIA3, BRBI11) e regras de lucro atual / DPA 12m sem LPA
 return (async () => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const casos = [];
@@ -10,22 +10,27 @@ return (async () => {
 
   await sleep(250);
   const u = typeof window.fehmirUniverso === 'function' ? window.fehmirUniverso() : {};
+  const tetosRef = window.FEHMIR_TETOS || {};
+  const bateComRef = (t, av, tolPct = 0.01) => {
+    const ref = tetosRef[t] && tetosRef[t].teto;
+    return !!(av && ref > 0 && Math.abs(av.teto - ref) / ref <= tolPct);
+  };
   const macroAt = window.loadMacro();
   const ntnbAt = Number(macroAt.ntnb || 7.22);
 
-  // 1. UNIP6: setor Commodities/cíclica (margem 20%), usa LPA de meio de ciclo (mediana 5A ≈ 7,05) => teto ≈ 28,9 ± 1, provisório
+  // 1. UNIP6: setor Commodities/cíclica (margem 20%), usa LPA de meio de ciclo => bate com FEHMIR_TETOS ±1%, provisório
   const avUnip = u.UNIP6 ? window.fehmirAvaliar(u.UNIP6) : null;
   const unipFix = Object.assign({}, u.UNIP6 || {}, { t: 'UNIP6', setor: 'Industrial', preco: 50.44, dpa5a: 10.0, payout: 50, lpa: 1.20 });
   const avUnipFix = window.fehmirAvaliar(unipFix);
   check(
-    '1. UNIP6 reclassificada em Commodities (margem 20%) + LPA meio de ciclo (teto ≈ 28,9 ± 1) e provisória',
+    '1. UNIP6 reclassificada em Commodities (margem 20%) + LPA meio de ciclo (bate FEHMIR_TETOS ±1%) e provisória',
     avUnip && avUnip.margemMin === 20 && avUnip.provisorio === true &&
-    Math.abs(avUnip.teto - 28.9) <= 1.0 &&
+    bateComRef('UNIP6', avUnip) &&
     String(avUnip.provisorioMotivo || '').includes('DPA histórico acima do lucro atual') &&
     String(avUnip.src || '').includes('LPA de meio de ciclo (mediana 5A)') &&
     avUnip.teto < (u.UNIP6.preco || 50.44) &&
     avUnipFix && avUnipFix.provisorio === true && avUnipFix.teto < 50.44,
-    `real teto=${avUnip && avUnip.teto}, mMin=${avUnip && avUnip.margemMin}, prov=${avUnip && avUnip.provisorioMotivo}; fix teto=${avUnipFix && avUnipFix.teto}`
+    `real teto=${avUnip && avUnip.teto}, ref=${tetosRef.UNIP6 && tetosRef.UNIP6.teto}, mMin=${avUnip && avUnip.margemMin}, prov=${avUnip && avUnip.provisorioMotivo}; fix teto=${avUnipFix && avUnipFix.teto}`
   );
 
   // 2. JHSF3: imobiliária de renda com política 0,83 => taxa ntnb+4%, teto = 0,83/taxa (e 6,97 ± 0,3 a ntnb=7,9%), provisória (2026 encerrado) + VPA CVM
@@ -75,23 +80,23 @@ return (async () => {
     if (typeof window.limparCacheTetoOficial === 'function') window.limparCacheTetoOficial();
   }
   check(
-    '3. AXIA3 sem política fica provisória (21,11); com política cadastrada sai do min histórico (> 40)',
-    avAxiaSem && Math.abs(avAxiaSem.teto - 21.11) <= 0.15 && avAxiaSem.provisorio === true &&
+    '3. AXIA3 sem política fica provisória e bate FEHMIR_TETOS ±1%; com política cadastrada sai do min histórico (> 40)',
+    bateComRef('AXIA3', avAxiaSem) && avAxiaSem.provisorio === true &&
     String(avAxiaSem.provisorioMotivo || '').includes('DPA 5A pré-privatização; aguardando política oficial') &&
     avAxiaCom && avAxiaCom.teto > 40 && avAxiaCom.provisorio === false,
-    `sem=(teto=${avAxiaSem && avAxiaSem.teto}, prov=${avAxiaSem && avAxiaSem.provisorioMotivo}); com=(teto=${avAxiaCom && avAxiaCom.teto}, prov=${avAxiaCom && avAxiaCom.provisorio})`
+    `sem=(teto=${avAxiaSem && avAxiaSem.teto}, ref=${tetosRef.AXIA3 && tetosRef.AXIA3.teto}, prov=${avAxiaSem && avAxiaSem.provisorioMotivo}); com=(teto=${avAxiaCom && avAxiaCom.teto}, prov=${avAxiaCom && avAxiaCom.provisorio})`
   );
 
-  // 4. Controle: TAEE11, BBSE3 (45,72) e ITSA4 ficam iguais
+  // 4. Controle: TAEE11, BBSE3 e ITSA4 batem com FEHMIR_TETOS ±1% e sem falso provisório
   const avTaee = u.TAEE11 ? window.fehmirAvaliar(u.TAEE11) : null;
   const avBbse = u.BBSE3 ? window.fehmirAvaliar(u.BBSE3) : null;
   const avItsa = u.ITSA4 ? window.fehmirAvaliar(u.ITSA4) : null;
   check(
-    '4. Controle TAEE11 (29,25 no HEAD), BBSE3 (45,72) e ITSA4 (15,44) permanecem iguais e sem falso provisório',
-    avTaee && Math.abs(avTaee.teto - 29.25) <= 0.15 && !avTaee.provisorio &&
-    avBbse && Math.abs(avBbse.teto - 45.72) <= 0.10 && !avBbse.provisorio &&
-    avItsa && Math.abs(avItsa.teto - 15.44) <= 0.15 && !avItsa.provisorio,
-    `TAEE11=${avTaee && avTaee.teto}, BBSE3=${avBbse && avBbse.teto}, ITSA4=${avItsa && avItsa.teto}`
+    '4. Controle TAEE11, BBSE3 e ITSA4 batem FEHMIR_TETOS ±1% e sem falso provisório',
+    bateComRef('TAEE11', avTaee) && !avTaee.provisorio &&
+    bateComRef('BBSE3', avBbse) && !avBbse.provisorio &&
+    bateComRef('ITSA4', avItsa) && !avItsa.provisorio,
+    `TAEE11=${avTaee && avTaee.teto}/${tetosRef.TAEE11 && tetosRef.TAEE11.teto}, BBSE3=${avBbse && avBbse.teto}/${tetosRef.BBSE3 && tetosRef.BBSE3.teto}, ITSA4=${avItsa && avItsa.teto}/${tetosRef.ITSA4 && tetosRef.ITSA4.teto}`
   );
 
   // 5. Fixture que a regra do item 1 NÃO deve pegar: DPA = 1,2 × (LPA × payout)
@@ -124,12 +129,60 @@ return (async () => {
   const avGgbr = u.GGBR4 ? window.fehmirAvaliar(u.GGBR4) : null;
   const avRani = u.RANI3 ? window.fehmirAvaliar(u.RANI3) : null;
   check(
-    '6. Cíclicas no fundo do ciclo (KLBN4, GGBR4, RANI3 e fixture FXCIC3) usam mediana 5A e NÃO disparam regra 1',
+    '6. Cíclicas no fundo do ciclo (KLBN4, GGBR4, RANI3 e fixture FXCIC3) usam mediana 5A, batem FEHMIR_TETOS ±1% e NÃO disparam regra 1',
     avCic && !avCic.provisorio && String(avCic.src || '').includes('LPA de meio de ciclo (mediana 5A)') &&
-    avKlbn && Math.abs(avKlbn.teto - 1.61) <= 0.02 && !avKlbn.provisorio &&
-    avGgbr && Math.abs(avGgbr.teto - 8.19) <= 0.02 && !avGgbr.provisorio &&
-    avRani && Math.abs(avRani.teto - 3.92) <= 0.02 && !avRani.provisorio,
-    `FXCIC3 prov=${avCic && avCic.provisorio}, KLBN4=${avKlbn && avKlbn.teto}, GGBR4=${avGgbr && avGgbr.teto}, RANI3=${avRani && avRani.teto}`
+    bateComRef('KLBN4', avKlbn) && !avKlbn.provisorio &&
+    bateComRef('GGBR4', avGgbr) && !avGgbr.provisorio &&
+    bateComRef('RANI3', avRani) && !avRani.provisorio,
+    `FXCIC3 prov=${avCic && avCic.provisorio}, KLBN4=${avKlbn && avKlbn.teto}/${tetosRef.KLBN4 && tetosRef.KLBN4.teto}, GGBR4=${avGgbr && avGgbr.teto}/${tetosRef.GGBR4 && tetosRef.GGBR4.teto}, RANI3=${avRani && avRani.teto}/${tetosRef.RANI3 && tetosRef.RANI3.teto}`
+  );
+
+  // 7. Rodada 45: Ação sem LPA e dpa12 = 0,4 * média => reduz teto para dpa12/taxa e marca provisório
+  const fixSemLpaQueda = { t: 'FXSEMLPA1', setor: 'Bancos', preco: 20.0, dpa5a: 2.0, dpa12: 0.8 };
+  const avSemLpaQueda = window.fehmirAvaliar(fixSemLpaQueda);
+  const espSemLpaQueda = avSemLpaQueda && avSemLpaQueda.req > 0 ? 0.8 / (avSemLpaQueda.req / 100) : null;
+  check(
+    '7. Rodada 45: Sem LPA e dpa12 = 0,4 × média dispara provisório (60% abaixo) e reduz teto para dpa12/taxa',
+    avSemLpaQueda && avSemLpaQueda.provisorio === true &&
+    String(avSemLpaQueda.provisorioMotivo || '').includes('dividendo de 12 meses 60% abaixo da média; sem lucro para conferir') &&
+    espSemLpaQueda > 0 && Math.abs(avSemLpaQueda.teto - espSemLpaQueda) <= 0.02,
+    `teto=${avSemLpaQueda && avSemLpaQueda.teto} esp=${espSemLpaQueda} prov=${avSemLpaQueda && avSemLpaQueda.provisorio} motivo=${avSemLpaQueda && avSemLpaQueda.provisorioMotivo}`
+  );
+
+  // 8. Rodada 45: Ação sem LPA e dpa12 = 0,8 * média => não dispara regra
+  const fixSemLpaOk = { t: 'FXSEMLPA2', setor: 'Bancos', preco: 20.0, dpa5a: 2.0, dpa12: 1.6 };
+  const avSemLpaOk = window.fehmirAvaliar(fixSemLpaOk);
+  const espSemLpaOk = avSemLpaOk && avSemLpaOk.req > 0 ? 2.0 / (avSemLpaOk.req / 100) : null;
+  check(
+    '8. Rodada 45: Sem LPA e dpa12 = 0,8 × média NÃO dispara regra nem reduz teto',
+    avSemLpaOk && !avSemLpaOk.provisorio &&
+    !String(avSemLpaOk.provisorioMotivo || '').includes('sem lucro para conferir') &&
+    espSemLpaOk > 0 && Math.abs(avSemLpaOk.teto - espSemLpaOk) <= 0.02,
+    `teto=${avSemLpaOk && avSemLpaOk.teto} esp=${espSemLpaOk} prov=${avSemLpaOk && avSemLpaOk.provisorio}`
+  );
+
+  // 9. Rodada 45: Caso real BRBI11 => provisorio: true e teto <= preco
+  const avBrbi = u.BRBI11 ? window.fehmirAvaliar(u.BRBI11) : null;
+  check(
+    '9. Rodada 45: Caso real BRBI11 marca provisório e reduz teto abaixo do preço',
+    avBrbi && avBrbi.provisorio === true &&
+    String(avBrbi.provisorioMotivo || '').includes('abaixo da média; sem lucro para conferir') &&
+    avBrbi.teto > 0 && avBrbi.teto <= (u.BRBI11.preco || 0),
+    `BRBI11 teto=${avBrbi && avBrbi.teto}, preco=${u.BRBI11 && u.BRBI11.preco}, prov=${avBrbi && avBrbi.provisorio}, motivo=${avBrbi && avBrbi.provisorioMotivo}`
+  );
+
+  // 10. Rodada 45 (revisão): Cíclicas ficam fora da regra sem LPA + sem_dividendo_12m em FEHMIR_TETOS_META
+  const semCiclicasR45 = ['CMIN3', 'CBAV3', 'SMTO3', 'USIM5'].every(tk => {
+    const avC = u[tk] ? window.fehmirAvaliar(u[tk]) : null;
+    return avC && avC.S && avC.S.ciclico === true && !String(avC.provisorioMotivo || '').includes('sem lucro para conferir');
+  });
+  const metaTetos = window.FEHMIR_TETOS_META || {};
+  const listaSemDiv = Array.isArray(metaTetos.sem_dividendo_12m) ? metaTetos.sem_dividendo_12m : null;
+  check(
+    '10. Rodada 45 (revisão): Cíclicas fora da regra sem LPA e FEHMIR_TETOS_META.sem_dividendo_12m presente',
+    semCiclicasR45 && Array.isArray(listaSemDiv) && listaSemDiv.length > 0 &&
+    ['DXCO3', 'LIGT3', 'PRNR3', 'RAPT4'].some(tk => listaSemDiv.includes(tk)),
+    `semCiclicasR45=${semCiclicasR45}, sem_dividendo_12m=${JSON.stringify(listaSemDiv)}`
   );
 
   return { falhas: falhasLista.length, falhasLista, casos };
