@@ -111,12 +111,15 @@ try {
   assert(!avBbseDepois.polVigente && Math.abs(avBbseDepois.teto - avBbseAntes.teto) < 0.01, 'Entrada sem URL primária não foi ignorada');
   delete window.FEHMIR_POLITICA_DIV.BBSE3;
 
-  // (e) FII é ignorado mesmo se colocado no cadastro
+  // (e) FII lê FEHMIR_POLITICA_DIV apenas para premissa estrutural com URL primária (Rodada 46); demais tipos seguem ignorados
   const hglg = getAtivo('HGLG11');
   if (hglg) {
+    window.FEHMIR_POLITICA_DIV.HGLG11 = { tipo: 'payout', payout_novo: 90, documento: 'https://fnet.bmfbovespa.com.br/' };
+    const avFiiIgn = window.fehmirAvaliar(hglg);
+    assert(!avFiiIgn.polVigente, 'FII devia ignorar tipo não estrutural em FEHMIR_POLITICA_DIV');
     window.FEHMIR_POLITICA_DIV.HGLG11 = { tipo: 'estrutural', dpa_projetado: 2.0, documento: 'https://fnet.bmfbovespa.com.br/' };
-    const avFii = window.fehmirAvaliar(hglg);
-    assert(!avFii.polVigente, 'FII devia ignorar FEHMIR_POLITICA_DIV');
+    const avFiiEst = window.fehmirAvaliar(hglg);
+    assert(avFiiEst.polVigente && avFiiEst.base_dpa === 'estrutural_permanente', 'FII devia aplicar estrutural de FEHMIR_POLITICA_DIV');
     delete window.FEHMIR_POLITICA_DIV.HGLG11;
   }
 } finally {

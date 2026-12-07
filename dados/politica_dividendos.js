@@ -89,8 +89,19 @@ window.FEHMIR_POLITICA_DIV = {
     "k": 18.0,
     "g": 5.0,
     "k_fonte": "Léo (Geração Dividendos), DCF k=18%, g=5% sobre lucro 2026 de R$ 31,1 bi, vídeo de 30/10/26 [27:52–32:37]",
-    "premissa": "DCF do Léo após o 3T26: lucro 2026 projetado em R$ 31,1 bi (9M26 US$ 4,629 bi + 4T26 US$ 1,3 bi × R$ 5,25), k=18% e g=5% (LL ≈ FCL em commodity) sobre ações ex-tesouraria (CVM 3T26), com margem cíclica de 20%.",
+    "premissa": "DCF do Léo após o 3T26: lucro 2026 projetado em R$ 31,1 bi (9M26 US$ 4,629 bi + 4T26 US$ 1,3 bi × R$ 5,25), k=18% e g=5% (LL ≈ FCL em commodity) sobre ações ex-tesouraria (CVM 3T26), com margem cíclica de 20%. Estresse minério a US$ 85/t: queda de US$ 6,6/t sobre realizado de finos 9M26 (US$ 91,6/t, Release 3T26 p. 11) × sensibilidade de US$ 290 mi por US$ 1/dmt no resultado operacional (Form 20-F 2025, Item 3.D, p. 24) × (1 − 34%) × R$ 5,25 = −R$ 6,63 bi → LL estressado R$ 24,47 bi → teto R$ 48,53 (−21,3% abaixo de R$ 61,68).",
     "documento": "https://vale.com/pt/confira-os-resultados-financeiros-do-3t26/-/categories",
+    "estresse_commodity": {
+      "nome": "minério",
+      "preco_base_usd": 91.6,
+      "preco_estresse_usd": 85.0,
+      "sensibilidade_ebitda_usd": 290000000,
+      "ir": 0.34,
+      "cambio": 5.25,
+      "limiar_desconto_pct": 10,
+      "fonte_base": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1581883&numSequencia=1106589&numVersao=1 (Release 3T26, p. 11: preço realizado de finos 9M26 US$ 91,6/t)",
+      "fonte_sensibilidade": "https://www.sec.gov/Archives/edgar/data/917851/000129281426001844/valeform20f_2025.htm (Form 20-F 2025, Item 3.D Risk Factors, p. 24: −US$ 290 mi/ano no resultado operacional por −US$ 1/dmt)"
+    },
     "data_cadastro": "2026-11-25",
     "rever_em": "2027-03-31",
     "acoes_cadastro": 4072366000,
@@ -203,5 +214,15 @@ window.FEHMIR_POLITICA_DIV = {
     "rever_em": "2027-01-15",
     "acoes_cadastro": 662749556,
     "aprovado_por": "Felipe (03/12/2026)"
+  },
+  "RZTR11": {
+    "tipo": "estrutural",
+    "subtipo": "permanente",
+    "dpa_projetado": 9.60,
+    "premissa": "RG out/2026 (30/11/2026, id=1395494): guidance de R$ 0,85/cota com alerta formal da gestão de possível redução de distribuição já no próximo semestre; reserva em R$ 0,01/cota após acordo da Fazenda Bom Jardim (recebimento anual a partir de abr/2027). Projeção conservadora permanente de R$ 0,80/mês (R$ 9,60/ano).",
+    "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1395494",
+    "data_cadastro": "2026-12-07",
+    "rever_em": "2027-06-30",
+    "aprovado_por": "Felipe"
   }
 };

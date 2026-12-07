@@ -1,4 +1,4 @@
-// Rodadas 44 e 45: Premissa de DPA (UNIP6, JHSF3, AXIA3, BRBI11) e regras de lucro atual / DPA 12m sem LPA
+// Rodadas 44, 45 e 46: Premissa de DPA (UNIP6, JHSF3, AXIA3, BRBI11, RZTR11, VALE3) e regras de lucro atual / DPA 12m sem LPA / estresse commodity
 return (async () => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const casos = [];
@@ -183,6 +183,77 @@ return (async () => {
     semCiclicasR45 && Array.isArray(listaSemDiv) && listaSemDiv.length > 0 &&
     ['DXCO3', 'LIGT3', 'PRNR3', 'RAPT4'].some(tk => listaSemDiv.includes(tk)),
     `semCiclicasR45=${semCiclicasR45}, sem_dividendo_12m=${JSON.stringify(listaSemDiv)}`
+  );
+
+  // 11. Rodada 46: RZTR11 FII com política estrutural permanente em FEHMIR_POLITICA_DIV e sem alerta de compra
+  const avRztr = u.RZTR11 ? window.fehmirAvaliar(u.RZTR11) : null;
+  const polRztr = (window.FEHMIR_POLITICA_DIV || {}).RZTR11;
+  const espRztr = (avRztr && avRztr.req > 0 && polRztr && polRztr.dpa_projetado > 0)
+    ? polRztr.dpa_projetado / (avRztr.req / 100)
+    : null;
+  const alRegras = window.FEHMIR_ALERTAS_REGRAS || {};
+  const rztrSemAlerta = !((alRegras.vigiar || {})['RZTR11']) && !((alRegras.regras || {})['RZTR11']);
+  check(
+    '11. Rodada 46: RZTR11 lê política estrutural em FII, bate com FEHMIR_TETOS ±1% e segue sem alerta de compra',
+    avRztr && espRztr > 0 && avRztr.base_dpa === 'estrutural_permanente' &&
+    avRztr.polVigente === true &&
+    Math.abs(avRztr.teto - espRztr) <= 0.02 &&
+    bateComRef('RZTR11', avRztr) && rztrSemAlerta,
+    `RZTR11 teto=${avRztr && avRztr.teto} esp=${espRztr && espRztr.toFixed(2)} ref=${tetosRef.RZTR11 && tetosRef.RZTR11.teto} base=${avRztr && avRztr.base_dpa} semAlerta=${rztrSemAlerta}`
+  );
+
+  // 12. Rodada 46: VALE3 aplica estresse do minério a US$ 85/t sobre DCF do Léo (>10% queda => menor + provisório)
+  const avVale = u.VALE3 ? window.fehmirAvaliar(u.VALE3) : null;
+  const polVale = (window.FEHMIR_POLITICA_DIV || {}).VALE3;
+  const ecVale = polVale && polVale.estresse_commodity;
+  const cvmVale = (window.FEHMIR_FUND_CVM || {}).VALE3 || {};
+  const acVale = cvmVale.acoes || (u.VALE3 && u.VALE3.acoes) || (polVale && polVale.acoes_cadastro) || 0;
+  let valeBaseEsp = null;
+  let valeEstEsp = null;
+  if (polVale && ecVale && acVale > 0) {
+    const kV = Number(polVale.k) / 100;
+    const gV = Number(polVale.g) / 100;
+    valeBaseEsp = (Number(polVale.lucro_projetado) * (1 + gV) / (kV - gV)) / acVale;
+    const quedaV = Math.max(0, Number(ecVale.preco_base_usd) - Number(ecVale.preco_estresse_usd));
+    const impV = quedaV * Number(ecVale.sensibilidade_ebitda_usd) * (1 - Number(ecVale.ir)) * Number(ecVale.cambio);
+    valeEstEsp = ((Number(polVale.lucro_projetado) - impV) * (1 + gV) / (kV - gV)) / acVale;
+  }
+  check(
+    '12. Rodada 46: VALE3 aplica estresse de minério a US$ 85/t, marca provisório e bate FEHMIR_TETOS ±1%',
+    avVale && valeEstEsp > 0 && avVale.provisorio === true &&
+    String(avVale.provisorioMotivo || '').includes('lucro do DCF supõe minério de US$') &&
+    String(avVale.provisorioMotivo || '').includes('a US$ 85 o teto é') &&
+    avVale.teto < valeBaseEsp && Math.abs(avVale.teto - valeEstEsp) <= 0.02 &&
+    bateComRef('VALE3', avVale),
+    `VALE3 teto=${avVale && avVale.teto} base=${valeBaseEsp && valeBaseEsp.toFixed(2)} est=${valeEstEsp && valeEstEsp.toFixed(2)} ref=${tetosRef.VALE3 && tetosRef.VALE3.teto} prov=${avVale && avVale.provisorio} motivo=${avVale && avVale.provisorioMotivo}`
+  );
+
+  // 13. Rodada 46: Fixture de FII genérico com política estrutural lê dpa_projetado e preserva histórico p/ conferência
+  let avFiiFix = null;
+  try {
+    window.FEHMIR_POLITICA_DIV._FII_EST_TEST = {
+      tipo: 'estrutural',
+      subtipo: 'permanente',
+      dpa_projetado: 9.0,
+      documento: 'https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=0',
+      rever_em: '2099-12-31'
+    };
+    window.FEHMIR_HIST._FII_EST_TEST = { dpa12: 12.0, c: [90] };
+    avFiiFix = window.fehmirAvaliar({ t: '_FII_EST_TEST', macro: 'fiis', tipo: 'tijolo', setor: 'FII Tijolo', preco: 90, rend: 1.0 });
+  } finally {
+    delete window.FEHMIR_POLITICA_DIV._FII_EST_TEST;
+    delete window.FEHMIR_HIST._FII_EST_TEST;
+  }
+  const espFiiFix = avFiiFix && avFiiFix.req > 0 ? 9.0 / (avFiiFix.req / 100) : null;
+  const espFiiHist = avFiiFix && avFiiFix.req > 0 ? 12.0 / (avFiiFix.req / 100) : null;
+  check(
+    '13. Rodada 46: Fixture de FII estrutural calcula teto por dpa_projetado e mantém histórico para conferência',
+    avFiiFix && espFiiFix > 0 && avFiiFix.base_dpa === 'estrutural_permanente' &&
+    avFiiFix.polVigente === true && !avFiiFix.provisorio &&
+    Math.abs(avFiiFix.teto - espFiiFix) <= 0.02 &&
+    Math.abs(avFiiFix.hist - espFiiHist) <= 0.02 &&
+    String(avFiiFix.src || '').includes('só conferência'),
+    `fixture teto=${avFiiFix && avFiiFix.teto} esp=${espFiiFix && espFiiFix.toFixed(2)} hist=${avFiiFix && avFiiFix.hist} base=${avFiiFix && avFiiFix.base_dpa}`
   );
 
   return { falhas: falhasLista.length, falhasLista, casos };

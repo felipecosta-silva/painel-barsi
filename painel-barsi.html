@@ -19659,6 +19659,7 @@ initCollapsibleBlocks();
     let polFase1Encerrada = false;
     let polDcfLeoTeto = null;
     let polDcfLeoSrc = "";
+    let polDcfLeoMotivoProv = null;
     let polExpirada = false;
     let polAcoesMudou = false;
 
@@ -19746,6 +19747,26 @@ initCollapsibleBlocks();
           base_dpa = "dcf_leo";
           const lucBi = lucDcf >= 1e9 ? ("R$ " + fmtN(lucDcf / 1e9, 1) + " bi") : fR(lucDcf);
           polDcfLeoSrc = "DCF Léo [LL " + lucBi + " × (1 + " + fmtN(gDcf * 100, 1) + "%) ÷ (" + fmtN(kDcf * 100, 1) + "% − " + fmtN(gDcf * 100, 1) + "%) ÷ " + (numAcoesPol / 1e9).toFixed(3).replace(".", ",") + " bi ações = " + fR(polDcfLeoTeto) + "]";
+          const ec = pol.estresse_commodity;
+          if (ec && ec.preco_base_usd > 0 && ec.preco_estresse_usd > 0 && ec.sensibilidade_ebitda_usd > 0 && ec.cambio > 0) {
+            const quedaUsd = Math.max(0, Number(ec.preco_base_usd) - Number(ec.preco_estresse_usd));
+            const irEc = ec.ir != null ? Number(ec.ir) : 0.34;
+            const impactoBrl = quedaUsd * Number(ec.sensibilidade_ebitda_usd) * (1 - irEc) * Number(ec.cambio);
+            const lucEst = Math.max(0, lucDcf - impactoBrl);
+            const tetoEst = (lucEst * (1 + gDcf) / (kDcf - gDcf)) / numAcoesPol;
+            const limiarPct = Number(ec.limiar_desconto_pct != null ? ec.limiar_desconto_pct : 10);
+            const quedaPct = polDcfLeoTeto > 0 ? ((polDcfLeoTeto - tetoEst) / polDcfLeoTeto) * 100 : 0;
+            const nomeEc = ec.nome || "commodity";
+            const pBaseStr = fmtN(ec.preco_base_usd, 1);
+            const pEstStr = fmtN(ec.preco_estresse_usd, 0);
+            if (quedaPct > limiarPct && tetoEst > 0) {
+              polDcfLeoTeto = Math.min(polDcfLeoTeto, tetoEst);
+              polDcfLeoMotivoProv = "lucro do DCF supõe " + nomeEc + " de US$ " + pBaseStr + "; a US$ " + pEstStr + " o teto é " + fR(tetoEst);
+              polDcfLeoSrc += " · estresse " + nomeEc + " US$ " + pEstStr + "/t (queda de US$ " + fmtN(quedaUsd, 1) + "/t × US$ " + fmtN(ec.sensibilidade_ebitda_usd / 1e6, 0) + " mi × (1 − " + fmtN(irEc * 100, 0) + "%) × R$ " + fmtN(ec.cambio, 2) + " = −R$ " + fmtN(impactoBrl / 1e9, 2) + " bi → LL R$ " + fmtN(lucEst / 1e9, 2) + " bi) → teto " + fR(tetoEst) + " (−" + fmtN(quedaPct, 1) + "%, vale o menor)";
+            } else if (tetoEst > 0) {
+              polDcfLeoSrc += " · estresse " + nomeEc + " US$ " + pEstStr + ": " + fR(tetoEst) + " (conferência)";
+            }
+          }
         }
       }
 
@@ -19893,6 +19914,10 @@ initCollapsibleBlocks();
       baseTeto = "projetivo";
       motivoBase = "dcf_leo";
       src = polDcfLeoSrc + (hist != null && hist > 0 ? " · " + histSrc + " (só conferência)" : "");
+      if (polDcfLeoMotivoProv) {
+        provisorio = true;
+        provisorioMotivo = polDcfLeoMotivoProv;
+      }
     } else if (pol && polEstruturalTeto != null && polEstruturalTeto > 0) {
       proj = polEstruturalTeto;
       const tetoCap = (!pol.permitir_acima_hist && hist != null && hist > 0) ? Math.min(polEstruturalTeto, hist) : polEstruturalTeto;
@@ -21699,14 +21724,58 @@ initCollapsibleBlocks();
       const irAtivoFii = fiiAjusteIrAtivo(sub);
       const reqStrFii = req ? fmtN(req, irAtivoFii ? 2 : 1) : "—";
       const taxaFormulaFii = (!sub.papel && em.taxaExplicada) ? " · " + em.taxaExplicada : "";
-      let teto = renda && req ? renda / (req / 100) : null;
-      let srcFii = renda && req
-        ? "Dividendo 12m " + fR(renda) + (doRobo ? " (robô)" : " (dividendo do cadastro, não do robô — conferir)") + " ÷ " + reqStrFii + "% = " + fR(teto) + taxaFormulaFii
+      const histFii = renda && req ? renda / (req / 100) : null;
+      let teto = histFii;
+      let srcFii = histFii != null
+        ? "Dividendo 12m " + fR(renda) + (doRobo ? " (robô)" : " (dividendo do cadastro, não do robô — conferir)") + " ÷ " + reqStrFii + "% = " + fR(histFii) + taxaFormulaFii
         : "Renda anual ÷ " + (req ? reqStrFii + "%" : "—") + taxaFormulaFii;
+      let projFii = null;
+      let baseDpaFii = "historico_5a";
+      let baseTetoFii = "outro_metodo";
+      let motivoBaseFii = em.metodo;
+      let polFiiVigente = false;
+      let polFiiExpirada = false;
+      let provisorioFii = false;
+      let provisorioMotivoFii = null;
+      const polFiiRaw = (typeof window !== "undefined" && window.FEHMIR_POLITICA_DIV) ? window.FEHMIR_POLITICA_DIV[a.t] : null;
+      const polFiiDoc = polFiiRaw ? String(polFiiRaw.documento || "").trim() : "";
+      const polFii = (polFiiRaw && /^https?:\/\/\S+/i.test(polFiiDoc)) ? polFiiRaw : null;
+      if (polFiiRaw && !polFii && typeof console !== "undefined" && console.warn) {
+        console.warn("politica_dividendos.js: entrada de FII ignorada por falta de URL primária válida (" + a.t + ")");
+      }
+      if (polFii && polFii.tipo === "estrutural" && polFii.dpa_projetado != null) {
+        polFiiVigente = true;
+        const hojeIsoFii = new Date().toISOString().slice(0, 10);
+        if (polFii.rever_em && /^\d{4}-\d{2}-\d{2}$/.test(String(polFii.rever_em)) && String(polFii.rever_em) < hojeIsoFii) {
+          polFiiExpirada = true;
+        }
+        const dpaEstFii = Number(polFii.dpa_projetado);
+        if (!(dpaEstFii > 0)) {
+          teto = null;
+          baseDpaFii = "sem_dividendo_projetado";
+          baseTetoFii = "sem_dividendo";
+          motivoBaseFii = "politica_mudou";
+          srcFii = "Sem dividendo projetado (DPA ≤ 0 na premissa estrutural) — sem perspectiva de distribuição";
+        } else if (req > 0) {
+          const polEstFiiTeto = dpaEstFii / (req / 100);
+          projFii = polEstFiiTeto;
+          const tetoCapFii = (!polFii.permitir_acima_hist && histFii != null && histFii > 0) ? Math.min(polEstFiiTeto, histFii) : polEstFiiTeto;
+          teto = tetoCapFii;
+          baseDpaFii = "estrutural_permanente";
+          baseTetoFii = "projetivo";
+          motivoBaseFii = "estrutural";
+          const histFiiResumo = histFii != null && histFii > 0
+            ? (tetoCapFii < polEstFiiTeto
+              ? " · limitado pelo histórico (" + fR(histFii) + ") → " + fR(teto)
+              : " · Dividendo 12m " + fR(renda) + (doRobo ? " (robô)" : " (dividendo do cadastro)") + " = " + fR(histFii) + " (só conferência)")
+            : "";
+          srcFii = "Dividendo projetado estrutural (" + fR(dpaEstFii) + " ÷ " + reqStrFii + "% = " + fR(polEstFiiTeto) + ")" + histFiiResumo + taxaFormulaFii;
+        }
+      }
       // Mesma trava de sanidade das ações: teto acima de 3× o preço = provento inflado (amortização etc.).
       const pF = (a.preco > 0) ? a.preco : (hF && hF.c && hF.c.length ? hF.c[hF.c.length - 1] : 0);
       let recFii = null;
-      if (em.metodo === "Bazin por rendimento" && renda > 0 && req > 0 && typeof window.fehmirRecorrenteFii === "function") {
+      if (!polFiiVigente && em.metodo === "Bazin por rendimento" && renda > 0 && req > 0 && typeof window.fehmirRecorrenteFii === "function") {
         recFii = window.fehmirRecorrenteFii(a.t, renda, pF, req);
         if (recFii) {
           teto = recFii.teto;
@@ -21729,6 +21798,14 @@ initCollapsibleBlocks();
         srcFii = "⚠️ Dado suspeito: o teto calculado (" + fR(teto) + ") é " + fmtN(teto / pF, 1) + "× o preço — rendimento provavelmente inclui amortização. " + srcFii;
         teto = null;
       }
+      if (polFii && polFiiExpirada) {
+        srcFii += " · ⚠️ Revisão da premissa vencida em " + polFii.rever_em.split("-").reverse().join("/") + " — confirme no RI";
+      }
+      const motivosProvFii = [];
+      if (polFiiExpirada) motivosProvFii.push("revisão da política vencida");
+      if (polFii && polFii.provisorio) motivosProvFii.push(polFii.provisorio_motivo || "premissa provisória");
+      provisorioFii = motivosProvFii.length > 0;
+      provisorioMotivoFii = motivosProvFii.length ? motivosProvFii.join("; ") : null;
       return {
         teto,
         margemMin: sub.margemMin || 10,
@@ -21737,8 +21814,8 @@ initCollapsibleBlocks();
         taxa: req,
         taxaExplicada: em.taxaExplicada,
         setorNome: sub.nome,
-        proj: null,
-        hist: teto,
+        proj: projFii,
+        hist: histFii,
         src: srcFii,
         req,
         recorrente: recFii,
@@ -21746,19 +21823,19 @@ initCollapsibleBlocks();
         payoutImplicito: null,
         payoutDivergente: false,
         diverg: null,
-        base_dpa: "historico_5a",
-        baseTeto: "outro_metodo",
-        motivoBase: em.metodo,
+        base_dpa: baseDpaFii,
+        baseTeto: baseTetoFii,
+        motivoBase: motivoBaseFii,
         recuperacao: { emRecuperacao: false, roeMin: 10, motivo: "" },
         g: 0,
         premioEmpresa: 0,
-        polVigente: false,
-        polExpirada: false,
+        polVigente: polFiiVigente,
+        polExpirada: polFiiExpirada,
         polAcoesMudou: false,
         tetoSemVolta: null,
         fase1Encerrada: false,
-        provisorio: false,
-        provisorioMotivo: null
+        provisorio: provisorioFii,
+        provisorioMotivo: provisorioMotivoFii
       };
     }
     const tv = tetoAcao(a, m);

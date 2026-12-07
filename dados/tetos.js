@@ -1,6 +1,6 @@
 /* Gerado por tools/exportar_tetos.js — não editar à mão. */
 window.FEHMIR_TETOS_META = {
- "gerado": "2026-12-06 12:41",
+ "gerado": "2026-12-07 13:09",
  "ativos": 202,
  "carteira": 24,
  "sem_dividendo_12m": [
@@ -612,17 +612,17 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "VALE3": {
-  "teto": 61.68,
-  "compra": 49.35,
+  "teto": 48.53,
+  "compra": 38.82,
   "margemMin": 20,
   "metodo": "DCF Léo",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "DCF Léo [LL R$ 31,1 bi × (1 + 5,0%) ÷ (18,0% − 5,0%) ÷ 4,072 bi ações = R$ 61,68] · DPA 5A R$ 8,26 (robô)÷12,1% = R$ 51,13 (só conferência)",
+  "src": "DCF Léo [LL R$ 31,1 bi × (1 + 5,0%) ÷ (18,0% − 5,0%) ÷ 4,072 bi ações = R$ 61,68] · estresse minério US$ 85/t (queda de US$ 6,6/t × US$ 290 mi × (1 − 34%) × R$ 5,25 = −R$ 6,63 bi → LL R$ 24,47 bi) → teto R$ 48,53 (−21,3%, vale o menor) · DPA 5A R$ 8,26 (robô)÷12,1% = R$ 51,13 (só conferência)",
   "preco": 57.75,
   "data": "2026-12-03",
   "base_dpa": "dcf_leo",
-  "provisorio": false,
-  "provisorioMotivo": null
+  "provisorio": true,
+  "provisorioMotivo": "lucro do DCF supõe minério de US$ 91,6; a US$ 85 o teto é R$ 48,53"
  },
  "GGBR4": {
   "teto": 8.26,
@@ -794,15 +794,15 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "RZTR11": {
-  "teto": 101.42,
-  "compra": 86.2,
+  "teto": 86.93,
+  "compra": 73.89,
   "margemMin": 15,
   "metodo": "Bazin por rendimento",
   "setor": "FII · Terras agrícolas (arrendamento)",
-  "src": "Dividendo 12m R$ 11,20 (robô) ÷ 11,04% = R$ 101,42 · Tesouro IPCA+ 7,11% − IR 15% = 6,04% + prêmio 3,0% (· Terras agrícolas (arrendamento)) + 2,0% (DY > 13%) = 11,04% · recorrente não separado pela CVM",
+  "src": "Dividendo projetado estrutural (R$ 9,60 ÷ 11,04% = R$ 86,93) · Dividendo 12m R$ 11,20 (robô) = R$ 101,42 (só conferência) · Tesouro IPCA+ 7,11% − IR 15% = 6,04% + prêmio 3,0% (· Terras agrícolas (arrendamento)) + 2,0% (DY > 13%) = 11,04%",
   "preco": 69.11,
   "data": "2026-12-03",
-  "base_dpa": "historico_5a",
+  "base_dpa": "estrutural_permanente",
   "provisorio": false,
   "provisorioMotivo": null
  },
