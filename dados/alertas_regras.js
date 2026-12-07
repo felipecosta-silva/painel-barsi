@@ -68,9 +68,18 @@ window.FEHMIR_ALERTAS_REGRAS = {
       ticker: "SAPR4",
       tipo: "compra",
       condicao: "<=",
-      valor: 5.38,
-      texto: "saneamento (segmento que falta na carteira): compra do painel, teto R$ 5,98; analisar antes de executar",
-      fonte: "decisão Felipe 07/12/2026 (lacuna de saneamento)"
+      valor: 3.40,
+      texto: "saneamento (segmento que falta): teto conferido R$ 3,1–3,4 (lucro deprimido, dividendo baixo até ~2030); o 5,98 do painel é otimista",
+      fonte: "decisão Felipe 07/12/2026 (análise de 07/12; era 5,38)"
+    },
+    {
+      id: "manual:CPFE3:compra",
+      ticker: "CPFE3",
+      tipo: "compra",
+      condicao: "<=",
+      valor: 40.00,
+      texto: "1 ação (geração/distribuição; lucro estável, ROE 25%, DY ~8,7%); teto conferido R$ 42–44,7",
+      fonte: "decisão Felipe 07/12/2026 (análise de 07/12)"
     },
     {
       id: "manual:WEGE3:compra",
