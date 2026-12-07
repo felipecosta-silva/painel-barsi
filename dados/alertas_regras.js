@@ -60,7 +60,7 @@ window.FEHMIR_ALERTAS_REGRAS = {
       tipo: "compra",
       condicao: "<=",
       valor: 42.99,
-      texto: "1 ação a ≤ R$ 42,99 (ordem; Léo: teto por dividendo R$ 42,20, comprou a R$ 42)",
+      texto: "1 ação: limite da régua R$ 42,99; ordem montada na corretora a R$ 42,00 em 07/12 (se passar de 42 e ficar ≤ 42,99, pode subir a ordem)",
       fonte: "decisão Felipe 02/12/2026, confirmada 03/12 (segue o Léo mesmo com o painel em 32,91; era 36,08)"
     },
     {
