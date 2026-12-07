@@ -64,15 +64,6 @@ window.FEHMIR_ALERTAS_REGRAS = {
       fonte: "decisão Felipe 02/12/2026, confirmada 03/12 (segue o Léo mesmo com o painel em 32,91; era 36,08)"
     },
     {
-      id: "manual:ITSA4:compra-dez",
-      ticker: "ITSA4",
-      tipo: "compra",
-      condicao: "<=",
-      valor: 13.80,
-      texto: "2 ações a ≤ R$ 13,80 no próximo aporte (desconto de holding ≥ 22%, régua do Léo; tem 5, PM só p/ IR); não perseguir se sair extraordinário",
-      fonte: "decisão Felipe 07/12/2026 (cotação ~13,45; Nícolas teto 15,25; painel compra 14,11)"
-    },
-    {
       id: "manual:WEGE3:compra",
       ticker: "WEGE3",
       tipo: "compra",

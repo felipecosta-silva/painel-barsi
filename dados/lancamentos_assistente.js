@@ -658,5 +658,18 @@ window.FEHMIR_LANC_ASSIST = [
     total: 41.12,
     moeda: "BRL",
     nota: "Nubank: 3 × R$ 13,70 = R$ 41,10 + R$ 0,02 de taxa (régua do Léo: ≤ 13,80; plano de 2–3 ações concluído)"
+  },
+  {
+    id: "2026-12-07-ITSA4-C-1",
+    data: "2026-12-07",
+    tipo: "Compra",
+    ticker: "ITSA4",
+    cat: "AÇÕES",
+    quant: 2,
+    preco: 13.30,
+    taxa: 0.01,
+    total: 26.61,
+    moeda: "BRL",
+    nota: "Nubank: 2 × R$ 13,30 = R$ 26,60 + R$ 0,01 de taxa (ordem ≤ 13,80, desconto de holding ≥ 22%; decisão 07/12). Posição: 7 ações"
   }
 ];
