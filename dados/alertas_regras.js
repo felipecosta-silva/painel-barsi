@@ -64,6 +64,15 @@ window.FEHMIR_ALERTAS_REGRAS = {
       fonte: "decisão Felipe 02/12/2026, confirmada 03/12 (segue o Léo mesmo com o painel em 32,91; era 36,08)"
     },
     {
+      id: "manual:SAPR4:compra",
+      ticker: "SAPR4",
+      tipo: "compra",
+      condicao: "<=",
+      valor: 5.38,
+      texto: "saneamento (segmento que falta na carteira): compra do painel, teto R$ 5,98; analisar antes de executar",
+      fonte: "decisão Felipe 07/12/2026 (lacuna de saneamento)"
+    },
+    {
       id: "manual:WEGE3:compra",
       ticker: "WEGE3",
       tipo: "compra",
