@@ -634,6 +634,21 @@ window.FEHMIR_LANC_ASSIST = [
     nota: "Solicitada 02/12: 0,03 × R$ 3.184,67 = R$ 95,54 a IPCA + 7,47% a.a. (taxa mostrada no app, informada pelo Felipe em 02/12)"
   },
   {
+    id: "2026-12-08-TESOURO-IPCA-2032-C-1",
+    data: "2026-12-08",
+    tipo: "Compra",
+    ticker: "TESOURO-IPCA-2032",
+    cat: "RENDA FIXA",
+    quant: 0.01,
+    preco: 3158.00,
+    taxa: 0.00,
+    total: 31.58,
+    moeda: "BRL",
+    taxaContratada: 7.63,
+    vencimento: "2032-08-15",
+    nota: "Nubank 08/12: R$ 31,58 a IPCA + 7,63% a.a. (alerta ≥ 7,5%); 0,01 título ⇒ PU R$ 3.158,00 deduzido do valor (conferir no CSV oficial do Tesouro)"
+  },
+  {
     id: "2026-11-24-ITSA4-C-1",
     data: "2026-11-24",
     tipo: "Compra",
