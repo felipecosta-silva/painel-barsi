@@ -1,0 +1,28 @@
+# Fehmir · Ordens do dia no Telegram (manhã de dia útil, 09:30 BRT).
+# Lê dados/alertas_regras.js (ordensDia) e envia sem fazer commit.
+# Segredos opcionais: TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID (se faltarem, encerra com aviso sem falhar).
+name: Ordens do dia Telegram
+
+on:
+  schedule:
+    - cron: "30 12 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  ordens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Enviar ordens do dia no Telegram
+        env:
+          TZ: America/Sao_Paulo
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python tools/alertas.py --ordens-do-dia

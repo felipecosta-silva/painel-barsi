@@ -30,6 +30,17 @@ RF_DEFAULTS = {
 }
 RF_TEXTO_FIXO = "Prefixado é aposta (Léo: até ~1/4 da renda fixa); IPCA+ é o escudo. Levar até o vencimento."
 FERIADOS_FIXOS_B3 = {"01-01", "04-21", "05-01", "09-07", "10-12", "11-02", "11-15", "11-20", "12-24", "12-25", "12-31"}
+# Feriados oficiais e dias sem pregão na B3 (2026 e 2027), incluindo móveis (Carnaval, Paixão, Corpus Christi).
+FERIADOS_B3 = {
+    # 2026
+    "2026-01-01", "2026-02-16", "2026-02-17", "2026-04-03", "2026-04-21",
+    "2026-05-01", "2026-06-04", "2026-09-07", "2026-10-12", "2026-11-02",
+    "2026-11-15", "2026-11-20", "2026-12-24", "2026-12-25", "2026-12-31",
+    # 2027
+    "2027-01-01", "2027-02-08", "2027-02-09", "2027-03-26", "2027-04-21",
+    "2027-05-01", "2027-05-27", "2027-09-07", "2027-10-12", "2027-11-02",
+    "2027-11-15", "2027-11-20", "2027-12-24", "2027-12-25", "2027-12-31",
+}
 CICLICO_RE = re.compile(r"commod|petr|miner|sider|papel|celul|constru|incorpor|varejo|consumo", re.IGNORECASE)
 # espelho do painel — Spec 019
 REGRAS_019 = {
@@ -202,6 +213,7 @@ def carregar_dados(dados_dir: Path = DADOS) -> dict:
         "tesouro": tesouro,
         "renda_fixa_regra": regras_obj.get("rendaFixa") or {},
         "regras_manuais": regras_obj.get("regras") or [],
+        "ordens_dia": regras_obj.get("ordensDia") or [],
         "vigiar": {str(t).upper() for t in (regras_obj.get("vigiar") or [])},
         "silenciar": {str(k).upper(): v for k, v in (regras_obj.get("silenciar") or {}).items()},
         "alertas_analista": alertas_analista.get("itens") or [],
@@ -634,6 +646,79 @@ def avaliar_alertas(dados: dict, hoje: dt.date | None = None) -> dict:
     }
 
 
+def _eh_feriado_b3(data: dt.date) -> bool:
+    return data.isoformat() in FERIADOS_B3 or data.strftime("%m-%d") in FERIADOS_FIXOS_B3
+
+
+def _formatar_qtd(quant: float) -> str:
+    if float(quant).is_integer():
+        return str(int(quant))
+    return br(quant, 4).rstrip("0").rstrip(",")
+
+
+def montar_ordens_dia(dados: dict, hoje: dt.date | None = None) -> str | None:
+    """Monta a mensagem matinal de ordens abertas (ordensDia) ou retorna None se vazia/feriado/fim de semana."""
+    hoje_d = hoje or dt.date.today()
+    if hoje_d.weekday() >= 5 or _eh_feriado_b3(hoje_d):
+        return None
+
+    ordens_raw = dados.get("ordens_dia") or []
+    validas: list[dict] = []
+    for item in ordens_raw:
+        if not isinstance(item, dict):
+            continue
+        ticker = str(item.get("ticker") or "").strip().upper()
+        quant = item.get("quant")
+        limite = item.get("limite")
+        if not ticker or not isinstance(quant, (int, float)) or not isinstance(limite, (int, float)):
+            continue
+        if float(quant) <= 0 or float(limite) <= 0:
+            continue
+        ate_dt = _parse_data_iso(item.get("ate"))
+        if ate_dt is not None and ate_dt < hoje_d:
+            continue
+        validas.append({**item, "ticker": ticker, "quant": float(quant), "limite": float(limite)})
+
+    if not validas:
+        return None
+
+    gerado_str = str((dados.get("meta_mercado") or {}).get("gerado") or "")
+    dt_merc = _parse_data_iso(gerado_str)
+    precos = dados.get("precos") or {}
+    ontem_d = hoje_d - dt.timedelta(days=1)
+    if dt_merc is None:
+        data_suf = " (sem data)"
+    elif dt_merc < ontem_d or dt_merc > hoje_d:
+        data_suf = f" ({dt_merc.strftime('%d/%m')})"
+    else:
+        data_suf = ""
+
+    linhas = [f"📋 Ordens do dia {hoje_d.strftime('%d/%m')} (Nubank: valem só hoje)"]
+    total = 0.0
+    for o in validas:
+        tk = o["ticker"]
+        q = o["quant"]
+        lim = o["limite"]
+        total += q * lim
+        lim_regra = o.get("limiteRegra")
+        subir = (
+            f" (pode subir até R$ {br(float(lim_regra))})"
+            if isinstance(lim_regra, (int, float)) and float(lim_regra) > 0
+            else ""
+        )
+        ultimo = precos.get(tk)
+        if isinstance(ultimo, (int, float)) and float(ultimo) > 0:
+            u = float(ultimo)
+            ja_no_preco = " · ✅ já no preço" if u <= lim else ""
+            ult_txt = f"último R$ {br(u)}{data_suf}{ja_no_preco}"
+        else:
+            ult_txt = "último indisponível"
+        linhas.append(f"• {tk} · {_formatar_qtd(q)} × R$ {br(lim)}{subir} · {ult_txt}")
+
+    linhas.append(f"Total se todas executarem: R$ {br(total)}")
+    return "\n".join(linhas)
+
+
 def enviar_telegram(token: str, chat_id: str, texto: str) -> None:
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     payload = json.dumps({
@@ -648,12 +733,46 @@ def enviar_telegram(token: str, chat_id: str, texto: str) -> None:
         raise RuntimeError(f"Falha ao enviar Telegram: {res}")
 
 
+def _enviar_com_tratamento(token: str, chat_id: str, texto: str, ok_msg: str) -> int:
+    try:
+        enviar_telegram(token, chat_id, texto)
+        print(ok_msg)
+        return 0
+    except urllib.error.HTTPError as exc:
+        corpo = exc.read().decode("utf-8", "replace")[:300]
+        dica = {401: "TELEGRAM_BOT_TOKEN inválido (chave errada ou de outro bot)",
+                400: "TELEGRAM_CHAT_ID errado ou você ainda não mandou 'oi' a este bot",
+                403: "o bot foi bloqueado no Telegram"}.get(exc.code, "")
+        print(f"[erro] Telegram HTTP {exc.code}: {corpo} {('→ ' + dica) if dica else ''}", file=sys.stderr)
+        return 1
+    except (urllib.error.URLError, RuntimeError) as exc:
+        print(f"[erro] Envio ao Telegram falhou: {exc}", file=sys.stderr)
+        return 1
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Verifica alertas do Painel Barsi e envia no Telegram.")
     ap.add_argument("--simular", action="store_true", help="Imprime a mensagem na tela sem enviar nem salvar estado.")
+    ap.add_argument("--ordens-do-dia", action="store_true", help="Monta e envia apenas as ordens abertas do bloco ordensDia.")
     args = ap.parse_args(argv)
 
     dados = carregar_dados(DADOS)
+
+    if args.ordens_do_dia:
+        msg_ordens = montar_ordens_dia(dados)
+        if args.simular:
+            print(msg_ordens or "Nenhuma ordem do dia para enviar hoje (lista vazia, fim de semana ou feriado B3).")
+            return 0
+        token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+        chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+        if not token or not chat_id:
+            print("[aviso] TELEGRAM_BOT_TOKEN ou TELEGRAM_CHAT_ID ausentes no ambiente; passo encerrado sem falhar.")
+            return 0
+        if not msg_ordens:
+            print("OK: nenhuma ordem do dia para enviar hoje.")
+            return 0
+        return _enviar_com_tratamento(token, chat_id, msg_ordens, "OK: ordens do dia enviadas ao Telegram.")
+
     res = avaliar_alertas(dados)
 
     if args.simular:
@@ -670,19 +789,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if res["mensagem"]:
-        try:
-            enviar_telegram(token, chat_id, res["mensagem"])
-            print(f"OK: {len(res['novos'])} alerta(s) enviado(s) ao Telegram.")
-        except urllib.error.HTTPError as exc:
-            corpo = exc.read().decode("utf-8", "replace")[:300]
-            dica = {401: "TELEGRAM_BOT_TOKEN inválido (chave errada ou de outro bot)",
-                    400: "TELEGRAM_CHAT_ID errado ou você ainda não mandou 'oi' a este bot",
-                    403: "o bot foi bloqueado no Telegram"}.get(exc.code, "")
-            print(f"[erro] Telegram HTTP {exc.code}: {corpo} {('→ ' + dica) if dica else ''}", file=sys.stderr)
-            return 1
-        except (urllib.error.URLError, RuntimeError) as exc:
-            print(f"[erro] Envio ao Telegram falhou: {exc}", file=sys.stderr)
-            return 1
+        rc = _enviar_com_tratamento(token, chat_id, res["mensagem"], f"OK: {len(res['novos'])} alerta(s) enviado(s) ao Telegram.")
+        if rc != 0:
+            return rc
     else:
         print(f"OK: nenhum alerta novo para enviar (base {res['data_mercado']}).")
 

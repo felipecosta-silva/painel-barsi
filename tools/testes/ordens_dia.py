@@ -1,0 +1,91 @@
+"""Testes unitários de ordensDia e feriados B3 (Rodada 48)."""
+from __future__ import annotations
+
+import datetime as dt
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+from alertas import FERIADOS_B3, carregar_dados, montar_ordens_dia  # noqa: E402
+
+
+def _fx(ordens: list[dict], precos: dict[str, float], gerado: str = "2026-12-08 07:54") -> dict:
+    return {
+        "meta_mercado": {"gerado": gerado},
+        "precos": precos,
+        "ordens_dia": ordens,
+    }
+
+
+def main() -> int:
+    dia_util = dt.date(2026, 12, 8)  # terça-feira
+
+    # 1. Ordem válida (com limiteRegra e preço acima do limite) + 2. Ordem vencida filtrada
+    d1 = _fx(
+        ordens=[
+            {"ticker": "PSSA3", "quant": 1, "limite": 42.00, "limiteRegra": 42.99, "ate": "2026-12-31"},
+            {"ticker": "BBAS3", "quant": 3, "limite": 15.00, "ate": "2026-12-07"},  # vencida antes de 08/12
+        ],
+        precos={"PSSA3": 42.36, "BBAS3": 14.50},
+    )
+    msg1 = montar_ordens_dia(d1, hoje=dia_util)
+    assert msg1 is not None, "Esperava mensagem com 1 ordem válida"
+    assert "📋 Ordens do dia 08/12 (Nubank: valem só hoje)" in msg1, msg1
+    assert "• PSSA3 · 1 × R$ 42,00 (pode subir até R$ 42,99) · último R$ 42,36" in msg1, msg1
+    assert "BBAS3" not in msg1, f"Ordem vencida não deveria aparecer: {msg1}"
+    assert "Total se todas executarem: R$ 42,00" in msg1, msg1
+    assert "✅ já no preço" not in msg1, msg1
+
+    # 3. Ordem já no preço (ultimo <= limite) e data antiga no preço (> ontem)
+    d2 = _fx(
+        ordens=[
+            {"ticker": "BBSE3", "quant": 2, "limite": 35.50, "ate": "2026-12-08"},  # vence hoje -> ainda vale
+        ],
+        precos={"BBSE3": 35.40},
+        gerado="2026-12-04 18:00",
+    )
+    msg2 = montar_ordens_dia(d2, hoje=dia_util)
+    assert msg2 is not None, "Ordem com ate == hoje ainda deve valer"
+    assert "BBSE3 · 2 × R$ 35,50 · último R$ 35,40 (04/12) · ✅ já no preço" in msg2, msg2
+    assert "Total se todas executarem: R$ 71,00" in msg2, msg2
+
+    # 4. Lista vazia (ou só ordens vencidas) -> não envia (None)
+    assert montar_ordens_dia(_fx([], {"PSSA3": 42.36}), hoje=dia_util) is None
+    assert montar_ordens_dia(
+        _fx([{"ticker": "PSSA3", "quant": 1, "limite": 42.00, "ate": "2026-12-01"}], {"PSSA3": 42.36}),
+        hoje=dia_util,
+    ) is None
+
+    # 5. Feriado B3 (2026 e 2027) -> não envia (None)
+    for feriado in (
+        dt.date(2026, 2, 16),   # Carnaval 2026
+        dt.date(2026, 4, 3),    # Paixão 2026
+        dt.date(2026, 6, 4),    # Corpus Christi 2026
+        dt.date(2026, 12, 25),  # Natal 2026
+        dt.date(2027, 2, 8),    # Carnaval 2027
+        dt.date(2027, 3, 26),   # Paixão 2027
+        dt.date(2027, 5, 27),   # Corpus Christi 2027
+    ):
+        assert feriado.isoformat() in FERIADOS_B3, f"Feriado ausente em FERIADOS_B3: {feriado}"
+        assert montar_ordens_dia(d1, hoje=feriado) is None, f"Não deveria enviar no feriado {feriado}"
+
+    # 6. Sábado (e domingo) -> não envia (None)
+    sabado = dt.date(2026, 12, 12)
+    domingo = dt.date(2026, 12, 13)
+    assert montar_ordens_dia(d1, hoje=sabado) is None, "Não deveria enviar no sábado"
+    assert montar_ordens_dia(d1, hoje=domingo) is None, "Não deveria enviar no domingo"
+
+    # 7. Conferência contra os dados reais de dados/alertas_regras.js
+    real = carregar_dados(ROOT / "dados")
+    assert len(real["ordens_dia"]) >= 2, f"ordensDia inesperado: {real['ordens_dia']}"
+    msg_real = montar_ordens_dia(real, hoje=dt.date(2026, 12, 8))
+    assert msg_real and "PSSA3" in msg_real and "BBSE3" in msg_real and "Total se todas executarem: R$ 113,00" in msg_real, msg_real
+
+    print("OK ordens_dia: 7/7 cenários passaram (válida, vencida, já no preço + data, vazia, feriados 2026/27, sábado, real).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
