@@ -256,6 +256,29 @@ window.FEHMIR_NOVIDADES = {
   ],
   "CMIG4": [
     {
+      "id": "cvm_002453IPE301120260136342617-43",
+      "data": "2026-11-30",
+      "tipo": "Fato Relevante",
+      "titulo": "Eleição de Presidente da CEMIG",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1595193&numSequencia=1119899&numVersao=1",
+      "resumo": [
+        "Fato Relevante publicado em 2026-11-30."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
       "id": "cvm_002453IPE110920260124477976-55",
       "data": "2026-09-11",
       "tipo": "Fato Relevante",
@@ -1692,6 +1715,29 @@ window.FEHMIR_NOVIDADES = {
   ],
   "RECR11": [
     {
+      "id": "fnet_1403733",
+      "data": "2026-12-07",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403733",
+      "resumo": [
+        "Relatório Gerencial publicado em 2026-12-07."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
       "id": "fnet_1373276",
       "data": "2026-11-09",
       "tipo": "Relatório Gerencial",
@@ -2652,6 +2698,29 @@ window.FEHMIR_NOVIDADES = {
   ],
   "VILG11": [
     {
+      "id": "fnet_1403616",
+      "data": "2026-12-07",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403616",
+      "resumo": [
+        "Relatório Gerencial publicado em 2026-12-07."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
       "id": "fnet_1391199",
       "data": "2026-11-24",
       "tipo": "Relatório Gerencial",
@@ -2798,6 +2867,29 @@ window.FEHMIR_NOVIDADES = {
     }
   ],
   "XPML11": [
+    {
+      "id": "fnet_1403671",
+      "data": "2026-12-07",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671",
+      "resumo": [
+        "Relatório Gerencial publicado em 2026-12-07."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
     {
       "id": "fnet_1373061",
       "data": "2026-11-09",
@@ -2969,40 +3061,6 @@ window.FEHMIR_NOVIDADES = {
         "resultado_por_cota": 0.0,
         "vacancia_financeira": 0.0,
         "vacancia_fisica": 5.1
-      },
-      "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1324186",
-      "data": "2026-09-18",
-      "tipo": "Fato Relevante",
-      "titulo": "Fato Relevante",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1324186",
-      "resumo": [
-        "Celebração de compromisso de cessão para a alienação de 16,99% do Shopping Cidade Jardim pelo valor de R$ 454.000.000,00.",
-        "O comprador é o JHSF Capital SCJ Fundo de Investimento Imobiliário - Responsabilidade Limitada.",
-        "O montante total será corrigido monetariamente pelo IPCA até as datas de pagamento.",
-        "A estrutura prevê R$ 272,4 milhões à vista no fechamento (composta pela assunção de ~R$ 153,62 milhões em CRI e saldo em dinheiro) e duas parcelas de R$ 90,8 milhões em 6 e 12 meses.",
-        "A conclusão do negócio está condicionada ao cumprimento de condições precedentes, incluindo aprovação prévia pelo CADE."
-      ],
-      "mudancas": [
-        "Alienação da fatia de 16,99% detida pelo fundo no Shopping Cidade Jardim.",
-        "Desalavancagem/redução de passivo com a transferência do saldo devedor de CRI vinculado ao ativo (~R$ 153,62 milhões) para o comprador."
-      ],
-      "alertas": [
-        "Risco de não concretização da venda caso as condições precedentes, em especial a anuência do CADE, não sejam superadas.",
-        "Risco de crédito/parcelamento referente às parcelas de R$ 90,8 milhões a serem quitadas em 6 e 12 meses.",
-        "Cessação do fluxo de renda imobiliária recorrente gerado pela participação no ativo após a conclusão da alienação."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 0.0,
-        "provento_por_cota": 0.92,
-        "reserva_por_cota": 0.0,
-        "resultado_por_cota": 0.0,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
       },
       "gravidade": "atencao",
       "resumido_ia": true
