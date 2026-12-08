@@ -64,5 +64,12 @@ window.FEHMIR_CONFIG_ASSIST = [
     data: "2026-11-08",
     caixaCfg: { aportes: [ { desde: "2026-10", valor: 300 }, { desde: "2026-11", valor: 400 } ] },
     nota: "Aporte mensal sobe para R$ 400,00 a partir de novembro/2026 (contado no chat de 08/11/2026); outubro continua R$ 300,00. Lido pelo cartão 'Aporte do mês' (spec 009, US4); enquanto ele não existir, o painel segue usando aporteMensal"
+  },
+  {
+    id: "2026-12-08-caixa-1",
+    data: "2026-12-08",
+    macro: { caixa: 814.14, pctCDI: 115 },
+    caixaCfg: { reserva: 508.84 },
+    nota: "Realocação de 08/12/2026 (print do Investidor10): CDB Nubank 'Mente tranquila' 115% CDI R$ 508,84 = reserva de emergência; CDB Nubank 'Oportunidade' 115% CDI R$ 305,30 = reserva de oportunidade. Fora do caixa do painel até o Felipe dizer o destino: RDB Nubank 'Seguro PJ' 100% CDI R$ 864,96 e Tesouro Selic 2031 0,04 (R$ 813,88). Sem aporte novo no dia além do Tesouro IPCA+ 2032 (R$ 31,58)"
   }
 ];
