@@ -20,7 +20,7 @@ window.FEHMIR_ALERTAS_REGRAS = {
   // Ordens para remontar todo dia no Nubank (ordem limitada vale só até o fechamento). Rodada 48 lê este bloco.
   ordensDia: [
     { ticker: "PSSA3", quant: 1, limite: 42.00, limiteRegra: 42.99, ate: "2026-12-31", texto: "aporte de dezembro" },
-    { ticker: "BBSE3", quant: 2, limite: 35.50, ate: "2026-12-31", texto: "aporte de dezembro" }
+    { ticker: "BBSE3", quant: 2, limite: 35.00, limiteRegra: 35.50, ate: "2026-12-31", texto: "aporte de dezembro (ordem a 35,00 desde 08/12)" }
   ],
   regras: [
     {
