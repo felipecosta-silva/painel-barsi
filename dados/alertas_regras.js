@@ -17,6 +17,11 @@ window.FEHMIR_ALERTAS_REGRAS = {
     "TRXF11:compra": "acima de 5% da carteira e recorrente R$ 0,63 contra R$ 0,93 pago; esperar o relatório de nov/26",
     "RZAG11:compra": "sem folga; esperar o relatório de out/26 (Uniggel em RJ)"
   },
+  // Ordens para remontar todo dia no Nubank (ordem limitada vale só até o fechamento). Rodada 48 lê este bloco.
+  ordensDia: [
+    { ticker: "PSSA3", quant: 1, limite: 42.00, limiteRegra: 42.99, ate: "2026-12-31", texto: "aporte de dezembro" },
+    { ticker: "BBSE3", quant: 2, limite: 35.50, ate: "2026-12-31", texto: "aporte de dezembro" }
+  ],
   regras: [
     {
       id: "manual:VISC11:compra",
