@@ -19,7 +19,7 @@ window.FEHMIR_ALERTAS_REGRAS = {
   },
   // Ordens para remontar todo dia no Nubank (ordem limitada vale só até o fechamento). Rodada 48 lê este bloco.
   ordensDia: [
-    { ticker: "PSSA3", quant: 1, limite: 42.00, limiteRegra: 42.99, ate: "2026-12-31", texto: "aporte de dezembro" },
+    { ticker: "ITSA4", quant: 2, limite: 12.95, limiteRegra: 13.10, ate: "2026-12-31", texto: "lote pequeno antes da votação da CSLL (compra no pior caso ~12,7–13,1)" },
     { ticker: "BBSE3", quant: 2, limite: 35.00, limiteRegra: 35.50, ate: "2026-12-31", texto: "aporte de dezembro (ordem a 35,00 desde 08/12)" }
   ],
   regras: [
@@ -58,15 +58,6 @@ window.FEHMIR_ALERTAS_REGRAS = {
       valor: 18.15,
       texto: "ordem aberta",
       fonte: "dossiê ISAE4 / Rodada 31"
-    },
-    {
-      id: "manual:PSSA3:compra",
-      ticker: "PSSA3",
-      tipo: "compra",
-      condicao: "<=",
-      valor: 42.99,
-      texto: "1 ação: limite da régua R$ 42,99; ordem montada na corretora a R$ 42,00 em 07/12 (se passar de 42 e ficar ≤ 42,99, pode subir a ordem)",
-      fonte: "decisão Felipe 02/12/2026, confirmada 03/12 (segue o Léo mesmo com o painel em 32,91; era 36,08)"
     },
     {
       id: "manual:SAPR4:compra",

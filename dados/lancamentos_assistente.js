@@ -634,6 +634,19 @@ window.FEHMIR_LANC_ASSIST = [
     nota: "Solicitada 02/12: 0,03 × R$ 3.184,67 = R$ 95,54 a IPCA + 7,47% a.a. (taxa mostrada no app, informada pelo Felipe em 02/12)"
   },
   {
+    id: "2026-12-09-PSSA3-C-1",
+    data: "2026-12-09",
+    tipo: "Compra",
+    ticker: "PSSA3",
+    cat: "AÇÕES",
+    quant: 1,
+    preco: 42.00,
+    taxa: 0.02,
+    total: 42.02,
+    moeda: "BRL",
+    nota: "Nubank: 1 × R$ 42,00 (ordem do aporte de dezembro; limite da régua 42,99)"
+  },
+  {
     id: "2026-12-08-TESOURO-IPCA-2032-C-1",
     data: "2026-12-08",
     tipo: "Compra",
