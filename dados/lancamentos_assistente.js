@@ -634,6 +634,19 @@ window.FEHMIR_LANC_ASSIST = [
     nota: "Solicitada 02/12: 0,03 × R$ 3.184,67 = R$ 95,54 a IPCA + 7,47% a.a. (taxa mostrada no app, informada pelo Felipe em 02/12)"
   },
   {
+    id: "2026-12-09-TRXF11-V-1",
+    data: "2026-12-09",
+    tipo: "Venda",
+    ticker: "TRXF11",
+    cat: "FIIS",
+    quant: 5,
+    preco: 51.10,
+    taxa: 0.09,
+    total: 255.41,
+    moeda: "BRL",
+    nota: "Venda de metade (5 de 11) pelo gatilho de 24/11: recorrente não comprovado (set–out R$ 0,63–0,72 contra R$ 0,93 pago), dívida mais cara e concentração > 5%. 5 × R$ 51,10 = R$ 255,50 − R$ 0,09 = R$ 255,41 líquido (preço deduzido do total; conferir na nota). Fica com 6 cotas; o dinheiro vai para ações"
+  },
+  {
     id: "2026-12-09-PSSA3-C-1",
     data: "2026-12-09",
     tipo: "Compra",
