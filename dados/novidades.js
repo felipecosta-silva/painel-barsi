@@ -1083,6 +1083,29 @@ window.FEHMIR_NOVIDADES = {
   ],
   "KNCA11": [
     {
+      "id": "fnet_1405118",
+      "data": "2026-12-08",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1405118",
+      "resumo": [
+        "Relatório Gerencial publicado em 2026-12-08."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
       "id": "fnet_1373192",
       "data": "2026-11-09",
       "tipo": "Relatório Gerencial",
@@ -1715,6 +1738,29 @@ window.FEHMIR_NOVIDADES = {
   ],
   "RECR11": [
     {
+      "id": "fnet_1405365",
+      "data": "2026-12-08",
+      "tipo": "Fato Relevante",
+      "titulo": "Fato Relevante",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1405365",
+      "resumo": [
+        "Fato Relevante publicado em 2026-12-08."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
       "id": "fnet_1403733",
       "data": "2026-12-07",
       "tipo": "Relatório Gerencial",
@@ -1873,41 +1919,6 @@ window.FEHMIR_NOVIDADES = {
         "provento_por_cota": 0.7373,
         "reserva_por_cota": 0.0,
         "resultado_por_cota": 0.7373,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
-      },
-      "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1280631",
-      "data": "2026-08-07",
-      "tipo": "Relatório Gerencial",
-      "titulo": "Relatório Gerencial",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1280631",
-      "resumo": [
-        "Distribuição de rendimentos de R$ 1,0987 por cota referente ao resultado de julho de 2026, representando um Dividend Yield de 1,373% no mês (146% do CDI líquido).",
-        "Patrimônio líquido encerrou em R$ 2,33 bilhões, com 94% dos recursos alocados (91% em CRIs e 3% em FIIs).",
-        "Aquisição de cotas da 2ª série do CRI Matarazzo Retail no montante de R$ 23,35 milhões à taxa de IPCA + 9,50% a.a.",
-        "Alienação de fatias de 10 CRIs e amortização de operação compromissada de R$ 31,04 milhões, seguida de nova operação compromissada reversa de mesmo valor.",
-        "DRE em regime de caixa gerou lucro líquido de R$ 29,05 milhões, distribuindo R$ 29,05 milhões aos cotistas."
-      ],
-      "mudancas": [
-        "Aumento no provento distribuído por cota de R$ 0,7636 no período anterior para R$ 1,0987 em julho de 2026.",
-        "Redução do LTV médio do portfólio de CRIs de 52% para 50%.",
-        "Aumento do resultado por cota (regime caixa) para R$ 1,0988 frente aos R$ 0,7638 do documento anterior.",
-        "Realização de rolagem/alongamento de operação compromissada reversa no valor de R$ 31,04 milhões."
-      ],
-      "alertas": [
-        "Dois ativos da carteira constam com status de 'Venc. Antec.' (vencimento antecipado): CRI Olimpo (R$ 29,17 milhões; 1,2% do ativo) e CRI Olimpo 2 (R$ 24,89 milhões; 1,0% do ativo).",
-        "Presença de alavancagem via operações compromissadas, gerando despesa financeira de R$ 1,64 milhão no mês de julho/2026."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 0.5,
-        "provento_por_cota": 1.0987,
-        "reserva_por_cota": 0.0,
-        "resultado_por_cota": 1.0988,
         "vacancia_financeira": 0.0,
         "vacancia_fisica": 0.0
       },
