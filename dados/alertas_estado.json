@@ -33,10 +33,11 @@
       "ultimoEnvio": "2026-11-26"
     },
     "auto:RECR11:compra": {
-      "ativo": true,
+      "ativo": false,
       "valor": 70.22,
       "desde": "2026-11-27",
-      "ultimoEnvio": "2026-11-27"
+      "ultimoEnvio": "2026-11-27",
+      "saiu": "2026-12-09"
     },
     "rf:TESOURO-IPCA-2032": {
       "ativo": true,
@@ -86,6 +87,11 @@
     "manual:BBSE3:compra": {
       "ativo": true,
       "valor": 35.46,
+      "desde": "2026-12-09",
+      "ultimoEnvio": "2026-12-09"
+    },
+    "analista:PETR4:provento": {
+      "ativo": true,
       "desde": "2026-12-09",
       "ultimoEnvio": "2026-12-09"
     }
