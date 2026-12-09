@@ -634,6 +634,19 @@ window.FEHMIR_LANC_ASSIST = [
     nota: "Solicitada 02/12: 0,03 × R$ 3.184,67 = R$ 95,54 a IPCA + 7,47% a.a. (taxa mostrada no app, informada pelo Felipe em 02/12)"
   },
   {
+    id: "2026-12-09-BBSE3-C-1",
+    data: "2026-12-09",
+    tipo: "Compra",
+    ticker: "BBSE3",
+    cat: "AÇÕES",
+    quant: 1,
+    preco: 32.50,
+    taxa: 0.02,
+    total: 32.52,
+    moeda: "BRL",
+    nota: "Nubank: 1 × R$ 32,50 (ordem de 2 com limite de R$ 35,00; executou 1). Posição: 4 ações"
+  },
+  {
     id: "2026-12-09-TRXF11-V-1",
     data: "2026-12-09",
     tipo: "Venda",
