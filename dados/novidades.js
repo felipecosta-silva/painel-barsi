@@ -1089,21 +1089,34 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Relatório Gerencial",
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1405118",
       "resumo": [
-        "Relatório Gerencial publicado em 2026-12-08."
+        "O KNCA11 manteve a distribuição de dividendos em R$ 1,00 por cota referente a novembro de 2026.",
+        "A carteira permanece 100% adimplente, com patrimônio líquido de R$ 2,16 bilhões alocado 92,3% em ativos-alvo.",
+        "Foram investidos cerca de R$ 60 milhões em operações de crédito (destaques para CRA Integrada e CRA Nardini).",
+        "A AGE do fundo foi estendida para votação da proposta de recompra de cotas com deságio para cancelamento.",
+        "O resultado gerado no mês foi de R$ 0,93 por cota, demandando uso de R$ 0,07 por cota de reservas para manter o dividendo."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "O resultado gerado por cota caiu de R$ 0,99 em outubro para R$ 0,93 em novembro de 2026.",
+        "A reserva acumulada de resultados diminuiu de R$ 0,67 para R$ 0,61 por cota.",
+        "Alocação de cerca de R$ 60 milhões de caixa em novas aquisições de crédito agro.",
+        "Extensão do prazo da Assembleia Geral Extraordinária (AGE) para inclusão de recompra e cancelamento de cotas."
+      ],
+      "alertas": [
+        "Geração de resultado mensal (R$ 0,93/cota) inferior ao dividendo distribuído (R$ 1,00/cota), consumindo reservas acumuladas.",
+        "Remarcação negativa pelo administrador no CRA SuperFrio I (saldo MTM de R$ 33,9 milhões contra custo de aquisição de R$ 45,3 milhões), embora a gestão não espere perdas.",
+        "Forte deságio da cota a mercado (R$ 86,20) em relação à cota patrimonial (R$ 99,79)."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 80.0,
+        "provento_por_cota": 1.0,
+        "reserva_por_cota": 0.61,
+        "resultado_por_cota": 0.93,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "fnet_1373192",
