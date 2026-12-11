@@ -874,6 +874,43 @@ window.FEHMIR_NOVIDADES = {
   ],
   "HGRE11": [
     {
+      "id": "fnet_1407805",
+      "data": "2026-12-10",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407805",
+      "resumo": [
+        "O fundo reportou resultado distribuível de R$ 0,88/cota em novembro de 2026 e anunciou rendimento de R$ 0,85/cota, mantendo o guidance para o 2S26, com reserva acumulada de R$ 3,04/cota.",
+        "Foram concluídas aquisições de 6 ativos (JMA, IPO, Módulo Rebouças, Spot Leblon, Pátio São Paulo e One Eleven), totalizando R$ 787,6 milhões e 30.511 m² de ABL própria.",
+        "A vacância física subiu para 7,9% devido à incorporação do imóvel IPO (recém-entregue e em comercialização), enquanto a vacância financeira recuou para 5,5%, amparada por Renda Mínima Garantida (RMG) de R$ 205/m² por um ano.",
+        "A entrada de 19 novos locatários reduziu a dependência do maior inquilino (Totvs) de 24% para 17% da receita, com destaque para a adição da sede do Nubank.",
+        "A gestora estuda propor Assembleia Geral para deliberar sobre a consolidação dos fundos PVBI, RBRP, RBRK, TOPP, BLMO e PATC tendo o HGRE como fundo consolidador."
+      ],
+      "mudancas": [
+        "Aumento da vacância física de 5,9% para 7,9% após a aquisição do imóvel IPO.",
+        "Queda da vacância financeira de 5,9% para 5,5% em decorrência da garantia de renda (RMG) no imóvel IPO.",
+        "Acréscimo de 6 novos ativos imobiliários, expandindo o portfólio para 19 edifícios e ABL total de 168.579 m².",
+        "Redução da concentração de receita no principal locatário (Totvs) de 24% para 17%.",
+        "Registro de obrigações de aquisição a pagar no curto prazo de R$ 376,0 milhões contra R$ 204,3 milhões disponíveis em caixa/renda fixa."
+      ],
+      "alertas": [
+        "Elevado volume de obrigações a pagar por aquisições em até 12 meses (R$ 376,0 milhões), com dependência da conclusão da 10ª emissão de cotas e vendas de ativos.",
+        "Risco de comercialização e aumento futuro de vacância financeira após o término da Renda Mínima Garantida de 1 ano no imóvel IPO (100% vago).",
+        "Risco de governança e execução associado à proposta em estudo de fusão/consolidação de 6 fundos no HGRE11."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": 1.3,
+        "provento_por_cota": 0.85,
+        "reserva_por_cota": 3.04,
+        "resultado_por_cota": 0.88,
+        "vacancia_financeira": 5.5,
+        "vacancia_fisica": 7.9
+      },
+      "gravidade": "atencao",
+      "resumido_ia": true
+    },
+    {
       "id": "fnet_1399096",
       "data": "2026-12-01",
       "tipo": "Fato Relevante",
@@ -1042,42 +1079,6 @@ window.FEHMIR_NOVIDADES = {
         "vacancia_fisica": 5.9
       },
       "gravidade": "info",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1348103",
-      "data": "2026-10-13",
-      "tipo": "Relatório Gerencial",
-      "titulo": "Relatório Gerencial",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1348103",
-      "resumo": [
-        "Rendimento anunciado de R$ 0,85/cota referente a setembro/2026, em linha com o guidance para o 2S26.",
-        "Resultado distribuível alcançou R$ 1,03/cota, beneficiado por ganhos não recorrentes de LCI (R$ 0,09/cota) e venda do Transatlântico (R$ 0,04/cota).",
-        "A reserva acumulada do fundo atingiu R$ 3,03 por cota ao final de setembro.",
-        "Vacância física caiu de 6,6% para 5,9% com nova locação no Edifício Jatobá, e a vacância financeira recuou de 6,9% para 6,3%.",
-        "Em andamento a 10ª emissão de cotas no montante total de R$ 700 milhões iniciada no final de agosto."
-      ],
-      "mudancas": [
-        "Vacância física reduziu de 6,6% para 5,9% devido à locação de 1.143 m² no Edifício Jatobá.",
-        "Vacância financeira reduziu de 6,9% para 6,3% em virtude do término de carência de três locatários.",
-        "A reserva acumulada por cota aumentou de R$ 2,84 para R$ 3,03.",
-        "Reajustes contratuais aplicados em 27.581 m² geraram incremento de R$ 0,03/cota na receita imobiliária."
-      ],
-      "alertas": [
-        "A 10ª emissão de cotas de R$ 700 milhões representa volume expressivo frente ao patrimônio do fundo, trazendo risco de diluição.",
-        "Elevada concentração de receita contratada nos dois principais inquilinos: Totvs (24%) e Vivo (23%).",
-        "Volume relevante de contratos com revisionais em aberto (46%) e a vencer em 2027 (32%)."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 2.0,
-        "provento_por_cota": 0.85,
-        "reserva_por_cota": 3.03,
-        "resultado_por_cota": 1.03,
-        "vacancia_financeira": 6.3,
-        "vacancia_fisica": 5.9
-      },
-      "gravidade": "atencao",
       "resumido_ia": true
     }
   ],
@@ -1757,21 +1758,31 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Fato Relevante",
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1405365",
       "resumo": [
-        "Fato Relevante publicado em 2026-12-08."
+        "Aprovação de nova emissão e oferta pública primária de cotas do Fundo (RECR11) sob a Resolução CVM 160.",
+        "Montante inicial de R$ 280.000.053,54, correspondente a 3.139.366 novas cotas, ao preço de emissão de R$ 89,19 por cota (valor patrimonial).",
+        "Distribuição parcial admitida com montante mínimo de R$ 10.000.071,99 (112.121 cotas), sem previsão de lote adicional ou suplementar.",
+        "Direito de preferência não negociável assegurado aos cotistas com fator de proporção de aproximadamente 0,11091092.",
+        "Custos e despesas da oferta serão arcados integralmente pelo próprio Fundo, e os recursos serão destinados à aquisição de ativos-alvo."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Abertura de nova emissão de cotas de até R$ 280 milhões, com potencial aumento da base de cotas em até 3.139.366 cotas."
+      ],
+      "alertas": [
+        "Risco de diluição patrimonial e de rendimentos para cotistas que não exercerem o direito de preferência (fator de ~11,09%).",
+        "Assunção dos custos e despesas da oferta diretamente pelo patrimônio do Fundo.",
+        "Risco de alocação e reinvestimento do montante captado nos ativos-alvo com spreads ou retornos adequados."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.0,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "fnet_1403733",
@@ -1780,21 +1791,34 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Relatório Gerencial",
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403733",
       "resumo": [
-        "Relatório Gerencial publicado em 2026-12-07."
+        "Distribuição de rendimentos referente a novembro/2026 de R$ 0,9432 por cota, representando dividend yield de 1,34% no mês (178% do CDI).",
+        "Patrimônio líquido encerrou em R$ 2,36 bilhões (cota patrimonial de R$ 89,19), enquanto a cota de mercado fechou em R$ 70,50.",
+        "O fundo possui 94% dos recursos alocados em 99 operações de CRIs e 6 FIIs, com LTV médio da carteira de CRI em 53% e duration média de 3,5 anos.",
+        "Foram adquiridas novas cotas de CRIs Cortel com desconto frente à curva, ativos que passam por reperfilamento financeiro.",
+        "Realizada amortização de R$ 34,19 milhões em operações compromissadas no mês."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Aumento no dividendo por cota de R$ 0,7636 em outubro/2026 para R$ 0,9432 em novembro/2026.",
+        "Lucro líquido no regime caixa avançou de R$ 20,20 milhões em outubro para R$ 26,79 milhões em novembro.",
+        "Aquisições relevantes no mês, com destaque para os CRIs Cortel 1, Cortel 2 e Cortel 3, totalizando mais de R$ 81,6 milhões alocados.",
+        "Liquidação integral dos CRIs 3Z (R$ 1,45 milhão) e São Benedito II (R$ 355,6 mil), além da alienação de cotas do CRI Bari (R$ 2,01 milhões)."
+      ],
+      "alertas": [
+        "Ativos com status de Vencimento Antecipado na carteira: CRI Olimpo Sênior (R$ 29,11 milhões) e CRI Olimpo 2 Sênior (R$ 23,99 milhões), somando R$ 53,10 milhões com risco de recuperação de crédito.",
+        "CRIs Cortel em fase de reperfilamento do cronograma financeiro e negociação de inclusão de novas garantias.",
+        "Cotas negociadas com deságio expressivo no mercado secundário (cota de mercado a R$ 70,50 vs. cota patrimonial a R$ 89,19)."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 2.2,
+        "ltv": 53.0,
+        "provento_por_cota": 0.9432,
+        "reserva_por_cota": 0.013,
+        "resultado_por_cota": 1.0133,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "fnet_1373276",
@@ -2728,21 +2752,34 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Relatório Gerencial",
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403616",
       "resumo": [
-        "Relatório Gerencial publicado em 2026-12-07."
+        "Distribuição de rendimentos mantida em R$ 0,82 por cota pelo 10º mês consecutivo, com guidance de R$ 0,80 a R$ 0,87 estendido até março de 2027.",
+        "O resultado mensal gerado foi de R$ 0,74 por cota, abaixo do valor distribuído, reduzindo a reserva acumulada não distribuída para R$ 0,29 por cota.",
+        "A taxa de ocupação financeira aumentou para 96,1%, refletindo uma vacância financeira em queda para 3,9%.",
+        "Assinatura de nova locação no Caxias Park (1,3 mil m² a valor 34% superior à média do ativo), levando o imóvel a 100% de ocupação.",
+        "Continuidade do desinvestimento da posição em HGLG11, gerando R$ 9,1 milhões em caixa no mês de novembro (restando 1.154.809 cotas a alienar)."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "O resultado total por cota recuou de R$ 0,94 no período anterior para R$ 0,74 em novembro de 2026.",
+        "A reserva acumulada não distribuída caiu de R$ 0,37 por cota para R$ 0,29 por cota (R$ 4,4 milhões totais).",
+        "A vacância financeira recuou de 4,6% para 3,9% (ocupação financeira subiu para 96,1%).",
+        "A inadimplência líquida média subiu para 1,0% (estava em 0,0% no dado anterior comparativo)."
+      ],
+      "alertas": [
+        "Resultado mensal recorrente e total (R$ 0,74/cota) insuficiente para cobrir o rendimento distribuído (R$ 0,82/cota), demandando queima de reservas.",
+        "Obrigações financeiras alavancadas em CRIs somam R$ 210,1 milhões indexadas a IPCA + spread, com 8,1% vencendo no curto prazo (até 12 meses).",
+        "Concentração relevante de contratos com potencial revisional em 2027 (27%) e 2028 (27%)."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 1.0,
+        "ltv": 14.29,
+        "provento_por_cota": 0.82,
+        "reserva_por_cota": 0.29,
+        "resultado_por_cota": 0.74,
+        "vacancia_financeira": 3.9,
+        "vacancia_fisica": 4.6
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "fnet_1391199",
@@ -2898,21 +2935,35 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Relatório Gerencial",
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671",
       "resumo": [
-        "Relatório Gerencial publicado em 2026-12-07."
+        "Distribuição de rendimentos referente a outubro/2026 foi reduzida para R$ 0,80 por cota (paga em novembro/2026), com novo guidance estabelecido entre R$ 0,74 e R$ 0,84 por cota.",
+        "O resultado contábil/financeiro foi de R$ 103,76 milhões (R$ 1,53/cota), impulsionado por ganho de capital imobiliário de R$ 84,4 milhões decorrente da alienação do Shopping Cidade Jardim.",
+        "A reserva acumulada não distribuída saltou para R$ 171,97 milhões, equivalente a R$ 2,53 por cota.",
+        "Conclusão da alienação de 16,99% do Shopping Cidade Jardim e aquisições parciais no São Bernardo Plaza Shopping, Shopping Metrô Itaquera e Shopping Metrô Boulevard Tatuapé.",
+        "Em novembro/2026, o Fundo antecipou o recebimento das parcelas a prazo da venda de Cidade Jardim por R$ 170,5 milhões e quitou integralmente o CRI 166 (R$ 151,9 milhões)."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Redução do provento mensal por cota de R$ 0,92 para R$ 0,80.",
+        "Aumento significativo do resultado acumulado não distribuído por cota de R$ 0,95 para R$ 2,53.",
+        "Elevação da inadimplência líquida de 2,7% para 3,6%.",
+        "Leve recuo da vacância física de 5,3% para 5,2%.",
+        "Apresentação de guidance formal de distribuição de rendimentos no intervalo de R$ 0,74 a R$ 0,84 por cota até o encerramento do primeiro semestre de 2027."
+      ],
+      "alertas": [
+        "Redução no patamar recorrente de dividendos, com piso do guidance em R$ 0,74 por cota.",
+        "Aumento na inadimplência líquida (atingindo 3,6%), em meio a um ambiente macroeconômico de juros elevados (Selic a 13,75%) e pressão no varejo com aumento de recuperações judiciais.",
+        "Obrigações futuras de aquisição de ativos a pagar em 2027 totalizando R$ 117,3 milhões (Higienópolis, Iguatemi e Metrus)."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 3.6,
+        "ltv": 0.0,
+        "provento_por_cota": 0.8,
+        "reserva_por_cota": 2.53,
+        "resultado_por_cota": 1.53,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 5.2
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "fnet_1373061",
