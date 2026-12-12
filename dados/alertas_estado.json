@@ -97,14 +97,21 @@
       "saiu": "2026-12-10"
     },
     "analista:SCHD:provento": {
-      "ativo": true,
+      "ativo": false,
       "desde": "2026-12-10",
-      "ultimoEnvio": "2026-12-10"
+      "ultimoEnvio": "2026-12-10",
+      "saiu": "2026-12-12"
     },
     "analista:ITSA4:provento": {
-      "ativo": true,
+      "ativo": false,
       "desde": "2026-12-11",
-      "ultimoEnvio": "2026-12-11"
+      "ultimoEnvio": "2026-12-11",
+      "saiu": "2026-12-12"
+    },
+    "analista:ISAE4:provento": {
+      "ativo": true,
+      "desde": "2026-12-12",
+      "ultimoEnvio": "2026-12-12"
     }
   }
 }
