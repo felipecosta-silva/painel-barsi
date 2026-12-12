@@ -262,21 +262,28 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Eleição de Presidente da CEMIG",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1595193&numSequencia=1119899&numVersao=1",
       "resumo": [
-        "Fato Relevante publicado em 2026-11-30."
+        "O Conselho de Administração da CEMIG elegeu Otto Alexandre Levy Reis para o cargo de Presidente da Companhia.",
+        "A posse e início de efeitos da eleição estão previstos a partir de 06/01/2027.",
+        "Otto Alexandre Levy Reis possui histórico profissional que inclui atuação como CIO da CSN Mineração e Secretário de Estado de Planejamento e Gestão de Minas Gerais.",
+        "O executivo também possui passagens em posições de liderança na Magnesita Refratários e formação em engenharia metalúrgica pela UFMG."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Substituição no cargo máximo da Diretoria Executiva (Presidência da CEMIG) com a eleição de Otto Alexandre Levy Reis."
+      ],
+      "alertas": [
+        "Mudança na presidência executiva da companhia estatal pode gerar incertezas quanto a eventuais alterações de diretrizes estratégicas, gestão operacional e política de dividendos."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0,
+        "ltv": 0,
+        "provento_por_cota": 0,
+        "reserva_por_cota": 0,
+        "resultado_por_cota": 0,
+        "vacancia_financeira": 0,
+        "vacancia_fisica": 0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "cvm_002453IPE110920260124477976-55",
@@ -435,6 +442,39 @@ window.FEHMIR_NOVIDADES = {
     }
   ],
   "GARE11": [
+    {
+      "id": "fnet_1409006",
+      "data": "2026-12-11",
+      "tipo": "Fato Relevante",
+      "titulo": "Fato Relevante",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409006",
+      "resumo": [
+        "Aprovação da 8ª emissão de cotas do Fundo, com montante inicial de R$ 350.000.001,00 (38.888.889 novas cotas).",
+        "Preço de emissão fixado em R$ 9,00 por cota, equivalente ao valor patrimonial unitário referente a outubro.",
+        "Possibilidade de lote adicional de até 143% (55.555.556 cotas), podendo elevar o montante total para até R$ 850.000.005,00.",
+        "Oferta sob regime misto com garantia firme de R$ 100.000.000,00 e colocação do remanescente sob melhores esforços, coordenada pelo BR Partners.",
+        "Destinada exclusivamente a investidores profissionais, com direito de preferência aos atuais cotistas pelo fator de 0,13447687681."
+      ],
+      "mudancas": [
+        "Início dos procedimentos para realização da 8ª emissão de cotas, prevendo captação entre R$ 5.000.004,00 (mínimo) e R$ 850.000.005,00 (máximo com lote adicional)."
+      ],
+      "alertas": [
+        "Risco de diluição patrimonial e de participação para os cotistas que não exercerem o direito de preferência.",
+        "Negociação dos direitos de preferência restrita exclusivamente a investidores profissionais.",
+        "Risco de reinvestimento e impacto temporário na rentabilidade até a efetiva alocação dos recursos captados."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": -6.0,
+        "provento_por_cota": 0.083,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.083,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
+      },
+      "gravidade": "atencao",
+      "resumido_ia": true
+    },
     {
       "id": "fnet_1401255",
       "data": "2026-12-04",
@@ -608,41 +648,6 @@ window.FEHMIR_NOVIDADES = {
         "provento_por_cota": 0.083,
         "reserva_por_cota": 0.0,
         "resultado_por_cota": 0.086,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
-      },
-      "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1339182",
-      "data": "2026-10-02",
-      "tipo": "Fato Relevante",
-      "titulo": "Fato Relevante",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1339182",
-      "resumo": [
-        "Aquisição do Complexo Logístico Nova Santa Rita (RS) por R$ 155,87 milhões através do Guardian Prime Log FII.",
-        "O imóvel é um galpão frigorificado com ABL de 18.987 m² e potencial construtivo para expansão acima de 60.000 m².",
-        "Ativo 100% locado para BRF S.A. (45% da ABL) e Reiter Log (55% da ABL) com contratos reajustados pelo IPCA.",
-        "Pagamento parcelado em até 18 meses, gerando running yield médio estimado de 13,5% a.a. nos primeiros 5 anos e 11,75% a.a. estabilizado.",
-        "O Fundo dispõe de mais de R$ 1 bilhão em disponibilidades para fazer frente ao compromisso assumido."
-      ],
-      "mudancas": [
-        "Acréscimo de 18.987 m² de ABL logística ao portfólio do Fundo.",
-        "Aumento da exposição ao segmento logístico na carteira de 36% para 41% pós-transação.",
-        "Assunção de obrigação de pagamento diferido de R$ 155,9 milhões em até 18 meses."
-      ],
-      "alertas": [
-        "Compromisso financeiro de desembolso futuro de R$ 155,9 milhões em até 18 meses.",
-        "Concentração locatícia do ativo em apenas dois inquilinos (BRF e Reiter Log).",
-        "Risco operacional associado a galpões frigorificados e risco de execução na potencial expansão da ABL."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 0.0,
-        "provento_por_cota": 0.0,
-        "reserva_por_cota": 0.0,
-        "resultado_por_cota": 0.0,
         "vacancia_financeira": 0.0,
         "vacancia_fisica": 0.0
       },
