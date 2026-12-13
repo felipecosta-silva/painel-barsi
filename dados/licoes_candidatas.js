@@ -272,5 +272,54 @@ window.FEHMIR_LICOES = [
     "data": "2026-12-05",
     "contagem": 1,
     "status": "candidata"
+  },
+  {
+    "texto": "Mudanças sucessivas na alta gestão de estatais exigem monitoramento contínuo sobre eventuais rupturas na política de dividendos e capex.",
+    "ticker": "CMIG4",
+    "data": "2026-12-13",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Vendas com lucro contábil expressivo exigem cautela se a contraprestação envolver cotas subordinadas ou recebíveis de longo prazo.",
+    "ticker": "GARE11",
+    "data": "2026-12-13",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Rendas mínimas garantidas e aquisições parceladas podem mascarar momentaneamente a vacância real e a sobrecarga sobre o caixa do fundo.",
+    "ticker": "HGRE11",
+    "data": "2026-12-13",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Remarcações negativas sucessivas pelo custodiante antecipam estresse de crédito mesmo antes de qualquer inadimplência formal.",
+    "ticker": "KNCA11",
+    "data": "2026-12-13",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "A pulverização em crédito mitiga perdas, mas requer monitoramento estrito do LTV e da solidez de garantias em renegociações.",
+    "ticker": "RECR11",
+    "data": "2026-12-13",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Proventos sustentados por ganho de capital ou queima de reservas exigem cautela quanto à estabilidade após o esgotamento dos eventos extraordinários.",
+    "ticker": "VILG11",
+    "data": "2026-12-13",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Distribuições sustentadas por queima de reservas ou eventos extraordinários tendem a convergir para a capacidade real de geração de caixa.",
+    "ticker": "XPML11",
+    "data": "2026-12-13",
+    "contagem": 1,
+    "status": "candidata"
   }
 ];
