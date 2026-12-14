@@ -381,6 +381,19 @@ window.FEHMIR_LANC_ASSIST = [
     nota: "Ordem com taxa B3 de R$0,02 (Bruto: R$36,92) — copiado do Livro do painel"
   },
   {
+    id: "2026-11-03-GGRC11-C-1",
+    data: "2026-11-03",
+    tipo: "Compra",
+    ticker: "GGRC11",
+    cat: "FIIS",
+    quant: 4,
+    preco: 8.25,
+    taxa: 0.00,
+    total: 33.00,
+    moeda: "BRL",
+    nota: "Faltava no arquivo (registrada só no dossiê: '4 compradas a R$ 8,25 em 03/11'). Conferido pelo Felipe em 14/12: 35 cotas, PM R$ 9,36 no app. Taxa não informada"
+  },
+  {
     id: "2026-10-29-ISAE4-C-1",
     data: "2026-10-29",
     tipo: "Compra",
