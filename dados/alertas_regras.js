@@ -19,7 +19,7 @@ window.FEHMIR_ALERTAS_REGRAS = {
   },
   // Ordens para remontar todo dia no Nubank (ordem limitada vale só até o fechamento). Rodada 48 lê este bloco.
   ordensDia: [
-    { ticker: "ITSA4", quant: 2, limite: 12.95, limiteRegra: 13.10, ate: "2026-12-31", texto: "lote pequeno antes da votação da CSLL (compra no pior caso ~12,7–13,1)" },
+    { ticker: "ITSA4", quant: 4, limite: 12.81, limiteRegra: 13.05, ate: "2026-12-31", texto: "14/12: abaixo da compra mesmo com CSLL aprovada (~13,05); dinheiro da venda do TRXF11" },
     { ticker: "BBSE3", quant: 1, limite: 35.00, limiteRegra: 35.50, ate: "2026-12-31", texto: "aporte de dezembro: falta 1 (1 executada a 32,50 em 09/12)" }
   ],
   regras: [
