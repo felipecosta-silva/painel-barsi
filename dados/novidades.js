@@ -256,6 +256,29 @@ window.FEHMIR_NOVIDADES = {
   ],
   "CMIG4": [
     {
+      "id": "cvm_002453IPE111220260123628863-65",
+      "data": "2026-12-11",
+      "tipo": "Fato Relevante",
+      "titulo": "CEMIG divulga plano de investimentos de R$ 40,5 bilhões para 2027/2031",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1600128&numSequencia=1124834&numVersao=1",
+      "resumo": [
+        "Fato Relevante publicado em 2026-12-11."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
       "id": "cvm_002453IPE301120260136342617-43",
       "data": "2026-11-30",
       "tipo": "Fato Relevante",
@@ -657,6 +680,29 @@ window.FEHMIR_NOVIDADES = {
   ],
   "GGRC11": [
     {
+      "id": "fnet_1411649",
+      "data": "2026-12-14",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1411649",
+      "resumo": [
+        "Relatório Gerencial publicado em 2026-12-14."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
       "id": "fnet_1387111",
       "data": "2026-11-16",
       "tipo": "Relatório Gerencial",
@@ -835,43 +881,6 @@ window.FEHMIR_NOVIDADES = {
         "resultado_por_cota": 0.096,
         "vacancia_financeira": 0.0,
         "vacancia_fisica": 0.37
-      },
-      "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1321637",
-      "data": "2026-09-15",
-      "tipo": "Relatório Gerencial",
-      "titulo": "Relatório Gerencial",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1321637",
-      "resumo": [
-        "Distribuição mantida em R$ 0,10 por cota em agosto de 2026, com resultado gerado de R$ 0,101 por cota.",
-        "Grupo Casas Bahia entrou com pedido de Recuperação Judicial e não pagou o aluguel de agosto no FII Triple A (exposição indireta de ~5,8% da receita imobiliária do GGRC11); o Triple A manteve repasses normais.",
-        "Conclusão das obras da Fase 02 de expansão do CD Santa Cruz, com YoC estimado de 12,68% a.a. e acréscimo de 23.022 m² de ABL.",
-        "Área técnica da CVM emitiu parecer sobre compensação de créditos em emissões de cotas, afetando a operação anterior com o BLMG11 para supervisão.",
-        "Recompra e cancelamento de 453.226 cotas no mês a um preço médio de R$ 9,22, totalizando R$ 4,2 milhões."
-      ],
-      "mudancas": [
-        "Vacância física reduziu de 0,49% para 0,14%.",
-        "Resultado gerado subiu de R$ 0,096 para R$ 0,101 por cota.",
-        "Alavancagem recuou: relação Passivo/Ativos reportada em 8,10% (Passivo/PL em 8,81%), frente ao LTV anterior de 13%.",
-        "Conversão dos recibos da 11ª emissão (GGRC13) para cotas ordinárias GGRC11 e pagamento de complemento de preço ao RELG11 em cotas.",
-        "Finalização da Fase 02 do CD Santa Cruz, elevando a receita de locação do ativo para R$ 1,02 milhão/mês."
-      ],
-      "alertas": [
-        "Risco de inadimplência/reestruturação de contrato com o Grupo Casas Bahia (em Recuperação Judicial), que responde indiretamente por cerca de 5,8% da receita imobiliária do fundo via Triple A FII.",
-        "Processo de supervisão pela CVM relativo ao Parecer Técnico nº 16/2026 sobre estruturas de aquisição via compensação de créditos (operação BLMG11).",
-        "Concentração em inquilinos e setores do comércio varejista (42,24% da carteira), segmento sob maior pressão econômica."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 0.081,
-        "provento_por_cota": 0.1,
-        "reserva_por_cota": -0.001,
-        "resultado_por_cota": 0.101,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0014
       },
       "gravidade": "atencao",
       "resumido_ia": true
@@ -1545,6 +1554,29 @@ window.FEHMIR_NOVIDADES = {
   ],
   "PETR4": [
     {
+      "id": "cvm_009512IPE101220260192515534-44",
+      "data": "2026-12-10",
+      "tipo": "Fato Relevante",
+      "titulo": "Petrobras informa sobre a forma de distribuição da remuneração aos acionistas relativa ao 3T26",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1599431&numSequencia=1124137&numVersao=1",
+      "resumo": [
+        "Fato Relevante publicado em 2026-12-10."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
       "id": "cvm_009512IPE231120260140470306-42",
       "data": "2026-11-23",
       "tipo": "Fato Relevante",
@@ -1715,43 +1747,6 @@ window.FEHMIR_NOVIDADES = {
         "vacancia_fisica": 0.0
       },
       "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "cvm_009512IPE281020260169680874-88",
-      "data": "2026-10-28",
-      "tipo": "Fato Relevante",
-      "titulo": "Relatório de Produção e Vendas 3T26",
-      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1581329&numSequencia=1106035&numVersao=1",
-      "resumo": [
-        "Produção total própria de óleo, LGN e gás natural atingiu recorde de 3,512 MMboed no 3T26 (+5,3% vs 2T26 e +11,7% vs 3T25), com a produção operada alcançando 5,082 MMboed.",
-        "O crescimento foi impulsionado pelo ramp-up dos FPSOs P-78 e P-79 em Búzios, pico de produção do FPSO Alexandre de Gusmão em Mero e menor volume de perdas por manutenção.",
-        "Vendas de derivados no mercado interno totalizaram 1.854 mbpd (+6,4% vs 2T26), puxadas pela alta sazonal na demanda por diesel (+14,4%) e QAV (+9,9%).",
-        "Fator de Utilização Total (FUT) do parque de refino manteve-se em nível elevado de 99%, com recorde trimestral de produção de diesel de 769 mbpd.",
-        "As plataformas P-80 e P-82 deixaram o estaleiro em Singapura rumo a Búzios, com início de operação previsto para 2027."
-      ],
-      "mudancas": [
-        "Aumento de 5,3% na produção total própria em relação ao 2T26 e de 11,7% frente ao 3T25.",
-        "Queda de 14,6% no saldo líquido de exportações vs 2T26 (918 mbpd vs 1.075 mbpd), provocada pelo salto de 114,1% no volume de importações totais (com importações de diesel subindo 518%).",
-        "Produção do pós-sal profundo recuou 4,2% frente ao 2T26 (341 mbpd vs 356 mbpd), devido a paradas de manutenção na Bacia de Campos e declínio natural dos campos maduros.",
-        "O FUT do refino recuou de 101% no 2T26 para 99% no 3T26 devido a paradas programadas na RPBC.",
-        "Redistribuição geográfica das exportações de petróleo: participação da China subiu de 35% para 40% e dos EUA de 2% para 12%, enquanto a Índia caiu de 22% para 8%."
-      ],
-      "alertas": [
-        "Salto expressivo nas importações de derivados (diesel saltando de 18 mbpd para 110 mbpd no 3T26), comprimindo o saldo comercial exportador líquido.",
-        "Declínio contínuo da produção nos campos maduros do pós-sal (-6,8% vs 3T25), exigindo contínuas conexões de poços para mitigar a exaustão.",
-        "Impacto de alterações regulatórias sobre derivados, como a redução no consumo de gasolina derivada do aumento da mistura obrigatória de etanol anidro para 32%."
-      ],
-      "metricas": {
-        "inadimplencia": -1,
-        "ltv": -1,
-        "provento_por_cota": -1,
-        "reserva_por_cota": -1,
-        "resultado_por_cota": -1,
-        "vacancia_financeira": -1,
-        "vacancia_fisica": -1
-      },
-      "gravidade": "info",
       "resumido_ia": true
     }
   ],
