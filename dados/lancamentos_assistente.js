@@ -647,6 +647,19 @@ window.FEHMIR_LANC_ASSIST = [
     nota: "Solicitada 02/12: 0,03 × R$ 3.184,67 = R$ 95,54 a IPCA + 7,47% a.a. (taxa mostrada no app, informada pelo Felipe em 02/12)"
   },
   {
+    id: "2026-12-14-ITSA4-C-1",
+    data: "2026-12-14",
+    tipo: "Compra",
+    ticker: "ITSA4",
+    cat: "AÇÕES",
+    quant: 4,
+    preco: 12.66,
+    taxa: 0.02,
+    total: 50.66,
+    moeda: "BRL",
+    nota: "Nubank: 4 × R$ 12,66 (ordem de 14/12, limite 12,81; abaixo da compra mesmo com CSLL aprovada ~13,05). Dinheiro da venda do TRXF11"
+  },
+  {
     id: "2026-12-09-BBSE3-C-1",
     data: "2026-12-09",
     tipo: "Compra",
