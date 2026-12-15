@@ -109,9 +109,15 @@
       "saiu": "2026-12-12"
     },
     "analista:ISAE4:provento": {
-      "ativo": true,
+      "ativo": false,
       "desde": "2026-12-12",
-      "ultimoEnvio": "2026-12-12"
+      "ultimoEnvio": "2026-12-12",
+      "saiu": "2026-12-15"
+    },
+    "analista:VALE3:provento": {
+      "ativo": true,
+      "desde": "2026-12-15",
+      "ultimoEnvio": "2026-12-15"
     }
   }
 }
