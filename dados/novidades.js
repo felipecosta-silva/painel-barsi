@@ -262,21 +262,30 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "CEMIG divulga plano de investimentos de R$ 40,5 bilhões para 2027/2031",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1600128&numSequencia=1124834&numVersao=1",
       "resumo": [
-        "Fato Relevante publicado em 2026-12-11."
+        "Aprovação pelo Conselho de Administração da atualização do Planejamento Estratégico e Plano Plurianual para o ciclo 2027/2031.",
+        "Plano de investimentos total estimado em R$ 40,5 bilhões para o período de 2027 a 2031, condicionado a revisão no primeiro trimestre de 2027.",
+        "Previsão de investimento de aproximadamente R$ 7,4 bilhões para o ano de 2027.",
+        "Foco prioritário em Distribuição em 2027, absorvendo R$ 5.969 milhões do total de R$ 7.441 milhões previstos para o ano.",
+        "Objetivos declarados incluem captura de oportunidades estruturais no setor, confiabilidade do sistema e transição energética."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Apresentação de novo ciclo plurianual de investimentos (2027/2031) no valor de R$ 40,5 bilhões, com orçamento detalhado de R$ 7.441 milhões para 2027."
+      ],
+      "alertas": [
+        "Necessidade de elevado dispêndio de capital (Capex de R$ 40,5 bilhões), o que pode pressionar o endividamento e a geração de fluxo de caixa livre, potencialmente competindo com a distribuição de proventos futuros.",
+        "Valores sujeitos a revisão no primeiro trimestre de 2027, alterações de condições de mercado, evolução dos projetos e aprovações orçamentárias anuais."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0,
+        "ltv": 0,
+        "provento_por_cota": 0,
+        "reserva_por_cota": 0,
+        "resultado_por_cota": 0,
+        "vacancia_financeira": 0,
+        "vacancia_fisica": 0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "cvm_002453IPE301120260136342617-43",
@@ -1560,21 +1569,31 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Petrobras informa sobre a forma de distribuição da remuneração aos acionistas relativa ao 3T26",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1599431&numSequencia=1124137&numVersao=1",
       "resumo": [
-        "Fato Relevante publicado em 2026-12-10."
+        "Detalhamento da forma de distribuição dos proventos do 3T26 no montante total de R$ 15,30 bilhões, correspondente a R$ 1,18732774 por ação ON e PN.",
+        "A primeira parcela de R$ 0,59366387 por ação será paga em 22 de fevereiro de 2027 totalmente sob a forma de Juros sobre Capital Próprio (JCP).",
+        "A segunda parcela de R$ 0,59366387 por ação será paga em 22 de março de 2027, dividida em R$ 0,23172427 via JCP e R$ 0,36193960 via dividendos.",
+        "Os valores serão atualizados pela variação da taxa Selic de 31 de dezembro de 2026 até as respectivas datas de pagamento.",
+        "Os pagamentos serão imputados aos dividendos obrigatórios a serem aprovados na AGO de 2027 relativa ao exercício de 2026."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Definição da divisão entre JCP e dividendos para cada uma das duas parcelas de pagamento.",
+        "Provento informado em R$ 1,18732774 por ação, ante R$ 1,21035949 registrado no documento anterior."
+      ],
+      "alertas": [
+        "Incidência de imposto de renda retido na fonte sobre a parcela paga na forma de JCP (totalizando R$ 0,82538814 por ação), reduzindo o valor líquido recebido por investidores sujeitos à tributação.",
+        "Investidores não residentes necessitam manter documentação cadastral atualizada no sistema da B3 para eventual aplicação de alíquota diferenciada ou isenção de IR."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 1.18732774,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
       "gravidade": "info",
-      "resumido_ia": false
+      "resumido_ia": true
     },
     {
       "id": "cvm_009512IPE231120260140470306-42",
