@@ -1,24 +1,35 @@
 /* Gerado por tools/fundamentos_cvm.py — não editar à mão. */
 window.FEHMIR_FUND_CVM_META = {
-  "gerado": "2026-12-13 03:21",
+  "gerado": "2026-12-14 14:17",
   "fonte": "CVM Dados Abertos (ITR/DFP consolidado/individual 2026/2025)",
-  "total_ativos": 65,
-  "ok": 65,
+  "total_ativos": 64,
+  "classes_compartilhadas": 10,
+  "ok": 64,
   "falhas": [],
-  "sanidade_auditada": 55,
+  "sanidade_auditada": 48,
   "sem_referencia": [
     "ALUP11",
-    "ALUP3",
-    "ALUP4",
     "BPAC11",
+    "BRAP4",
     "BRIT3",
     "ENGI11",
+    "EVEN3",
+    "FIQE3",
+    "HBRE3",
     "MELK3",
+    "MTRE3",
+    "RANI3",
+    "RIAA3",
     "SANB11",
+    "TAEE11",
     "UNIP6",
     "VITT3"
   ],
   "ajustes_escala": [
+    {
+      "t": "BRAP4",
+      "motivo": "Capital social reportado em milhares (393,097 mil ações); normalizado para unidades"
+    },
     {
       "t": "BRSR6",
       "motivo": "Capital social reportado em milhares (408,974 mil ações); normalizado para unidades"
@@ -53,6 +64,48 @@ window.FEHMIR_FUND_CVM_META = {
     }
   ]
 };
+window.FEHMIR_FUND_CVM_CLASSES = {
+  "ALUP3": {
+    "ref": "ALUP11",
+    "div": 3
+  },
+  "ALUP4": {
+    "ref": "ALUP11",
+    "div": 3
+  },
+  "BBDC3": {
+    "ref": "BBDC4",
+    "div": 1
+  },
+  "BRAP3": {
+    "ref": "BRAP4",
+    "div": 1
+  },
+  "POMO3": {
+    "ref": "POMO4",
+    "div": 1
+  },
+  "SAPR3": {
+    "ref": "SAPR11",
+    "div": 5
+  },
+  "SAPR4": {
+    "ref": "SAPR11",
+    "div": 5
+  },
+  "TAEE3": {
+    "ref": "TAEE11",
+    "div": 3
+  },
+  "TAEE4": {
+    "ref": "TAEE11",
+    "div": 3
+  },
+  "TRPL4": {
+    "ref": "ISAE4",
+    "div": 1
+  }
+};
 window.FEHMIR_FUND_CVM = {
   "ABCB4": {
     "lpa": 4.01,
@@ -70,6 +123,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": null,
     "ebitda12m": null,
     "dlEbitda": null,
+    "triYoY": 6.57,
     "roeAnual": {
       "2021": 12.47,
       "2022": 15.88,
@@ -110,6 +164,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 9723850000.0,
     "ebitda12m": 3179371000.0,
     "dlEbitda": 3.06,
+    "triYoY": -72.72,
     "roeAnual": {
       "2021": 18.13,
       "2022": 13.6,
@@ -141,102 +196,6 @@ window.FEHMIR_FUND_CVM = {
     "aliquotaMedia3a": 16.39,
     "lucro12mNorm": 1052094073.0,
     "lpaNorm": 3.19
-  },
-  "ALUP3": {
-    "lpa": 1.04,
-    "vpa": 9.78,
-    "roe": 10.66,
-    "pl_liquido": 9668525000.0,
-    "lucro12m": 1030741000.0,
-    "lucro12mCons": 1692623000.0,
-    "lair12m": 2066365000.0,
-    "aliquota12m": 18.09,
-    "acoes": 988880601,
-    "ref": "3T26",
-    "demo": "con",
-    "fonte": "ITR/DFP CVM (3T26)",
-    "dividaLiquida": 9723850000.0,
-    "ebitda12m": 3179371000.0,
-    "dlEbitda": 3.06,
-    "roeAnual": {
-      "2021": 18.13,
-      "2022": 13.6,
-      "2023": 9.7,
-      "2024": 13.93,
-      "2025": 13.97
-    },
-    "lucroAnual": {
-      "2020": 942088000.0,
-      "2021": 1115401000.0,
-      "2022": 918466000.0,
-      "2023": 694063000.0,
-      "2024": 1086090000.0,
-      "2025": 1215559000.0
-    },
-    "lpaAnual": {
-      "2020": 0.9527,
-      "2021": 1.1279,
-      "2022": 0.9288,
-      "2023": 0.7019,
-      "2024": 1.0983,
-      "2025": 1.2292
-    },
-    "aliquotaAnual": {
-      "2023": 22.24,
-      "2024": 4.2,
-      "2025": 22.72
-    },
-    "aliquotaMedia3a": 16.39,
-    "lucro12mNorm": 1052094073.0,
-    "lpaNorm": 1.06
-  },
-  "ALUP4": {
-    "lpa": 1.04,
-    "vpa": 9.78,
-    "roe": 10.66,
-    "pl_liquido": 9668525000.0,
-    "lucro12m": 1030741000.0,
-    "lucro12mCons": 1692623000.0,
-    "lair12m": 2066365000.0,
-    "aliquota12m": 18.09,
-    "acoes": 988880601,
-    "ref": "3T26",
-    "demo": "con",
-    "fonte": "ITR/DFP CVM (3T26)",
-    "dividaLiquida": 9723850000.0,
-    "ebitda12m": 3179371000.0,
-    "dlEbitda": 3.06,
-    "roeAnual": {
-      "2021": 18.13,
-      "2022": 13.6,
-      "2023": 9.7,
-      "2024": 13.93,
-      "2025": 13.97
-    },
-    "lucroAnual": {
-      "2020": 942088000.0,
-      "2021": 1115401000.0,
-      "2022": 918466000.0,
-      "2023": 694063000.0,
-      "2024": 1086090000.0,
-      "2025": 1215559000.0
-    },
-    "lpaAnual": {
-      "2020": 0.9527,
-      "2021": 1.1279,
-      "2022": 0.9288,
-      "2023": 0.7019,
-      "2024": 1.0983,
-      "2025": 1.2292
-    },
-    "aliquotaAnual": {
-      "2023": 22.24,
-      "2024": 4.2,
-      "2025": 22.72
-    },
-    "aliquotaMedia3a": 16.39,
-    "lucro12mNorm": 1052094073.0,
-    "lpaNorm": 1.06
   },
   "AURE3": {
     "lpa": -0.62,
@@ -344,6 +303,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": null,
     "ebitda12m": null,
     "dlEbitda": null,
+    "triYoY": -56.12,
     "roeAnual": {
       "2021": 13.7,
       "2022": 18.32,
@@ -368,46 +328,6 @@ window.FEHMIR_FUND_CVM = {
       "2025": 2.3994
     }
   },
-  "BBDC3": {
-    "lpa": 2.47,
-    "vpa": 18.45,
-    "roe": 13.41,
-    "pl_liquido": 195045587000.0,
-    "lucro12m": 26148439000.0,
-    "lucro12mCons": 26453793000.0,
-    "lair12m": null,
-    "aliquota12m": null,
-    "acoes": 10570712028,
-    "ref": "3T26",
-    "demo": "con",
-    "fonte": "ITR/DFP CVM (3T26)",
-    "dividaLiquida": null,
-    "ebitda12m": null,
-    "dlEbitda": null,
-    "roeAnual": {
-      "2021": 15.69,
-      "2022": 13.62,
-      "2023": 8.75,
-      "2024": 10.31,
-      "2025": 13.65
-    },
-    "lucroAnual": {
-      "2020": 15836862000.0,
-      "2021": 23172322000.0,
-      "2022": 20983690000.0,
-      "2023": 14251329000.0,
-      "2024": 17252900000.0,
-      "2025": 23672706000.0
-    },
-    "lpaAnual": {
-      "2020": 1.4982,
-      "2021": 2.1921,
-      "2022": 1.9851,
-      "2023": 1.3482,
-      "2024": 1.6321,
-      "2025": 2.2395
-    }
-  },
   "BBDC4": {
     "lpa": 2.47,
     "vpa": 18.45,
@@ -424,6 +344,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": null,
     "ebitda12m": null,
     "dlEbitda": null,
+    "triYoY": 33.26,
     "roeAnual": {
       "2021": 15.69,
       "2022": 13.62,
@@ -464,6 +385,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": null,
     "ebitda12m": null,
     "dlEbitda": null,
+    "triYoY": -0.04,
     "roeAnual": {
       "2021": 57.54,
       "2022": 81.26,
@@ -512,6 +434,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": null,
     "ebitda12m": null,
     "dlEbitda": null,
+    "triYoY": 13.67,
     "roeAnual": {
       "2021": 20.65,
       "2022": 17.75,
@@ -536,6 +459,55 @@ window.FEHMIR_FUND_CVM = {
       "2025": 4.1439
     }
   },
+  "BRAP4": {
+    "lpa": 0.79,
+    "vpa": 20.95,
+    "roe": 3.76,
+    "pl_liquido": 8234886000.0,
+    "lucro12m": 309594000.0,
+    "lucro12mCons": 309594000.0,
+    "lair12m": 290583000.0,
+    "aliquota12m": 0.0,
+    "acoes": 393097000,
+    "ref": "3T26",
+    "demo": "ind",
+    "fonte": "ITR/DFP CVM (3T26)",
+    "dividaLiquida": -515150000.0,
+    "ebitda12m": 238411000.0,
+    "dlEbitda": -2.16,
+    "triYoY": -61.35,
+    "roeAnual": {
+      "2021": 86.14,
+      "2022": 49.77,
+      "2023": 24.77,
+      "2024": 14.61,
+      "2025": 6.78
+    },
+    "lucroAnual": {
+      "2020": 1467052000.0,
+      "2021": 8079261000.0,
+      "2022": 3727675000.0,
+      "2023": 1896619000.0,
+      "2024": 1192208000.0,
+      "2025": 546993000.0
+    },
+    "lpaAnual": {
+      "2020": 3.732,
+      "2021": 20.5528,
+      "2022": 9.4828,
+      "2023": 4.8248,
+      "2024": 3.0329,
+      "2025": 1.3915
+    },
+    "aliquotaAnual": {
+      "2023": 0.0,
+      "2024": 0.0,
+      "2025": 0.0
+    },
+    "aliquotaMedia3a": 0.0,
+    "lucro12mNorm": 290583000.0,
+    "lpaNorm": 0.74
+  },
   "BRAV3": {
     "lpa": -0.48,
     "vpa": 26.13,
@@ -552,6 +524,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 10587594000.0,
     "ebitda12m": 5780386000.0,
     "dlEbitda": 1.83,
+    "triYoY": -228.98,
     "roeAnual": {
       "2021": -0.03,
       "2022": 3.57,
@@ -597,6 +570,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 1684496000.0,
     "ebitda12m": 768649000.0,
     "dlEbitda": 2.19,
+    "triYoY": 13.03,
     "roeAnual": {
       "2023": 11.91,
       "2024": 3.98,
@@ -637,6 +611,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": null,
     "ebitda12m": null,
     "dlEbitda": null,
+    "triYoY": -60.0,
     "roeAnual": {
       "2021": 12.51,
       "2022": 9.05,
@@ -677,6 +652,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 19622715000.0,
     "ebitda12m": 9716338000.0,
     "dlEbitda": 2.02,
+    "triYoY": 115.57,
     "roeAnual": {
       "2021": 20.32,
       "2022": 19.85,
@@ -725,6 +701,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 26931711000.0,
     "ebitda12m": 13562174000.0,
     "dlEbitda": 1.99,
+    "triYoY": -7.6,
     "roeAnual": {
       "2021": 32.65,
       "2022": 32.48,
@@ -773,6 +750,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 20332889000.0,
     "ebitda12m": 7672663000.0,
     "dlEbitda": 2.65,
+    "triYoY": 78.78,
     "roeAnual": {
       "2021": 23.7,
       "2022": 5.21,
@@ -821,6 +799,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 8089264000.0,
     "ebitda12m": 3042118000.0,
     "dlEbitda": 2.66,
+    "triYoY": -6.95,
     "roeAnual": {
       "2021": 8.14,
       "2022": 12.04,
@@ -912,6 +891,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": -312709000.0,
     "ebitda12m": 1595942000.0,
     "dlEbitda": -0.2,
+    "triYoY": 22.98,
     "roeAnual": {
       "2021": 55.48,
       "2022": 49.13,
@@ -960,6 +940,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": -1018470000.0,
     "ebitda12m": 4923057000.0,
     "dlEbitda": -0.21,
+    "triYoY": 3.39,
     "roeAnual": {
       "2021": 19.3,
       "2022": 27.54,
@@ -1008,6 +989,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 4977349000.0,
     "ebitda12m": 2341867000.0,
     "dlEbitda": 2.13,
+    "triYoY": -20.96,
     "roeAnual": {
       "2021": 15.63,
       "2022": 12.15,
@@ -1056,6 +1038,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 631078000.0,
     "ebitda12m": 1265352000.0,
     "dlEbitda": 0.5,
+    "triYoY": -12.59,
     "roeAnual": {
       "2021": 12.63,
       "2022": 14.79,
@@ -1104,6 +1087,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 25347523000.0,
     "ebitda12m": 8238386000.0,
     "dlEbitda": 3.08,
+    "triYoY": -3.46,
     "roeAnual": {
       "2021": 19.96,
       "2022": 32.54,
@@ -1152,6 +1136,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 17310511000.0,
     "ebitda12m": 5748500000.0,
     "dlEbitda": 3.01,
+    "triYoY": -22.04,
     "roeAnual": {
       "2021": 13.86,
       "2022": 3.31,
@@ -1199,6 +1184,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 32441329000.0,
     "ebitda12m": 9087858000.0,
     "dlEbitda": 3.57,
+    "triYoY": 67.09,
     "roeAnual": {
       "2021": 35.71,
       "2022": 22.41,
@@ -1247,6 +1233,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 54691650000.0,
     "ebitda12m": 11072849000.0,
     "dlEbitda": 4.94,
+    "triYoY": 61.54,
     "roeAnual": {
       "2021": 31.82,
       "2022": 9.36,
@@ -1279,6 +1266,55 @@ window.FEHMIR_FUND_CVM = {
     "lucro12mNorm": 1016653949.0,
     "lpaNorm": 0.81
   },
+  "EVEN3": {
+    "lpa": 0.65,
+    "vpa": 9.8,
+    "roe": 6.6,
+    "pl_liquido": 1944757000.0,
+    "lucro12m": 128261000.0,
+    "lucro12mCons": 178019000.0,
+    "lair12m": 215749000.0,
+    "aliquota12m": 17.49,
+    "acoes": 198404618,
+    "ref": "3T26",
+    "demo": "con",
+    "fonte": "ITR/DFP CVM (3T26)",
+    "dividaLiquida": 738881000.0,
+    "ebitda12m": 123779000.0,
+    "dlEbitda": 5.97,
+    "triYoY": -77.57,
+    "roeAnual": {
+      "2021": 12.96,
+      "2022": 5.59,
+      "2023": 11.19,
+      "2024": 2.25,
+      "2025": 12.92
+    },
+    "lucroAnual": {
+      "2020": 14684000.0,
+      "2021": 231212000.0,
+      "2022": 104384000.0,
+      "2023": 215997000.0,
+      "2024": 42108000.0,
+      "2025": 237691000.0
+    },
+    "lpaAnual": {
+      "2020": 0.074,
+      "2021": 1.1654,
+      "2022": 0.5261,
+      "2023": 1.0887,
+      "2024": 0.2122,
+      "2025": 1.198
+    },
+    "aliquotaAnual": {
+      "2023": 17.59,
+      "2024": 24.8,
+      "2025": 14.88
+    },
+    "aliquotaMedia3a": 19.09,
+    "lucro12mNorm": 125770636.0,
+    "lpaNorm": 0.63
+  },
   "FIQE3": {
     "lpa": 0.58,
     "vpa": 3.22,
@@ -1295,6 +1331,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 355325000.0,
     "ebitda12m": 683393000.0,
     "dlEbitda": 0.52,
+    "triYoY": 4.07,
     "roeAnual": {
       "2021": 14.96,
       "2022": 13.31,
@@ -1343,6 +1380,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 7685763000.0,
     "ebitda12m": 9787754000.0,
     "dlEbitda": 0.79,
+    "triYoY": 43.98,
     "roeAnual": {
       "2021": 42.18,
       "2022": 25.76,
@@ -1391,6 +1429,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 1140724000.0,
     "ebitda12m": 2604848000.0,
     "dlEbitda": 0.44,
+    "triYoY": -61.91,
     "roeAnual": {
       "2021": 12.6,
       "2022": 15.19,
@@ -1423,6 +1462,54 @@ window.FEHMIR_FUND_CVM = {
     "lucro12mNorm": 846696170.0,
     "lpaNorm": 0.37
   },
+  "HBRE3": {
+    "lpa": 0.37,
+    "vpa": 17.03,
+    "roe": 2.14,
+    "pl_liquido": 1754284000.0,
+    "lucro12m": 37597000.0,
+    "lucro12mCons": 113010000.0,
+    "lair12m": 176304000.0,
+    "aliquota12m": 35.9,
+    "acoes": 102986096,
+    "ref": "3T26",
+    "demo": "con",
+    "fonte": "ITR/DFP CVM (3T26)",
+    "dividaLiquida": 1680602000.0,
+    "ebitda12m": 384559000.0,
+    "dlEbitda": 4.37,
+    "roeAnual": {
+      "2021": 10.43,
+      "2022": 3.3,
+      "2023": 6.67,
+      "2024": 2.33,
+      "2025": 1.41
+    },
+    "lucroAnual": {
+      "2020": -20796000.0,
+      "2021": 156163000.0,
+      "2022": 63038000.0,
+      "2023": 131817000.0,
+      "2024": 47645000.0,
+      "2025": 27498000.0
+    },
+    "lpaAnual": {
+      "2020": -0.2019,
+      "2021": 1.5164,
+      "2022": 0.6121,
+      "2023": 1.2799,
+      "2024": 0.4626,
+      "2025": 0.267
+    },
+    "aliquotaAnual": {
+      "2023": 20.67,
+      "2024": 11.02,
+      "2025": 37.47
+    },
+    "aliquotaMedia3a": 23.05,
+    "lucro12mNorm": 45134341.0,
+    "lpaNorm": 0.44
+  },
   "IRBR3": {
     "lpa": -3.67,
     "vpa": 59.55,
@@ -1439,6 +1526,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": null,
     "ebitda12m": null,
     "dlEbitda": null,
+    "triYoY": -479.58,
     "roeAnual": {
       "2021": -16.96,
       "2022": -16.36,
@@ -1486,6 +1574,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 16837288000.0,
     "ebitda12m": 5319846000.0,
     "dlEbitda": 3.16,
+    "triYoY": 16.44,
     "roeAnual": {
       "2021": 21.44,
       "2022": 14.8,
@@ -1534,6 +1623,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 3574000000.0,
     "ebitda12m": 21005000000.0,
     "dlEbitda": 0.17,
+    "triYoY": 17.78,
     "roeAnual": {
       "2021": 19.8,
       "2022": 19.72,
@@ -1582,6 +1672,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": null,
     "ebitda12m": null,
     "dlEbitda": null,
+    "triYoY": 8.15,
     "roeAnual": {
       "2021": 18.09,
       "2022": 18.52,
@@ -1622,6 +1713,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 2575491000.0,
     "ebitda12m": 2722736000.0,
     "dlEbitda": 0.95,
+    "triYoY": -3.97,
     "roeAnual": {
       "2021": 24.44,
       "2022": 13.23,
@@ -1670,6 +1762,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 25517627000.0,
     "ebitda12m": 7357860000.0,
     "dlEbitda": 3.47,
+    "triYoY": -17.74,
     "roeAnual": {
       "2021": 63.24,
       "2022": 61.33,
@@ -1718,6 +1811,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 592102000.0,
     "ebitda12m": 463870000.0,
     "dlEbitda": 1.28,
+    "triYoY": -12.79,
     "roeAnual": {
       "2021": 14.84,
       "2022": 9.78,
@@ -1766,6 +1860,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 878169000.0,
     "ebitda12m": 1048462000.0,
     "dlEbitda": 0.84,
+    "triYoY": -15.88,
     "roeAnual": {
       "2021": 37.02,
       "2022": 34.24,
@@ -1814,6 +1909,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 2118899000.0,
     "ebitda12m": 592063000.0,
     "dlEbitda": 3.58,
+    "triYoY": 9.23,
     "roeAnual": {
       "2021": 11.58,
       "2022": 11.2,
@@ -1862,6 +1958,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 511220000.0,
     "ebitda12m": 114009000.0,
     "dlEbitda": 4.48,
+    "triYoY": -76.04,
     "roeAnual": {
       "2021": 7.16,
       "2022": 7.15,
@@ -1910,6 +2007,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 532769000.0,
     "ebitda12m": 145446000.0,
     "dlEbitda": 3.66,
+    "triYoY": 81.58,
     "roeAnual": {
       "2021": 2.44,
       "2022": 3.51,
@@ -1958,6 +2056,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 299869000000.0,
     "ebitda12m": 289816000000.0,
     "dlEbitda": 1.03,
+    "triYoY": 21.54,
     "roeAnual": {
       "2021": 30.66,
       "2022": 50.23,
@@ -2006,6 +2105,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 1798317000.0,
     "ebitda12m": 1343473000.0,
     "dlEbitda": 1.34,
+    "triYoY": -42.17,
     "roeAnual": {
       "2021": 13.44,
       "2022": 14.8,
@@ -2054,6 +2154,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 18533374000.0,
     "ebitda12m": 16675088000.0,
     "dlEbitda": 1.11,
+    "triYoY": 655.96,
     "roeAnual": {
       "2021": 27.29,
       "2022": 41.51,
@@ -2102,6 +2203,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": -16129312000.0,
     "ebitda12m": 3250155000.0,
     "dlEbitda": -4.96,
+    "triYoY": 0.85,
     "roeAnual": {
       "2021": 16.81,
       "2022": 11.38,
@@ -2150,6 +2252,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 1006331000.0,
     "ebitda12m": 576979000.0,
     "dlEbitda": 1.74,
+    "triYoY": 37.46,
     "roeAnual": {
       "2021": 32.73,
       "2022": 36.32,
@@ -2198,6 +2301,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 1557438000.0,
     "ebitda12m": 1361078000.0,
     "dlEbitda": 1.14,
+    "triYoY": 93.61,
     "roeAnual": {
       "2021": 12.41,
       "2022": 40.6,
@@ -2230,6 +2334,54 @@ window.FEHMIR_FUND_CVM = {
     "lucro12mNorm": 653965820.0,
     "lpaNorm": 2.23
   },
+  "RIAA3": {
+    "lpa": 3.07,
+    "vpa": 10.83,
+    "roe": 28.33,
+    "pl_liquido": 5445343000.0,
+    "lucro12m": 1542863000.0,
+    "lucro12mCons": 1542863000.0,
+    "lair12m": 1811416000.0,
+    "aliquota12m": 14.83,
+    "acoes": 502605319,
+    "ref": "3T26",
+    "demo": "con",
+    "fonte": "ITR/DFP CVM (3T26)",
+    "dividaLiquida": 1345734000.0,
+    "ebitda12m": 3197256000.0,
+    "dlEbitda": 0.42,
+    "triYoY": 15.35,
+    "roeAnual": {
+      "2021": 8.8,
+      "2022": 0.99,
+      "2023": -0.65,
+      "2024": 4.43,
+      "2025": 27.43
+    },
+    "lucroAnual": {
+      "2020": -27154000.0,
+      "2021": 453128000.0,
+      "2022": 51980000.0,
+      "2023": -34260000.0,
+      "2024": 235138000.0,
+      "2025": 1475168000.0
+    },
+    "lpaAnual": {
+      "2020": -0.054,
+      "2021": 0.9016,
+      "2022": 0.1034,
+      "2023": -0.0682,
+      "2024": 0.4678,
+      "2025": 2.935
+    },
+    "aliquotaAnual": {
+      "2024": 35.03,
+      "2025": 21.49
+    },
+    "aliquotaMedia3a": 28.26,
+    "lucro12mNorm": 1299509838.0,
+    "lpaNorm": 2.59
+  },
   "SANB11": {
     "lpa": 3.52,
     "vpa": 34.27,
@@ -2246,6 +2398,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": null,
     "ebitda12m": null,
     "dlEbitda": null,
+    "triYoY": -19.63,
     "roeAnual": {
       "2021": 14.69,
       "2022": 13.24,
@@ -2286,6 +2439,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 2422181000.0,
     "ebitda12m": 2872408000.0,
     "dlEbitda": 0.84,
+    "triYoY": 22.78,
     "roeAnual": {
       "2021": 15.95,
       "2022": 13.86,
@@ -2318,54 +2472,6 @@ window.FEHMIR_FUND_CVM = {
     "lucro12mNorm": 1049922408.0,
     "lpaNorm": 3.47
   },
-  "SAPR4": {
-    "lpa": 0.34,
-    "vpa": 8.21,
-    "roe": 4.12,
-    "pl_liquido": 12406407000.0,
-    "lucro12m": 511382000.0,
-    "lucro12mCons": 511382000.0,
-    "lair12m": 1318998000.0,
-    "aliquota12m": 60.0,
-    "acoes": 1511205519,
-    "ref": "3T26",
-    "demo": "ind",
-    "fonte": "ITR/DFP CVM (3T26)",
-    "dividaLiquida": 2422181000.0,
-    "ebitda12m": 2872408000.0,
-    "dlEbitda": 0.84,
-    "roeAnual": {
-      "2021": 15.95,
-      "2022": 13.86,
-      "2023": 16.23,
-      "2024": 15.02,
-      "2025": 17.95
-    },
-    "lucroAnual": {
-      "2020": 996343000.0,
-      "2021": 1177631000.0,
-      "2022": 1151538000.0,
-      "2023": 1503363000.0,
-      "2024": 1545347000.0,
-      "2025": 2079568000.0
-    },
-    "lpaAnual": {
-      "2020": 0.6593,
-      "2021": 0.7793,
-      "2022": 0.762,
-      "2023": 0.9948,
-      "2024": 1.0226,
-      "2025": 1.3761
-    },
-    "aliquotaAnual": {
-      "2023": 25.73,
-      "2024": 25.78,
-      "2025": 9.69
-    },
-    "aliquotaMedia3a": 20.4,
-    "lucro12mNorm": 1049922408.0,
-    "lpaNorm": 0.69
-  },
   "SBSP3": {
     "lpa": 2.07,
     "vpa": 13.32,
@@ -2382,6 +2488,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 37254114000.0,
     "ebitda12m": 16390970000.0,
     "dlEbitda": 2.27,
+    "triYoY": -35.89,
     "roeAnual": {
       "2021": 9.66,
       "2022": 11.94,
@@ -2430,6 +2537,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 76654909000.0,
     "ebitda12m": 22458348000.0,
     "dlEbitda": 3.41,
+    "triYoY": 7.7,
     "roeAnual": {
       "2021": 77.34,
       "2022": 97.15,
@@ -2477,6 +2585,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 13324171000.0,
     "ebitda12m": 3086974000.0,
     "dlEbitda": 4.32,
+    "triYoY": 5.91,
     "roeAnual": {
       "2021": 34.83,
       "2022": 21.87,
@@ -2525,6 +2634,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 339955000.0,
     "ebitda12m": 1026130000.0,
     "dlEbitda": 0.33,
+    "triYoY": -48.71,
     "roeAnual": {
       "2021": -14.07,
       "2022": -57.14,
@@ -2602,54 +2712,6 @@ window.FEHMIR_FUND_CVM = {
     "lucro12mNorm": 3823094604.0,
     "lpaNorm": 1.61
   },
-  "TRPL4": {
-    "lpa": 4.19,
-    "vpa": 33.91,
-    "roe": 12.35,
-    "pl_liquido": 23852584000.0,
-    "lucro12m": 2946198000.0,
-    "lucro12mCons": 2995443000.0,
-    "lair12m": 3452181000.0,
-    "aliquota12m": 13.23,
-    "acoes": 703327748,
-    "ref": "3T26",
-    "demo": "con",
-    "fonte": "ITR/DFP CVM (3T26)",
-    "dividaLiquida": 16837288000.0,
-    "ebitda12m": 5319846000.0,
-    "dlEbitda": 3.16,
-    "roeAnual": {
-      "2021": 21.44,
-      "2022": 14.8,
-      "2023": 16.93,
-      "2024": 18.86,
-      "2025": 11.98
-    },
-    "lucroAnual": {
-      "2020": 3361503000.0,
-      "2021": 3018599000.0,
-      "2022": 2262245000.0,
-      "2023": 2841117000.0,
-      "2024": 3498416000.0,
-      "2025": 2447899000.0
-    },
-    "lpaAnual": {
-      "2020": 4.7794,
-      "2021": 4.2919,
-      "2022": 3.2165,
-      "2023": 4.0395,
-      "2024": 4.9741,
-      "2025": 3.4805
-    },
-    "aliquotaAnual": {
-      "2023": 7.33,
-      "2024": 14.78,
-      "2025": 9.69
-    },
-    "aliquotaMedia3a": 10.6,
-    "lucro12mNorm": 3035511952.0,
-    "lpaNorm": 4.32
-  },
   "TUPY3": {
     "lpa": -5.11,
     "vpa": 17.67,
@@ -2711,6 +2773,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 2294294000.0,
     "ebitda12m": 787283000.0,
     "dlEbitda": 2.91,
+    "triYoY": -112.73,
     "roeAnual": {
       "2021": 98.9,
       "2022": 57.57,
@@ -2759,6 +2822,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 67850000000.0,
     "ebitda12m": 43646000000.0,
     "dlEbitda": 1.55,
+    "triYoY": -55.97,
     "roeAnual": {
       "2021": 64.11,
       "2022": 50.55,
@@ -2807,6 +2871,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 11730282000.0,
     "ebitda12m": 3915286000.0,
     "dlEbitda": 3.0,
+    "triYoY": 199.14,
     "roeAnual": {
       "2021": 25.58,
       "2022": 21.3,
@@ -2855,6 +2920,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 14724000000.0,
     "ebitda12m": 12439000000.0,
     "dlEbitda": 1.18,
+    "triYoY": 497.57,
     "roeAnual": {
       "2021": 20.37,
       "2022": 12.33,
@@ -2903,6 +2969,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 157515000.0,
     "ebitda12m": 86641000.0,
     "dlEbitda": 1.82,
+    "triYoY": -13.39,
     "roeAnual": {
       "2021": 27.95,
       "2022": 28.36,
@@ -2951,6 +3018,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 13912491000.0,
     "ebitda12m": 26605496000.0,
     "dlEbitda": 0.52,
+    "triYoY": 30.08,
     "roeAnual": {
       "2021": 8.95,
       "2022": 5.91,
@@ -2999,6 +3067,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": 442007000.0,
     "ebitda12m": 788055000.0,
     "dlEbitda": 0.56,
+    "triYoY": -73.62,
     "roeAnual": {
       "2021": 25.3,
       "2022": 30.64,
@@ -3047,6 +3116,7 @@ window.FEHMIR_FUND_CVM = {
     "dividaLiquida": -2585002000.0,
     "ebitda12m": 8952604000.0,
     "dlEbitda": -0.29,
+    "triYoY": 0.89,
     "roeAnual": {
       "2021": 28.5,
       "2022": 29.59,

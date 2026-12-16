@@ -188,11 +188,21 @@ def _eh_fii_teto(ticker: str, tt: dict) -> bool:
 def carregar_dados(dados_dir: Path = DADOS) -> dict:
     meta_merc = ler_js_json(dados_dir / "mercado.js", "FEHMIR_MERCADO_META", {}) or {}
     lista_merc = ler_js_json(dados_dir / "mercado.js", "FEHMIR_MERCADO", []) or []
-    precos = {
-        str(x.get("t", "")).upper(): float(x["p"])
-        for x in lista_merc
-        if isinstance(x, dict) and x.get("t") and isinstance(x.get("p"), (int, float)) and x["p"] > 0
-    }
+    precos = {}
+    precos_data = {}
+    precos_velhos = set()
+    for x in lista_merc:
+        if not isinstance(x, dict) or not x.get("t"):
+            continue
+        tk_m = str(x["t"]).upper()
+        p_val = x.get("p")
+        if isinstance(p_val, (int, float)) and p_val > 0:
+            precos[tk_m] = float(p_val)
+        dt_cot = _parse_data_iso(x.get("d") or x.get("regularMarketTime"))
+        if dt_cot is not None:
+            precos_data[tk_m] = dt_cot.isoformat()
+        if x.get("pVelho"):
+            precos_velhos.add(tk_m)
     tetos = ler_js_json(dados_dir / "tetos.js", "FEHMIR_TETOS", {}) or {}
     carteira = ler_js_json(dados_dir / "tetos.js", "FEHMIR_CARTEIRA", {}) or {}
     tesouro = ler_js_json(dados_dir / "tesouro.js", "FEHMIR_TESOURO", {}) or {}
@@ -208,6 +218,8 @@ def carregar_dados(dados_dir: Path = DADOS) -> dict:
     return {
         "meta_mercado": meta_merc,
         "precos": precos,
+        "precos_data": precos_data,
+        "precos_velhos": precos_velhos,
         "tetos": tetos,
         "carteira": carteira,
         "tesouro": tesouro,
@@ -338,6 +350,10 @@ def _condicao_regra(regra: dict, dados: dict) -> tuple[bool, float | None, bool]
         if cond == ">=":
             return atual >= alvo, atual, atual >= (alvo - 0.05)
         return atual <= alvo, atual, atual <= (alvo + 0.05)
+
+    precos_velhos = {str(t).upper() for t in (dados.get("precos_velhos") or ())}
+    if ticker in precos_velhos:
+        return False, None, False
 
     atual = dados["precos"].get(ticker)
     if atual is None:
@@ -685,13 +701,9 @@ def montar_ordens_dia(dados: dict, hoje: dt.date | None = None) -> str | None:
     gerado_str = str((dados.get("meta_mercado") or {}).get("gerado") or "")
     dt_merc = _parse_data_iso(gerado_str)
     precos = dados.get("precos") or {}
+    precos_data = {str(k).upper(): v for k, v in (dados.get("precos_data") or {}).items()}
+    precos_velhos = {str(t).upper() for t in (dados.get("precos_velhos") or ())}
     ontem_d = hoje_d - dt.timedelta(days=1)
-    if dt_merc is None:
-        data_suf = " (sem data)"
-    elif dt_merc < ontem_d or dt_merc > hoje_d:
-        data_suf = f" ({dt_merc.strftime('%d/%m')})"
-    else:
-        data_suf = ""
 
     linhas = [f"📋 Ordens do dia {hoje_d.strftime('%d/%m')} (Nubank: valem só hoje)"]
     total = 0.0
@@ -706,11 +718,19 @@ def montar_ordens_dia(dados: dict, hoje: dt.date | None = None) -> str | None:
             if isinstance(lim_regra, (int, float)) and float(lim_regra) > 0
             else ""
         )
+        dt_cot = _parse_data_iso(precos_data.get(tk)) or dt_merc
+        if dt_cot is None:
+            data_suf = " (sem data)"
+        elif dt_cot < ontem_d or dt_cot > hoje_d:
+            data_suf = f" ({dt_cot.strftime('%d/%m')})"
+        else:
+            data_suf = ""
+        velho_suf = " ⚠️ preço velho" if tk in precos_velhos else ""
         ultimo = precos.get(tk)
         if isinstance(ultimo, (int, float)) and float(ultimo) > 0:
             u = float(ultimo)
             ja_no_preco = " · ✅ já no preço" if u <= lim else ""
-            ult_txt = f"último R$ {br(u)}{data_suf}{ja_no_preco}"
+            ult_txt = f"último R$ {br(u)}{data_suf}{velho_suf}{ja_no_preco}"
         else:
             ult_txt = "último indisponível"
         linhas.append(f"• {tk} · {_formatar_qtd(q)} × R$ {br(lim)}{subir} · {ult_txt}")

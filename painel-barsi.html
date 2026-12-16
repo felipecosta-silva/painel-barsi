@@ -4908,6 +4908,99 @@ const FIIS = [
   {t:"HGRE11", tipo:"tijolo", quant:1, pm:114.54, preco:122.82, carteira:2.18, ideal:5.45, saldo:122.82, prov:13.20, pvp:0.82, vpa:150.56, rend:0.85, vac:6.60, dy:9.37, range:[105.06,130.53], atual:"06/10", tracker:"good", trackerLbl:"Sim (Aportar)", status:"warning", note:"Mais sub-alocado dos FIIs (2,18% vs 5,45%). Lajes corporativas com vacância 6,6%."}
 ];
 
+function fehmirExpandirClassesCvm() {
+  if (typeof window === 'undefined') return;
+  const cvm = window.FEHMIR_FUND_CVM;
+  const classes = window.FEHMIR_FUND_CVM_CLASSES;
+  if (!cvm || !classes) return;
+  Object.keys(classes).forEach(sec => {
+    const info = classes[sec];
+    if (!info || !info.ref || cvm[sec] || !cvm[info.ref]) return;
+    const base = cvm[info.ref];
+    const div = Number(info.div) || 1;
+    const cop = Object.assign({}, base, { classeRef: info.ref });
+    if (div !== 1) {
+      if (cop.lpa != null) cop.lpa = Number((cop.lpa / div).toFixed(2));
+      if (cop.vpa != null) cop.vpa = Number((cop.vpa / div).toFixed(2));
+      if (cop.lpaNorm != null) cop.lpaNorm = Number((cop.lpaNorm / div).toFixed(2));
+      if (cop.acoes != null) cop.acoes = Math.round(Number(cop.acoes) * div);
+      if (cop.lpaAnual && typeof cop.lpaAnual === 'object') {
+        const la = {};
+        Object.keys(cop.lpaAnual).forEach(y => { la[y] = Number((cop.lpaAnual[y] / div).toFixed(4)); });
+        cop.lpaAnual = la;
+      }
+    }
+    cvm[sec] = cop;
+  });
+}
+window.fehmirExpandirClassesCvm = fehmirExpandirClassesCvm;
+fehmirExpandirClassesCvm();
+
+function fehmirMedianaLista(arr) {
+  if (!arr || !arr.length) return null;
+  const s = [...arr].sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return (s.length % 2 === 1) ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+}
+
+// Regra A (Decisão 08/12): DPA ordinário = dpaAno − dpaAnoExtra (mantendo o ano na média);
+// se ano sem dpaAnoExtra for > 2,5 × mediana dos outros, exclui o ano inteiro.
+function fehmirDpaHistoricoLimpo(t, histOpt, mercOpt) {
+  const tk = String(t || '').trim().toUpperCase();
+  const HY = histOpt || (typeof fehmirObterHist === 'function' ? fehmirObterHist(tk) : (window.FEHMIR_HIST && window.FEHMIR_HIST[tk]));
+  const MK = mercOpt || (Array.isArray(window.FEHMIR_MERCADO) ? window.FEHMIR_MERCADO.find(x => x && x.t === tk) : null);
+  const fonte = (HY && HY.dpaAno) ? HY : ((MK && MK.dpaAno) ? MK : (HY || MK));
+  if (!fonte || !fonte.dpaAno) return null;
+
+  const ultAno = new Date().getFullYear() - 1;
+  const jan = [ultAno - 4, ultAno - 3, ultAno - 2, ultAno - 1, ultAno].map(String);
+  const lac = new Set((fonte.lacunas || []).map(String));
+  const nonLac = jan.filter(y => !lac.has(y) && fonte.dpaAno[y] != null);
+  if (!nonLac.length) return null;
+
+  const nA5Raw = (fonte.anos5 != null) ? Number(fonte.anos5) : ((fonte.a5 != null) ? Number(fonte.a5) : null);
+  const anosBase = (nA5Raw != null && nA5Raw > 0 && nA5Raw < nonLac.length) ? nonLac.slice(-nA5Raw) : nonLac;
+  const dpaAnoExt = fonte.dpaAnoExtra || {};
+  const itens = anosBase.map(y => {
+    const bruto = Number(fonte.dpaAno[y]) || 0;
+    const extra = Number(dpaAnoExt[y]) || 0;
+    const ord = Math.max(0, bruto - extra);
+    return { y, bruto, extra, ord, excluido: false };
+  });
+
+  const excluidos = [];
+  const temExtraMarcado = itens.some(it => it.extra > 0);
+  if (!temExtraMarcado && itens.length >= 3) {
+    const cands = [];
+    itens.forEach(it => {
+      const outros = itens.filter(o => o.y !== it.y).map(o => o.ord);
+      const medO = fehmirMedianaLista(outros);
+      if (medO > 0 && it.ord > 2.5 * medO) {
+        cands.push({ it, medO });
+      }
+    });
+    if (cands.length === 1) {
+      const c0 = cands[0];
+      c0.it.excluido = true;
+      excluidos.push({ y: c0.it.y, valor: c0.it.ord, medOutros: c0.medO });
+    }
+  }
+
+  const finais = itens.filter(it => !it.excluido);
+  if (!finais.length) return null;
+  const dpa = finais.reduce((acc, it) => acc + it.ord, 0) / finais.length;
+  const comExtra = itens.filter(it => it.extra > 0).map(it => ({ y: it.y, extra: it.extra, bruto: it.bruto, ord: it.ord }));
+  return {
+    dpa,
+    anosValidos: finais.length,
+    anosBase: itens.length,
+    mediana: fehmirMedianaLista(finais.map(it => it.ord)),
+    comExtra,
+    excluidos
+  };
+}
+window.fehmirDpaHistoricoLimpo = fehmirDpaHistoricoLimpo;
+
 function fehmirObterHist(ticker) {
   if (!window.FEHMIR_HIST || !ticker) return null;
   if (window.FEHMIR_HIST[ticker]) return window.FEHMIR_HIST[ticker];
@@ -4930,6 +5023,7 @@ window.fehmirObterHist = fehmirObterHist;
    DY = DPA 12m do robô ÷ preço; P/L, P/VP e ROE = CVM (LPA, VPA, ROE 12m) com o preço do robô.
    O valor antigo fica em item._cad para conferência. payout NÃO muda aqui (é insumo da régua). */
 function fehmirHidratarIndicadores(listas) {
+  fehmirExpandirClassesCvm();
   const hist = window.FEHMIR_HIST || {}, cvm = window.FEHMIR_FUND_CVM || {};
   const n2 = v => Math.round(v * 100) / 100;
   listas.forEach(arr => arr.forEach(item => {
@@ -5105,8 +5199,8 @@ function aplicarPrecosDoRobo() {
           const rz = precoOrig / cand.preco;
           if (rz > 1.6 || rz < 0.625) {
             const hS = window.FEHMIR_HIST && window.FEHMIR_HIST[t];
-            const ult = hS && Array.isArray(hS.c) ? hS.c.slice(-30).filter(v => v > 0) : [];
-            const negociou = ult.length && Math.max(...ult) >= precoOrig * 0.8 && Math.min(...ult) <= precoOrig * 1.25;
+            const serie1A = hS && Array.isArray(hS.c) ? hS.c.filter(v => v > 0) : [];
+            const negociou = serie1A.length && Math.max(...serie1A) >= precoOrig * 0.8 && Math.min(...serie1A) <= precoOrig * 1.25;
             if (!negociou) item.splitSuspeito = true;
           }
         }
@@ -9411,7 +9505,7 @@ function openModal(ticker) {
   // Dividend yield de 12 meses pelo robô; avisa quando há provento extraordinário no período.
   const elDy = document.getElementById('m-dy');
   if (elDy) {
-    const pDy = cV.length ? cV[cV.length - 1] : r.preco;
+    const pDy = (r.preco > 0) ? r.preco : (cV.length ? cV[cV.length - 1] : 0);
     if (Hv && Hv.dpa12 != null && pDy > 0) {
       const ult = Hv.d && Hv.d.length ? Hv.d[Hv.d.length - 1] : '';
       const desde = ult ? (+ult.slice(0, 4) - 1) + ult.slice(4) : '';
@@ -18913,13 +19007,13 @@ initCollapsibleBlocks();
      Payout = típico sustentável do setor (usa o menor entre o da empresa e este).
      Corte de lucro (haircut) = desconto no LPA de cíclicas para chegar ao lucro de meio de ciclo. */
   const SETORES = [
-    { id: "transmissao", margemMin: 5, nome: "Elétricas · Transmissão", base: true, premio: 1.6, payout: 90,
-      match: /transmiss/i, tickers: ["TAEE11", "ISAE4", "ISAE3", "ALUP11", "ALUP4", "ALUP3", "TRPL4"],
+    { id: "transmissao", margemMin: 5, nome: "Elétricas · Transmissão", base: true, premio: 1.6, payout: 90, dlEbitdaMax: 4.0,
+      match: /transmiss/i, tickers: ["TAEE11", "TAEE4", "TAEE3", "ISAE4", "ISAE3", "ALUP11", "ALUP4", "ALUP3", "TRPL4"],
       metodo: "Bazin projetivo + TIR real implícita",
       chave: "RAP corrigida pela inflação, prazo das concessões, Dív.Líq/EBITDA até 4x, payout",
       armadilha: "Concessão vencendo sem renovação; revisão de RAP para baixo" },
-    { id: "saneamento", margemMin: 10, nome: "Água & Saneamento", base: true, premio: 1.0, payout: 50,
-      match: /saneamento|[aá]gua/i, tickers: ["SBSP3", "SAPR11", "SAPR4", "CSMG3"],
+    { id: "saneamento", margemMin: 10, nome: "Água & Saneamento", base: true, premio: 1.0, payout: 50, dlEbitdaMax: 3.0,
+      match: /saneamento|[aá]gua/i, tickers: ["SBSP3", "SAPR11", "SAPR4", "SAPR3", "CSMG3"],
       metodo: "Gordon com g do capex regulado + EV/EBITDA vs. pares",
       chave: "Revisão tarifária, base de ativos regulatória, capex/receita, Dív.Líq/EBITDA até 3x",
       armadilha: "Interferência política na tarifa; DY baixo em fase de capex não é defeito" },
@@ -18933,7 +19027,7 @@ initCollapsibleBlocks();
       metodo: "P/VP justo = (ROE − g)/(k − g) + Bazin projetivo",
       chave: "ROE ≥ 15%, Basileia ≥ 13%, inadimplência 90d, índice de eficiência, P/VP",
       armadilha: "Dív.Líq/EBITDA e EV/EBITDA não servem para banco; ROE caindo por ciclo de crédito" },
-    { id: "eletrica", margemMin: 10, nome: "Elétricas · Geração/Distribuição", base: true, premio: 1.5, payout: 60,
+    { id: "eletrica", margemMin: 10, nome: "Elétricas · Geração/Distribuição", base: true, premio: 1.5, payout: 60, dlEbitdaMax: 3.5,
       match: /el[eé]tric|energia/i, tickers: [],
       metodo: "Bazin projetivo + EV/EBITDA",
       chave: "Risco hidrológico (GSF), perdas na distribuição, revisão tarifária, Dív.Líq/EBITDA até 3,5x",
@@ -19001,21 +19095,23 @@ initCollapsibleBlocks();
     // Logística / Renda Urbana (tijolo)
     TRXF11: "logistica", GARE11: "logistica", VILG11: "logistica", GGRC11: "logistica", XPLG11: "logistica",
     HGLG11: "logistica", BTLG11: "logistica", BRCO11: "logistica", LVBI11: "logistica", RBVA11: "logistica",
-    HGRU11: "logistica", FATN11: "logistica", ITRI11: "logistica",
+    HGRU11: "logistica",
     // Shoppings (tijolo)
     XPML11: "shopping", VISC11: "shopping", HSML11: "shopping", PMLL11: "shopping", HGBS11: "shopping",
     CPSH11: "shopping", BPML11: "shopping", PQDP11: "shopping",
     // Lajes Corporativas (tijolo)
     HGRE11: "lajes", PVBI11: "lajes", TEPP11: "lajes", JSRE11: "lajes", BRCR11: "lajes", RCRB11: "lajes",
+    FATN11: "lajes",
     // Híbrido / Renda Mista
     ALZR11: "hibrido", KNRI11: "hibrido",
-    MANA11: "hibrido", KNUQ11: "hibrido", MCRE11: "hibrido", KORE11: "hibrido",
+    MANA11: "hibrido", KNUQ11: "hibrido", KORE11: "hibrido",
     // Papel / Recebíveis Imobiliários / FI-Infra
     RECR11: "papel", MXRF11: "papel", KNIP11: "papel", RBRR11: "papel", PCIP11: "papel", KNCR11: "papel",
     CPTS11: "papel", KNSC11: "papel", VGIR11: "papel", BTCI11: "papel", MCCI11: "papel", KNHY11: "papel",
     RBRY11: "papel", IRIM11: "papel", PSEC11: "papel", VGII11: "papel", VCJR11: "papel", VRTA11: "papel",
-    HABT11: "papel", VGIP11: "papel", PORD11: "papel", KNSC11: "papel", XPCI11: "papel", RPRI11: "papel", HGCR11: "papel", RZAK11: "papel",
+    HABT11: "papel", VGIP11: "papel", PORD11: "papel", XPCI11: "papel", RPRI11: "papel", HGCR11: "papel", RZAK11: "papel",
     AFHI11: "papel", BISE11: "papel", KDIF11: "papel", JURO11: "papel", JMBI11: "papel", AZIN11: "papel",
+    MCRE11: "papel",
     // Terras / Agrícola
     RZTR11: "terras", RZLC11: "terras",
     // Fiagro
@@ -19023,15 +19119,87 @@ initCollapsibleBlocks();
     // FoF (Fundo de Fundos / Hedge Fund)
     VGHF11: "fof", BTHF11: "fof", KNHF11: "fof",
     HFOF11: "fof", KFOF11: "fof", XPSF11: "fof", KISU11: "fof", JSAF11: "fof", RBRX11: "fof", HDOF11: "fof", TOPP11: "fof", BBIG11: "fof", MIDW11: "fof",
+    ITRI11: "fof",
     // Desenvolvimento / Oportunidade
     MFII11: "dev", TGAR11: "dev", RBRM11: "dev", SNEL11: "dev"
   };
 
+  const SETOR_HOLDING_MINERACAO = {
+    id: "holding_mineracao", margemMin: 20, nome: "Holding de mineração", base: false, premio: 5.0, payout: 50, ciclico: true, haircut: 0.75,
+    metodo: "NAV da participada (VALE3) + caixa líquido ÷ ações, com desconto de holding",
+    chave: "Valor da participação na controlada, caixa líquido e desconto de holding",
+    armadilha: "Desconto de holding persistente; queda de minério reduz o NAV"
+  };
+
+  const SETOR_OVERRIDE_TICKER = {
+    BRAP4: SETOR_HOLDING_MINERACAO,
+    BRAP3: SETOR_HOLDING_MINERACAO,
+    VBBR3: "commodity",
+    SAPR3: "saneamento",
+    SAPR4: "saneamento",
+    SAPR11: "saneamento",
+    TAEE3: "transmissao",
+    TAEE4: "transmissao",
+    TAEE11: "transmissao",
+    HBRE3: "construcao",
+    RIAA3: "consumo"
+  };
+
+  const UNIT_COMPOSICAO = {
+    TAEE11: { div: 3, classes: ["TAEE3", "TAEE4"] },
+    ALUP11: { div: 3, classes: ["ALUP3", "ALUP4"] },
+    SAPR11: { div: 5, classes: ["SAPR3", "SAPR4"] },
+    ENGI11: { div: 5, classes: ["ENGI3", "ENGI4"] },
+    KLBN11: { div: 5, classes: ["KLBN3", "KLBN4"] },
+    SANB11: { div: 2, classes: ["SANB3", "SANB4"] },
+    BPAC11: { div: 3, classes: ["BPAC3", "BPAC4"] }
+  };
+
+  function fehmirPoliticaResolvida(ticker) {
+    const mapa = (typeof window !== "undefined" && window.FEHMIR_POLITICA_DIV) ? window.FEHMIR_POLITICA_DIV : null;
+    if (!mapa || !ticker) return null;
+    if (mapa[ticker]) return mapa[ticker];
+    // Holdings (ex.: BRAP3 -> BRAP4)
+    const keys = Object.keys(mapa);
+    for (let i = 0; i < keys.length; i++) {
+      const p = mapa[keys[i]];
+      if (p && p.tipo === "holding" && Array.isArray(p.classes) && p.classes.includes(ticker)) {
+        return Object.assign({}, p, { classeDe: keys[i] });
+      }
+    }
+    // Classes ON/PN herdando política da Unit ÷ composição (Regra E)
+    const unitKeys = Object.keys(UNIT_COMPOSICAO);
+    for (let i = 0; i < unitKeys.length; i++) {
+      const uk = unitKeys[i];
+      const uc = UNIT_COMPOSICAO[uk];
+      if (uc.classes.includes(ticker) && mapa[uk]) {
+        const pu = mapa[uk];
+        const div = uc.div;
+        const cl = Object.assign({}, pu, { herdadoDeUnit: uk, divisorUnit: div });
+        if (pu.dpa_projetado != null) cl.dpa_projetado = Number(pu.dpa_projetado) / div;
+        if (Array.isArray(pu.fases)) {
+          cl.fases = pu.fases.map(f => (f && f.dpa != null) ? Object.assign({}, f, { dpa: Number(f.dpa) / div }) : f);
+        }
+        if (pu.acoes_cadastro > 0) cl.acoes_cadastro = Math.round(Number(pu.acoes_cadastro) * div);
+        return cl;
+      }
+    }
+    return null;
+  }
 
   const numBR = v => typeof v === "number" ? v : parseFloat(String(v == null ? "" : v).replace(/\./g, "").replace(",", "."));
   function setorDe(a) {
-    const t = a.t || "", txt = (a.setor || "") + " " + (a.nome || "");
-    return SETORES.find(s => s.tickers.includes(t)) || SETORES.find(s => s.match.test(txt)) || SETOR_PADRAO;
+    const t = a.t || "";
+    const ov = SETOR_OVERRIDE_TICKER[t];
+    if (ov) return typeof ov === "string" ? (SETORES.find(s => s.id === ov) || SETOR_PADRAO) : ov;
+    const porTicker = SETORES.find(s => s.tickers.includes(t));
+    if (porTicker) return porTicker;
+    const st = String(a.setor || "");
+    const porSetor = st ? SETORES.find(s => s.match.test(st)) : null;
+    if (porSetor) return porSetor;
+    const nm = String(a.nome || "");
+    const porNome = nm ? SETORES.find(s => s.match.test(nm)) : null;
+    return porNome || SETOR_PADRAO;
   }
   function fiiSubDe(f) {
     const id = FII_SUB_TICKER[f.t];
@@ -19318,7 +19486,7 @@ initCollapsibleBlocks();
 
     const pe = fehmirPremioEmpresa(a.t);
     const ehFiiEm = (a.cls === "fii") || (a.macro === "fiis") || (typeof window !== "undefined" && window.FII_META && !!window.FII_META[a.t]) || /fii|fundo imob|tijolo|papel\/cri|receb[ií]veis|fiagro/i.test(a.setor || "");
-    const polEm = (!ehFiiEm && typeof window !== "undefined" && window.FEHMIR_POLITICA_DIV) ? window.FEHMIR_POLITICA_DIV[a.t] : null;
+    const polEm = (!ehFiiEm && typeof fehmirPoliticaResolvida === "function") ? fehmirPoliticaResolvida(a.t) : ((!ehFiiEm && typeof window !== "undefined" && window.FEHMIR_POLITICA_DIV) ? window.FEHMIR_POLITICA_DIV[a.t] : null);
     const polEmValida = !!(polEm && /^https?:\/\/\S+/i.test(String(polEm.documento || "").trim()));
     const taxaProp = (polEmValida && polEm.taxa != null && Number(polEm.taxa) > 0) ? Number(polEm.taxa) : null;
     const taxaFonteProp = (taxaProp != null) ? (polEm.taxa_fonte ? String(polEm.taxa_fonte).trim() : "taxa própria cadastrada") : null;
@@ -19337,6 +19505,12 @@ initCollapsibleBlocks();
       taxaFonte: taxaCustom != null ? null : taxaFonteProp,
       taxaSetorFonte: taxaCustom != null ? null : taxaSetorFonte
     });
+
+    // Regra Holding (ex.: BRAP4/BRAP3)
+    if (polEmValida && polEm.tipo === "holding" && polEm.participada) {
+      const descPct = fmtN((polEm.desconto_conglomerado != null ? Number(polEm.desconto_conglomerado) : 0.30) * 100, 0);
+      return retMetodo("Holding (NAV " + polEm.participada + " − " + descPct + "%)", S.metodo || "Holding avaliada pela participação na controlada.");
+    }
 
     // Regra 3: Commodities (cíclico - Rodada 9 Parte A & D; Rodada 33 Léo DCF)
     if (S.id === "commodity" || /petr[oó]leo|miner|sider|celulose|agroneg/i.test(a.setor || "") || /petr[oó]leo|miner|sider|celulose|agroneg/i.test(S.nome || "")) {
@@ -19613,10 +19787,13 @@ initCollapsibleBlocks();
     const pl = !split ? numBR(a.pl) : null;
     const pvp = !split ? numBR(a.pvp) : null;
     const CV_T = (!split && typeof window !== "undefined" && window.FEHMIR_FUND_CVM) ? window.FEHMIR_FUND_CVM[a.t] : null;
+    const MK_T = (typeof window !== "undefined" && Array.isArray(window.FEHMIR_MERCADO))
+      ? window.FEHMIR_MERCADO.find(x => x && x.t === a.t)
+      : null;
     const ehBancoT = S.id === "banco" || /banc/i.test(a.setor || "") || /banc/i.test(S.nome || "");
     const ehImobT = /log[íi]stica|properties|shopping|imobili.*renda|explora[çc][ãa]o de im[oó]veis/i.test(a.setor || "") ||
                     ["LOGG3", "ALOS3", "MULT3", "IGTI11", "JHSF3"].includes(a.t);
-    const lpaBruto = !split ? (a.lpa > 0 ? a.lpa : (pl > 0 && a.preco ? a.preco / pl : ((!ehBancoT && (S.id === "commodity" || ehImobT || ["UNIP6", "UNIP3", "JHSF3"].includes(a.t)) && CV_T && CV_T.lpa != null) ? Number(CV_T.lpa) : null))) : null;
+    const lpaBruto = !split ? (a.lpa > 0 ? a.lpa : (pl > 0 && a.preco ? a.preco / pl : ((!ehBancoT && (S.id === "commodity" || ehImobT || S.id === "consumo" || S.id === "industrial" || S.id === "construcao" || ["UNIP6", "UNIP3", "JHSF3"].includes(a.t)) && CV_T && CV_T.lpa != null) ? Number(CV_T.lpa) : null))) : null;
     const normLpaInfo = fehmirNormalizarLpaSeguradora(a, S, lpaBruto, m);
     const lpa = normLpaInfo.lpa;
     const HY = typeof fehmirObterHist === "function" ? fehmirObterHist(a.t) : (window.FEHMIR_HIST && window.FEHMIR_HIST[a.t]);
@@ -19663,7 +19840,7 @@ initCollapsibleBlocks();
     let polExpirada = false;
     let polAcoesMudou = false;
 
-    const polRaw = (typeof window !== "undefined" && window.FEHMIR_POLITICA_DIV) ? window.FEHMIR_POLITICA_DIV[a.t] : null;
+    const polRaw = (typeof fehmirPoliticaResolvida === "function") ? fehmirPoliticaResolvida(a.t) : ((typeof window !== "undefined" && window.FEHMIR_POLITICA_DIV) ? window.FEHMIR_POLITICA_DIV[a.t] : null);
     const ehFiiAtivo = (a.cls === "fii") || (a.macro === "fiis") ||
       (typeof window !== "undefined" && window.FII_META && !!window.FII_META[a.t]) ||
       /fii|fundo imob|tijolo|papel\/cri|receb[ií]veis|fiagro/i.test(a.setor || "");
@@ -19735,7 +19912,8 @@ initCollapsibleBlocks();
           } else if (rEst > 0) {
             polEstruturalTeto = dpaEst / rEst;
             base_dpa = "estrutural_permanente";
-            polEstruturalSrc = "Dividendo projetado estrutural (" + fR(dpaEst) + " ÷ " + fmtN(req, 1) + "% = " + fR(polEstruturalTeto) + ")";
+            polEstruturalSrc = "Dividendo projetado estrutural (" + fR(dpaEst) + " ÷ " + fmtN(req, 1) + "% = " + fR(polEstruturalTeto) + ")" +
+              (pol.herdadoDeUnit ? (" [herdado de " + pol.herdadoDeUnit + " ÷ " + pol.divisorUnit + "]") : "");
           }
         }
       } else if (pol.tipo === "dcf_leo") {
@@ -19864,11 +20042,24 @@ initCollapsibleBlocks();
 
     const radar = typeof RADAR_DATA !== "undefined" ? RADAR_DATA : [];
     const r = radar.find(x => x.t === a.t);
+    const limpo = (!split && typeof fehmirDpaHistoricoLimpo === "function") ? fehmirDpaHistoricoLimpo(a.t, HY, MK_T) : null;
     let hist = null, histSrc = "";
-    if (HY && (HY.dpa5 > 0 || (split && HY.dpa12 > 0))) {
+    if (!split && limpo && limpo.dpa > 0) {
+      const extrasDet = [];
+      if (limpo.comExtra && limpo.comExtra.length) {
+        extrasDet.push("s/ extra " + limpo.comExtra.map(x => x.y + " −" + fR(x.extra)).join(", "));
+      }
+      if (limpo.excluidos && limpo.excluidos.length) {
+        extrasDet.push("excl. outlier " + limpo.excluidos.map(x => x.y + " " + fR(x.valor)).join(", "));
+      }
+      hist = limpo.dpa * (S.ciclico ? (S.haircut || 1) : 1) / (req / 100);
+      histSrc = "DPA " + limpo.anosValidos + "A " + fR(limpo.dpa) + " (robô" + (extrasDet.length ? "; " + extrasDet.join("; ") : "") + ")÷" + fmtN(req, 1) + "% = " + fR(hist);
+    }
+    else if ((HY && (HY.dpa5 > 0 || (split && HY.dpa12 > 0))) || (!split && MK_T && MK_T.dpa5 > 0)) {
       // DPA médio real dos últimos anos completos (robô Yahoo), na régua do setor; cíclicas com corte de ciclo
-      const dpaRobo = HY.dpa5 > 0 ? HY.dpa5 : HY.dpa12;
-      const anosRobo = HY.dpa5 > 0 ? (HY.anos5 || 5) : 1;
+      const fRob = (HY && (HY.dpa5 > 0 || (split && HY.dpa12 > 0))) ? HY : MK_T;
+      const dpaRobo = fRob.dpa5 > 0 ? fRob.dpa5 : fRob.dpa12;
+      const anosRobo = fRob.dpa5 > 0 ? (fRob.anos5 || fRob.a5 || 5) : 1;
       hist = dpaRobo * (S.ciclico ? (S.haircut || 1) : 1) / (req / 100);
       histSrc = "DPA " + anosRobo + "A " + fR(dpaRobo) + " (robô)÷" + fmtN(req, 1) + "% = " + fR(hist);
     }
@@ -19877,10 +20068,11 @@ initCollapsibleBlocks();
     // Transmissora: o lucro IFRS fica acima do regulatório (o que vira caixa), então o histórico é o dividendo PAGO
     // nos 3 últimos anos fechados (sem extras; ano zerado = lacuna do robô, fica de fora; mínimo 2 anos)
     // Banco: idem — a média de 5 anos carrega 2020–21, quando o Banco Central limitou o dividendo a 25% do lucro
-    if ((S.id === "transmissao" || S.id === "banco") && HY && HY.dpaAno) {
+    const histFonte3A = (HY && HY.dpaAno) ? HY : (MK_T && MK_T.dpaAno ? MK_T : HY);
+    if ((S.id === "transmissao" || S.id === "banco") && histFonte3A && histFonte3A.dpaAno) {
       const ultAno = new Date().getFullYear() - 1;
-      const anos = Object.keys(HY.dpaAno).filter(y => Number(y) <= ultAno).sort().slice(-3)
-        .map(y => [y, Number(HY.dpaAno[y]) - (S.id === "banco" ? 0 : Number((HY.dpaAnoExtra && HY.dpaAnoExtra[y]) || 0))]).filter(([, v]) => v > 0);
+      const anos = Object.keys(histFonte3A.dpaAno).filter(y => Number(y) <= ultAno).sort().slice(-3)
+        .map(y => [y, Number(histFonte3A.dpaAno[y]) - (S.id === "banco" ? 0 : Number((histFonte3A.dpaAnoExtra && histFonte3A.dpaAnoExtra[y]) || 0))]).filter(([, v]) => v > 0);
       if (anos.length >= 2) {
         const dpa3 = anos.reduce((acc, [, v]) => acc + v, 0) / anos.length;
         hist = dpa3 / (req / 100);
@@ -19901,8 +20093,31 @@ initCollapsibleBlocks();
     const ehReguladaEstavel = regCheck.pass;
     const cvLucroVal = regCheck.cv;
 
-    // 00. MUDANÇA ESTRUTURAL DE DIVIDENDOS / DCF LÉO (Spec 012 & Rodada 33, antes de regulada estável)
-    if (pol && polEstruturalSemDiv) {
+    // 00. MUDANÇA ESTRUTURAL DE DIVIDENDOS / DCF LÉO / HOLDING (Spec 012, Rodada 33 & Rodada 47)
+    if (pol && pol.tipo === "holding" && pol.participada) {
+      const depth = (typeof window !== "undefined" && window._holdingEvalDepth) ? window._holdingEvalDepth : 0;
+      if (depth < 3 && pol.participada !== a.t && typeof tetoOficial === "function") {
+        window._holdingEvalDepth = depth + 1;
+        let partRes = null;
+        try { partRes = tetoOficial(pol.participada); } finally { window._holdingEvalDepth = depth; }
+        if (partRes && partRes.teto > 0 && pol.acoes_participada > 0 && pol.acoes_holding > 0) {
+          const desc = (pol.desconto_conglomerado != null) ? Number(pol.desconto_conglomerado) : 0.30;
+          const navBruto = (partRes.teto * Number(pol.acoes_participada) + Number(pol.caixa_liquido || 0)) / Number(pol.acoes_holding);
+          teto = navBruto * (1 - desc);
+          base_dpa = "holding_nav";
+          baseTeto = "holding_nav";
+          motivoBase = "holding";
+          src = "Holding [" + pol.participada + " " + fR(partRes.teto) + " × " + fmtN(Number(pol.acoes_participada) / 1e6, 2) +
+            " mi + caixa R$ " + fmtN(Number(pol.caixa_liquido || 0) / 1e6, 1) + " mi ÷ " + fmtN(Number(pol.acoes_holding) / 1e6, 2) +
+            " mi × (1 − " + fmtN(desc * 100, 0) + "%) = " + fR(teto) + " · Fonte: Boletim Quinzenal Bradespar 01/12/2026 (CVM IPE prot. 1595353)]" +
+            (hist != null && hist > 0 ? " · " + histSrc + " (só conferência)" : "");
+          if (partRes.provisorio) {
+            provisorio = true;
+            if (partRes.provisorioMotivo) motivosProvExtra.push(pol.participada + ": " + partRes.provisorioMotivo);
+          }
+        }
+      }
+    } else if (pol && polEstruturalSemDiv) {
       teto = null;
       base_dpa = "sem_dividendo_projetado";
       baseTeto = "sem_dividendo";
@@ -19943,14 +20158,44 @@ initCollapsibleBlocks();
     }
     // 1. MÉTODO GRAHAM (Industrial & Bens de capital; Construção & Incorporação; ou Payout < 30% / irregular)
     else if (em.metodo === "Graham") {
+      const motivosGrahamF = [];
+      if (CV_T && CV_T.triYoY != null && CV_T.triYoY < -30) {
+        motivosGrahamF.push("lucro do último tri caiu " + Math.abs(Math.round(CV_T.triYoY)) + "% a/a");
+      }
+      if (CV_T && CV_T.dlEbitda != null && CV_T.dlEbitda > 2.5) {
+        motivosGrahamF.push("Dív.Líq/EBITDA " + fmtN(CV_T.dlEbitda, 1) + "× > 2,5×");
+      }
+      let medDpa5G = (limpo && limpo.mediana > 0) ? limpo.mediana : null;
+      if (!(medDpa5G > 0)) {
+        const fG = (HY && HY.dpa5 > 0) ? HY.dpa5 : ((MK_T && MK_T.dpa5 > 0) ? MK_T.dpa5 : (a.dpa5a || a.dpa || 0));
+        if (fG > 0) medDpa5G = fG;
+      }
+      const bazinMed5G = (medDpa5G > 0 && req > 0) ? (medDpa5G / (req / 100)) : null;
+
       if (lpa > 0 && vpa > 0) {
-        teto = Math.sqrt(22.5 * lpa * vpa);
-        src = "Graham √[22,5 × LPA " + fR(lpa) + " × VPA " + fR(vpa) + "] = " + fR(teto) + (hist ? " · Bazin 5A " + fR(hist) + " (conferência)" : "");
+        const grahamVal = Math.sqrt(22.5 * lpa * vpa);
+        if (motivosGrahamF.length && bazinMed5G > 0) {
+          teto = Math.min(grahamVal, bazinMed5G);
+          provisorio = true;
+          motivosGrahamF.forEach(mf => { if (!motivosProvExtra.includes(mf)) motivosProvExtra.push(mf); });
+          src = "Graham √[22,5 × LPA " + fR(lpa) + " × VPA " + fR(vpa) + "] = " + fR(grahamVal) +
+            " · trava cíclica/dívida (" + motivosGrahamF.join("; ") + "): Bazin mediana 5A (" + fR(medDpa5G) + " ÷ " + fmtN(req, 1) + "%) = " + fR(bazinMed5G) +
+            " → vale o menor (" + fR(teto) + ")";
+        } else {
+          teto = grahamVal;
+          src = "Graham √[22,5 × LPA " + fR(lpa) + " × VPA " + fR(vpa) + "] = " + fR(teto) + (hist ? " · Bazin 5A " + fR(hist) + " (conferência)" : "");
+        }
       } else {
         const vals = [proj, hist].filter(v => v > 0);
         teto = vals.length ? Math.min(...vals) : null;
+        if (motivosGrahamF.length && bazinMed5G > 0 && teto > 0) {
+          teto = Math.min(teto, bazinMed5G);
+          provisorio = true;
+          motivosGrahamF.forEach(mf => { if (!motivosProvExtra.includes(mf)) motivosProvExtra.push(mf); });
+        }
         src = "Graham indisponível (" + (!vpa ? "sem VPA/PVP" : split ? "possível desdobramento/grupamento: preço do cadastro e do robô muito diferentes" : "LPA negativo") + "): usando Bazin projetivo · " +
-          (proj ? "Proj " + fR(proj) : "") + (proj && hist ? " · " : "") + histSrc + " → usa o menor";
+          (proj ? "Proj " + fR(proj) : "") + (proj && hist ? " · " : "") + histSrc + " → usa o menor" +
+          (motivosGrahamF.length ? " · trava (" + motivosGrahamF.join("; ") + ")" : "");
       }
     }
     // 2. MÉTODO P/L NORMALIZADO (Varejo & Consumo ou Cíclica irregular/reinveste)
@@ -19958,8 +20203,26 @@ initCollapsibleBlocks();
       const ehCommodity = S.id === "commodity" || /petr[oó]leo|miner|sider|celulose|agroneg/i.test(a.setor || "") || /petr[oó]leo|miner|sider|celulose|agroneg/i.test(S.nome || "");
       const corteNorm = ehCommodity ? 0.25 : 0.15;
       if (lpa > 0) {
-        teto = (lpa * (1 - corteNorm)) / (req / 100);
-        src = "P/L normalizado [LPA " + fR(lpa) + " × (1 − " + fmtN(corteNorm * 100, 0) + "%) ÷ " + fmtN(req, 1) + "%] = " + fR(teto) + (hist ? " · Bazin 5A " + fR(hist) + " (conferência)" : "");
+        const ultAnoPL = new Date().getFullYear() - 1;
+        let medLpa5 = null;
+        if (CV_T && CV_T.lpaAnual) {
+          const valsPL = Object.keys(CV_T.lpaAnual)
+            .filter(y => Number(y) <= ultAnoPL)
+            .sort()
+            .slice(-5)
+            .map(y => CV_T.lpaAnual[y])
+            .filter(v => v != null && isFinite(Number(v)))
+            .map(Number);
+          if (valsPL.length >= 3) medLpa5 = fehmirMedianaLista(valsPL);
+        }
+        if (medLpa5 > 0 && lpa > 1.5 * medLpa5) {
+          const lpaUsadoPL = Math.min(lpa * (1 - corteNorm), medLpa5);
+          teto = lpaUsadoPL / (req / 100);
+          src = "P/L normalizado [LPA 12m " + fR(lpa) + " > 1,5× mediana 5A (" + fR(medLpa5) + ") → min(LPA×(1−" + fmtN(corteNorm * 100, 0) + "%), med 5A) = " + fR(lpaUsadoPL) + " ÷ " + fmtN(req, 1) + "%] = " + fR(teto) + (hist ? " · Bazin 5A " + fR(hist) + " (conferência)" : "");
+        } else {
+          teto = (lpa * (1 - corteNorm)) / (req / 100);
+          src = "P/L normalizado [LPA " + fR(lpa) + " × (1 − " + fmtN(corteNorm * 100, 0) + "%) ÷ " + fmtN(req, 1) + "%] = " + fR(teto) + (hist ? " · Bazin 5A " + fR(hist) + " (conferência)" : "");
+        }
       } else {
         // Empresa com prejuízo: sem teto. Dividendo passado não sustenta preço de quem perde dinheiro (23/10/2026).
         teto = null;
@@ -20287,9 +20550,6 @@ initCollapsibleBlocks();
           (CV_T && CV_T.lpa != null && isFinite(Number(CV_T.lpa))) ||
           (pl != null && isFinite(pl) && pl !== 0);
         if (!temLpaInformado) {
-          const MK_T = (typeof window !== "undefined" && Array.isArray(window.FEHMIR_MERCADO))
-            ? window.FEHMIR_MERCADO.find(x => x && x.t === a.t)
-            : null;
           const dpa12Regra = (a.dpa12 != null && isFinite(Number(a.dpa12))) ? Number(a.dpa12)
             : ((HY && HY.dpa12 != null && isFinite(Number(HY.dpa12))) ? Number(HY.dpa12)
             : ((MK_T && MK_T.dpa12 != null && isFinite(Number(MK_T.dpa12))) ? Number(MK_T.dpa12)
@@ -20361,6 +20621,29 @@ initCollapsibleBlocks();
     const pe = fehmirPremioEmpresa(a.t);
     if (pe.pp > 0) {
       src += " · +" + fmtN(pe.pp, 1) + " p.p. risco da empresa (" + pe.motivo + ")";
+    }
+    // Regra A (Decisão 08/12): a5 < 3 => provisório somente para ações cujo teto final usa Bazin histórico
+    const usaBazinHistFinal = (
+      baseTeto === "historico" ||
+      (baseTeto === "menor" && S.id !== "transmissao" && hist > 0 && !(proj > 0 && proj <= hist)) ||
+      (em.metodo === "Graham" && /usando Bazin/.test(src) && hist > 0 && !(proj > 0 && proj < hist)) ||
+      (em.metodo === "P/VP com desconto + Bazin 5A" && hist > 0 && !/comprovado/.test(src))
+    );
+    const anosHistCheck = (limpo && limpo.anosValidos != null)
+      ? limpo.anosValidos
+      : ((HY && HY.anos5 != null) ? Number(HY.anos5) : ((MK_T && MK_T.a5 != null) ? Number(MK_T.a5) : ((a.a5 != null) ? Number(a.a5) : null)));
+    if (!ehFiiAtivo && !pol && usaBazinHistFinal && teto > 0 && anosHistCheck != null && anosHistCheck < 3) {
+      provisorio = true;
+      const mpCurto = "histórico de dividendos curto (" + anosHistCheck + (anosHistCheck === 1 ? " ano" : " anos") + ")";
+      if (!motivosProvExtra.includes(mpCurto)) motivosProvExtra.push(mpCurto);
+      if (!/histórico de dividendos curto/i.test(src)) src += " · ⚠️ " + mpCurto;
+    }
+    // Regra F (AURE3 / alavancagem acima da régua do setor)
+    if (!pol && !ehBancoT && S.dlEbitdaMax > 0 && CV_T && CV_T.dlEbitda != null && CV_T.dlEbitda > S.dlEbitdaMax) {
+      const msgDiv = "Dív.Líq/EBITDA " + fmtN(CV_T.dlEbitda, 1) + "× > limite " + fmtN(S.dlEbitdaMax, 1) + "× do setor";
+      provisorio = true;
+      if (!motivosProvExtra.includes(msgDiv)) motivosProvExtra.push(msgDiv);
+      if (!/Dív\.Líq\/EBITDA/i.test(src)) src += " · ⚠️ " + msgDiv;
     }
     if (pol && polExpirada) {
       src += " · ⚠️ Revisão da premissa vencida em " + pol.rever_em.split("-").reverse().join("/") + " — confirme no RI";
@@ -21430,7 +21713,7 @@ initCollapsibleBlocks();
     const inflado = pagoMes - recMes;
     const meses = validos.map(m => m.mes);
     const ult = validos[validos.length - 1];
-    const origem = ult.origem || "venda de imóveis";
+    const origem = ult.origem || ((ult.tipo === "papel" || ult.tipo === "fof") ? "ganho não recorrente" : "venda de imóveis");
     const conferido = validos.every(m => m.conferido !== false);
     const dyPago = preco > 0 ? (dpa12 / preco) * 100 : null;
     const dyRec = preco > 0 ? (rendaRec / preco) * 100 : null;
@@ -21775,7 +22058,7 @@ initCollapsibleBlocks();
       // Mesma trava de sanidade das ações: teto acima de 3× o preço = provento inflado (amortização etc.).
       const pF = (a.preco > 0) ? a.preco : (hF && hF.c && hF.c.length ? hF.c[hF.c.length - 1] : 0);
       let recFii = null;
-      if (!polFiiVigente && em.metodo === "Bazin por rendimento" && renda > 0 && req > 0 && typeof window.fehmirRecorrenteFii === "function") {
+      if (!polFiiVigente && !sub.semTeto && renda > 0 && req > 0 && typeof window.fehmirRecorrenteFii === "function") {
         recFii = window.fehmirRecorrenteFii(a.t, renda, pF, req);
         if (recFii) {
           teto = recFii.teto;
@@ -22670,6 +22953,7 @@ function toggleTheme(){
             dy: m.p && m.dpa12 ? (m.dpa12 / m.p) * 100 : 0,
             dpa: m.dpa12 || 0,
             dpa5a: m.dpa5,
+            a5: m.a5,
             pl: m.pl != null ? String(m.pl) : "—",
             pvp: m.pvp != null ? m.pvp : null,
             roe: m.roe != null ? m.roe : null,

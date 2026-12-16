@@ -224,5 +224,33 @@ window.FEHMIR_POLITICA_DIV = {
     "data_cadastro": "2026-12-07",
     "rever_em": "2027-06-30",
     "aprovado_por": "Felipe"
+  },
+  "BBAS3": {
+    "tipo": "estrutural",
+    "subtipo": "permanente",
+    "provisorio": true,
+    "provisorio_motivo": "payout mínimo de 25% aprovado para 2026–2027; aguardando normalização do ROE e revisão em fev/28",
+    "desde": "2026-11-11",
+    "dpa_projetado": 1.15,
+    "premissa": "Rodada 50: Fato Relevante de 11/11/2026 (CVM IPE prot. 1587981) fixou payout de 25% para 2026–2027 (e projeções revisadas no prot. 1587982 após 3T26 com ROE 5,92% e alta PDD no agro). Aplicando 25% sobre o LPA de meio de ciclo (mediana CVM 2021–2025 = R$ 4,6171/ação), chega-se ao DPA projetado provisório de R$ 1,15/ação.",
+    "documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1587981&numSequencia=1112687&numVersao=1",
+    "fonte_fase2": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1587982&numSequencia=1112688&numVersao=1",
+    "data_cadastro": "2026-12-14",
+    "rever_em": "2027-03-31",
+    "aprovado_por": "Felipe (Rodada 50)"
+  },
+  "BRAP4": {
+    "tipo": "holding",
+    "classes": ["BRAP3"],
+    "participada": "VALE3",
+    "acoes_participada": 163354595,
+    "caixa_liquido": 212632000,
+    "acoes_holding": 393096610,
+    "desconto_conglomerado": 0.30,
+    "premissa": "Rodada 47 Regra D: Boletim Quinzenal Bradespar 01/12/2026 (CVM IPE prot. 1595353, ref. 30/11/2026) — 163.354.595 ações VALE3 + caixa líquido de R$ 212.632 mil ÷ 393.096.610 ações BRAP, com desconto de holding de 30%.",
+    "documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1595353&numSequencia=1120059&numVersao=1",
+    "data_cadastro": "2026-12-14",
+    "rever_em": "2027-03-31",
+    "aprovado_por": "Felipe (Rodada 47)"
   }
 };

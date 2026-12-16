@@ -45,15 +45,15 @@ window.FEHMIR_TETOS_LEO = {
   },
   "ITUB4": {
     t: "ITUB4", classe: "acao",
-    teto: 43.00,
-    metodo: "DCF Buffett 3a (Bazin projetivo 8% R$ 34,46–40,00)",
-    taxa_ou_k: "k=15% (Bazin DY 8%)",
-    dpa_ou_lucro: "LL R$ 49,128 bi (+3%); Bazin 3A DPA R$ 2,64",
-    g: "6% a.a.",
-    faixa_entrada: "Sem margem atrativa a R$ 41–43 (4% upside)",
-    data: "2026-05-11",
-    video: "Calculei o preço teto do Itaú e o resultado me surpreendeu",
-    timestamp: "[22:20–32:41]"
+    teto: 44.85,
+    metodo: "DCF clássico (atualizado 10/12; Bazin projetivo 8% R$ 35–40)",
+    taxa_ou_k: "Prêmio 2% sobre cupom (g=6% 4a, perp. 3%)",
+    dpa_ou_lucro: "LL R$ 49,0 bi; ~16% margem de segurança a R$ 38,45",
+    g: "6% a.a. (4 anos) + 3% perp.",
+    faixa_entrada: "Margem de segurança ~16% a R$ 38,45 (teto R$ 44,85 em 10/12)",
+    data: "2026-12-10",
+    video: "BRADESCO OU ITAÚ: QUAL A MELHOR OPORTUNIDADE PARA INVESTIR HOJE?",
+    timestamp: "[18:27–20:02]"
   },
   "BBSE3": {
     t: "BBSE3", classe: "acao",

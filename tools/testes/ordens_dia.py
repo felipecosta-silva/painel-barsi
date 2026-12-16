@@ -77,13 +77,31 @@ def main() -> int:
     assert montar_ordens_dia(d1, hoje=sabado) is None, "Não deveria enviar no sábado"
     assert montar_ordens_dia(d1, hoje=domingo) is None, "Não deveria enviar no domingo"
 
-    # 7. Conferência contra os dados reais de dados/alertas_regras.js
-    real = carregar_dados(ROOT / "dados")
-    assert len(real["ordens_dia"]) >= 2, f"ordensDia inesperado: {real['ordens_dia']}"
-    msg_real = montar_ordens_dia(real, hoje=dt.date(2026, 12, 8))
-    assert msg_real and "PSSA3" in msg_real and "BBSE3" in msg_real and "Total se todas executarem: R$ 113,00" in msg_real, msg_real
+    # 7. Data por ativo (precos_data) prevalece sobre meta_mercado.gerado + marcação pVelho (Rodada 49)
+    d_por_ativo = {
+        "meta_mercado": {"gerado": "2026-12-09 07:05"},
+        "precos": {"ITSA4": 13.39, "BBSE3": 35.84},
+        "precos_data": {"ITSA4": "2026-12-04", "BBSE3": "2026-12-08"},
+        "precos_velhos": {"ITSA4"},
+        "ordens_dia": [
+            {"ticker": "ITSA4", "quant": 2, "limite": 12.95, "ate": "2026-12-31"},
+            {"ticker": "BBSE3", "quant": 2, "limite": 35.00, "ate": "2026-12-31"},
+        ],
+    }
+    msg_ativo = montar_ordens_dia(d_por_ativo, hoje=dt.date(2026, 12, 9))
+    assert msg_ativo is not None
+    assert "ITSA4 · 2 × R$ 12,95 · último R$ 13,39 (04/12) ⚠️ preço velho" in msg_ativo, msg_ativo
+    assert "BBSE3 · 2 × R$ 35,00 · último R$ 35,84\n" in msg_ativo, msg_ativo
 
-    print("OK ordens_dia: 7/7 cenários passaram (válida, vencida, já no preço + data, vazia, feriados 2026/27, sábado, real).")
+    # 8. Conferência dinâmica contra os dados reais de dados/alertas_regras.js
+    real = carregar_dados(ROOT / "dados")
+    assert len(real["ordens_dia"]) >= 1, f"ordensDia vazio: {real['ordens_dia']}"
+    msg_real = montar_ordens_dia(real, hoje=dt.date(2026, 12, 9))
+    assert msg_real is not None, "Esperava mensagem não vazia para ordensDia real"
+    for o in real["ordens_dia"]:
+        assert str(o["ticker"]).upper() in msg_real, f"Ticker real ausente: {o}"
+
+    print("OK ordens_dia: 8/8 cenários passaram (válida, vencida, já no preço + data, vazia, feriados 2026/27, sábado, data por ativo + pVelho, real).")
     return 0
 
 

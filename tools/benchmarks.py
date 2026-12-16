@@ -94,10 +94,29 @@ def baixar_ifix_5a():
     return None
 
 
+def carregar_anterior():
+    """Carrega dados/benchmarks.js anterior para evitar sobrescrever séries válidas com vazio em falhas de rede."""
+    if not SAIDA.exists():
+        return {}
+    try:
+        txt = SAIDA.read_text(encoding="utf-8")
+        prefixo = "window.FEHMIR_BENCH ="
+        idx = txt.find(prefixo)
+        if idx < 0:
+            return {}
+        corpo = txt[idx + len(prefixo):].strip()
+        if corpo.endswith(";"):
+            corpo = corpo[:-1]
+        obj = json.loads(corpo)
+        return obj if isinstance(obj, dict) else {}
+    except Exception:
+        return {}
+
+
 def main():
     hoje = datetime.date.today()
     data_5a = (hoje - datetime.timedelta(days=5 * 365 + 15)).strftime("%d/%m/%Y")
-    data_hoje = hoje.strftime("%d/%m/%Y")
+    anterior = carregar_anterior()
 
     print(f"1/4 Baixando CDI diário (SGS 12) desde {data_5a}...")
     raw_cdi = baixar_sgs(12, data_5a)
@@ -109,6 +128,9 @@ def main():
             cdi_serie.append([dt, round(val, 6)])
         except (KeyError, ValueError):
             continue
+    if not cdi_serie and anterior.get("cdi"):
+        cdi_serie = anterior["cdi"]
+        print(f"  ⚠️ SGS 12 vazio — preservando {len(cdi_serie)} registros anteriores de CDI.")
 
     print(f"2/4 Baixando IPCA mensal (SGS 433) desde {data_5a}...")
     raw_ipca = baixar_sgs(433, data_5a)
@@ -120,14 +142,24 @@ def main():
             ipca_serie.append([dt, round(val, 4)])
         except (KeyError, ValueError):
             continue
+    if not ipca_serie and anterior.get("ipca"):
+        ipca_serie = anterior["ipca"]
+        print(f"  ⚠️ SGS 433 vazio — preservando {len(ipca_serie)} registros anteriores de IPCA.")
 
     print("3/4 Baixando Ibovespa (^BVSP) 5 anos...")
     ibov_serie = baixar_ibov_5a()
+    if not ibov_serie and anterior.get("ibov"):
+        ibov_serie = anterior["ibov"]
+        print(f"  ⚠️ Yahoo ^BVSP vazio — preservando {len(ibov_serie)} registros anteriores de IBOV.")
 
     print("4/4 Tentando IFIX no Yahoo...")
     ifix_serie = baixar_ifix_5a()
     if ifix_serie is None:
-        print("  -> IFIX: sem série histórica longa no Yahoo Finance; omitido conforme especificação (null).")
+        if anterior.get("ifix"):
+            ifix_serie = anterior["ifix"]
+            print(f"  ⚠️ IFIX indisponível — preservando {len(ifix_serie)} registros anteriores.")
+        else:
+            print("  -> IFIX: sem série histórica longa no Yahoo Finance; omitido conforme especificação (null).")
 
     atualizado_str = hoje.strftime("%Y-%m-%d %H:%M")
     benchmarks_obj = {

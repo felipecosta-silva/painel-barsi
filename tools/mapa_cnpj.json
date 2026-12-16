@@ -39,6 +39,16 @@
     "nome": "BB SEGURIDADE PARTICIPAÇÕES S.A.",
     "cd_cvm": "23159"
   },
+  "BRAP3": {
+    "cnpj": "03.847.461/0001-92",
+    "nome": "BRADESPAR S.A.",
+    "cd_cvm": "18724"
+  },
+  "BRAP4": {
+    "cnpj": "03.847.461/0001-92",
+    "nome": "BRADESPAR S.A.",
+    "cd_cvm": "18724"
+  },
   "BRAV3": {
     "cnpj": "12.091.809/0001-55",
     "nome": "BRAVA ENERGIA S.A.",
@@ -119,6 +129,11 @@
     "nome": "EQUATORIAL ENERGIA S.A.",
     "cd_cvm": "20044"
   },
+  "EVEN3": {
+    "cnpj": "43.470.988/0001-65",
+    "nome": "EVEN CONSTRUTORA E INCORPORADORA S.A.",
+    "cd_cvm": "20524"
+  },
   "FIQE3": {
     "cnpj": "02.255.187/0001-08",
     "nome": "UNIFIQUE TELECOMUNICAÇÕES S.A.",
@@ -133,6 +148,11 @@
     "cnpj": "24.990.777/0001-09",
     "nome": "GRUPO MATEUS S.A.",
     "cd_cvm": "25186"
+  },
+  "HBRE3": {
+    "cnpj": "14.785.152/0001-51",
+    "nome": "HBR REALTY EMPREENDIMENTOS IMOBILIÁRIOS S.A.",
+    "cd_cvm": "25402"
   },
   "IRBR3": {
     "cnpj": "33.376.989/0001-91",
@@ -194,6 +214,11 @@
     "nome": "PETRÓLEO BRASILEIRO S.A. - PETROBRAS",
     "cd_cvm": "9512"
   },
+  "POMO3": {
+    "cnpj": "88.611.835/0001-29",
+    "nome": "MARCOPOLO S.A.",
+    "cd_cvm": "8451"
+  },
   "POMO4": {
     "cnpj": "88.611.835/0001-29",
     "nome": "MARCOPOLO SA",
@@ -219,12 +244,22 @@
     "nome": "PETRORECÔNCAVO S.A.",
     "cd_cvm": "25780"
   },
+  "RIAA3": {
+    "cnpj": "08.402.943/0001-52",
+    "nome": "GUARARAPES CONFECCOES S.A.",
+    "cd_cvm": "4669"
+  },
   "SANB11": {
     "cnpj": "90.400.888/0001-42",
     "nome": "BANCO SANTANDER (BRASIL) S.A.",
     "cd_cvm": "20532"
   },
   "SAPR11": {
+    "cnpj": "76.484.013/0001-45",
+    "nome": "COMPANHIA DE SANEAMENTO DO PARANA - SANEPAR",
+    "cd_cvm": "14834"
+  },
+  "SAPR3": {
     "cnpj": "76.484.013/0001-45",
     "nome": "COMPANHIA DE SANEAMENTO DO PARANA - SANEPAR",
     "cd_cvm": "14834"
@@ -245,6 +280,16 @@
     "cd_cvm": "13986"
   },
   "TAEE11": {
+    "cnpj": "07.859.971/0001-30",
+    "nome": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
+    "cd_cvm": "20257"
+  },
+  "TAEE3": {
+    "cnpj": "07.859.971/0001-30",
+    "nome": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
+    "cd_cvm": "20257"
+  },
+  "TAEE4": {
     "cnpj": "07.859.971/0001-30",
     "nome": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
     "cd_cvm": "20257"

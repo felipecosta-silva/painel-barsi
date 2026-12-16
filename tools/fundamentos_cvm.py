@@ -312,14 +312,36 @@ def main():
     dva_ind_dfp_ant_idx = indexar_por_cnpj(ler_csv_zip(z_dfp_ant, f"DVA_ind_{ano_ant}"))
 
     dados = {}
+    classes_map = {}
     falhas = []
     auditoria_sanidade = []
     sem_referencia = []
     ajustes_escala = []
 
-    print(f"Processando {len(mapa)} ativos...")
+    # Agrupar por CNPJ para evitar duplicação (Regra E): calcula 1 ticker canônico e mapeia classes em FEHMIR_FUND_CVM_CLASSES
+    def _prioridade_ticker(tk):
+        is_unit = 0 if tk in UNITS else 1
+        tem_mc = 0 if (merc_dict.get(tk, {}).get("mc") or 0) > 0 else 1
+        legado = 1 if tk == "TRPL4" else 0
+        pref = 0 if tk.endswith("4") else (1 if tk.endswith("3") else 2)
+        return (is_unit, tem_mc, legado, pref, tk)
 
-    for ticker, info in sorted(mapa.items()):
+    por_cnpj = {}
+    for ticker, info in mapa.items():
+        por_cnpj.setdefault(info["cnpj"], []).append((ticker, info))
+
+    mapa_primario = {}
+    for cnpj_k, pares in por_cnpj.items():
+        pares_ord = sorted(pares, key=lambda kv: _prioridade_ticker(kv[0]))
+        prim_t, prim_info = pares_ord[0]
+        mapa_primario[prim_t] = prim_info
+        div_unit = UNITS[prim_t]["fator"] if prim_t in UNITS else 1
+        for sec_t, _ in pares_ord[1:]:
+            classes_map[sec_t] = {"ref": prim_t, "div": div_unit}
+
+    print(f"Processando {len(mapa_primario)} empresas únicas por CNPJ ({len(classes_map)} classes compartilhadas)...")
+
+    for ticker, info in sorted(mapa_primario.items()):
         cnpj = info["cnpj"]
         rows_cap = cap_idx.get(cnpj, [])
         if not rows_cap:
@@ -452,6 +474,17 @@ def main():
         else:
             lucro12m = None
 
+        mes_ref = int(dt_refer[5:7])
+        mes_ini_tri = mes_ref - 2
+        tri_yoy = None
+        if mes_ini_tri >= 1:
+            dti_tri = f"{ano_atual}-{mes_ini_tri:02d}-01"
+            dti_ant_tri = f"{ano_ant}-{mes_ini_tri:02d}-01"
+            l_tri = buscar_lucro(tab_dre_atual, dt_refer, dti_tri, dt_refer)
+            l_tri_ant = buscar_lucro(tab_dre_ant, dt_ant_ytd, dti_ant_tri, dt_ant_ytd)
+            if l_tri is not None and l_tri_ant is not None and l_tri_ant > 0:
+                tri_yoy = round(((l_tri - l_tri_ant) / l_tri_ant) * 100.0, 2)
+
         if lucro12m is None:
             falhas.append({"t": ticker, "motivo": f"Sem lucro na DRE para {dt_refer}"})
             continue
@@ -551,11 +584,13 @@ def main():
             "ebitda12m": round(ebitda12m, 0) if ebitda12m is not None else None,
             "dlEbitda": round(dl_ebitda, 2) if dl_ebitda is not None else None
         }
+        if tri_yoy is not None:
+            dados[ticker]["triYoY"] = tri_yoy
 
     # ROE anual, Lucro anual e alíquota efetiva anual dos exercícios fechados
-    hist_aliq = {info["cnpj"]: {} for info in mapa.values()}
-    hist_roe, hist_lucro = roe_anual({info["cnpj"] for info in mapa.values()}, ano_atual, saida_aliquota=hist_aliq)
-    for ticker, info in mapa.items():
+    hist_aliq = {info["cnpj"]: {} for info in mapa_primario.values()}
+    hist_roe, hist_lucro = roe_anual({info["cnpj"] for info in mapa_primario.values()}, ano_atual, saida_aliquota=hist_aliq)
+    for ticker, info in mapa_primario.items():
         if ticker in dados:
             cnpj = info["cnpj"]
             if hist_roe.get(cnpj):
@@ -589,6 +624,7 @@ def main():
         "gerado": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "fonte": f"CVM Dados Abertos (ITR/DFP consolidado/individual {ano_atual}/{ano_ant})",
         "total_ativos": len(dados),
+        "classes_compartilhadas": len(classes_map),
         "ok": len(dados),
         "falhas": falhas,
         "sanidade_auditada": len(auditoria_sanidade),
@@ -600,10 +636,11 @@ def main():
     conteudo = (
         "/* Gerado por tools/fundamentos_cvm.py — não editar à mão. */\n"
         "window.FEHMIR_FUND_CVM_META = " + json.dumps(meta, indent=2, ensure_ascii=False) + ";\n"
+        "window.FEHMIR_FUND_CVM_CLASSES = " + json.dumps(dict(sorted(classes_map.items())), indent=2, ensure_ascii=False) + ";\n"
         "window.FEHMIR_FUND_CVM = " + json.dumps(dados, indent=2, ensure_ascii=False) + ";\n"
     )
     SAIDA.write_text(conteudo, encoding="utf-8")
-    print(f"\nOK: {len(dados)} ativos salvos em {SAIDA}. Falhas: {len(falhas)}.")
+    print(f"\nOK: {len(dados)} ativos salvos (+{len(classes_map)} classes via CNPJ) em {SAIDA}. Falhas: {len(falhas)}.")
     return 0
 
 

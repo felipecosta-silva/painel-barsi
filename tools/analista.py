@@ -190,10 +190,32 @@ def escolher_licoes(ticker, setor, eh_fii_flag):
     return escolhidas[:8]
 
 
+def ler_cvm_expandido():
+    cvm = ler_var("fundamentos_cvm.js", "FEHMIR_FUND_CVM", {}) or {}
+    classes = ler_var("fundamentos_cvm.js", "FEHMIR_FUND_CVM_CLASSES", {}) or {}
+    out = dict(cvm)
+    for sec, info in classes.items():
+        ref = info.get("ref")
+        if sec not in out and ref in out:
+            base = dict(out[ref])
+            div = info.get("div") or 1
+            if div != 1:
+                for campo in ("lpa", "vpa", "lpaNorm"):
+                    if base.get(campo) is not None:
+                        base[campo] = round(base[campo] / div, 2)
+                if base.get("acoes") is not None:
+                    base["acoes"] = round(base["acoes"] * div)
+                if isinstance(base.get("lpaAnual"), dict):
+                    base["lpaAnual"] = {k: round(v / div, 4) for k, v in base["lpaAnual"].items()}
+            base["classeRef"] = ref
+            out[sec] = base
+    return out
+
+
 def montar_ficha(ticker, H=None, T=None, CVM=None, NOV=None, CART=None):
     if H is None: H = ler_var("historico.js", "FEHMIR_HIST", {}) or {}
     if T is None: T = ler_var("tetos.js", "FEHMIR_TETOS", {}) or {}
-    if CVM is None: CVM = ler_var("fundamentos_cvm.js", "FEHMIR_FUND_CVM", {}) or {}
+    if CVM is None: CVM = ler_cvm_expandido()
     if NOV is None: NOV = ler_var("novidades.js", "FEHMIR_NOVIDADES", {}) or {}
     if CART is None: CART = ler_var("tetos.js", "FEHMIR_CARTEIRA", {}) or {}
 
@@ -414,7 +436,7 @@ def main(argv):
     H = ler_var("historico.js", "FEHMIR_HIST", {}) or {}
     T = ler_var("tetos.js", "FEHMIR_TETOS", {}) or {}
     CART = ler_var("tetos.js", "FEHMIR_CARTEIRA", {}) or {}
-    CVM = ler_var("fundamentos_cvm.js", "FEHMIR_FUND_CVM", {}) or {}
+    CVM = ler_cvm_expandido()
     NOV = ler_var("novidades.js", "FEHMIR_NOVIDADES", {}) or {}
     MERC = {x.get("t"): x for x in (ler_var("mercado.js", "FEHMIR_MERCADO", []) or [])}
     anterior = ler_var("alertas.js", "FEHMIR_ALERTAS", {}) or {}

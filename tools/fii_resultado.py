@@ -48,6 +48,11 @@ MOTIVO_CVM = "CVM não separa não recorrente — conferir relatório"
 CNPJS_OFICIAIS_ALIASES = {
     # Patria Malls FII (antigo MALL11, ISIN BRMALLCTF007 em inf_mensal_fii_geral_2026.csv; Fundos.NET id 1390466)
     "PMLL11": "26.499.833/0001-32",
+    # Mapeamentos CVM confirmados em inf_mensal_fii_geral (Rodada 47)
+    "BPML11": "33.046.142/0001-49",
+    "FATN11": "30.567.216/0001-02",
+    "ITRI11": "52.270.671/0001-76",
+    "MCRE11": "36.655.973/0001-06",
 }
 
 
@@ -170,7 +175,7 @@ def carregar_fiis_alvo():
         carteira = extrair_bloco_js(t_txt, "FEHMIR_CARTEIRA") or {}
 
     fiis = {}
-    candidatos = sorted(set(tetos.keys()) | {k for k in carteira.keys() if re.fullmatch(r"[A-Z]{4}11", k)})
+    candidatos = sorted(set(tetos.keys()) | set(sub_map.keys()) | {k for k in carteira.keys() if re.fullmatch(r"[A-Z]{4}11", k)})
     for tk in candidatos:
         info = tetos.get(tk) or {}
         setor = str(info.get("setor") or "")

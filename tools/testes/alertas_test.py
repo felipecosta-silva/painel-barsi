@@ -273,7 +273,18 @@ def main() -> int:
     for blq in ("BBSE3", "ITSA4", "EGIE3", "TAEE11", "SBSP3", "VISC11", "TIMS3"):
         assert f"auto:{blq}:venda" not in v_ids, f"{blq} não deveria disparar venda: {v_ids}"
 
-    print("OK alertas_test: 8/8 cenários + Spec 019 (paridade + realizar) passaram.")
+    # 11. Rodada 49: ativo com pVelho=True (em precos_velhos) NÃO dispara alerta de preço (manual/auto compra ou venda),
+    # enquanto ativos frescos e regras de taxa continuam normalmente
+    d_pv = _fixture_base()
+    d_pv["precos_velhos"] = {"ITSA4", "TAEE11", "PETR4"}
+    r_pv = avaliar_alertas(d_pv, hoje=hoje)
+    ids_pv = {x["id"] for x in r_pv["novos"]}
+    assert "manual:ITSA4:compra" not in ids_pv, f"ITSA4 com pVelho não deveria disparar: {ids_pv}"
+    assert "auto:TAEE11:compra" not in ids_pv, f"TAEE11 com pVelho não deveria disparar: {ids_pv}"
+    assert "auto:PETR4:venda" not in ids_pv, f"PETR4 com pVelho não deveria disparar: {ids_pv}"
+    assert "manual:TESOURO-IPCA-2032:taxa" in ids_pv, f"Taxa de Tesouro deveria continuar disparando: {ids_pv}"
+
+    print("OK alertas_test: 8/8 cenários + Spec 019 (paridade + realizar) + pVelho (R49) passaram.")
     return 0
 
 
