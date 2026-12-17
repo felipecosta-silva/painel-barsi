@@ -695,21 +695,34 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Relatório Gerencial",
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1411649",
       "resumo": [
-        "Relatório Gerencial publicado em 2026-12-14."
+        "Distribuição de rendimentos mantida em R$ 0,10 por cota em novembro de 2026, com dividend yield anualizado de 13,99%.",
+        "Resultado gerado saltou para R$ 0,147 por cota (R$ 50,6 milhões), impulsionado pelo lucro imobiliário de R$ 25,12 milhões.",
+        "Conclusão da venda de 10 imóveis ao Suno Imóveis FII (SNIM) por R$ 530 milhões, com recebimento acumulado de 72% do valor total.",
+        "Convocação de AGE para autorizar investimentos com potencial conflito de interesses envolvendo fundos e ativos da Zagros Capital.",
+        "Avanço no processo da RJ Covolan, com indicação de crédito de R$ 6,8 milhões a ser levantado pelo Fundo."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Resultado por cota aumentou de R$ 0,096 para R$ 0,147 (+53,1%) devido ao lucro imobiliário auferido na venda dos 10 imóveis.",
+        "Retenção de resultado em caixa de R$ 0,047 por cota (R$ 16,11 milhões), ante uma complementação de reserva de R$ 0,004 por cota no mês anterior.",
+        "Vacância física caiu de 0,49% para 0,39%.",
+        "Retomada do programa de recompra de cotas, com aquisição de 101.832 cotas a preço médio de R$ 8,22."
+      ],
+      "alertas": [
+        "Convocação de AGE para deliberar sobre operações com potencial conflito de interesses com a própria gestora, com limites de até 20% do PL em ativos conflitados.",
+        "Concentração relevante de vencimento de contratos no curto prazo: 13% em 2026 e 17% em 2027.",
+        "Saldo devedor em CRIs de R$ 329,0 milhões com custo médio de IPCA + 7,6% a.a., exigindo amortizações relevantes a partir de 2027."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.13,
+        "provento_por_cota": 0.1,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.147,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0039
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "fnet_1387111",
@@ -2562,6 +2575,37 @@ window.FEHMIR_NOVIDADES = {
   ],
   "TRXF11": [
     {
+      "id": "fnet_1414609",
+      "data": "2026-12-16",
+      "tipo": "Fato Relevante",
+      "titulo": "Fato Relevante",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414609",
+      "resumo": [
+        "Aviso de rebalanceamento da carteira do índice internacional FTSE Russell em 18 de dezembro de 2026.",
+        "O TRXF11 integra a carteira do referido índice internacional.",
+        "O processo de rebalanceamento é periódico e segue metodologia própria da FTSE Russell.",
+        "Possibilidade de oscilações atípicas no preço e volume negociado das cotas durante o evento.",
+        "O último rebalanceamento havia ocorrido no fechamento de mercado de 18 de setembro de 2026."
+      ],
+      "mudancas": [
+        "Agendamento de nova rodada de rebalanceamento do índice FTSE Russell para o fechamento do dia 18 de dezembro de 2026."
+      ],
+      "alertas": [
+        "Risco de volatilidade pontual e atípica de preço e volume de negociação das cotas na data do rebalanceamento."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": 31.77,
+        "provento_por_cota": 0.93,
+        "reserva_por_cota": 0.14,
+        "resultado_por_cota": 1.04,
+        "vacancia_financeira": 0.3,
+        "vacancia_fisica": 0.5
+      },
+      "gravidade": "info",
+      "resumido_ia": true
+    },
+    {
       "id": "fnet_1402479",
       "data": "2026-12-04",
       "tipo": "Relatório Gerencial",
@@ -2729,37 +2773,6 @@ window.FEHMIR_NOVIDADES = {
         "vacancia_fisica": 0.0
       },
       "gravidade": "info",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1353805",
-      "data": "2026-10-16",
-      "tipo": "Fato Relevante",
-      "titulo": "Fato Relevante",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1353805",
-      "resumo": [
-        "Rescisão do compromisso de venda e compra de 3 imóveis locados ao Grupo Pão de Açúcar.",
-        "Os imóveis estão localizados em São Paulo/SP (Vila Mariana e Casa Verde) e em São Caetano do Sul/SP.",
-        "Os ativos são detidos pelo TRXF11 em conjunto com a TR2 Empreendimentos Imobiliários Ltda.",
-        "A não concretização ocorreu devido à não confirmação de viabilidade e ao não cumprimento das condições precedentes e suspensivas pelo comprador.",
-        "Com a rescisão amigável, a situação retorna ao status quo ante, mantendo os ativos na carteira do Fundo."
-      ],
-      "mudancas": [
-        "Cancelamento do processo de desinvestimento dos 3 imóveis anunciado anteriormente em fato relevante de 07/08/2026."
-      ],
-      "alertas": [
-        "Frustração de expectativa de reciclagem de portfólio e eventual apuração de ganho de capital com a venda dos ativos."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 0.0,
-        "provento_por_cota": 0.0,
-        "reserva_por_cota": 0.0,
-        "resultado_por_cota": 0.0,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
-      },
-      "gravidade": "atencao",
       "resumido_ia": true
     }
   ],
