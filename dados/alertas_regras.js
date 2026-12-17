@@ -19,7 +19,7 @@ window.FEHMIR_ALERTAS_REGRAS = {
   },
   // Ordens para remontar todo dia no Nubank (ordem limitada vale só até o fechamento). Rodada 48 lê este bloco.
   ordensDia: [
-    { ticker: "BBSE3", quant: 1, limite: 35.00, limiteRegra: 35.50, ate: "2026-12-31", texto: "aporte de dezembro: falta 1 (1 executada a 32,50 em 09/12)" }
+    { ticker: "BBSE3", quant: 1, limite: 35.00, limiteRegra: 35.00, ate: "2026-12-31", texto: "aporte de dezembro: falta 1 (1 executada a 32,50 em 09/12); sem tolerância desde 17/12 (Goldman/JPM/BBA venda, risco de renovação com o BB)" }
   ],
   regras: [
     {
@@ -45,9 +45,18 @@ window.FEHMIR_ALERTAS_REGRAS = {
       ticker: "BBSE3",
       tipo: "compra",
       condicao: "<=",
-      valor: 35.50,
-      texto: "ordem oportunística",
-      fonte: "dossiê BBSE3 / Rodada 31"
+      valor: 35.00,
+      texto: "ordem oportunística (limite 35,00 desde 17/12; após a 5ª ação, só depois do 4T26)",
+      fonte: "dossiê BBSE3 / Rodada 31 / vídeos 17/12"
+    },
+    {
+      id: "manual:ITSA4:compra",
+      ticker: "ITSA4",
+      tipo: "compra",
+      condicao: "<=",
+      valor: 12.70,
+      texto: "CSLL de bancos 25% aprovada no Congresso (11/12): reforço só a ≤ 12,70",
+      fonte: "dossiê ITSA4 / vídeos 17/12"
     },
     {
       id: "manual:ISAE4:compra",
