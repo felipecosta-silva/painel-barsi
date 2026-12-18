@@ -1784,6 +1784,37 @@ window.FEHMIR_NOVIDADES = {
   ],
   "RECR11": [
     {
+      "id": "fnet_1415253",
+      "data": "2026-12-17",
+      "tipo": "Fato Relevante",
+      "titulo": "Fato Relevante",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1415253",
+      "resumo": [
+        "Cancelamento e revogação da oferta pública primária da 14ª emissão de cotas do RECR11.",
+        "A emissão previa a distribuição inicial de 3.139.366 novas cotas, totalizando R$ 280.000.053,54.",
+        "A decisão decorre de alterações substanciais e imprevisíveis nas condições e perspectivas de mercado que elevaram os riscos da oferta.",
+        "Não houve recebimento de ordens de investimento nem haverá necessidade de restituição de valores a investidores."
+      ],
+      "mudancas": [
+        "Cancelamento da 14ª emissão de cotas que havia sido comunicada em fato relevante anterior (08/12)."
+      ],
+      "alertas": [
+        "Condições de mercado adversas impactando negativamente a captação de recursos via emissão de cotas.",
+        "Possível frustração ou adiamento de novas alocações e estratégias de crescimento da carteira que dependiam dos R$ 280 milhões pretendidos."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.0,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
+      },
+      "gravidade": "atencao",
+      "resumido_ia": true
+    },
+    {
       "id": "fnet_1405365",
       "data": "2026-12-08",
       "tipo": "Fato Relevante",
@@ -1953,41 +1984,6 @@ window.FEHMIR_NOVIDADES = {
         "provento_por_cota": 0.7636,
         "reserva_por_cota": 0.0,
         "resultado_por_cota": 0.7638,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
-      },
-      "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1312402",
-      "data": "2026-09-08",
-      "tipo": "Relatório Gerencial",
-      "titulo": "Relatório Gerencial",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1312402",
-      "resumo": [
-        "O fundo distribuiu R$ 0,7373 por cota referente ao resultado de agosto, com dividend yield de 0,94% a.m. (111% do CDI líquido).",
-        "O patrimônio líquido encerrou em R$ 2,32 bilhões, com cota patrimonial de R$ 87,70 e cota de mercado a R$ 78,71.",
-        "A alocação fechou em 94% dos ativos aplicados em CRIs (91%) e cotas de FIIs (3%), mantendo 2% em liquidez diária e 3% em imóvel direto.",
-        "No mês, foram realizadas aquisições em quatro CRIs totalizando cerca de R$ 8,94 milhões e alienações parciais somando R$ 6,93 milhões.",
-        "O LTV médio ponderado da carteira de CRIs situou-se em 50%, com duration média de 3,6 anos."
-      ],
-      "mudancas": [
-        "O provento por cota reduziu de R$ 0,7636 (e R$ 1,0987 no mês anterior da DRE) para R$ 0,7373.",
-        "O resultado por cota (regime caixa) recuou para R$ 0,7373, frente a R$ 0,7638 do relatório base.",
-        "O LTV médio do portfólio de CRIs recuou ligeiramente de 52% para 50%."
-      ],
-      "alertas": [
-        "Redução sensível no patamar de distribuição de dividendos na comparação recente (de valores superiores a R$ 1,00 nos meses de março a julho para R$ 0,7373 em agosto).",
-        "Presença de operações com status em 'Repactuação' no portfólio (CRI Olimpo e CRI Olimpo 2).",
-        "Custo financeiro com operações compromissadas impactando o resultado (despesa de R$ 1,37 milhão no mês)."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 0.5,
-        "provento_por_cota": 0.7373,
-        "reserva_por_cota": 0.0,
-        "resultado_por_cota": 0.7373,
         "vacancia_financeira": 0.0,
         "vacancia_fisica": 0.0
       },
