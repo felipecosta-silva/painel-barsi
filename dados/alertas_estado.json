@@ -119,6 +119,11 @@
       "desde": "2026-12-15",
       "ultimoEnvio": "2026-12-15",
       "saiu": "2026-12-16"
+    },
+    "analista:PSSA3:provento": {
+      "ativo": true,
+      "desde": "2026-12-18",
+      "ultimoEnvio": "2026-12-18"
     }
   }
 }
