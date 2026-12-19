@@ -475,6 +475,43 @@ window.FEHMIR_NOVIDADES = {
   ],
   "GARE11": [
     {
+      "id": "fnet_1416486",
+      "data": "2026-12-18",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416486",
+      "resumo": [
+        "Conclusão do 1º fechamento da venda de 4 imóveis ao FII Riza Master por R$ 392 milhões, gerando mais de R$ 92 milhões de lucro bruto e quitação de R$ 166,3 milhões em CRIs.",
+        "Assinatura de MOU para venda das 7 lojas restantes locadas ao GPA por no mínimo R$ 490 milhões (lucro bruto estimado de R$ 245 milhões e redução de R$ 230 milhões em dívida).",
+        "Início da 8ª emissão de cotas no montante inicial de R$ 350 milhões a R$ 9,00 por cota, com garantia firme de R$ 100 milhões pelo BR Partners.",
+        "Distribuição mantida em R$ 0,083 por cota, com resultado líquido gerado de R$ 0,088 por cota e guidance para 2026 reiterado entre R$ 0,083 e R$ 0,090.",
+        "Portfólio com 31 ativos, vacância física e financeira zeradas, 100% de adimplência e disponibilidades de R$ 862 milhões cobrindo as obrigações financeiras."
+      ],
+      "mudancas": [
+        "O resultado gerado por cota subiu de R$ 0,083 para R$ 0,088 no mês de novembro.",
+        "Alavancagem líquida (LTV líquido sobre ativos) passou de -6% para -7%.",
+        "Início da 8ª emissão de cotas voltada a investidores profissionais, com direito de preferência aos cotistas.",
+        "Concentração temporária da receita no inquilino Carrefour elevou-se a 41% em decorrência da saída inicial de outros ativos na primeira tranche da venda ao Riza Master."
+      ],
+      "alertas": [
+        "Emissão de novas cotas ao preço de R$ 9,00, abaixo do valor patrimonial por cota (R$ 9,83), implicando diluição de valor patrimonial para cotistas que não acompanharem a oferta.",
+        "Desconto relevante de mercado (P/VP em 0,84 e cota negociada a R$ 8,23), em patamar mínimo histórico.",
+        "Concentração pontual elevada de receita em uma única contraparte (Carrefour com 41%), que depende do fechamento da 2ª fase com o Riza Master para redução.",
+        "Venda do portfólio GPA sujeita a condições precedentes contratuais e eventual exercício de direito de preferência pelo locatário."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": -7.0,
+        "provento_por_cota": 0.083,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.088,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
+      },
+      "gravidade": "atencao",
+      "resumido_ia": true
+    },
+    {
       "id": "fnet_1409006",
       "data": "2026-12-11",
       "tipo": "Fato Relevante",
@@ -647,47 +684,43 @@ window.FEHMIR_NOVIDADES = {
       },
       "gravidade": "atencao",
       "resumido_ia": true
-    },
-    {
-      "id": "fnet_1366160",
-      "data": "2026-10-30",
-      "tipo": "Relatório Gerencial",
-      "titulo": "Relatório Gerencial",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1366160",
-      "resumo": [
-        "Aquisição do Complexo Logístico Nova Santa Rita (RS) por R$ 155,87 milhões, 100% locado para BRF e Reiter Log, elevando a exposição logística para cerca de 40%.",
-        "Distribuição mantida em R$ 0,083 por cota no mês de setembro, com guidance de rendimentos reiterado entre R$ 0,083 e R$ 0,090 por cota para os 12 meses de 2026.",
-        "Operação de venda de 10 imóveis ao FII Riza Master segue em andamento, com captação de R$ 428 milhões pelo fundo comprador concluída e primeira liquidação prevista para novembro.",
-        "Portfólio composto por 35 imóveis, mantendo 100% de adimplência, vacância física e financeira em 0% e 82% dos contratos em modelo atípico.",
-        "Colchão de disponibilidades de R$ 1,004 bilhão supera integralmente as obrigações financeiras consolidadas de R$ 847 milhões, resultando em alavancagem líquida de -6% sobre o ativo."
-      ],
-      "mudancas": [
-        "Aquisição do galpão logístico Nova Santa Rita concluída no início de outubro, com desembolso a ser feito em até 18 meses.",
-        "Redução da concentração de receita no Grupo Carrefour de 41% para 38%.",
-        "Atraso operacional no cronograma de liquidação da venda de 10 ativos ao FII Riza Master, agora postergada para novembro.",
-        "Aumento leve do resultado por cota de R$ 0,085 (agosto) para R$ 0,086 (setembro), frente ao dividendo distribuído de R$ 0,083.",
-        "Início de cobertura de research pela XP Investimentos com recomendação de compra e preço-alvo de R$ 9,33 por cota."
-      ],
-      "alertas": [
-        "Atrasos operacionais na conclusão e liquidação financeira da venda bilionária de 10 imóveis ao FII Riza Master.",
-        "Novo passivo a prazo assumido de R$ 155,87 milhões referente à aquisição do Complexo Nova Santa Rita a ser quitado em até 18 meses.",
-        "Concentração relevante de receita nos inquilinos Carrefour (38%), BAT (18%) e GPA (12%).",
-        "Presença de R$ 847 milhões em obrigações de amortização de CRIs até 2043 e obrigação descasada de R$ 18 milhões do ativo Carrefour Itapevi."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": -6.0,
-        "provento_por_cota": 0.083,
-        "reserva_por_cota": 0.0,
-        "resultado_por_cota": 0.086,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
-      },
-      "gravidade": "atencao",
-      "resumido_ia": true
     }
   ],
   "GGRC11": [
+    {
+      "id": "fnet_1416408",
+      "data": "2026-12-18",
+      "tipo": "Fato Relevante",
+      "titulo": "Fato Relevante",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416408",
+      "resumo": [
+        "Renovação do contrato de locação com a Renault referente ao CD de Quatro Barras/PR (66.900 m² de ABL) por 20 anos (240 meses).",
+        "Novo período de vigência de 1º de janeiro de 2027 a 31 de dezembro de 2046, com reajuste anual pelo IPCA.",
+        "Contrato prevê redução estimada de 14,50% no aluguel-base em relação ao anterior, somado a descontos comerciais decrescentes nos 3 primeiros anos.",
+        "Impacto estimado em redução de receita de aproximadamente R$ 0,0015 por cota ao mês durante o primeiro ano do novo contrato.",
+        "Yield on Cost estimado sobre o capital total investido de R$ 225 milhões permanece próximo a 11%."
+      ],
+      "mudancas": [
+        "Extensão contratual de longo prazo garantida até dezembro de 2046 com a locatária Renault.",
+        "Aluguel-base reduzido em 14,50% com descontos comerciais temporários a partir de janeiro de 2027.",
+        "Redução estimada da receita total em cerca de R$ 0,0015 por cota/mês no primeiro ano de vigência do novo contrato."
+      ],
+      "alertas": [
+        "Queda na receita contratual do ativo a partir de 2027 decorrente da repactuação para valores de mercado e carências comerciais.",
+        "Contrato de natureza típica com multa de rescisão limitada a 3 aluguéis proporcionais ao saldo remanescente, atenuada por aviso prévio de 12 meses."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": 0.13,
+        "provento_por_cota": 0.1,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.147,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0039
+      },
+      "gravidade": "atencao",
+      "resumido_ia": true
+    },
     {
       "id": "fnet_1411649",
       "data": "2026-12-14",
@@ -856,44 +889,6 @@ window.FEHMIR_NOVIDADES = {
         "Fechamento da alienação ainda condicionado ao cumprimento de condições precedentes até 06/11/2026.",
         "A Parcela B (R$ 148,4 milhões) será quitada em 14 parcelas mensais sem atualização monetária, gerando perda do poder de compra pela inflação e risco de crédito parcelado.",
         "Risco de reinvestimento de R$ 530 milhões para repor a renda imobiliária recorrente gerada pelos 10 imóveis vendidos."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 11.32,
-        "provento_por_cota": 0.1,
-        "reserva_por_cota": 0.004,
-        "resultado_por_cota": 0.096,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.37
-      },
-      "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1355299",
-      "data": "2026-10-20",
-      "tipo": "Relatório Gerencial",
-      "titulo": "Relatório Gerencial",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1355299",
-      "resumo": [
-        "Distribuição mantida em R$ 0,10 por cota em setembro de 2026, representando dividend yield mensal de 1,11% (13,35% a.a.).",
-        "Resultado gerado foi de R$ 0,096 por cota, exigindo utilização de R$ 0,004 por cota de reserva de caixa para manter o dividendo.",
-        "Atualização sobre Casas Bahia (Triple A FII): 58% do imóvel está sublocado e os aluguéis pós-RJ seguem adimplentes; o fundo representa menos de 5% da receita do GGRC11.",
-        "Avanço na venda de portfólio de 10 imóveis por R$ 530 milhões, com previsão de encerramento para outubro.",
-        "Encerramento do mecanismo de ajuste de preço da transação RELG11, fixado em R$ 6,67 milhões a ser pago em 4 parcelas."
-      ],
-      "mudancas": [
-        "Redução do resultado gerado por cota de R$ 0,101 em agosto para R$ 0,096 em setembro.",
-        "Consumo de caixa/reserva de R$ 1,28 milhão (R$ 0,004/cota) em setembro contra retenção de caixa no mês anterior.",
-        "Apurada a 2ª janela de complemento de preço do portfólio RELG11 no valor de R$ 6,67 milhões parcelado em 4 vezes.",
-        "Recebimento da última parcela da venda do CD Campinas no montante de R$ 2,0 milhões.",
-        "Execução de recompra de 317.018 cotas por R$ 2,86 milhões a preço médio de R$ 9,03."
-      ],
-      "alertas": [
-        "Resultado operacional no mês inferior ao rendimento distribuído, gerando necessidade de complemento via reserva de caixa.",
-        "Risco de crédito decorrente da Recuperação Judicial do Grupo Casas Bahia, que impacta o ativo locado no Triple A FII.",
-        "Atenção regulatória após a emissão do Parecer Técnico CVM nº 16/2026 referente a operações com compensação de créditos.",
-        "Condições precedentes contratuais ainda pendentes para a concretização da venda de ativos de R$ 530 milhões."
       ],
       "metricas": {
         "inadimplencia": 0.0,
