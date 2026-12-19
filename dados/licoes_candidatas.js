@@ -321,5 +321,40 @@ window.FEHMIR_LICOES = [
     "data": "2026-12-13",
     "contagem": 1,
     "status": "candidata"
+  },
+  {
+    "texto": "Emissões de cotas abaixo do valor patrimonial reduzem o valor patrimonial por cota e penalizam cotistas que não acompanham a oferta.",
+    "ticker": "GARE11",
+    "data": "2026-12-19",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Vendas vultosas geram lucros pontuais, mas transferem o foco para o risco de reinvestimento e sustentabilidade da renda recorrente.",
+    "ticker": "GGRC11",
+    "data": "2026-12-19",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Em fundos de papel, monitore créditos em repactuação e custo de compromissadas, pois marcação e defaults pontuais corroem o dividendo.",
+    "ticker": "RECR11",
+    "data": "2026-12-19",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Desvios de capital para setores secundários exigem atenção, pois concorrem diretamente com o fluxo de caixa livre destinado a proventos.",
+    "ticker": "PETR4",
+    "data": "2026-12-19",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Fundos com forte alavancagem exigem acompanhamento rigoroso do descasamento entre o resultado de locação recorrente e o serviço da dívida.",
+    "ticker": "TRXF11",
+    "data": "2026-12-19",
+    "contagem": 1,
+    "status": "candidata"
   }
 ];

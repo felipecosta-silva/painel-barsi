@@ -32,61 +32,61 @@ window.FEHMIR_PARECERES = {
   },
   "GARE11": {
     "fatos": [
-      "Aprovação da 8ª emissão de cotas com captação entre R$ 350 milhões e R$ 850 milhões a R$ 9,00 por cota (equivalente ao valor patrimonial).",
-      "Celebração de MOU para alienação das 7 lojas remanescentes do GPA por R$ 490 milhões, projetando lucro bruto de R$ 245 milhões e redução de R$ 230 milhões em CRIs.",
-      "Celebração e primeiro fechamento da venda de portfólio de 9 imóveis ao FII Riza Master por R$ 791,7 milhões (lucro estimado de R$ 177 milhões e quitação de R$ 328 milhões em CRIs).",
-      "Forma de pagamento da venda ao FII Riza envolve R$ 250 milhões em cotas subordinadas e R$ 159,5 milhões em Seller's Finance parcelado.",
-      "Conclusão da aquisição do Complexo Logístico Nova Santa Rita por R$ 155,87 milhões, 100% locado para BRF e Reiter Log.",
-      "Inadimplência e vacâncias física e financeira mantidas em 0,0%, com guidance de proventos reafirmado entre R$ 0,083 e R$ 0,090 por cota para 2026."
+      "Conclusão da 1ª fase de venda de 4 imóveis ao FII Riza Master por R$ 392 milhões, com lucro bruto superior a R$ 92 milhões e quitação de R$ 166,3 milhões em CRIs.",
+      "Assinatura de MOU para venda das 7 lojas restantes locadas ao GPA por no mínimo R$ 490 milhões, com lucro bruto estimado em R$ 245 milhões e redução de R$ 230 milhões em dívidas.",
+      "Aprovação da 8ª emissão de cotas no montante inicial de R$ 350 milhões ao preço de R$ 9,00 por cota (abaixo do valor patrimonial de R$ 9,83), com garantia firme de R$ 100 milhões.",
+      "Manutenção de 100% de adimplência, vacância física e financeira em 0,0% e dividendo distribuído em R$ 0,083 por cota (resultado gerado de R$ 0,088).",
+      "Concentração de receita temporariamente elevada no inquilino Carrefour (41% a 42%) decorrente do descompasso de fechamento entre as tranches de venda de ativos."
     ],
-    "atribuicao": "ativo: profunda reciclagem de portfólio, desinvestimento de lojas de varejo com eliminação de riscos de crédito (GPA) e desalavancagem via quitação de CRIs.",
+    "atribuicao": "ativo: intensa reestruturação da carteira imobiliária com reciclagem de ativos relevantes, desalavancagem e captação de recursos dominam a dinâmica do fundo.",
     "risco": "idiossincratico",
-    "risco_motivo": "Expressivo risco de reinvestimento do caixa gerado e exposição a risco de crédito/subordinação de R$ 250 milhões em cotas subordinadas do comprador na venda ao Riza Master.",
-    "caixa_vs_contabil": "O fundo registra lucros contábeis extraordinários vultosos (R$ 177 mi e R$ 245 mi), mas parcelas relevantes do preço serão liquidadas a prazo, retidas em cotas subordinadas ou direcionadas à amortização de CRIs, sem conversão integral imediata em caixa livre distribuível.",
+    "risco_motivo": "Diluição patrimonial decorrente de nova emissão precificada abaixo do valor patrimonial unitário, somada ao risco de reinvestimento do expressivo volume de caixa desinvestido e concentração transitória em inquilino único.",
+    "caixa_vs_contabil": "Os lucros brutos apurados e estimados nas vendas (R$ 92 mi e R$ 245 mi) impulsionam o resultado contábil, porém expressiva parcela do caixa líquido é direcionada para amortização de dívidas (CRIs) ou recebimento a prazo (R$ 95 mi em 4 anos na venda GPA).",
     "gatilhos": [
-      "Inadimplência ou perda de principal nas cotas subordinadas retidas da transação Riza Master",
-      "Incapacidade de reinvestir o caixa com taxas de retorno equivalentes, provocando queda sustentada dos proventos abaixo do guidance de R$ 0,083 por cota",
-      "Fracasso nas condições precedentes da alienação dos ativos GPA, mantendo a exposição à contraparte com rating de crédito fragilizado"
+      "Fracasso na conclusão da 2ª tranche de alienações ou frustração na alocação dos recursos que resulte em queda da distribuição abaixo do piso de R$ 0,083 por cota.",
+      "Inadimplência ou perda de valor nas parcelas a prazo da alienação do portfólio GPA.",
+      "Não exercício do direito de preferência pelo cotista frente a sucessivas emissões com desconto patrimonial significativo."
     ],
     "parecer": "atencao",
     "confianca": "alta",
-    "licao_generica": "Vendas com lucro contábil expressivo exigem cautela se a contraprestação envolver cotas subordinadas ou recebíveis de longo prazo.",
-    "data": "2026-12-13",
+    "licao_generica": "Emissões de cotas abaixo do valor patrimonial reduzem o valor patrimonial por cota e penalizam cotistas que não acompanham a oferta.",
+    "data": "2026-12-19",
     "fontes": [
+      "fnet_1416486",
       "fnet_1409006",
       "fnet_1401255",
       "fnet_1397612",
-      "fnet_1397719",
-      "fnet_1370249"
+      "fnet_1397719"
     ]
   },
   "GGRC11": {
     "fatos": [
-      "Conclusão da alienação de portfólio com 10 imóveis ao Suno Imóveis FII (SNIM) pelo montante total de R$ 530 milhões, com lucro apurado de aproximadamente R$ 75 milhões (cerca de R$ 0,22 por cota).",
-      "Condições de pagamento da venda: R$ 381,6 milhões recebidos à vista (72%) e saldo remanescente de R$ 148,4 milhões em 14 parcelas mensais de R$ 10,6 milhões sem atualização monetária.",
-      "Gestão informou intenção de alocar até 50% dos recursos apurados na aquisição de cotas de FIIs que deterão os ativos alienados, amortização de dívidas (CRIs) ou novos ativos.",
-      "Distribuição mantida em R$ 0,10 por cota, superando o resultado gerado no mês de R$ 0,096 por cota e exigindo consumo de reservas de caixa de R$ 0,004 por cota.",
-      "Carteira remanescente com vacância física reduzida a 0,49%, inadimplência zerada e saldo devedor em CRIs de R$ 329,17 milhões (LTV próximo a 13%)."
+      "Renovação do contrato atípico/típico com a Renault por 20 anos (até 2046) no CD Quatro Barras, com redução de 14,50% no aluguel-base e carências comerciais, gerando impacto negativo de R$ 0,0015 por cota/mês no primeiro ano.",
+      "Conclusão da alienação de portfólio com 10 imóveis ao Suno Imóveis FII (SNIM) por R$ 530 milhões, com recebimento imediato de 72% do valor e o saldo de R$ 148,4 milhões a ser pago em 14 parcelas mensais sem correção monetária.",
+      "Resultado de novembro de 2026 subiu para R$ 0,147 por cota impulsionado pelo reconhecimento de R$ 25,12 milhões de lucro imobiliário, ante resultado puramente operacional de R$ 0,096 por cota no mês anterior.",
+      "Convocação de AGE para autorizar investimentos com potencial conflito de interesse envolvendo ativos e fundos ligados à gestora Zagros Capital, com limite de até 20% do PL.",
+      "Endividamento com saldo devedor em CRIs de R$ 329,0 milhões a custo médio de IPCA + 7,6% a.a., em cenário de concentração de vencimentos de locação no curto prazo (13% em 2026 e 17% em 2027)."
     ],
-    "atribuicao": "fluxo",
+    "atribuicao": "ativo | O portfólio passa por profunda reestruturação via reciclagem de 10 ativos, renovação da Renault com desconto e riscos de reinvestimento e governança.",
     "risco": "idiossincratico",
-    "risco_motivo": "Desinvestimento de volume expressivo de ativos (R$ 530 milhões) impõe elevado risco de reinvestimento para recompor o fluxo de aluguéis recorrentes, somado à corrosão inflacionária da parcela a prazo sem correção monetária.",
-    "caixa_vs_contabil": "O ganho de capital contábil de R$ 75 milhões será incorporado à distribuição apenas no ritmo das entradas de caixa; enquanto isso, o resultado operacional caixa de R$ 0,096/cota é inferior ao dividendo pago de R$ 0,10/cota, consumindo reservas.",
+    "risco_motivo": "Risco de reinvestimento do caixa de R$ 530 milhões em ativos de retorno compatível, acoplado a potenciais conflitos de interesse em deliberação e custo financeiro relevante dos CRIs vincendos.",
+    "caixa_vs_contabil": "O resultado recente saltou contabilmente para R$ 0,147/cota pelo lucro da alienação dos imóveis, enquanto o resultado operacional recorrente de locação situava-se em R$ 0,096/cota, dependendo de recebimentos parcelados sem correção monetária para sustentar o fluxo.",
     "gatilhos": [
-      "Inadimplência ou atraso no pagamento das 14 parcelas mensais de R$ 10,6 milhões devidas pelo comprador.",
-      "Alocação do caixa recebido em ativos ou cotas com yield recorrente substancialmente inferior ao do portfólio vendido, comprimindo a renda base por cota.",
-      "Aumento contínuo do déficit entre o resultado operacional gerado e a distribuição de proventos praticada após o esgotamento do caixa da venda."
+      "Aprovação em AGE de aquisições com conflito de interesse em termos desfavoráveis aos cotistas.",
+      "Queda permanente do resultado operacional recorrente abaixo de R$ 0,09/cota após a cessação dos lucros imobiliários da venda.",
+      "Incapacidade de amortizar ou rolar a dívida de CRIs (R$ 329 milhões a IPCA + 7,6% a.a.) com o caixa obtido.",
+      "Aumento significativo da vacância física ou inadimplência nos vencimentos contratuais concentrados em 2026/2027."
     ],
     "parecer": "atencao",
     "confianca": "alta",
-    "licao_generica": "Vendas a prazo sem indexação inflacionária deterioram o valor real do capital e transferem para a gestão a urgência de um reinvestimento eficiente.",
-    "data": "2026-11-21",
+    "licao_generica": "Vendas vultosas geram lucros pontuais, mas transferem o foco para o risco de reinvestimento e sustentabilidade da renda recorrente.",
+    "data": "2026-12-19",
     "fontes": [
+      "fnet_1416408",
+      "fnet_1411649",
       "fnet_1387111",
       "fnet_1373169",
-      "fnet_1366052",
-      "fnet_1366307",
-      "fnet_1355299"
+      "fnet_1366052"
     ]
   },
   "KNCA11": {
@@ -152,60 +152,59 @@ window.FEHMIR_PARECERES = {
   },
   "PETR4": {
     "fatos": [
-      "Aprovação de pagamento de dividendos extraordinários de R$ 15,60 bilhões (R$ 1,21035949 por ação) com corte em 07/12/2026 e liquidação em 23/12/2026, a ser descontado da remuneração da AGO 2027 corrigido pela Selic.",
-      "Aprovação de remuneração aos acionistas relativa ao 3T26 no valor de R$ 15,3 bilhões (R$ 1,18732774 por ação), calculada sobre 45% do fluxo de caixa livre, com corte em 21/12/2026 e pagamento em parcelas em fev/27 e mar/27.",
-      "Acordo para aquisição de 42% da Neomille S.A. (etanol de milho) por R$ 2,8 bilhões, sendo R$ 1,8 bilhão em aporte primário mais secundária e earn-out de até R$ 397 milhões.",
-      "Aprovação do Plano de Negócios 2027-2031 com Capex total de US$ 122 bilhões, previsão de fluxo de caixa operacional de US$ 230-250 bilhões e dividendos ordinários projetados entre US$ 55 e 60 bilhões, com teto de dívida bruta em US$ 75 bilhões.",
-      "Revisão para cima das estimativas de 2026: produção total para 3,3-3,4 milhões de boed, caixa operacional para US$ 45-50 bilhões, Capex de implantação para US$ 21-22 bilhões e GOG para US$ 24,2-25,5 bilhões."
+      "Aprovação de proventos ordinários do 3T26 no valor de R$ 15,30 bilhões (R$ 1,1873/ação), com pagamentos divididos entre fevereiro e março de 2027, corrigidos pela Selic e distribuídos via JCP e dividendos.",
+      "Aprovação de remuneração extraordinária de R$ 15,60 bilhões (R$ 1,2104/ação) sob a forma de dividendos intercalares, paga em 23 de dezembro de 2026.",
+      "Aquisição de 42% da Neomille S.A. por R$ 2,8 bilhões (R$ 1,8 bi primário mais secundário com earn-out de até R$ 397 milhões), marcando retorno à produção de etanol de milho.",
+      "Aprovação do Plano de Negócios 2027-2031 prevendo Capex de US$ 122 bilhões, projeção de dividendos ordinários de US$ 55 a 60 bilhões e teto de dívida bruta em US$ 75 bilhões."
     ],
-    "atribuicao": "ativo: decisões internas de alocação de capital dominam a dinâmica, refletidas na expansão de Capex, retomada de M&A em biocombustíveis e fortes declarações de proventos ordinários e extraordinários.",
+    "atribuicao": "fluxo: forte volume de distribuição no curto prazo (R$ 30,9 bi somados) concorrendo com compromissos vultosos de Capex (US$ 122 bi) e novos desembolsos em M&A.",
     "risco": "idiossincratico",
-    "risco_motivo": "Aumento expressivo do volume de Capex projetado (US$ 122 bilhões no quinquênio e até US$ 25,5 bilhões em 2026), somado à dispersão de capital em negócios fora do core de E&P e pressão inflacionária nos custos operacionais (GOG), o que pode comprimir o fluxo de caixa livre disponível para proventos.",
-    "caixa_vs_contabil": "A declaração de mais de R$ 30 bilhões em proventos somados gerará saída efetiva de caixa entre dezembro de 2026 e março de 2027; o montante extraordinário deduzirá futuras distribuições do exercício de 2026 a valor corrigido pela Selic. Em contrapartida, desembolsos de investimentos e M&A (R$ 2,8 bilhões) reduzirão a liquidez imediata.",
+    "risco_motivo": "Retorno de alocação de capital fora do core business (etanol) e plano de investimento agressivo (US$ 122 bi) que podem restringir a geração de caixa livre para proventos futuros.",
+    "caixa_vs_contabil": "Os R$ 30,9 bi em proventos anunciados foram imputados ao exercício de 2026, mas o desembolso real de caixa se divide entre dez/26 e mar/27; já a transação da Neomille prevê saída primária imediata e passivo contingente (earn-out de R$ 397 mi).",
     "gatilhos": [
-      "Elevação da dívida bruta acima do teto regulamentar de US$ 75 bilhões.",
-      "Redução do fluxo de caixa livre gerado pelas operações devido a custos de Capex/GOG fora do orçamento ou queda acentuada na cotação do barril de petróleo.",
-      "Aceleração de projetos e aquisições fora do core business com retorno financeiro inferior ao custo de capital da companhia."
+      "Dívida bruta ultrapassar o limite estipulado de US$ 75 bilhões.",
+      "Revisão negativa da política de dividendos ou descumprimento da projeção mínima de US$ 55-60 bilhões para o quinquênio.",
+      "Aceleração de aquisições ou investimentos em projetos não rentáveis fora do core business de E&P."
     ],
     "parecer": "atencao",
     "confianca": "alta",
-    "licao_generica": "Altas distribuições de dividendos não anulam o risco de compressão futura do fluxo de caixa decorrente da elevação expressiva de Capex e M&A.",
-    "data": "2026-12-05",
+    "licao_generica": "Desvios de capital para setores secundários exigem atenção, pois concorrem diretamente com o fluxo de caixa livre destinado a proventos.",
+    "data": "2026-12-19",
     "fontes": [
+      "cvm_009512IPE101220260192515534-44",
       "cvm_009512IPE231120260140470306-42",
       "cvm_009512IPE231120260100075645-23",
       "cvm_009512IPE231120260295479886-51",
-      "cvm_009512IPE101120260183459808-97",
-      "cvm_009512IPE101120260123667596-54"
+      "cvm_009512IPE101120260183459808-97"
     ]
   },
   "RECR11": {
     "fatos": [
-      "Aprovação de nova emissão de cotas de até R$ 280 milhões ao preço patrimonial de R$ 89,19 por cota, com custos arcados pelo fundo.",
-      "Manutenção de dois ativos com vencimento antecipado (CRI Olimpo e CRI Olimpo 2) totalizando R$ 53,10 milhões, com inadimplência reportada de 2,2%.",
-      "Alocação de R$ 81,6 milhões em CRIs Cortel em fase de reperfilamento financeiro e renegociação de garantias, além de CRI Grupo Cem com LTV de 102%.",
-      "Oscilação da distribuição por cota, saindo de R$ 0,6182 em setembro para R$ 0,9432 em novembro de 2026.",
-      "Utilização recorrente de operações compromissadas com impacto financeiro mensal de despesas e amortização de R$ 34,19 milhões em novembro."
+      "Cancelamento e revogação da 14ª emissão de cotas de até R$ 280 milhões em dezembro/2026 devido a condições adversas de mercado.",
+      "Presença de dois créditos com status de vencimento antecipado (CRI Olimpo Sênior e CRI Olimpo 2 Sênior), totalizando R$ 53,10 milhões ou cerca de 2,2% do patrimônio do fundo.",
+      "Realização de novas aquisições de CRIs Cortel com desconto frente à curva, ativos que estão em processo de reperfilamento financeiro.",
+      "Uso de alavancagem via operações compromissadas, com amortização de R$ 34,19 milhões em novembro e contratação de R$ 43,53 milhões em outubro.",
+      "Volatilidade na distribuição de proventos (R$ 0,6182 em setembro, R$ 0,7636 em outubro e R$ 0,9432 em novembro de 2026)."
     ],
-    "atribuicao": "ativo | Risco de crédito específico da carteira domina, com casos de inadimplência/vencimento antecipado (Olimpo) e repactuação (Cortel) em monitoramento.",
+    "atribuicao": "ativo (créditos específicos com vencimento antecipado/reperfilamento e impacto de custo de compromissadas na receita)",
     "risco": "idiossincratico",
-    "risco_motivo": "Inadimplência concentrada em ativos pontuais (CRI Olimpo somando R$ 53,1 milhões em vencimento antecipado) e necessidade de reestruturação de créditos (Cortel) dentro de carteira diversificada em 99 operações.",
-    "caixa_vs_contabil": "O regime de caixa sustentou proventos crescentes até R$ 0,9432 por cota, enquanto a competência registrou volatilidade e prejuízos contábeis pontuais devido à marcação a mercado negativa dos títulos.",
+    "risco_motivo": "Concentração de risco em devedores específicos como Grupo Olimpo (R$ 53,1 milhões em vencimento antecipado) e Cortel (em reperfilamento), somada ao uso de operações compromissadas que geram despesa financeira.",
+    "caixa_vs_contabil": "O fundo distribui rendimentos com base no regime de caixa (que gerou R$ 26,79 milhões em novembro), enquanto no regime contábil por competência sofre forte oscilação por marcação a mercado dos papéis (como o prejuízo contábil de -R$ 7,71 milhões em outubro decorrente de marcação de -R$ 27,89 milhões).",
     "gatilhos": [
-      "Perda definitiva do saldo devedor nas execuções de garantias dos CRIs Olimpo 1 e 2.",
-      "Inadimplência da carteira de CRI ultrapassando 5% do patrimônio líquido do fundo.",
-      "Fracasso na reestruturação dos CRIs Cortel gerando deságios permanentes no fluxo de caixa."
+      "Perda definitiva de capital (write-off) relevante nos CRIs Olimpo e Cortel sem recuperação via garantias.",
+      "Aumento contínuo da inadimplência da carteira acima de 5% do patrimônio líquido.",
+      "Elevação descontrolada da dívida via operações compromissadas com custo superior ao rendimento médio da carteira."
     ],
     "parecer": "atencao",
     "confianca": "alta",
-    "licao_generica": "A pulverização em crédito mitiga perdas, mas requer monitoramento estrito do LTV e da solidez de garantias em renegociações.",
-    "data": "2026-12-13",
+    "licao_generica": "Em fundos de papel, monitore créditos em repactuação e custo de compromissadas, pois marcação e defaults pontuais corroem o dividendo.",
+    "data": "2026-12-19",
     "fontes": [
+      "fnet_1415253",
       "fnet_1405365",
       "fnet_1403733",
       "fnet_1373276",
-      "fnet_1342523",
-      "fnet_1316501"
+      "fnet_1342523"
     ]
   },
   "BBSE3": {
@@ -320,32 +319,32 @@ window.FEHMIR_PARECERES = {
   },
   "TRXF11": {
     "fatos": [
-      "Resultado operacional de novembro/2026 foi de R$ 1,04 por cota, com provento mantido em R$ 0,93 por cota e reserva recomposta para R$ 0,14 por cota.",
-      "Alavancagem registrou LTV de 31,77% (alavancagem líquida de 19,54%), com 59,91% do saldo de dívida indexado ao CDI a custo médio de CDI + 1,88% a.a.",
-      "Conclusão da alienação do imóvel locado à DASA por R$ 77 milhões à vista, gerando ganho de capital estimado em R$ 0,04 por cota.",
-      "Compromissos futuros de aquisições totalizam R$ 947,82 milhões, exigindo reciclagem contínua de portfólio.",
-      "Aprovação de programa de recompra de até 10% das cotas, ainda não iniciado no aguardo de eventos de liquidez.",
-      "Vacância física reportada em 0,5% e financeira em 0,3%."
+      "Distribuição de proventos mantida em R$ 0,93 por cota nos meses analisados, com reserva de lucros oscilando de R$ 0,04 (outubro) para R$ 0,14 por cota (novembro).",
+      "Resultado operacional por cota subiu de R$ 0,63 em outubro para R$ 1,04 em novembro, beneficiado por ganhos de capital na reciclagem de ativos.",
+      "Alavancagem com relação dívida total/ativo encerrou em 31,77% (LTV líquido de 19,54%), com 59,91% do saldo devedor indexado ao CDI (custo médio de CDI + 1,88% a.a.).",
+      "Fundo possui compromissos futuros de aquisições no valor de R$ 947,82 milhões, demandando liquidez via reciclagem contínua de portfólio.",
+      "Venda do imóvel DASA liquidada à vista por R$ 77 milhões gerou ganho de capital de R$ 3,6 milhões (R$ 0,04/cota).",
+      "Vacância física controlada em 0,5% e financeira em 0,3%, com inadimplência zerada."
     ],
-    "atribuicao": "fluxo",
+    "atribuicao": "fluxo domina devido à necessidade contínua de geração de liquidez e reciclagem de portfólio para honrar R$ 947,82 milhões em compromissos futuros e serviço de dívida atrelada ao CDI.",
     "risco": "idiossincratico",
-    "risco_motivo": "Elevado endividamento e compromissos futuros de R$ 947,82 milhões combinados à sensibilidade a juros altos (indexação ao CDI), exigindo constantes reciclagens para sustentar proventos e liquidez.",
-    "caixa_vs_contabil": "O resultado operacional de R$ 1,04/cota foi inflado por ganhos de capital na reciclagem (como os R$ 77 milhões à vista da DASA), enquanto no mês anterior o resultado recorrente puro foi de apenas R$ 0,63/cota, exigindo queima de reservas para bancar os R$ 0,93 pagos.",
+    "risco_motivo": "Alavancagem relevante com LTV bruto de 31,77%, sensível a despesas financeiras atreladas ao CDI, combinada a elevados compromissos futuros de aquisição.",
+    "caixa_vs_contabil": "Distribuição mantida em R$ 0,93 exigiu consumo de reserva no caixa em outubro (geração de R$ 0,63), sendo recomposta contabilmente e no caixa em novembro (R$ 1,04) via ganho de capital por desinvestimento.",
     "gatilhos": [
-      "LTV ultrapassar 35% sem plano concreto de desalavancagem via vendas com lucro.",
-      "Reserva acumulada ser zerada e resultar em corte forçado na distribuição linear de proventos.",
-      "Incapacidade de honrar os compromissos de R$ 947,82 milhões em aquisições sem emissões com forte desconto patrimonial."
+      "Incapacidade de concluir desinvestimentos para cobrir compromissos futuros de R$ 947,82 milhões sem elevar excessivamente a dívida.",
+      "Resultado operacional recorrente (sem ganho de capital) sistematicamente inferior ao provento distribuído, exaurindo reservas.",
+      "Elevação do LTV bruto para patamares acima do limite de conforto da gestão."
     ],
     "parecer": "atencao",
     "confianca": "alta",
-    "licao_generica": "Alavancagem alta atrelada ao CDI exige monitorar se os proventos dependem de reciclagem constante de ativos ou de renda de locação real.",
-    "data": "2026-12-05",
+    "licao_generica": "Fundos com forte alavancagem exigem acompanhamento rigoroso do descasamento entre o resultado de locação recorrente e o serviço da dívida.",
+    "data": "2026-12-19",
     "fontes": [
+      "fnet_1414609",
       "fnet_1402479",
       "fnet_1371440",
       "fnet_1360869",
-      "fnet_1356811",
-      "fnet_1354667"
+      "fnet_1356811"
     ]
   },
   "VILG11": {
