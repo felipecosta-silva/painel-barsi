@@ -1,29 +1,21 @@
 /* Gerado por tools/fundamentos_cvm.py — não editar à mão. */
 window.FEHMIR_FUND_CVM_META = {
-  "gerado": "2026-12-14 14:17",
+  "gerado": "2026-12-19 16:05",
   "fonte": "CVM Dados Abertos (ITR/DFP consolidado/individual 2026/2025)",
   "total_ativos": 64,
   "classes_compartilhadas": 10,
   "ok": 64,
   "falhas": [],
-  "sanidade_auditada": 48,
+  "sanidade_auditada": 56,
   "sem_referencia": [
-    "ALUP11",
     "BPAC11",
     "BRAP4",
     "BRIT3",
     "ENGI11",
     "EVEN3",
-    "FIQE3",
     "HBRE3",
-    "MELK3",
-    "MTRE3",
-    "RANI3",
     "RIAA3",
-    "SANB11",
-    "TAEE11",
-    "UNIP6",
-    "VITT3"
+    "UNIP6"
   ],
   "ajustes_escala": [
     {
