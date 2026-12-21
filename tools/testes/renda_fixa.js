@@ -73,26 +73,46 @@ return (async () => {
       pEst && pEst.estimado === true && pEst.preco > 0, JSON.stringify(pEst));
     window.FEHMIR_TESOURO = tesOrig ? JSON.parse(JSON.stringify(tesOrig)) : undefined;
 
-    // 5. Rebalanceamento: sugere fatia (R$ 40-50) quando taxa >= 7.5%, e NÃO sugere quando < 6.5%
-    setCarteiraView('rebal');
-    if (window.FEHMIR_TESOURO && Array.isArray(window.FEHMIR_TESOURO.titulos)) {
-      window.FEHMIR_TESOURO.titulos.forEach(t => { if (t.nome === 'Tesouro IPCA+') t.taxaCompra = 7.75; });
-    }
+    // 5. Rebalanceamento (fixture independente da carteira viva):
+    //    subcaso (a) RF abaixo da meta -> sugere fatia (R$ 40-50) quando taxa >= 7.5%, e NAO sugere quando < 6.5%
+    //    subcaso (b) RF acima ou na meta -> sempre null mesmo quando taxa >= 7.5%
+    const alocOrigFn = window.obterDadosAlocacaoClasses;
     const inpAp = document.getElementById('smart-aporte-val');
     const apAnt = inpAp ? inpAp.value : '300';
-    if (inpAp) inpAp.value = '250';
-    calcularAporteInteligente();
-    const boxSugAlta = document.getElementById('smart-aporte-rf-sugestao');
-    const sugOk = !!boxSugAlta && /40|45|50/.test(boxSugAlta.textContent);
+    let sugOk = false, boxSugBaixa = null, boxSugAcimaMeta = null;
+    let boxSugAltaTxt = '';
+    try {
+      setCarteiraView('rebal');
+      if (inpAp) inpAp.value = '250';
+      window.obterDadosAlocacaoClasses = () => ({ saldoAcoes: 5000, saldoFiis: 4800, saldoRf: 200, saldoTotal: 10000, totalPatrimonio: 10000 });
+      if (window.FEHMIR_TESOURO && Array.isArray(window.FEHMIR_TESOURO.titulos)) {
+        window.FEHMIR_TESOURO.titulos.forEach(t => { if (t.nome === 'Tesouro IPCA+') t.taxaCompra = 7.75; });
+      }
+      calcularAporteInteligente();
+      const boxSugAlta = document.getElementById('smart-aporte-rf-sugestao');
+      boxSugAltaTxt = boxSugAlta ? boxSugAlta.textContent.slice(0, 90) : '';
+      sugOk = !!boxSugAlta && /40|45|50/.test(boxSugAlta.textContent);
 
-    if (window.FEHMIR_TESOURO && Array.isArray(window.FEHMIR_TESOURO.titulos)) {
-      window.FEHMIR_TESOURO.titulos.forEach(t => { if (t.nome === 'Tesouro IPCA+') t.taxaCompra = 6.20; });
+      if (window.FEHMIR_TESOURO && Array.isArray(window.FEHMIR_TESOURO.titulos)) {
+        window.FEHMIR_TESOURO.titulos.forEach(t => { if (t.nome === 'Tesouro IPCA+') t.taxaCompra = 6.20; });
+      }
+      calcularAporteInteligente();
+      boxSugBaixa = document.getElementById('smart-aporte-rf-sugestao');
+
+      // Subcaso (b): pctRf >= metaRf (ex.: 6% >= 5%) -> nao sugere mesmo com taxa >= 7.5%
+      window.obterDadosAlocacaoClasses = () => ({ saldoAcoes: 4700, saldoFiis: 4700, saldoRf: 600, saldoTotal: 10000, totalPatrimonio: 10000 });
+      if (window.FEHMIR_TESOURO && Array.isArray(window.FEHMIR_TESOURO.titulos)) {
+        window.FEHMIR_TESOURO.titulos.forEach(t => { if (t.nome === 'Tesouro IPCA+') t.taxaCompra = 7.75; });
+      }
+      calcularAporteInteligente();
+      boxSugAcimaMeta = document.getElementById('smart-aporte-rf-sugestao');
+    } finally {
+      window.obterDadosAlocacaoClasses = alocOrigFn;
+      if (inpAp) { inpAp.value = apAnt; }
     }
-    calcularAporteInteligente();
-    const boxSugBaixa = document.getElementById('smart-aporte-rf-sugestao');
-    if (inpAp) { inpAp.value = apAnt; }
-    check('5. Rebalanceamento sugere R$ 40-50 quando taxa >= 7,5% e suprime quando < 6,5%',
-      sugOk && !boxSugBaixa, `alta=${boxSugAlta && boxSugAlta.textContent.slice(0, 90)} | baixa=${!!boxSugBaixa}`);
+    check('5. Rebalanceamento sugere R$ 40-50 quando RF < meta e taxa >= 7,5%, suprime < 6,5% e suprime com RF >= meta',
+      sugOk && !boxSugBaixa && !boxSugAcimaMeta,
+      `alta=${boxSugAltaTxt} | baixa=${!!boxSugBaixa} | acimaMeta=${!!boxSugAcimaMeta}`);
 
     // 6. Conselheiro: ntnb vindo do robô + alertas >= 8% e < 6,5%
     window.FEHMIR_TESOURO = tesOrig ? JSON.parse(JSON.stringify(tesOrig)) : undefined;

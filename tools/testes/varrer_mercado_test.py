@@ -42,13 +42,15 @@ def main() -> int:
     r4 = resolver_cotacao("PETR4.SA", diario_velho, {"c": [41.78], "d1": "2026-12-04"}, hoje_seg, buscador_yahoo=fb_nao_deve)
     assert r4["velho_antes"] is False and r4["p_velho"] is False and not chamou, r4
 
-    # 5. Validação do dados/mercado.js gerado: todo ativo possui campo 'd' (ISO) e contagem consistente
+    # 5. Validação do dados/mercado.js gerado: todo ativo possui campo 'd' (ISO) e pVelho coerente com FEHMIR_MERCADO_META.gerado
     m_txt = (ROOT / "dados" / "mercado.js").read_text(encoding="utf-8")
     merc = json.loads(re.search(r"FEHMIR_MERCADO\s*=\s*(\[.*?\]);", m_txt, re.S).group(1))
+    meta_m = re.search(r"FEHMIR_MERCADO_META\s*=\s*\{[^}]*\"gerado\"\s*:\s*\"(\d{4}-\d{2}-\d{2})", m_txt)
+    ref_data = dt.date.fromisoformat(meta_m.group(1)) if meta_m else dt.date.today()
     assert len(merc) > 100, f"mercado.js pequeno demais: {len(merc)}"
     sem_d = [x.get("t") for x in merc if not x.get("d")]
     assert not sem_d, f"Ativos sem campo 'd' em dados/mercado.js: {sem_d[:10]}"
-    velhos_calc = [x["t"] for x in merc if _dias_uteis_entre(dt.date.fromisoformat(x["d"]), dt.date.today()) > 1]
+    velhos_calc = [x["t"] for x in merc if _dias_uteis_entre(dt.date.fromisoformat(x["d"]), ref_data) > 1]
     sem_flag = [t for t in velhos_calc if not next(x for x in merc if x["t"] == t).get("pVelho")]
     assert not sem_flag, f"Ativos velhos sem pVelho=True: {sem_flag[:10]}"
 

@@ -5017,6 +5017,88 @@ function fehmirObterHist(ticker) {
 }
 window.fehmirObterHist = fehmirObterHist;
 
+/* ---------- Fonte única do preço (Rodada 51) ----------
+   Brapi ao vivo > mais recente por data entre FEHMIR_MERCADO (m.d || meta.gerado) e FEHMIR_HIST (d1 || d[-1]); empate -> mercado. */
+function _fehmirIsoData(str) {
+  if (!str || typeof str !== 'string') return '';
+  const s = str.trim();
+  if (s === 'AO VIVO') return '9999-12-31';
+  const mIso = s.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (mIso) return mIso[1];
+  const mBr = s.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/);
+  if (mBr) {
+    let y = mBr[3] ? parseInt(mBr[3], 10) : new Date().getFullYear();
+    if (y < 100) y += 2000;
+    return String(y) + '-' + String(mBr[2]).padStart(2, '0') + '-' + String(mBr[1]).padStart(2, '0');
+  }
+  return '';
+}
+function fehmirPrecoAtivo(ticker, opts) {
+  const t = String(ticker || '').trim().toUpperCase();
+  if (!t) return null;
+  opts = opts || {};
+  const cad = opts.item || (typeof fehmirItemCadastro === 'function' ? fehmirItemCadastro(t) : null);
+  if (!opts.ignorarVivo && cad && cad.fontePreco === 'Brapi' && Number(cad.preco) > 0) {
+    const isoV = _fehmirIsoData(String(cad.precoHora || '')) || _fehmirIsoData(new Date().toISOString());
+    return {
+      preco: Number(cad.preco),
+      data: isoV || null,
+      dataFmt: isoV ? (isoV.slice(8, 10) + '/' + isoV.slice(5, 7)) : 'hoje',
+      fonte: 'Brapi',
+      range: Array.isArray(cad.range) ? cad.range : null
+    };
+  }
+  let mercCand = null;
+  if (Array.isArray(window.FEHMIR_MERCADO)) {
+    const m = window.FEHMIR_MERCADO.find(x => x && x.t === t);
+    if (m && m.p != null && Number(m.p) > 0) {
+      const mIso = _fehmirIsoData(String(m.d || (window.FEHMIR_MERCADO_META && window.FEHMIR_MERCADO_META.gerado) || ''));
+      mercCand = {
+        preco: Number(m.p),
+        data: mIso || null,
+        dataFmt: mIso ? (mIso.slice(8, 10) + '/' + mIso.slice(5, 7)) : '',
+        fonte: 'mercado',
+        range: (m.min != null && m.max != null) ? [Number(m.min), Number(m.max)] : null
+      };
+    }
+  }
+  let histCand = null;
+  const h = (typeof fehmirObterHist === 'function' ? fehmirObterHist(t) : null) || (window.FEHMIR_HIST && window.FEHMIR_HIST[t]);
+  if (h && Array.isArray(h.c) && h.c.length > 0) {
+    const ultC = Number(h.c[h.c.length - 1]);
+    if (ultC > 0) {
+      const dRaw = h.d1 || (Array.isArray(h.d) && h.d.length ? h.d[h.d.length - 1] : '') || (window.FEHMIR_HIST_META && window.FEHMIR_HIST_META.gerado) || '';
+      const hIso = _fehmirIsoData(String(dRaw));
+      histCand = {
+        preco: ultC,
+        data: hIso || null,
+        dataFmt: hIso ? (hIso.slice(8, 10) + '/' + hIso.slice(5, 7)) : '',
+        fonte: 'fechamento',
+        range: [Math.min(...h.c), Math.max(...h.c)]
+      };
+    }
+  }
+  if (mercCand && histCand) {
+    const escolhido = ((mercCand.data || '') >= (histCand.data || '')) ? mercCand : histCand;
+    if (!escolhido.range) escolhido.range = mercCand.range || histCand.range || null;
+    return escolhido;
+  }
+  if (mercCand) return mercCand;
+  if (histCand) return histCand;
+  if (cad && Number(cad.preco) > 0) {
+    const cIso = _fehmirIsoData(String(cad.atual || ''));
+    return {
+      preco: Number(cad.preco),
+      data: cIso || null,
+      dataFmt: cad.atual || '',
+      fonte: cad.fontePreco || 'cadastro',
+      range: Array.isArray(cad.range) ? cad.range : null
+    };
+  }
+  return null;
+}
+window.fehmirPrecoAtivo = fehmirPrecoAtivo;
+
 /* ---------- Fonte única dos indicadores (31/10/2026) ----------
    O cadastro tem dy/pl/pvp/roe digitados no início de outubro; parte das telas lia esse valor e parte o do robô
    (achado: DY diferente nos 18 ativos da carteira dentro do próprio modal). Aqui, uma vez por carga de preços:
@@ -5093,12 +5175,13 @@ function fehmirFontePreco(t) {
     const h = fehmirFmtHoraSP(x.precoHora);
     return { fonte: 'Brapi', quando: h ? h.texto : '', texto: 'Brapi, ' + (h ? h.texto : 'hora não informada') };
   }
-  if (x && x.fontePreco === 'robô' && x.atual) {
-    const varr = String(x.atual).includes('varredura'), d = String(x.atual).replace(' (varredura)', '');
-    return { fonte: 'robô', quando: d, texto: 'robô, ' + (varr ? 'varredura de mercado de ' : 'fechamento de ') + d };
+  const pa = typeof fehmirPrecoAtivo === 'function' ? fehmirPrecoAtivo(t, { item: x }) : null;
+  if (pa && pa.fonte === 'mercado' && pa.dataFmt) {
+    return { fonte: 'robô', quando: pa.dataFmt, texto: 'robô, varredura de mercado de ' + pa.dataFmt };
   }
-  const H = window.FEHMIR_HIST && window.FEHMIR_HIST[t];
-  if (H && H.d1) { const d = H.d1.slice(8, 10) + '/' + H.d1.slice(5, 7); return { fonte: 'robô', quando: d, texto: 'robô, fechamento de ' + d }; }
+  if (pa && pa.fonte === 'fechamento' && pa.dataFmt) {
+    return { fonte: 'robô', quando: pa.dataFmt, texto: 'robô, fechamento de ' + pa.dataFmt };
+  }
   if (x && x.atual) return { fonte: 'cadastro', quando: x.atual, texto: 'cadastro de ' + x.atual + ' (sem cotação do robô: conferir)' };
   return { fonte: 'extrato', quando: '', texto: 'sem cotação: último preço do extrato' };
 }
@@ -5121,26 +5204,6 @@ window.fehmirTitle = fehmirTitle;
 function aplicarPrecosDoRobo() {
   if (typeof window.FEHMIR_HIST === "undefined" && typeof window.FEHMIR_MERCADO === "undefined") return;
 
-  function parseDataStr(str) {
-    if (!str || typeof str !== "string") return 0;
-    if (str === "AO VIVO") return 9999999999999;
-    const m = str.match(/^(\d{1,2})\/(\d{1,2})/);
-    if (m) return new Date(2026, parseInt(m[2], 10) - 1, parseInt(m[1], 10)).getTime();
-    const mIso = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (mIso) return new Date(parseInt(mIso[1], 10), parseInt(mIso[2], 10) - 1, parseInt(mIso[3], 10)).getTime();
-    return 0;
-  }
-
-  const mercMap = {};
-  let mercDataFmt = "", mercTime = 0;
-  if (Array.isArray(window.FEHMIR_MERCADO) && window.FEHMIR_MERCADO_META && window.FEHMIR_MERCADO_META.gerado) {
-    const ger = String(window.FEHMIR_MERCADO_META.gerado);
-    mercTime = parseDataStr(ger);
-    const mPart = ger.split(" ")[0].split("-");
-    if (mPart.length === 3) mercDataFmt = mPart[2] + "/" + mPart[1];
-    window.FEHMIR_MERCADO.forEach(x => { if (x && x.t) mercMap[x.t] = x; });
-  }
-
   const hist = window.FEHMIR_HIST || {};
   let countAtualizados = 0;
   let latestFechamento = "";
@@ -5158,63 +5221,33 @@ function aplicarPrecosDoRobo() {
 
   listas.forEach(arr => {
     arr.forEach(item => {
-      if (!item || !item.t || item.atual === "AO VIVO") return;
+      if (!item || !item.t || item.atual === "AO VIVO" || item.fontePreco === "Brapi") return;
       const t = item.t;
       const precoOrig = item.preco;
-      let cand = null;
+      const cand = typeof fehmirPrecoAtivo === "function" ? fehmirPrecoAtivo(t, { ignorarVivo: true, item }) : null;
 
-      const hItem = typeof fehmirObterHist === "function" ? fehmirObterHist(t) : hist[t];
-      if (hItem && Array.isArray(hItem.c) && hItem.c.length > 0) {
-        const c = hItem.c;
-        const d1 = hItem.d1 || "";
-        const tTime = parseDataStr(d1);
-        let dFmt = "";
-        const dPart = d1.split("-");
-        if (dPart.length === 3) dFmt = dPart[2] + "/" + dPart[1];
-
-        cand = {
-          preco: c[c.length - 1],
-          range: [Math.min(...c), Math.max(...c)],
-          data: dFmt,
-          time: tTime,
-          fonte: "fechamento"
-        };
-      }
-
-      if (mercMap[t] && mercMap[t].p != null) {
-        const m = mercMap[t];
-        if (!cand || mercTime >= cand.time) {
-          cand = {
-            preco: m.p,
-            range: (m.min != null && m.max != null) ? [m.min, m.max] : (cand ? cand.range : null),
-            data: mercDataFmt || (cand ? cand.data : ""),
-            time: mercTime,
-            fonte: "mercado"
-          };
-        }
-      }
-
-      if (cand && cand.preco != null) {
+      if (cand && (cand.fonte === "mercado" || cand.fonte === "fechamento") && cand.preco > 0) {
         if (precoOrig && cand.preco > 0) {
           const rz = precoOrig / cand.preco;
           if (rz > 1.6 || rz < 0.625) {
-            const hS = window.FEHMIR_HIST && window.FEHMIR_HIST[t];
+            const hS = hist[t];
             const serie1A = hS && Array.isArray(hS.c) ? hS.c.filter(v => v > 0) : [];
             const negociou = serie1A.length && Math.max(...serie1A) >= precoOrig * 0.8 && Math.min(...serie1A) <= precoOrig * 1.25;
             if (!negociou) item.splitSuspeito = true;
           }
         }
-        const currTime = parseDataStr(item.atual);
-        if (cand.time > currTime) {
+        const candIso = cand.data || _fehmirIsoData(cand.dataFmt);
+        const currIso = _fehmirIsoData(item.atual);
+        if (item.fontePreco === "robô" || !currIso || !candIso || candIso >= currIso) {
           item.preco = cand.preco;
           if (cand.range && cand.range[0] != null) item.range = cand.range;
-          item.atual = cand.fonte === "mercado" ? (cand.data + " (varredura)") : cand.data;
+          item.atual = cand.fonte === "mercado" ? ((cand.dataFmt || "") + " (varredura)") : (cand.dataFmt || item.atual);
           item.fontePreco = "robô";
           countAtualizados++;
-          if (cand.fonte === "fechamento") {
-            if (!latestFechamento || cand.time > parseDataStr(latestFechamento)) latestFechamento = cand.data;
-          } else {
-            if (!latestMercado || cand.time > parseDataStr(latestMercado)) latestMercado = cand.data;
+          if (cand.fonte === "fechamento" && candIso) {
+            if (!latestFechamento || candIso > latestFechamento) latestFechamento = candIso;
+          } else if (cand.fonte === "mercado" && candIso) {
+            if (!latestMercado || candIso > latestMercado) latestMercado = candIso;
           }
         }
       }
@@ -5224,7 +5257,10 @@ function aplicarPrecosDoRobo() {
   fehmirHidratarIndicadores(listas);
 
   // selo: a data mais recente entre o fechamento do histórico e a varredura de mercado (a mesma que as tabelas usam)
-  if (countAtualizados > 0) window.roboDataSelo = (latestMercado && parseDataStr(latestMercado) > parseDataStr(latestFechamento)) ? latestMercado : latestFechamento;
+  if (countAtualizados > 0) {
+    const maxIso = (latestMercado && latestMercado >= latestFechamento) ? latestMercado : latestFechamento;
+    if (maxIso) window.roboDataSelo = maxIso.slice(8, 10) + "/" + maxIso.slice(5, 7);
+  }
   if (typeof fehmirAtualizarSeloPreco === "function") fehmirAtualizarSeloPreco();
   if (typeof window.limparCacheTetoOficial === "function") window.limparCacheTetoOficial();
 }
@@ -5526,7 +5562,8 @@ function fehmirPromoverPosicoesDoRadar(posExtratoArg) {
         preco: preco,
         saldo: Number((pInfo.quant * preco).toFixed(2)),
         ideal: null,
-        atual: fonte.atual || window.roboDataSelo || 'Extrato',
+        atual: (pObj && pObj.fonte === 'Brapi') ? 'AO VIVO' : ((pObj && pObj.dataFmt) ? (pObj.fonte === 'mercado' ? pObj.dataFmt + ' (varredura)' : pObj.dataFmt) : (fonte.atual || window.roboDataSelo || 'Extrato')),
+        fontePreco: (pObj && pObj.fonte === 'Brapi') ? 'Brapi' : ((pObj && (pObj.fonte === 'mercado' || pObj.fonte === 'fechamento')) ? 'robô' : (fonte.fontePreco || 'cadastro')),
         range: (Array.isArray(fonte.range) && fonte.range.length === 2) ? fonte.range : [preco, preco],
         _promovido: true,
         _semCadastro: false
@@ -6246,7 +6283,8 @@ function loadCalcPreset(ticker){
     const a = U[ticker];
     const H = window.FEHMIR_HIST && window.FEHMIR_HIST[ticker];
     const C = window.FEHMIR_FUND_CVM && window.FEHMIR_FUND_CVM[ticker];
-    const preco = H && H.c && H.c.length ? H.c[H.c.length - 1] : (a && a.preco);
+    const paCalc = typeof fehmirPrecoAtivo === 'function' ? fehmirPrecoAtivo(ticker, { item: a }) : null;
+    const preco = (paCalc && paCalc.preco > 0) ? paCalc.preco : (a && a.preco);
     if (a || H) {
       const av = (a && typeof window.fehmirAvaliar === 'function') ? window.fehmirAvaliar(a) : null;
       const lpa = (C && C.lpa) || (a && a.lpa) || null, vpa = (C && C.vpa) || (a && a.vpa) || null;
@@ -8327,8 +8365,9 @@ const RADAR_DATA = [
     const ticker = a.t;
     const fB = F_BRAPI[ticker];
     const fC = F_CVM[ticker];
-    const H = window.FEHMIR_HIST && window.FEHMIR_HIST[ticker];
-    const precoRobo = (H && Array.isArray(H.c) && H.c.length) ? H.c[H.c.length - 1] : (typeof a.preco === "number" ? a.preco : null);
+    const H = (typeof fehmirObterHist === "function" ? fehmirObterHist(ticker) : null) || (window.FEHMIR_HIST && window.FEHMIR_HIST[ticker]);
+    const paFund = typeof fehmirPrecoAtivo === "function" ? fehmirPrecoAtivo(ticker, { item: a }) : null;
+    const precoRobo = (paFund && paFund.preco > 0) ? paFund.preco : (typeof a.preco === "number" ? a.preco : null);
 
     // Brapi completo: quando tem VPA e ROE e não é parcial
     const brapiCompleto = fB && !fB.parcial && fB.vpa != null && fB.roe != null;
@@ -8657,7 +8696,8 @@ function detalharScoreAtivo(r) {
   let fgScore = 50;
   if (r.fgScore != null) fgScore = r.fgScore;
   else if (H && H.c && H.c.length >= 20) {
-    const ult = H.c[H.c.length - 1];
+    const paMom = typeof fehmirPrecoAtivo === "function" ? fehmirPrecoAtivo(r.t, { item: r }) : null;
+    const ult = (paMom && paMom.preco > 0) ? paMom.preco : H.c[H.c.length - 1];
     const mm = H.c.reduce((a, b) => a + b, 0) / H.c.length;
     const dist = (ult / mm - 1) * 100;
     fgScore = Math.min(100, Math.max(0, 50 + dist * 2));
@@ -9059,7 +9099,8 @@ function renderSetorialView(list) {
   Object.keys(U).forEach(t => {
     const a = U[t]; if (!a) return;
     const h = H[t], m = M[t] || {};
-    const preco = h && h.c && h.c.length ? h.c[h.c.length - 1] : (m.p || a.preco);
+    const paSet = typeof fehmirPrecoAtivo === 'function' ? fehmirPrecoAtivo(t, { item: a }) : null;
+    const preco = (paSet && paSet.preco > 0) ? paSet.preco : (m.p || a.preco);
     if (!(preco > 0)) return;
     const liq = m.liq != null ? m.liq : null;
     if (soLiquidos && liq != null && liq < 1) return;
@@ -9349,7 +9390,8 @@ function openModal(ticker) {
   if (!r && typeof window !== 'undefined' && window.FEHMIR_HIST && window.FEHMIR_HIST[tUpper]) {
     const h = window.FEHMIR_HIST[tUpper];
     const isFii = tUpper.endsWith('11');
-    const pReal = h.preco || (h.cotacoes && h.cotacoes.length ? h.cotacoes[h.cotacoes.length - 1].p : (h.c && h.c.length ? h.c[h.c.length - 1] : 10.0));
+    const paModal = typeof fehmirPrecoAtivo === 'function' ? fehmirPrecoAtivo(tUpper) : null;
+    const pReal = (paModal && paModal.preco > 0) ? paModal.preco : (h.preco || (h.cotacoes && h.cotacoes.length ? h.cotacoes[h.cotacoes.length - 1].p : (h.c && h.c.length ? h.c[h.c.length - 1] : 10.0)));
     const dpaReal = h.dpa12 || (h.proventos && h.proventos.length ? h.proventos.slice(-12).reduce((acc, p) => acc + (p.v || 0), 0) : null);
     const dyReal = dpaReal && pReal ? (dpaReal / pReal) * 100 : (h.dy || (isFii ? 13.0 : 8.0));
     r = {
@@ -9505,7 +9547,7 @@ function openModal(ticker) {
   // Dividend yield de 12 meses pelo robô; avisa quando há provento extraordinário no período.
   const elDy = document.getElementById('m-dy');
   if (elDy) {
-    const pDy = (r.preco > 0) ? r.preco : (cV.length ? cV[cV.length - 1] : 0);
+    const pDy = (r.preco > 0) ? r.preco : ((typeof fehmirPrecoAtivo === 'function' && (fehmirPrecoAtivo(r.t, { item: r }) || {}).preco) || (cV.length ? cV[cV.length - 1] : 0));
     if (Hv && Hv.dpa12 != null && pDy > 0) {
       const ult = Hv.d && Hv.d.length ? Hv.d[Hv.d.length - 1] : '';
       const desde = ult ? (+ult.slice(0, 4) - 1) + ult.slice(4) : '';
@@ -9727,8 +9769,8 @@ function openModal(ticker) {
         });
         Object.keys(window.FEHMIR_FII_RESULTADO || {}).forEach(tk => {
           if (tk !== r.t && !candsMap.has(tk)) {
-            const h = typeof fehmirObterHist === 'function' ? fehmirObterHist(tk) : null;
-            const px = (h && h.c && h.c.length) ? h.c[h.c.length - 1] : null;
+            const paTr = typeof fehmirPrecoAtivo === 'function' ? fehmirPrecoAtivo(tk) : null;
+            const px = (paTr && paTr.preco > 0) ? paTr.preco : null;
             if (px > 0) candsMap.set(tk, { t: tk, preco: px });
           }
         });
@@ -12718,13 +12760,22 @@ function obterPrecoAtivo(ticker, data) {
   const h = hist && hist[t];
   const isIntl = INTL_TICKERS.includes(t) || (h && h.moeda === 'USD');
 
-  // 0. Preço de hoje ao vivo (Brapi): mesmo número das tabelas, do Meus Ativos e do patrimônio
-  if (!data && !isIntl) {
-    const vivo = fehmirItemCadastro(t);
-    if (vivo && vivo.fontePreco === 'Brapi' && vivo.preco > 0) return { preco: vivo.preco, semCotacao: false, fonte: 'Brapi' };
+  // 0. Fonte única do preço atual (!data)
+  if (!data) {
+    const pa = typeof fehmirPrecoAtivo === 'function' ? fehmirPrecoAtivo(t) : null;
+    if (pa && pa.preco > 0) {
+      if (isIntl) {
+        const cambio = obterCotacaoDolar(data);
+        if (cambio == null || isNaN(cambio) || cambio <= 0) {
+          return { preco: null, precoUSD: pa.preco, cambio: null, semCotacao: true, moeda: 'USD' };
+        }
+        return { preco: Number((pa.preco * cambio).toFixed(2)), precoUSD: pa.preco, cambio, semCotacao: false, moeda: 'USD', fonte: pa.fonte };
+      }
+      return { preco: pa.preco, semCotacao: false, fonte: pa.fonte };
+    }
   }
 
-  // 1. Robô de histórico (FEHMIR_HIST)
+  // 1. Robô de histórico (FEHMIR_HIST) — lookup histórico quando `data` foi informada
   if (h && Array.isArray(h.c) && h.c.length > 0) {
     let p = 0;
     if (data && Array.isArray(h.d) && h.d.length > 0) {
@@ -18710,7 +18761,8 @@ function renderBussolaCenario(cenarioId) {
     try {
       const U = typeof window.fehmirUniverso === 'function' ? window.fehmirUniverso() : {};
       const aP = U[p.t], hP = window.FEHMIR_HIST && window.FEHMIR_HIST[p.t], cP = window.FEHMIR_FUND_CVM && window.FEHMIR_FUND_CVM[p.t];
-      const preco = hP && hP.c && hP.c.length ? hP.c[hP.c.length - 1] : (aP && aP.preco);
+      const paP = typeof fehmirPrecoAtivo === 'function' ? fehmirPrecoAtivo(p.t, { item: aP }) : null;
+      const preco = (paP && paP.preco > 0) ? paP.preco : (aP && aP.preco);
       const partes = [];
       const vpaP = (cP && cP.vpa) || (aP && aP.vpa);
       if (preco && vpaP) partes.push('P/VP ' + (preco / vpaP).toFixed(2).replace('.', ','));
@@ -19052,8 +19104,14 @@ initCollapsibleBlocks();
       metodo: "P/VP vs. ROE + Graham (Bazin só com média de 5 anos)",
       chave: "VSO, lançamentos em 12m, landbank, distratos, caixa líquido, exposição ao MCMV",
       armadilha: "Inércia contábil (POC): lucro bom sem lançamentos novos, caso LAVV3" },
+    { id: "papel_embalagem", margemMin: 20, nome: "Papel & Embalagens", base: false, premio: 2.0, taxaFixa: 9.0,
+      taxaFonte: "9% (papel & embalagens, decisão 20/12/2026)", payout: 50, ciclico: true, haircut: 1.0,
+      match: /embalag/i, tickers: ["KLBN11", "KLBN3", "KLBN4"],
+      metodo: "Bazin de meio de ciclo (mediana 5A, sem corte)",
+      chave: "Volume de embalagens (papelão ondulado), preço do kraftliner, Dív.Líq/EBITDA, fim do capex (Puma II)",
+      armadilha: "Alavancagem alta (3,3–3,5x) e receita não recorrente (venda de madeira) inflando o caixa" },
     { id: "commodity", margemMin: 20, nome: "Commodities (petróleo, mineração, siderurgia, celulose, agro)", base: false, premio: 5.0, payout: 50, ciclico: true, haircut: 0.75,
-      match: /petr[oó]leo|miner|sider|celulose|agroneg|\bagro\b|qu[íi]mic/i, tickers: ["PETR4", "PETR3", "PRIO3", "VALE3", "RECV3", "BRAV3", "SUZB3", "KLBN4", "GGBR4", "CSNA3", "UNIP6", "UNIP3"],
+      match: /petr[oó]leo|miner|sider|celulose|agroneg|\bagro\b|qu[íi]mic/i, tickers: ["PETR4", "PETR3", "PRIO3", "VALE3", "RECV3", "BRAV3", "SUZB3", "GGBR4", "CSNA3", "UNIP6", "UNIP3"],
       metodo: "EV/EBITDA de meio de ciclo + Bazin com lucro normalizado (−25%)",
       chave: "Custo de produção na curva global, preço da commodity vs. média de 5 anos, Dív.Líq/EBITDA ≤ 1,5x",
       armadilha: "P/L baixo = topo de ciclo (lógica invertida): comprar quando o setor está odiado" }
@@ -19071,6 +19129,12 @@ initCollapsibleBlocks();
     rever: "se dividendos de FII passarem a ser tributados: ativo = false"
   };
   if (typeof window !== "undefined") window.FII_AJUSTE_IR = FII_AJUSTE_IR;
+  // Rodada 52: CSLL dos bancos aprovada em 11/12/2026 subindo de 20% para 25% a partir de abr/2027 (carga IR+CSLL 45% -> 50%).
+  // Fonte: dossiês ITUB4/ITSA4 de 17/12/2026 (estimativas BTG/corretoras de -4% a -7% no lucro do Itaú; fator teórico 0,50 / 0,55).
+  const FATOR_CSLL_BANCOS = Number(((1 - 0.50) / (1 - 0.45)).toFixed(4)); // 0.9091
+  const FRAC_BANCO_ITSA = 0.90; // ITSA4: ~90% do resultado consolidado vem do Itaú (simplificação sobre LPA consolidado)
+  const BANCOS_CSLL_EXPLICITOS = new Set(["BRSR6", "PINE4"]);
+  if (typeof window !== "undefined") window.FATOR_CSLL_BANCOS = FATOR_CSLL_BANCOS;
   const FII_TIPOS = [
     { id: "dev", margemMin: 0, nome: "FII · Desenvolvimento", semTeto: true, match: /desenvolv/i,
       chave: "Cronograma de obra, vendas de unidades, fonte da distribuição", armadilha: "Dividendo que depende do futuro não é renda (MFII11)" },
@@ -19512,15 +19576,17 @@ initCollapsibleBlocks();
       return retMetodo("Holding (NAV " + polEm.participada + " − " + descPct + "%)", S.metodo || "Holding avaliada pela participação na controlada.");
     }
 
-    // Regra 3: Commodities (cíclico - Rodada 9 Parte A & D; Rodada 33 Léo DCF)
-    if (S.id === "commodity" || /petr[oó]leo|miner|sider|celulose|agroneg/i.test(a.setor || "") || /petr[oó]leo|miner|sider|celulose|agroneg/i.test(S.nome || "")) {
+    // Regra 3: Commodities e Papel & Embalagens (cíclicos - Rodada 9, Rodada 33, Rodada 53)
+    if (S.id === "commodity" || S.id === "papel_embalagem" || /petr[oó]leo|miner|sider|celulose|agroneg/i.test(a.setor || "") || /petr[oó]leo|miner|sider|celulose|agroneg/i.test(S.nome || "")) {
       if (polEmValida && polEm.tipo === "dcf_leo") {
         return retMetodo("DCF Léo", "Commodity avaliada pelo método DCF do Léo refeito nos dados atuais.");
       }
       const anos5 = ["2021", "2022", "2023", "2024", "2025"];
+      const mkEm = (S.id === "papel_embalagem" && typeof window !== "undefined" && Array.isArray(window.FEHMIR_MERCADO)) ? window.FEHMIR_MERCADO.find(x => x && x.t === a.t) : null;
+      const dpaAnoEm = (HY && HY.dpaAno) ? HY.dpaAno : (mkEm && mkEm.dpaAno ? mkEm.dpaAno : null);
       let anosComDiv5 = 5;
-      if (HY && HY.dpaAno) {
-        anosComDiv5 = anos5.filter(y => HY.dpaAno[y] > 0).length;
+      if (dpaAnoEm) {
+        anosComDiv5 = anos5.filter(y => dpaAnoEm[y] > 0).length;
       } else if (HY && HY.anos5 != null) {
         anosComDiv5 = HY.anos5;
       }
@@ -19528,10 +19594,13 @@ initCollapsibleBlocks();
       const payEmp = (a.payout != null && !isNaN(a.payout)) ? a.payout : S.payout;
       const plEmp = (a.pl != null) ? numBR(a.pl) : null;
       const lpaEmp = (a.lpa != null && a.lpa <= 0) ? null : (a.lpa > 0) ? a.lpa : (plEmp > 0 && a.preco ? a.preco / plEmp : null);
-      // Dividendo suspenso (nada nos últimos 12 meses ou em 2025): a mediana dos anos de boom não vale.
-      const divSuspenso = !!(HY && ((HY.dpa12 != null && HY.dpa12 <= 0) || (HY.dpaAno && !(HY.dpaAno["2025"] > 0))));
+      // Em Papel & Embalagens, não confundir dpa12=0 do Yahoo com suspensão quando há dividendo cheio nos anos fechados (ex.: 2025 > 0).
+      const sem2025 = !!(dpaAnoEm && !(dpaAnoEm["2025"] > 0));
+      const divSuspenso = (S.id === "papel_embalagem")
+        ? sem2025
+        : !!(HY && ((HY.dpa12 != null && HY.dpa12 <= 0) || (HY.dpaAno && !(HY.dpaAno["2025"] > 0))));
 
-      if (anosComDiv5 <= 3 || payEmp < 30 || divSuspenso) {
+      if (anosComDiv5 <= 3 || (S.id !== "papel_embalagem" && payEmp < 30) || divSuspenso) {
         if (lpaEmp > 0) {
           const motivoCiclico = divSuspenso
             ? "Cíclica com dividendo suspenso (nada nos últimos 12 meses ou em 2025): lucro normalizado por meio de ciclo."
@@ -19544,7 +19613,12 @@ initCollapsibleBlocks();
         }
       }
 
-      return retMetodo("Bazin de meio de ciclo (mediana 5A × 0,75)", "Cíclica: lucro de pico engana; usa a mediana dos dividendos de 5 anos (2021-2025) com corte de 25%.");
+      const haircutCiclo = (S && S.haircut != null) ? Number(S.haircut) : 0.75;
+      if (haircutCiclo >= 1) {
+        return retMetodo(S.metodo || "Bazin de meio de ciclo (mediana 5A, sem corte)", S.nome + " (cíclico): usa a mediana dos dividendos de 5 anos (2021-2025), sem corte adicional.");
+      }
+      const cortePctTxt = fmtN((1 - haircutCiclo) * 100, 0);
+      return retMetodo("Bazin de meio de ciclo (mediana 5A × " + fmtN(haircutCiclo, 2) + ")", "Cíclica: lucro de pico engana; usa a mediana dos dividendos de 5 anos (2021-2025) com corte de " + cortePctTxt + "%.");
     }
 
     // Regra Imobiliária de renda (galpões logísticos, shoppings e propriedades para renda)
@@ -19791,11 +19865,19 @@ initCollapsibleBlocks();
       ? window.FEHMIR_MERCADO.find(x => x && x.t === a.t)
       : null;
     const ehBancoT = S.id === "banco" || /banc/i.test(a.setor || "") || /banc/i.test(S.nome || "");
+    const ehBancoCsll = ehBancoT || BANCOS_CSLL_EXPLICITOS.has(a.t);
+    const ehHoldingBanco = HOLDINGS.has(a.t);
+    const fatorCsll = ehBancoCsll ? (ehHoldingBanco ? (1 - FRAC_BANCO_ITSA * (1 - FATOR_CSLL_BANCOS)) : FATOR_CSLL_BANCOS) : 1;
+    const csllSrcTxt = ehBancoCsll
+      ? (ehHoldingBanco
+          ? "lucro × 0,909 pela CSLL 25% (aprovada 11/12/26) s/ ~90% Itaú → fator 0,918"
+          : "lucro × 0,909 pela CSLL 25% (aprovada 11/12/26)")
+      : "";
     const ehImobT = /log[íi]stica|properties|shopping|imobili.*renda|explora[çc][ãa]o de im[oó]veis/i.test(a.setor || "") ||
                     ["LOGG3", "ALOS3", "MULT3", "IGTI11", "JHSF3"].includes(a.t);
-    const lpaBruto = !split ? (a.lpa > 0 ? a.lpa : (pl > 0 && a.preco ? a.preco / pl : ((!ehBancoT && (S.id === "commodity" || ehImobT || S.id === "consumo" || S.id === "industrial" || S.id === "construcao" || ["UNIP6", "UNIP3", "JHSF3"].includes(a.t)) && CV_T && CV_T.lpa != null) ? Number(CV_T.lpa) : null))) : null;
+    const lpaBruto = !split ? (a.lpa > 0 ? a.lpa : (pl > 0 && a.preco ? a.preco / pl : ((!ehBancoT && (S.id === "commodity" || S.id === "papel_embalagem" || ehImobT || S.id === "consumo" || S.id === "industrial" || S.id === "construcao" || ["UNIP6", "UNIP3", "JHSF3"].includes(a.t)) && CV_T && CV_T.lpa != null) ? Number(CV_T.lpa) : null))) : null;
     const normLpaInfo = fehmirNormalizarLpaSeguradora(a, S, lpaBruto, m);
-    const lpa = normLpaInfo.lpa;
+    let lpa = normLpaInfo.lpa;
     const HY = typeof fehmirObterHist === "function" ? fehmirObterHist(a.t) : (window.FEHMIR_HIST && window.FEHMIR_HIST[a.t]);
     const vpa = (a.vpa > 0) ? a.vpa : (HY && HY.vpa > 0 ? HY.vpa : (pvp > 0 && a.preco > 0 ? a.preco / pvp : ((!ehBancoT && CV_T && CV_T.vpa > 0) ? Number(CV_T.vpa) : null)));
 
@@ -19880,21 +19962,28 @@ initCollapsibleBlocks();
             const tOffset = (minDe > anoAtual) ? 0 : 1;
             let pv = 0;
             let tMax = 0;
+            let aplicouCsllFases = false;
             const partes = [];
             for (const f of transitorias) {
               const deY = Math.max(anoAtual, Number(f.de != null ? f.de : anoAtual));
               const ateY = Number(f.ate);
-              const dpaF = Math.max(0, Number(f.dpa) || 0);
+              const dpaBaseF = Math.max(0, Number(f.dpa) || 0);
               for (let y = deY; y <= ateY; y++) {
+                const fatorY = (ehBancoCsll && y >= 2027) ? fatorCsll : 1;
+                if (fatorY < 1) aplicouCsllFases = true;
+                const dpaF = dpaBaseF * fatorY;
                 const tExp = (y - anoAtual) + tOffset;
                 if (tExp > 0) {
                   pv += dpaF / Math.pow(1 + rEst, tExp);
                   if (tExp > tMax) tMax = tExp;
                 }
               }
-              partes.push((f.rotulo || (f.de + "–" + f.ate)) + " " + fR(dpaF));
+              partes.push((f.rotulo || (f.de + "–" + f.ate)) + " " + fR(dpaBaseF));
             }
-            const dpaFinal = Math.max(0, Number(faseFinal && faseFinal.dpa) || 0);
+            const anoFinalF = Number(faseFinal && (faseFinal.desde || (ultimaTrans ? Number(ultimaTrans.ate) + 1 : anoAtual)));
+            const fatorFinalF = (ehBancoCsll && anoFinalF >= 2027) ? fatorCsll : 1;
+            if (fatorFinalF < 1) aplicouCsllFases = true;
+            const dpaFinal = Math.max(0, Number(faseFinal && faseFinal.dpa) || 0) * fatorFinalF;
             const pvTerm = (dpaFinal / rEst) / Math.pow(1 + rEst, tMax);
             pv += pvTerm;
             partes.push((faseFinal.rotulo || ((faseFinal.desde || (ultimaTrans ? Number(ultimaTrans.ate) + 1 : anoAtual)) + "+")) + " " + fR(dpaFinal));
@@ -19903,16 +19992,21 @@ initCollapsibleBlocks();
             const dpaF1 = Number(pol.fases[0] && pol.fases[0].dpa) || 0;
             if (dpaF1 > 0) polTetoSemVolta = dpaF1 / rEst;
             polEstruturalSrc = "Dividendo projetado em fases (" + partes.join(" · ") + ") a " + fmtN(req, 1) + "% = " + fR(pv) +
-              (polTetoSemVolta ? " (sem volta: " + fR(polTetoSemVolta) + ")" : "");
+              (polTetoSemVolta ? " (sem volta: " + fR(polTetoSemVolta) + ")" : "") +
+              (aplicouCsllFases ? " · " + csllSrcTxt : "");
           }
         } else if (pol.dpa_projetado != null) {
-          const dpaEst = Number(pol.dpa_projetado);
+          const dpaOrigPol = Number(pol.dpa_projetado);
+          const anoPolBase = pol.desde ? Number(String(pol.desde).slice(0, 4)) : 2027;
+          const aplicaCsllPol = ehBancoCsll && (!anoPolBase || anoPolBase >= 2026);
+          const dpaEst = aplicaCsllPol ? (dpaOrigPol * fatorCsll) : dpaOrigPol;
           if (!(dpaEst > 0)) {
             polEstruturalSemDiv = true;
           } else if (rEst > 0) {
             polEstruturalTeto = dpaEst / rEst;
             base_dpa = "estrutural_permanente";
-            polEstruturalSrc = "Dividendo projetado estrutural (" + fR(dpaEst) + " ÷ " + fmtN(req, 1) + "% = " + fR(polEstruturalTeto) + ")" +
+            polEstruturalSrc = "Dividendo projetado estrutural (" + (aplicaCsllPol ? (fR(dpaOrigPol) + " → " + fR(dpaEst) + " [" + csllSrcTxt + "]") : fR(dpaEst)) +
+              " ÷ " + fmtN(req, 1) + "% = " + fR(polEstruturalTeto) + ")" +
               (pol.herdadoDeUnit ? (" [herdado de " + pol.herdadoDeUnit + " ÷ " + pol.divisorUnit + "]") : "");
           }
         }
@@ -20028,6 +20122,9 @@ initCollapsibleBlocks();
     // Spec 002 / US3 — Crescimento real limitado g
     const gi = fehmirCrescimentoReal(a.t, S, pay, m, rec);
     const g = gi.g;
+    const lpaAntesCsll = lpa;
+    const aplicouCsllLpa = !!(ehBancoCsll && lpa > 0);
+    if (aplicouCsllLpa) lpa = lpa * fatorCsll;
     let proj = null;
     let projMotivo = "";
     if (lpa > 0) {
@@ -20039,6 +20136,7 @@ initCollapsibleBlocks();
       }
     }
     const gTxt = gi.limitado ? ("g real " + fmtN(g, 1) + "% (limite)") : (g > 0 ? ("g real " + fmtN(g, 1) + "%") : ("g 0 (" + gi.motivoZero + ")"));
+    const lpaProjSrcTxt = aplicouCsllLpa ? (fR(lpaAntesCsll) + " → " + fR(lpa) + " [" + csllSrcTxt + "]") : fR(lpa);
 
     const radar = typeof RADAR_DATA !== "undefined" ? RADAR_DATA : [];
     const r = radar.find(x => x.t === a.t);
@@ -20153,7 +20251,7 @@ initCollapsibleBlocks();
       if (hist != null && hist > 0 && proj > 1.30 * hist) {
         aviso30 = " · ⚠️ projetivo 30%+ acima do pago — confirmar";
       }
-      src = "Projetivo " + fR(proj) + " (LPA " + fR(lpa) + " × " + payLabel + " × (1 + g) ÷ (taxa − g)) · " + gTxt +
+      src = "Projetivo " + fR(proj) + " (LPA " + lpaProjSrcTxt + " × " + payLabel + " × (1 + g) ÷ (taxa − g)) · " + gTxt +
         (hist ? " · " + histSrc + " (conferência)" : "") + aviso30;
     }
     // 1. MÉTODO GRAHAM (Industrial & Bens de capital; Construção & Incorporação; ou Payout < 30% / irregular)
@@ -20201,7 +20299,7 @@ initCollapsibleBlocks();
     // 2. MÉTODO P/L NORMALIZADO (Varejo & Consumo ou Cíclica irregular/reinveste)
     else if (em.metodo === "P/L normalizado") {
       const ehCommodity = S.id === "commodity" || /petr[oó]leo|miner|sider|celulose|agroneg/i.test(a.setor || "") || /petr[oó]leo|miner|sider|celulose|agroneg/i.test(S.nome || "");
-      const corteNorm = ehCommodity ? 0.25 : 0.15;
+      const corteNorm = (S.haircut != null) ? (1 - Number(S.haircut)) : (ehCommodity ? 0.25 : 0.15);
       if (lpa > 0) {
         const ultAnoPL = new Date().getFullYear() - 1;
         let medLpa5 = null;
@@ -20219,6 +20317,12 @@ initCollapsibleBlocks();
           const lpaUsadoPL = Math.min(lpa * (1 - corteNorm), medLpa5);
           teto = lpaUsadoPL / (req / 100);
           src = "P/L normalizado [LPA 12m " + fR(lpa) + " > 1,5× mediana 5A (" + fR(medLpa5) + ") → min(LPA×(1−" + fmtN(corteNorm * 100, 0) + "%), med 5A) = " + fR(lpaUsadoPL) + " ÷ " + fmtN(req, 1) + "%] = " + fR(teto) + (hist ? " · Bazin 5A " + fR(hist) + " (conferência)" : "");
+        } else if (S.ciclico && medLpa5 > 0 && lpa < 0.67 * medLpa5) {
+          // Revisão 21/12: piso = 0,67 × mediana (não a mediana inteira) e mantém o corte do setor (SUZB3 ia a 89,46 com preço 47,92).
+          const pisoPL = 0.67 * medLpa5;
+          const lpaUsadoPL = pisoPL * (1 - corteNorm);
+          teto = lpaUsadoPL / (req / 100);
+          src = "P/L normalizado [LPA 12m " + fR(lpa) + " < 0,67× mediana 5A (" + fR(medLpa5) + ") → piso " + fR(pisoPL) + " × (1 − " + fmtN(corteNorm * 100, 0) + "%) = " + fR(lpaUsadoPL) + " ÷ " + fmtN(req, 1) + "%] = " + fR(teto) + (hist ? " · Bazin 5A " + fR(hist) + " (conferência)" : "");
         } else {
           teto = (lpa * (1 - corteNorm)) / (req / 100);
           src = "P/L normalizado [LPA " + fR(lpa) + " × (1 − " + fmtN(corteNorm * 100, 0) + "%) ÷ " + fmtN(req, 1) + "%] = " + fR(teto) + (hist ? " · Bazin 5A " + fR(hist) + " (conferência)" : "");
@@ -20322,23 +20426,44 @@ initCollapsibleBlocks();
         src = "Imobiliária de renda: usando Bazin · " + (proj ? "Proj " + fR(proj) : "") + histSrc;
       }
     }
-    // 5. MÉTODO BAZIN DE MEIO DE CICLO (Commodities com dividendo regular nos 5 anos fechados)
-    else if (em.metodo === "Bazin de meio de ciclo (mediana 5A × 0,75)") {
+    // 5. MÉTODO BAZIN DE MEIO DE CICLO (Commodities e Papel & Embalagens com dividendo regular nos 5 anos fechados)
+    else if (/^Bazin de meio de ciclo/.test(em.metodo)) {
       let dpaMediana = null;
       let tetoCiclo = null;
       const anos5 = ["2021", "2022", "2023", "2024", "2025"];
-      if (HY && HY.dpaAno) {
-        const vals = anos5.map(y => HY.dpaAno[y] != null ? Number(HY.dpaAno[y]) : 0);
-        const sorted = [...vals].sort((x, y) => x - y);
-        dpaMediana = sorted[2];
-      } else if (HY && HY.dpa5 > 0) {
-        dpaMediana = HY.dpa5;
-      } else if (a.dpa5a > 0) {
-        dpaMediana = a.dpa5a;
-      } else if (a.dpa > 0) {
-        dpaMediana = a.dpa;
+      const haircutBazin = (S && S.haircut != null) ? Number(S.haircut) : 0.75;
+      // Regra E (classes/unit em Papel & Embalagens: KLBN4 = KLBN3 = KLBN11 ÷ 5)
+      let classeRefMsg = "";
+      const ucMatch = Object.entries(UNIT_COMPOSICAO).find(([, uc]) => Array.isArray(uc.classes) && uc.classes.includes(a.t));
+      if (ucMatch && S.id === "papel_embalagem") {
+        const [unitTk, uc] = ucMatch;
+        const hyU = typeof fehmirObterHist === "function" ? fehmirObterHist(unitTk) : (window.FEHMIR_HIST && window.FEHMIR_HIST[unitTk]);
+        const mkU = (typeof window !== "undefined" && Array.isArray(window.FEHMIR_MERCADO)) ? window.FEHMIR_MERCADO.find(x => x && x.t === unitTk) : null;
+        let dpaUnit = null;
+        if (hyU && hyU.dpaAno) {
+          const vU = anos5.map(y => hyU.dpaAno[y] != null ? Number(hyU.dpaAno[y]) : 0);
+          dpaUnit = [...vU].sort((x, y) => x - y)[2];
+        } else if (hyU && hyU.dpa5 > 0) dpaUnit = Number(hyU.dpa5);
+        else if (mkU && mkU.dpa5 > 0) dpaUnit = Number(mkU.dpa5);
+        if (dpaUnit > 0) {
+          dpaMediana = dpaUnit / uc.div;
+          classeRefMsg = " [classe " + unitTk + " ÷ " + uc.div + "]";
+        }
       }
-      const dpaCorte = (dpaMediana != null && dpaMediana > 0) ? dpaMediana * 0.75 : null;
+      if (!(dpaMediana > 0)) {
+        if (HY && HY.dpaAno) {
+          const vals = anos5.map(y => HY.dpaAno[y] != null ? Number(HY.dpaAno[y]) : 0);
+          const sorted = [...vals].sort((x, y) => x - y);
+          dpaMediana = sorted[2];
+        } else if (HY && HY.dpa5 > 0) {
+          dpaMediana = HY.dpa5;
+        } else if (a.dpa5a > 0) {
+          dpaMediana = a.dpa5a;
+        } else if (a.dpa > 0) {
+          dpaMediana = a.dpa;
+        }
+      }
+      const dpaCorte = (dpaMediana != null && dpaMediana > 0) ? dpaMediana * haircutBazin : null;
       tetoCiclo = (dpaCorte != null && dpaCorte > 0) ? dpaCorte / (req / 100) : null;
       if (polDpa != null && polDpa > 0) {
         const tetoPolC = polDpa / (req / 100);
@@ -20351,8 +20476,9 @@ initCollapsibleBlocks();
           (refHistC ? (teto < tetoPolC ? " · limitado pelo ciclo 5A (" + fR(refHistC) + ") → " + fR(teto) : " · ciclo 5A " + fR(refHistC) + " (só conferência)") : "");
       } else if (tetoCiclo != null && tetoCiclo > 0) {
         teto = tetoCiclo;
-        src = "Bazin de meio de ciclo [mediana 5A " + fR(dpaMediana) + " × 0,75 = " + fR(dpaCorte) + " ÷ " + fmtN(req, 1) + "% = " + fR(tetoCiclo) + "]" +
-          (proj ? " · Proj " + fR(proj) + " (conferência)" : "");
+        src = "Bazin de meio de ciclo" + classeRefMsg + " [mediana 5A " + fR(dpaMediana) + " × " + fmtN(haircutBazin, 2) + " = " + fR(dpaCorte) + " ÷ " + fmtN(req, 1) + "% = " + fR(tetoCiclo) + "]" +
+          (em.taxaSetorFonte ? " · taxa " + em.taxaSetorFonte : "") +
+          (proj && S.id !== "papel_embalagem" ? " · Proj " + fR(proj) + " (conferência)" : "");
       } else {
         if (lpa > 0) {
           const corteNorm = (S.haircut != null) ? (1 - S.haircut) : 0.25;
@@ -20383,7 +20509,7 @@ initCollapsibleBlocks();
         motivoBase = S.ciclico ? "ciclica" : (rec.emRecuperacao ? "recuperacao" : "transmissora");
         const motivoMenor = S.ciclico ? " (cíclica)" : (rec.emRecuperacao ? (" (recuperação: " + rec.motivo + ")") : " (transmissora: lucro IFRS acima do regulatório, vale o dividendo pago)");
         const projParte = (proj != null && proj > 0)
-          ? ("Projetivo " + fR(proj) + " (LPA " + fR(lpa) + " × " + payLabel + (S.haircut ? " × " + fmtN(S.haircut * 100, 0) + "%" : "") + " × (1 + g) ÷ (taxa − g)) · " + gTxt)
+          ? ("Projetivo " + fR(proj) + " (LPA " + lpaProjSrcTxt + " × " + payLabel + (S.haircut ? " × " + fmtN(S.haircut * 100, 0) + "%" : "") + " × (1 + g) ÷ (taxa − g)) · " + gTxt)
           : (projMotivo ? ("Projetivo indisponível " + projMotivo) : "");
         src = (projParte ? projParte + (paySrcAviso ? " [" + paySrcAviso + "]" : "") : "") +
           (projParte && hist ? " · " : "") + (hist ? histSrc : "") + " → usa o menor" + motivoMenor;
@@ -20400,7 +20526,7 @@ initCollapsibleBlocks();
           if (hist != null && hist > 0 && proj > 1.30 * hist) {
             aviso30 = " · ⚠️ projetivo 30%+ acima do pago — confirmar";
           }
-          src = "Projetivo " + fR(proj) + " (LPA " + fR(lpa) + " × " + payLabel + (S.haircut ? " × " + fmtN(S.haircut * 100, 0) + "%" : "") + " × (1 + g) ÷ (taxa − g)) · " + gTxt +
+          src = "Projetivo " + fR(proj) + " (LPA " + lpaProjSrcTxt + " × " + payLabel + (S.haircut ? " × " + fmtN(S.haircut * 100, 0) + "%" : "") + " × (1 + g) ÷ (taxa − g)) · " + gTxt +
             (em.taxaSetorFonte ? " · taxa " + em.taxaSetorFonte : "") +
             (normLpaInfo.normalizado ? " · " + normLpaInfo.src : "") +
             (paySrcAviso ? " [" + paySrcAviso + "]" : "") +
@@ -20456,14 +20582,15 @@ initCollapsibleBlocks();
       }
     }
     // B. Bazin de meio de ciclo vs Projetivo (commodities)
-    else if (em.metodo === "Bazin de meio de ciclo (mediana 5A × 0,75)") {
+    else if (/^Bazin de meio de ciclo/.test(em.metodo) && S.id !== "papel_embalagem") {
       let dpaMed = null;
       const a5 = ["2021", "2022", "2023", "2024", "2025"];
       if (HY && HY.dpaAno) {
         const v5 = a5.map(y => HY.dpaAno[y] != null ? Number(HY.dpaAno[y]) : 0);
         dpaMed = [...v5].sort((x, y) => x - y)[2];
       } else if (HY && HY.dpa5 > 0) dpaMed = HY.dpa5;
-      const tCicloVal = (dpaMed > 0) ? (dpaMed * 0.75) / (req / 100) : null;
+      const haircutDivB = (S && S.haircut != null) ? Number(S.haircut) : 0.75;
+      const tCicloVal = (dpaMed > 0) ? (dpaMed * haircutDivB) / (req / 100) : null;
       if (proj > 0 && tCicloVal > 0) {
         const dVal = Math.abs(proj / tCicloVal - 1) * 100;
         if (dVal > 35) {
@@ -20515,12 +20642,12 @@ initCollapsibleBlocks();
         if (medLucro > 0) lpaMeioCiclo = medLucro / Number(cvmFonteDpa.acoes);
       }
     }
-    const lpa12mRegra = (lpa > 0) ? lpa : ((!ehBancoT && CV_T && CV_T.lpa > 0) ? Number(CV_T.lpa) : null);
+    const lpa12mRegra = (lpaAntesCsll > 0) ? lpaAntesCsll : ((!ehBancoT && CV_T && CV_T.lpa > 0) ? Number(CV_T.lpa) : null);
     const usandoMeioCiclo = S.ciclico && lpaMeioCiclo > 0;
     const lpaRegraDpa = usandoMeioCiclo ? lpaMeioCiclo : lpa12mRegra;
     const usaDpaHistNoTeto = (
       baseTeto === "historico" ||
-      (em.metodo === "Bazin de meio de ciclo (mediana 5A × 0,75)" && !(polDpa > 0) && !/P\/L normalizado/.test(src)) ||
+      (/^Bazin de meio de ciclo/.test(em.metodo) && !(polDpa > 0) && !/P\/L normalizado/.test(src)) ||
       (baseTeto === "menor" && S.id !== "transmissao" && hist > 0 && !(proj > 0 && proj <= hist)) ||
       (em.metodo === "Graham" && /usando Bazin/.test(src) && hist > 0 && !(proj > 0 && proj < hist)) ||
       (em.metodo === "P/VP com desconto + Bazin 5A" && hist > 0 && !/comprovado/.test(src))
@@ -20532,7 +20659,8 @@ initCollapsibleBlocks();
         if (dpaUsado > 1.5 * dpaSust) {
           const tetoSust = dpaSust / (req / 100);
           teto = Math.min(teto, tetoSust);
-          const precoRegra = (HY && HY.c && HY.c.length) ? HY.c[HY.c.length - 1] : a.preco;
+          const paReg = typeof fehmirPrecoAtivo === "function" ? fehmirPrecoAtivo(a.t, { item: a }) : null;
+          const precoRegra = (a.preco > 0) ? a.preco : ((paReg && paReg.preco > 0) ? paReg.preco : ((HY && HY.c && HY.c.length) ? HY.c[HY.c.length - 1] : null));
           const lpaPl = (lpa12mRegra > 0) ? lpa12mRegra : lpaRegraDpa;
           const plRegraTxt = (precoRegra > 0 && lpaPl > 0) ? fmtN(precoRegra / lpaPl, 1) : "n/d";
           const refLpaTxt = usandoMeioCiclo ? ("LPA de meio de ciclo (mediana 5A) " + fR(lpaRegraDpa)) : ("LPA " + fR(lpaRegraDpa));
@@ -20580,13 +20708,14 @@ initCollapsibleBlocks();
     const roesAno = (CV && CV.roeAnual) ? Object.keys(CV.roeAnual).sort().map(k => [k, CV.roeAnual[k]]) : [];
     if (S.nome === "Bancos" && !split && roesAno.length >= 5 && roesAno.every(x => x[1] >= 18) && CV.vpa > 0 && CV.roe > 0 && m && m.ipca12 != null) {
       const ipcaB = +m.ipca12, kNom = req + ipcaB;
-      const pvpJusto = (CV.roe - ipcaB) / (kNom - ipcaB);
+      const roeBancoForte = CV.roe * fatorCsll;
+      const pvpJusto = (roeBancoForte - ipcaB) / (kNom - ipcaB);
       teto = pvpJusto * CV.vpa;
       const bazinConf = HY && HY.dpa5 > 0 ? HY.dpa5 / (req / 100) : null;
       metodoOut = "P/VP justo (banco forte)";
       motivoOut = "Banco de qualidade comprovada: ROE de 18% ou mais nos 5 anos fechados; o preço justo vem da rentabilidade sobre o patrimônio.";
       src = "Banco forte [ROE " + roesAno.map(x => x[0] + " " + fmtN(x[1], 1) + "%").join(" · ") + "] → P/VP justo = (ROE " + fmtN(CV.roe, 1) +
-        "% − g " + fmtN(ipcaB, 1) + "%) ÷ (k " + fmtN(kNom, 1) + "% − g) = " + fmtN(pvpJusto, 2) + " × VPA " + fR(CV.vpa) + " = " + fR(teto) +
+        "% → " + fmtN(roeBancoForte, 1) + "% [" + csllSrcTxt + "] − g " + fmtN(ipcaB, 1) + "%) ÷ (k " + fmtN(kNom, 1) + "% − g) = " + fmtN(pvpJusto, 2) + " × VPA " + fR(CV.vpa) + " = " + fR(teto) +
         (bazinConf ? " · conferência Bazin (DPA 5A " + fR(HY.dpa5) + " ÷ " + fmtN(req, 1) + "%) = " + fR(bazinConf) : "");
       baseTeto = "outro_metodo";
       motivoBase = "P/VP justo (banco forte)";
@@ -20613,7 +20742,8 @@ initCollapsibleBlocks();
     // inflado (MELK3 R$ 8,71) e o limite correto nunca agia.
     // Trava de sanidade (23/10/2026): teto acima de 3× o preço implica DY de 25%+ — quase sempre provento
     // inflado por amortização, grupamento ou extraordinário. Sem teto até conferir; nunca vira "compra".
-    const precoSan = (HY && HY.c && HY.c.length) ? HY.c[HY.c.length - 1] : a.preco;
+    const paSan = typeof fehmirPrecoAtivo === "function" ? fehmirPrecoAtivo(a.t, { item: a }) : null;
+    const precoSan = (a.preco > 0) ? a.preco : ((paSan && paSan.preco > 0) ? paSan.preco : ((HY && HY.c && HY.c.length) ? HY.c[HY.c.length - 1] : null));
     if (teto > 0 && precoSan > 0 && teto > 3 * precoSan) {
       src = "⚠️ Dado suspeito: o teto calculado (" + fR(teto) + ") é " + fmtN(teto / precoSan, 1) + "× o preço — conferir proventos (amortização? grupamento? extraordinário?). " + src;
       teto = null;
@@ -21048,6 +21178,8 @@ initCollapsibleBlocks();
 
   function obterPrecoAtualAtivo(t) {
     t = String(t || "").trim().toUpperCase();
+    const pa = typeof fehmirPrecoAtivo === "function" ? fehmirPrecoAtivo(t) : null;
+    if (pa && pa.preco > 0) return pa.preco;
     const todos = [
       ...(typeof BASE_STOCKS !== "undefined" ? BASE_STOCKS : []),
       ...(typeof OUT_OF_BASE !== "undefined" ? OUT_OF_BASE : []),
@@ -21056,14 +21188,6 @@ initCollapsibleBlocks();
     ];
     const achado = todos.find(x => x.t === t);
     if (achado && achado.preco != null) return achado.preco;
-    if (window.FEHMIR_HIST && window.FEHMIR_HIST[t] && Array.isArray(window.FEHMIR_HIST[t].c) && window.FEHMIR_HIST[t].c.length) {
-      const ult = window.FEHMIR_HIST[t].c[window.FEHMIR_HIST[t].c.length - 1];
-      if (ult > 0) return ult;
-    }
-    if (Array.isArray(window.FEHMIR_MERCADO)) {
-      const m = window.FEHMIR_MERCADO.find(x => x.t === t);
-      if (m && m.p != null) return m.p;
-    }
     return null;
   }
 
@@ -21900,7 +22024,8 @@ initCollapsibleBlocks();
     const h = typeof fehmirObterHist === "function" ? fehmirObterHist(tk) : (window.FEHMIR_HIST && window.FEHMIR_HIST[tk]);
     const nov = (window.FEHMIR_NOVIDADES && Array.isArray(window.FEHMIR_NOVIDADES[tk]) && window.FEHMIR_NOVIDADES[tk][0]) || null;
     const novMet = (nov && nov.metricas) || {};
-    const preco = (obj && obj.preco > 0) ? Number(obj.preco) : ((h && h.c && h.c.length) ? Number(h.c[h.c.length - 1]) : ((u && u.preco > 0) ? Number(u.preco) : (fiiCad && fiiCad.preco > 0 ? Number(fiiCad.preco) : 0)));
+    const paTroca019 = typeof fehmirPrecoAtivo === "function" ? fehmirPrecoAtivo(tk) : null;
+    const preco = (obj && obj.preco > 0) ? Number(obj.preco) : ((paTroca019 && paTroca019.preco > 0) ? Number(paTroca019.preco) : ((u && u.preco > 0) ? Number(u.preco) : (fiiCad && fiiCad.preco > 0 ? Number(fiiCad.preco) : 0)));
 
     let hasRec = false, recMes = null, pagoMes = null, conferido = true;
     if (obj && obj.recorrente != null && obj.pago != null) {
@@ -22056,7 +22181,8 @@ initCollapsibleBlocks();
         }
       }
       // Mesma trava de sanidade das ações: teto acima de 3× o preço = provento inflado (amortização etc.).
-      const pF = (a.preco > 0) ? a.preco : (hF && hF.c && hF.c.length ? hF.c[hF.c.length - 1] : 0);
+      const paF = typeof fehmirPrecoAtivo === "function" ? fehmirPrecoAtivo(a.t, { item: a }) : null;
+      const pF = (a.preco > 0) ? a.preco : ((paF && paF.preco > 0) ? paF.preco : (hF && hF.c && hF.c.length ? hF.c[hF.c.length - 1] : 0));
       let recFii = null;
       if (!polFiiVigente && !sub.semTeto && renda > 0 && req > 0 && typeof window.fehmirRecorrenteFii === "function") {
         recFii = window.fehmirRecorrenteFii(a.t, renda, pF, req);
@@ -22944,13 +23070,15 @@ function toggleTheme(){
     if (Array.isArray(window.FEHMIR_MERCADO)) {
       window.FEHMIR_MERCADO.forEach(m => {
         if (!mapa[m.t]) {
+          const paM = typeof fehmirPrecoAtivo === "function" ? fehmirPrecoAtivo(m.t) : null;
+          const precoM = (paM && paM.preco > 0) ? paM.preco : m.p;
           mapa[m.t] = {
             t: m.t,
             nome: m.n || m.t,
             setor: m.st || "Mercado B3",
             macro: m.tp === "fii" ? "fiis" : "acoes",
-            preco: m.p,
-            dy: m.p && m.dpa12 ? (m.dpa12 / m.p) * 100 : 0,
+            preco: precoM,
+            dy: precoM && m.dpa12 ? (m.dpa12 / precoM) * 100 : 0,
             dpa: m.dpa12 || 0,
             dpa5a: m.dpa5,
             a5: m.a5,
@@ -27713,8 +27841,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   }
   function precoDe(t, a) {
     if (a && typeof a.preco === "number" && a.preco > 0) return a.preco;
-    const H = histDe(t);
-    return H && H.c && H.c.length ? H.c[H.c.length - 1] : null;
+    const pa = typeof window.fehmirPrecoAtivo === "function" ? window.fehmirPrecoAtivo(t) : null;
+    return pa && pa.preco > 0 ? pa.preco : null;
   }
   function fluxoCompounder(preco, lpa0, g, payout, plFinal, anos) {
     const f = [-preco];

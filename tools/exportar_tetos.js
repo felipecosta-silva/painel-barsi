@@ -30,11 +30,13 @@ const EXPR = `(() => {
       }
       continue;
     }                       // sem teto ⇒ ausente (nunca 0)
-    const h = H[t]; const preco = h && h.c && h.c.length ? h.c[h.c.length - 1] : (a.preco || null);
+    const h = H[t];
+    const pa = typeof window.fehmirPrecoAtivo === 'function' ? window.fehmirPrecoAtivo(t, { item: a }) : null;
+    const preco = (pa && pa.preco > 0) ? pa.preco : (a.preco || null);
     const mMin = av.margemMin != null ? av.margemMin : 10;
     tetos[t] = { teto: +av.teto.toFixed(2), compra: +(av.teto * (1 - mMin / 100)).toFixed(2), margemMin: mMin,
       metodo: av.metodo || '', setor: av.setorNome || a.setor || '', src: String(av.src || '').slice(0, 500),
-      preco: preco != null ? +(+preco).toFixed(2) : null, data: h && h.d ? h.d[h.d.length - 1] : null,
+      preco: preco != null ? +(+preco).toFixed(2) : null, data: (pa && pa.data) ? pa.data : (h && h.d ? h.d[h.d.length - 1] : null),
       base_dpa: av.base_dpa || 'historico_5a',
       provisorio: !!av.provisorio, provisorioMotivo: av.provisorioMotivo || null };
 

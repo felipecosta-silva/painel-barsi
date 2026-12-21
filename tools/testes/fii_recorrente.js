@@ -73,7 +73,8 @@ return (async () => {
     // Caso 6: texto da fonte do TRXF11 com R$ 0,30, out/26 e os dois DY calculados pelo preço do dia
     const srcTxt = avTrxf?.src || '';
     const mDy = srcTxt.match(/DY no preço de hoje: ([\d,]+)% pelo recorrente, ([\d,]+)% pelo pago/);
-    const pHoje = (() => { const h = (window.FEHMIR_HIST || {}).TRXF11; return h && h.c && h.c.length ? h.c[h.c.length - 1] : null; })();
+    const paTrxf = typeof window.fehmirPrecoAtivo === 'function' ? window.fehmirPrecoAtivo('TRXF11') : null;
+    const pHoje = (paTrxf && paTrxf.preco > 0) ? paTrxf.preco : null;
     const br = x => (x * 100).toFixed(1).replace('.', ',') + '%';
     const mPago = srcTxt.match(/pelo pago seria R\$ ([\d.,]+)\)/), mTaxa = srcTxt.match(/÷ ([\d,]+)% = R\$/);
     const taxaExata = avTrxf && (avTrxf.req || avTrxf.taxa) ? Number(avTrxf.req || avTrxf.taxa) : (mTaxa ? parseFloat(mTaxa[1].replace(',', '.')) : null);

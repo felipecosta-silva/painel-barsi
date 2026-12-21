@@ -22,7 +22,7 @@ return (async () => {
     const recArrBtlg = window.FEHMIR_FII_RESULTADO && window.FEHMIR_FII_RESULTADO.BTLG11;
     const recListBtlg = Array.isArray(recArrBtlg) ? recArrBtlg : (recArrBtlg ? [recArrBtlg] : []);
     const recBtlg = recListBtlg.filter(x => x && x.conferido && x.recorrente > 0).slice(-1)[0];
-    const rendaBtlg = (recBtlg && recBtlg.recorrente > 0) ? recBtlg.recorrente * 12 : dpaBtlg;
+    const rendaBtlg = (recBtlg && recBtlg.recorrente > 0) ? Math.min(dpaBtlg, recBtlg.recorrente * 12) : dpaBtlg;
     const tetoComIrEsp = rendaBtlg / (reqComIrEsp / 100);
     const tetoSemIrEsp = rendaBtlg / (reqSemIrEsp / 100);
 
