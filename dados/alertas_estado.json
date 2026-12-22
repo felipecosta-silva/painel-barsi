@@ -126,6 +126,11 @@
       "desde": "2026-12-18",
       "ultimoEnvio": "2026-12-18",
       "saiu": "2026-12-19"
+    },
+    "analista:LOGG3:provento": {
+      "ativo": true,
+      "desde": "2026-12-22",
+      "ultimoEnvio": "2026-12-22"
     }
   }
 }
