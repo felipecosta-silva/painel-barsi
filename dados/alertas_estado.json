@@ -1,11 +1,12 @@
 {
-  "atualizado": "2026-12-19",
+  "atualizado": "2026-12-22",
   "regras": {
     "manual:ITSA4:compra": {
-      "ativo": true,
-      "valor": 12.68,
+      "ativo": false,
+      "valor": 12.89,
       "desde": "2026-12-18",
-      "ultimoEnvio": "2026-12-18"
+      "ultimoEnvio": "2026-12-18",
+      "saiu": "2026-12-22"
     },
     "manual:TESOURO-IPCA-2032:taxa": {
       "ativo": true,
@@ -21,19 +22,19 @@
     },
     "auto:GGRC11:compra": {
       "ativo": true,
-      "valor": 8.02,
+      "valor": 8.17,
       "desde": "2026-11-25",
       "ultimoEnvio": "2026-11-25"
     },
     "auto:BTLG11:compra": {
       "ativo": true,
-      "valor": 94.5,
+      "valor": 96.6,
       "desde": "2026-11-26",
       "ultimoEnvio": "2026-11-26"
     },
     "auto:RECR11:compra": {
       "ativo": true,
-      "valor": 50.42,
+      "valor": 52.75,
       "desde": "2026-12-11",
       "ultimoEnvio": "2026-12-11"
     },
@@ -53,7 +54,7 @@
     },
     "auto:PMLL11:compra": {
       "ativo": true,
-      "valor": 95.16,
+      "valor": 96.48,
       "desde": "2026-12-01",
       "ultimoEnvio": "2026-12-01"
     },
@@ -66,7 +67,7 @@
     },
     "auto:PETR4:venda": {
       "ativo": false,
-      "valor": 40.69,
+      "valor": 41.57,
       "desde": "2026-12-09",
       "ultimoEnvio": "2026-12-09",
       "saiu": "2026-12-10"
@@ -85,7 +86,7 @@
     },
     "manual:BBSE3:compra": {
       "ativo": false,
-      "valor": 35.85,
+      "valor": 36.0,
       "desde": "2026-12-09",
       "ultimoEnvio": "2026-12-09",
       "saiu": "2026-12-18"
