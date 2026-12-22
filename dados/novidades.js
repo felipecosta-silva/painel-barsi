@@ -160,6 +160,35 @@ window.FEHMIR_NOVIDADES = {
   ],
   "BBSE3": [
     {
+      "id": "cvm_023159IPE181220260170015212-60",
+      "data": "2026-12-18",
+      "tipo": "Fato Relevante",
+      "titulo": "Lucro ou Prejuízo e Atribuição de Proventos em Dinheiro",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1602636&numSequencia=1127342&numVersao=1",
+      "resumo": [
+        "Aprovação pelo Conselho de Administração da destinação de 100% do lucro líquido do exercício de 2026 para dividendos (payout de 100%).",
+        "Serão deduzidos os dividendos intercalares pagos em 03.09.2026 (referentes ao 1S26) e acrescidos dividendos prescritos no 2S26.",
+        "O pagamento está previsto para ocorrer em até 60 dias após a divulgação dos resultados de 2026.",
+        "O valor por ação, a 'data com' e a data de pagamento serão informados no aviso aos acionistas junto à publicação dos resultados anuais.",
+        "A publicação dos resultados do exercício de 2026 está prevista para 15 de fevereiro de 2027."
+      ],
+      "mudancas": [
+        "Definição formal de distribuição integral (100%) do lucro líquido de 2026 em dividendos, com valores específicos a serem anunciados na divulgação de resultados."
+      ],
+      "alertas": [],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.0,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
+      },
+      "gravidade": "info",
+      "resumido_ia": true
+    },
+    {
       "id": "cvm_023159IPE031120260136690064-95",
       "data": "2026-11-03",
       "tipo": "Comunicado ao Mercado",
@@ -255,6 +284,39 @@ window.FEHMIR_NOVIDADES = {
     }
   ],
   "CMIG4": [
+    {
+      "id": "cvm_002453IPE171220260148030194-70",
+      "data": "2026-12-17",
+      "tipo": "Fato Relevante",
+      "titulo": "Acordo com Parte Relacionada",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601805&numSequencia=1126511&numVersao=1",
+      "resumo": [
+        "A CEMIG celebrou em 16/12/2026 Termo de Acordo de Mediação com o Estado de Minas Gerais no âmbito do COMPOR do MPMG.",
+        "O acordo soluciona controvérsias sobre encargos remanescentes de AFAC e créditos da Companhia relativos a obras de distribuição de energia elétrica.",
+        "A Companhia realizará o pagamento de compensação financeira ao Estado de Minas Gerais no montante de R$ 329.490.374,92 (data-base de 30/09/2026).",
+        "Sobre o valor incidirá correção pela taxa SELIC até a data do efetivo pagamento, previsto para ocorrer até 18/12/2026.",
+        "Os impactos e efeitos financeiros do acordo serão reconhecidos nas demonstrações financeiras do 4T26."
+      ],
+      "mudancas": [
+        "Encerramento de litígio/controvérsia com o acionista controlador (Estado de Minas Gerais) envolvendo AFAC e créditos de distribuição.",
+        "Compromisso de desembolso financeiro imediato de R$ 329.490.374,92 corrigido pela SELIC."
+      ],
+      "alertas": [
+        "Desembolso de caixa relevante de aproximadamente R$ 329,5 milhões corrigido pela SELIC, com impacto nas demonstrações do 4T26.",
+        "Transação celebrada com parte relacionada (Estado de Minas Gerais)."
+      ],
+      "metricas": {
+        "inadimplencia": 0,
+        "ltv": 0,
+        "provento_por_cota": 0,
+        "reserva_por_cota": 0,
+        "resultado_por_cota": 0,
+        "vacancia_financeira": 0,
+        "vacancia_fisica": 0
+      },
+      "gravidade": "atencao",
+      "resumido_ia": true
+    },
     {
       "id": "cvm_002453IPE111220260123628863-65",
       "data": "2026-12-11",
@@ -905,6 +967,40 @@ window.FEHMIR_NOVIDADES = {
   ],
   "HGRE11": [
     {
+      "id": "fnet_1418106",
+      "data": "2026-12-21",
+      "tipo": "Fato Relevante",
+      "titulo": "Fato Relevante",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418106",
+      "resumo": [
+        "O Fundo concluiu a aquisição de 100% da Torre D (Diamond Tower) do Rochaverá Corporate Towers em São Paulo por R$ 287,90 milhões.",
+        "Condições de pagamento: R$ 201,53 milhões quitados à vista na escritura e R$ 86,37 milhões a serem pagos em até 180 dias.",
+        "O imóvel possui 14.648 m² de ABL, classificação Classe AA, certificação LEED Gold, e cap rate de entrada estimado em 8,2% a.a.",
+        "O ativo conta com WALE de 4,2 anos, aluguel médio de R$ 135/m² e encontra-se com 93% de ocupação física no fechamento.",
+        "Com a operação, as aquisições recentes do HGRE11 totalizam 7 ativos, somando 45,2 mil m² de ABL e R$ 1,08 bilhão investido a cap rate médio ponderado de 8,3% a.a."
+      ],
+      "mudancas": [
+        "Conclusão e integração de 100% da Torre D do Rochaverá ao portfólio, gerando direito imediato às receitas de locação a partir de 21 de dezembro de 2026.",
+        "Assunção de obrigação de pagamento diferido de R$ 86,37 milhões com vencimento em até 180 dias."
+      ],
+      "alertas": [
+        "Risco de forte aumento de vacância no ativo recém-adquirido: o inquilino Drinstats anunciou rescisão antecipada, e sua saída reduzirá a ocupação física da Torre D de 93% para 59% da ABL.",
+        "Mitigação financeira temporária da rescisão: o fundo receberá em janeiro de 2027 compensação correspondente a 12,7 meses de aluguel à vista (multa e reembolso de carência/descontos), após a qual haverá pressão de comercialização.",
+        "Compromisso relevante de liquidez de curto prazo referente à segunda parcela da aquisição (R$ 86,37 milhões)."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": 1.3,
+        "provento_por_cota": 0.85,
+        "reserva_por_cota": 3.04,
+        "resultado_por_cota": 0.88,
+        "vacancia_financeira": 5.5,
+        "vacancia_fisica": 7.9
+      },
+      "gravidade": "atencao",
+      "resumido_ia": true
+    },
+    {
       "id": "fnet_1407805",
       "data": "2026-12-10",
       "tipo": "Relatório Gerencial",
@@ -1075,41 +1171,6 @@ window.FEHMIR_NOVIDADES = {
         "vacancia_fisica": 5.9
       },
       "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1384732",
-      "data": "2026-11-13",
-      "tipo": "Relatório Gerencial",
-      "titulo": "Relatório Gerencial",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1384732",
-      "resumo": [
-        "O fundo registrou resultado distribuível de R$ 0,85/cota em outubro/2026 e manteve o rendimento distribuído em R$ 0,85/cota, em linha com o guidance para o 2S26.",
-        "A vacância financeira reduziu de 6,3% para 5,9% devido ao fim do período de carência de dois contratos de locação.",
-        "A vacância física permaneceu estável em 5,9%, com 143.387 m² de ABL total distribuídos em 13 edifícios.",
-        "A alavancagem financeira fechou em 1,9% do portfólio (CRI Chucri Zaidan, saldo devedor de R$ 34,3 milhões), com amortizações previstas até 2028.",
-        "A reserva de lucros acumulada encerrou o período estável em R$ 3,03 por cota."
-      ],
-      "mudancas": [
-        "Resultado distribuível por cota reduziu de R$ 1,03 para R$ 0,85, impactado pontualmente por R$ 0,02/cota em despesas não recorrentes de manutenção.",
-        "Vacância financeira recuou de 6,3% para 5,9% pelo fim de carências.",
-        "Alavancagem bruta (LTV) recuou levemente de 2,0% para 1,9%."
-      ],
-      "alertas": [
-        "Despesas não recorrentes de manutenção reduziram a margem do resultado, igualando-o pontualmente ao valor distribuído (sem adição líquida à reserva no mês).",
-        "Concentração relevante de inquilinos em Totvs (24%) e Vivo (23%), totalizando 47% da receita contratada.",
-        "Andamento da 10ª emissão de cotas (montante total de R$ 700 milhões) e estudos em andamento para potenciais consolidações com outros fundos da casa."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 1.9,
-        "provento_por_cota": 0.85,
-        "reserva_por_cota": 3.03,
-        "resultado_por_cota": 0.85,
-        "vacancia_financeira": 5.9,
-        "vacancia_fisica": 5.9
-      },
-      "gravidade": "info",
       "resumido_ia": true
     }
   ],
@@ -2088,6 +2149,44 @@ window.FEHMIR_NOVIDADES = {
   ],
   "RZAG11": [
     {
+      "id": "fnet_1417256",
+      "data": "2026-12-21",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1417256",
+      "resumo": [
+        "Distribuição de rendimentos mantida em R$ 0,125 por cota no mês de novembro de 2026, com dividend yield mensal de 1,59%.",
+        "Geração de resultado de R$ 0,11 por cota no mês, resultando em distribuição correspondente a 115% do resultado mensal gerado.",
+        "Alocações relevantes de R$ 63,9 milhões em cotas do RZEO11 e R$ 40,0 milhões na aquisição direta de CPR-F de Oscar Stroschon.",
+        "Cota patrimonial subiu de R$ 9,51 para R$ 9,79 impulsionada por ganho contábil não realizado de R$ 19,4 milhões na marcação a mercado do RZEO11.",
+        "Recebimento de R$ 15,1 milhões em principal de operações de crédito, com quitação integral do Grupo Horita (R$ 11,0 milhões)."
+      ],
+      "mudancas": [
+        "Cota patrimonial avançou de R$ 9,51 para R$ 9,79 (+2,9%), decorrente da valorização das cotas do Riza EOS no secundário.",
+        "Extensão de prazo em 1 ano para operações da KPS Agropecuária (totalizando R$ 99,2 milhões), postergando vencimentos para 2027 e 2032.",
+        "Resultado acumulado total (reserva) alcançou R$ 0,1263 por cota, somando o resultado gerencial acumulado de R$ 0,045 por cota ao já contabilizado.",
+        "Quitação total da exposição ao Grupo Horita (R$ 11,0 milhões) e amortizações recebidas do EXAG11 (R$ 8,785 milhões) e Francisco Pugliesi Neto (R$ 4,08 milhões).",
+        "Nível de alocação da carteira subiu para cerca de 92% do patrimônio líquido após conclusão do pipeline."
+      ],
+      "alertas": [
+        "Grupo Uniggel segue em Recuperação Judicial com execução de garantias em andamento, representando 8,1% do PL (R$ 52,75 milhões).",
+        "Distribuição de proventos (R$ 0,125/cota) acima do resultado auferido no mês (R$ 0,11/cota), demandando uso de reservas acumuladas (payout de 115%).",
+        "Necessidade de prorrogação formal de 10 dias para pagamento de juros pelo Grupo Celini por descasamento de safra (já liquidado posteriormente).",
+        "O incremento da cota patrimonial por ganho contábil no EOS é não realizado (sem entrada de caixa) e não representa resultado recorrente para distribuição."
+      ],
+      "metricas": {
+        "inadimplencia": 8.1,
+        "ltv": 0.0,
+        "provento_por_cota": 0.125,
+        "reserva_por_cota": 0.1263,
+        "resultado_por_cota": 0.11,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
+      },
+      "gravidade": "atencao",
+      "resumido_ia": true
+    },
+    {
       "id": "fnet_1395920",
       "data": "2026-11-30",
       "tipo": "Relatório Gerencial",
@@ -2265,6 +2364,74 @@ window.FEHMIR_NOVIDADES = {
   ],
   "RZTR11": [
     {
+      "id": "fnet_1417997",
+      "data": "2026-12-21",
+      "tipo": "Fato Relevante",
+      "titulo": "Fato Relevante",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1417997",
+      "resumo": [
+        "Cessão total da posição contratual de arrendamento e opção de compra da Fazenda Chapadão da Serra do Grupo Montina para o Piúva FIAGRO.",
+        "Recebimento pelo Fundo de multa por cessão de R$ 1.000.000,00 (receita não recorrente de aproximadamente R$ 0,05 por cota).",
+        "Manutenção das condições econômicas com yield total estimado de 14,00% ao ano sobre o valor de aquisição de R$ 85.000.000,00.",
+        "Postergação em 1 ano do cronograma de pagamento do preço de exercício da opção de compra, passando para o período entre 30 de abril de 2030 e 30 de abril de 2039.",
+        "Melhoria na qualidade de crédito e governança da contraparte com a entrada de veículo gerido pela Buriti / Ceibos Group."
+      ],
+      "mudancas": [
+        "Troca do arrendatário e detentor da opção: substituição do Grupo Montina pelo Piúva FIAGRO.",
+        "Cronograma do preço de exercício postergado em 1 ano (para 2030 a 2039).",
+        "Acréscimo de receita não recorrente de R$ 1.000.000,00 (~R$ 0,05/cota) paga à vista ao Fundo."
+      ],
+      "alertas": [
+        "Risco de exercício antecipado da opção de compra pelo novo arrendatário (com previsão de compensações financeiras/multas ao Fundo).",
+        "Risco de crédito e operacional passa a ser atrelado ao Novo Arrendatário e à operadora Buriti Operações Agrícolas Ltda."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.85,
+        "reserva_por_cota": 0.01,
+        "resultado_por_cota": 0.85,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
+      },
+      "gravidade": "info",
+      "resumido_ia": true
+    },
+    {
+      "id": "fnet_1417474",
+      "data": "2026-12-21",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1417474",
+      "resumo": [
+        "Rendimento distribuído referente a novembro de 2026 foi mantido em R$ 0,85 por cota, com resultado mensal de R$ 0,85 por cota e dividend yield mensal de 1,21%.",
+        "Acordo encerrou todos os litígios envolvendo a Fazenda Bom Jardim e o Grupo Macedo, confirmando a propriedade do Fundo e estabelecendo novo arrendamento até 2030.",
+        "Recebimento de R$ 26,0 milhões referente ao exercício parcial da opção de compra da Fazenda São Martinho pelo grupo outorgado.",
+        "Conclusão do ajuste anual de reavaliação dos ativos referente a 2026, elevando o valor patrimonial da cota para R$ 101,82.",
+        "Gestão sinalizou que poderá haver redução no valor dos proventos no próximo semestre devido à menor expectativa de fluxos de recebimentos recorrentes."
+      ],
+      "mudancas": [
+        "Encerramento dos litígios da Fazenda Bom Jardim com repactuação de arrendamento com pagamentos anuais antecipados de R$ 2,7 mi a R$ 3,3 mi.",
+        "Cota patrimonial reajustada para R$ 101,82 com a incorporação da reavaliação anual de 2026.",
+        "Entrada de R$ 26,0 milhões no caixa decorrente do exercício parcial de recompra na Fazenda São Martinho, restando R$ 84,5 milhões de saldo remanescente em opções."
+      ],
+      "alertas": [
+        "Alerta de possível corte ou redução na distribuição de proventos ao longo do próximo semestre em razão de menor expectativa de recebimentos recorrentes.",
+        "Impacto negativo estimado de R$ 49,9 milhões (R$ 2,65 por cota) no patrimônio líquido decorrente da remarcação da Fazenda Bom Jardim a valor de opção, ainda pendente de lançamento."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.85,
+        "reserva_por_cota": 0.01,
+        "resultado_por_cota": 0.85,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
+      },
+      "gravidade": "atencao",
+      "resumido_ia": true
+    },
+    {
       "id": "fnet_1395494",
       "data": "2026-11-30",
       "tipo": "Relatório Gerencial",
@@ -2406,72 +2573,6 @@ window.FEHMIR_NOVIDADES = {
         "vacancia_fisica": 0.0
       },
       "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1343384",
-      "data": "2026-10-08",
-      "tipo": "Relatório Gerencial",
-      "titulo": "Relatório Gerencial",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1343384",
-      "resumo": [
-        "Distribuição de rendimentos de R$ 0,85 por cota referente a agosto de 2026, com Dividend Yield anualizado de 12,51% nos últimos 12 meses.",
-        "Exercício antecipado de recompra pelo Grupo Cereal Ouro gerando entrada de R$ 48,8 milhões e rescisão do contrato de arrendamento correspondente.",
-        "Revisão para baixo na expectativa de dividendos para o segundo semestre em razão da menor previsão de fluxo de recebimentos recorrentes.",
-        "Processo de reavaliação patrimonial das fazendas em andamento pela auditoria com conclusão prevista até 30/09/2026.",
-        "Gestão atua ativamente para negociar a alienação de fazendas de Land Equity e da Fazenda Bom Jardim, retomada após inadimplência."
-      ],
-      "mudancas": [
-        "Redução do provento distribuído por cota de R$ 0,90 (em julho/2026) para R$ 0,85 (em agosto/2026).",
-        "Desinvestimento antecipado das Fazendas Bacuri e Buriti (Grupo Cereal Ouro), encerrando o respectivo contrato de arrendamento.",
-        "Inclusão de DRE histórica completa no relatório de gestão.",
-        "Guidance de distribuição revisado para o semestre, com intervalo projetado entre R$ 0,80 e R$ 1,00 por cota."
-      ],
-      "alertas": [
-        "Aviso de redução no fluxo de receitas recorrentes e corte potencial nos rendimentos ao longo do próximo semestre.",
-        "Existência de ativo retomado por inadimplência do arrendatário (Fazenda Bom Jardim) ainda pendente de monetização.",
-        "Impactos climáticos e menor produtividade observados nas safras das regiões de Tocantins e Maranhão.",
-        "Possível volatilidade patrimonial com a conclusão da remarcação dos laudos das fazendas até 30/09/2026."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 0.0,
-        "provento_por_cota": 0.85,
-        "reserva_por_cota": 0.01,
-        "resultado_por_cota": 0.85,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
-      },
-      "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1338028",
-      "data": "2026-10-01",
-      "tipo": "Fato Relevante",
-      "titulo": "Fato Relevante",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1338028",
-      "resumo": [
-        "Aprovação da alteração do administrador fiduciário do Fundo do Banco Genial S.A. para a Genial Investimentos Corretora de Valores Mobiliários S.A.",
-        "A mudança decorre de reorganização societária interna do Grupo Genial para concentração das atividades de administração fiduciária.",
-        "A CVM dispensou a realização de assembleia de cotistas no âmbito do Processo 19957.007007/2025-48.",
-        "A transição possui caráter estritamente organizacional, mantendo inalterados a equipe, controles, gestor, política de investimento e taxas.",
-        "Os serviços de custódia, escrituração, controladoria e tesouraria serão migrados sem ônus adicional ao Fundo."
-      ],
-      "mudancas": [
-        "Substituição do administrador fiduciário do Banco Genial S.A. para a Genial Investimentos CVM S.A. e entrada em vigor do Novo Regulamento."
-      ],
-      "alertas": [],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 0.0,
-        "provento_por_cota": 0.0,
-        "reserva_por_cota": 0.0,
-        "resultado_por_cota": 0.0,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
-      },
-      "gravidade": "info",
       "resumido_ia": true
     }
   ],
