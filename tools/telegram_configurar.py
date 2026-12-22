@@ -3,6 +3,11 @@
 Uso:
 1) Mande um oi para o bot no Telegram;
 2) python tools/telegram_configurar.py
+
+Nota (Rodada 55): se o webhook do Cloudflare Worker (bot/COMO_INSTALAR.md) estiver ativo,
+este script (que usa getUpdates) para de funcionar — é o comportamento normal do Telegram.
+Ele só serve para descobrir o TELEGRAM_CHAT_ID (que já fica salvo nos segredos). Para usar
+novamente, desligue temporariamente o webhook com deleteWebhook conforme bot/COMO_INSTALAR.md.
 """
 from __future__ import annotations
 

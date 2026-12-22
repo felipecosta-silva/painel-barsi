@@ -37,11 +37,14 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python tools/vigia.py
+      - name: Atualizar resumo do bot no Telegram (dados/bot.json)
+        run: python tools/bot_resumo.py
+        continue-on-error: true
       - name: Salvar se mudou
         if: always()
         run: |
           git config user.name "fehmir-robo"
           git config user.email "fehmir-robo@users.noreply.github.com"
-          git add dados/tetos.js dados/alertas.js dados/vigia.js dados/vigia_estado.json
+          git add dados/tetos.js dados/alertas.js dados/vigia.js dados/vigia_estado.json dados/bot.json
           git diff --cached --quiet || git commit -m "dados: analista $(date +%Y-%m-%d)"
           git pull --rebase origin main && git push

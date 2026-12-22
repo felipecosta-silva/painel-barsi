@@ -672,14 +672,20 @@ def _formatar_qtd(quant: float) -> str:
     return br(quant, 4).rstrip("0").rstrip(",")
 
 
-def montar_ordens_dia(dados: dict, hoje: dt.date | None = None) -> str | None:
-    """Monta a mensagem matinal de ordens abertas (ordensDia) ou retorna None se vazia/feriado/fim de semana."""
+def listar_ordens_dia(dados: dict, hoje: dt.date | None = None) -> list[dict]:
+    """Devolve a lista estruturada de ordens abertas validas para hoje (ou [] em fim de semana/feriado B3)."""
     hoje_d = hoje or dt.date.today()
     if hoje_d.weekday() >= 5 or _eh_feriado_b3(hoje_d):
-        return None
+        return []
 
     ordens_raw = dados.get("ordens_dia") or []
-    validas: list[dict] = []
+    gerado_str = str((dados.get("meta_mercado") or {}).get("gerado") or "")
+    dt_merc = _parse_data_iso(gerado_str)
+    precos = dados.get("precos") or {}
+    precos_data = {str(k).upper(): v for k, v in (dados.get("precos_data") or {}).items()}
+    precos_velhos = {str(t).upper() for t in (dados.get("precos_velhos") or ())}
+
+    out: list[dict] = []
     for item in ordens_raw:
         if not isinstance(item, dict):
             continue
@@ -688,29 +694,50 @@ def montar_ordens_dia(dados: dict, hoje: dt.date | None = None) -> str | None:
         limite = item.get("limite")
         if not ticker or not isinstance(quant, (int, float)) or not isinstance(limite, (int, float)):
             continue
-        if float(quant) <= 0 or float(limite) <= 0:
+        q = float(quant)
+        lim = float(limite)
+        if q <= 0 or lim <= 0:
             continue
-        ate_dt = _parse_data_iso(item.get("ate"))
+        ate_raw = item.get("ate")
+        ate_dt = _parse_data_iso(ate_raw)
         if ate_dt is not None and ate_dt < hoje_d:
             continue
-        validas.append({**item, "ticker": ticker, "quant": float(quant), "limite": float(limite)})
 
-    if not validas:
+        lim_regra = item.get("limiteRegra")
+        lim_regra_val = round(float(lim_regra), 4) if isinstance(lim_regra, (int, float)) and float(lim_regra) > 0 else None
+
+        dt_cot = _parse_data_iso(precos_data.get(ticker)) or dt_merc
+        ultimo_raw = precos.get(ticker)
+        ultimo_val = float(ultimo_raw) if isinstance(ultimo_raw, (int, float)) and float(ultimo_raw) > 0 else None
+        no_preco = bool(ultimo_val is not None and ultimo_val <= lim)
+
+        out.append({
+            "ticker": ticker,
+            "quant": int(q) if q.is_integer() else q,
+            "limite": lim,
+            "limiteRegra": lim_regra_val,
+            "ate": str(ate_raw) if ate_raw else None,
+            "ultimo": ultimo_val,
+            "dataUltimo": dt_cot.isoformat() if dt_cot is not None else None,
+            "noPreco": no_preco,
+            "precoVelho": ticker in precos_velhos,
+        })
+    return out
+
+
+def formatar_ordens_dia(ordens: list[dict], hoje: dt.date | None = None) -> str | None:
+    """Formata a lista de listar_ordens_dia na mensagem matinal do Telegram (ou None se vazia)."""
+    if not ordens:
         return None
-
-    gerado_str = str((dados.get("meta_mercado") or {}).get("gerado") or "")
-    dt_merc = _parse_data_iso(gerado_str)
-    precos = dados.get("precos") or {}
-    precos_data = {str(k).upper(): v for k, v in (dados.get("precos_data") or {}).items()}
-    precos_velhos = {str(t).upper() for t in (dados.get("precos_velhos") or ())}
+    hoje_d = hoje or dt.date.today()
     ontem_d = hoje_d - dt.timedelta(days=1)
 
     linhas = [f"📋 Ordens do dia {hoje_d.strftime('%d/%m')} (Nubank: valem só hoje)"]
     total = 0.0
-    for o in validas:
+    for o in ordens:
         tk = o["ticker"]
-        q = o["quant"]
-        lim = o["limite"]
+        q = float(o["quant"])
+        lim = float(o["limite"])
         total += q * lim
         lim_regra = o.get("limiteRegra")
         subir = (
@@ -718,18 +745,18 @@ def montar_ordens_dia(dados: dict, hoje: dt.date | None = None) -> str | None:
             if isinstance(lim_regra, (int, float)) and float(lim_regra) > 0
             else ""
         )
-        dt_cot = _parse_data_iso(precos_data.get(tk)) or dt_merc
+        dt_cot = _parse_data_iso(o.get("dataUltimo"))
         if dt_cot is None:
             data_suf = " (sem data)"
         elif dt_cot < ontem_d or dt_cot > hoje_d:
             data_suf = f" ({dt_cot.strftime('%d/%m')})"
         else:
             data_suf = ""
-        velho_suf = " ⚠️ preço velho" if tk in precos_velhos else ""
-        ultimo = precos.get(tk)
+        velho_suf = " ⚠️ preço velho" if o.get("precoVelho") else ""
+        ultimo = o.get("ultimo")
         if isinstance(ultimo, (int, float)) and float(ultimo) > 0:
             u = float(ultimo)
-            ja_no_preco = " · ✅ já no preço" if u <= lim else ""
+            ja_no_preco = " · ✅ já no preço" if o.get("noPreco") else ""
             ult_txt = f"último R$ {br(u)}{data_suf}{velho_suf}{ja_no_preco}"
         else:
             ult_txt = "último indisponível"
@@ -737,6 +764,11 @@ def montar_ordens_dia(dados: dict, hoje: dt.date | None = None) -> str | None:
 
     linhas.append(f"Total se todas executarem: R$ {br(total)}")
     return "\n".join(linhas)
+
+
+def montar_ordens_dia(dados: dict, hoje: dt.date | None = None) -> str | None:
+    """Monta a mensagem matinal de ordens abertas (ordensDia) ou retorna None se vazia/feriado/fim de semana."""
+    return formatar_ordens_dia(listar_ordens_dia(dados, hoje=hoje), hoje=hoje)
 
 
 def enviar_telegram(token: str, chat_id: str, texto: str) -> None:
