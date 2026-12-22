@@ -24,7 +24,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Rodar a bateria de testes
         env:
           TZ: America/Sao_Paulo
-        run: node tools/testes/run_all.js
+        run: |
+          set -o pipefail
+          node tools/testes/run_all.js | tee testes_saida.txt
+      - name: Notificar falha no Telegram
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          COMMIT_CURTO: ${{ github.sha }}
+        run: python tools/vigia.py --notificar-falha-testes testes_saida.txt
