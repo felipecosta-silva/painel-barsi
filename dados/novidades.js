@@ -537,6 +537,41 @@ window.FEHMIR_NOVIDADES = {
   ],
   "GARE11": [
     {
+      "id": "fnet_1419034",
+      "data": "2026-12-22",
+      "tipo": "Fato Relevante",
+      "titulo": "Fato Relevante",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1419034",
+      "resumo": [
+        "Aquisição concluída de 4 imóveis de renda urbana pelo valor total de R$ 317.137.933,04 por meio do Artemis 2022 FII.",
+        "O portfólio adquirido possui 47.166,08 m² de ABL integralmente locada, sendo 3 imóveis para Assaí Atacadista e 1 para Decathlon e Cobasi.",
+        "Estrutura de pagamento: R$ 105,0 milhões à vista, assunção de R$ 138,2 milhões em CRI (IPCA + 5,10% a.a. com vencimento em 2041) e R$ 73,9 milhões a prazo em 12 e 24 meses corrigidos pelo IPCA.",
+        "Expectativa de rentabilidade corrente (running yield) média estimada em 11,9% a.a. nos primeiros 36 meses, estabilizando acima de 10,2% a.a.",
+        "Contratos de longo prazo no Imóvel Raposo: locação atípica com Decathlon até janeiro de 2051 e Cobasi até dezembro de 2036."
+      ],
+      "mudancas": [
+        "Adição de 47.166,08 m² de ABL de renda urbana ao portfólio do fundo via Artemis 22 FII.",
+        "Acréscimo de aproximadamente R$ 212,1 milhões em obrigações/passivos (saldo devedor de CRI e parcelas a prazo da aquisição).",
+        "Consumo de R$ 105 milhões do caixa imediato do fundo para a parcela à vista."
+      ],
+      "alertas": [
+        "Aumento do endividamento consolidado via assunção de R$ 138,2 milhões em CRI atrelado ao IPCA + 5,10% a.a. e R$ 73,9 milhões em parcelas futuras.",
+        "Risco de descasamento ou pressão no fluxo de caixa caso a inflação (IPCA) acelere, elevando o custo de amortização da dívida e das parcelas a prazo.",
+        "Dependência da conclusão da venda das lojas GPA para recompor a liquidez projetada acima de R$ 900 milhões."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": -7.0,
+        "provento_por_cota": 0.083,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.088,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
+      },
+      "gravidade": "atencao",
+      "resumido_ia": true
+    },
+    {
       "id": "fnet_1416486",
       "data": "2026-12-18",
       "tipo": "Relatório Gerencial",
@@ -706,41 +741,6 @@ window.FEHMIR_NOVIDADES = {
         "provento_por_cota": 0.083,
         "reserva_por_cota": 0.0,
         "resultado_por_cota": 0.083,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
-      },
-      "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1370249",
-      "data": "2026-11-05",
-      "tipo": "Fato Relevante",
-      "titulo": "Fato Relevante",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1370249",
-      "resumo": [
-        "Celebração de Contrato de Compra e Venda (CCV) para alienação de 9 imóveis ao FII Riza Master pelo valor total de R$ 791.711.540,82.",
-        "A operação projeta um lucro bruto aproximado de R$ 177 milhões para o fundo.",
-        "Previsão de redução da alavancagem em aproximadamente R$ 328 milhões mediante quitação de CRIs vinculados.",
-        "Forma de pagamento parcelada: R$ 382,2 milhões em caixa, R$ 250,0 milhões em Cotas Subordinadas do FII Riza Master e R$ 159,5 milhões em Seller's Finance.",
-        "Liquidação em duas fases: primeira fase em novembro de 2026 (Mix Mateus e Almanara) e segunda fase a partir de janeiro de 2027 (unidades Atacadão)."
-      ],
-      "mudancas": [
-        "Evolução de Memorando de Entendimentos (MOU) para a celebração definitiva do Instrumento Particular de Compra e Venda (CCV).",
-        "Encerramento da exposição do fundo ao locatário Mix Mateus e redução da concentração no Grupo Carrefour.",
-        "Substituição de ativos imobiliários físicos com contratos atípicos por caixa, quitação de passivos (CRIs), cotas subordinadas e recebíveis a prazo (seller's finance)."
-      ],
-      "alertas": [
-        "Risco de crédito/subordinação: R$ 250 milhões do pagamento serão retidos em Cotas Subordinadas do FII comprador, absorvendo riscos de cauda por até 6 anos.",
-        "Risco de diferimento de caixa: R$ 159,5 milhões serão pagos sob a modalidade de Seller's Finance condicionado ao desinvestimento futuro dos ativos.",
-        "Risco de reinvestimento do expressivo montante de caixa para manutenção do patamar de rendimentos após a perda da receita dos contratos atípicos vendidos."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": -6.0,
-        "provento_por_cota": 0.083,
-        "reserva_por_cota": 0.0,
-        "resultado_por_cota": 0.086,
         "vacancia_financeira": 0.0,
         "vacancia_fisica": 0.0
       },
