@@ -1,16 +1,21 @@
 // Gerado por tools/vigia.py — não editar à mão
 window.FEHMIR_VIGIA = {
-  "gerado": "2026-12-22 01:03",
+  "gerado": "2026-12-23 00:28",
   "itens": [
     {
       "cod": "V1",
-      "ticker": "BMEB4",
-      "texto": "V1 BMEB4 teto 7,06 → 14,97 (+112%) · Bazin projetivo → Bazin projetivo · DPA pago 3A (2023, 2024, 2025) R$ 1,28 ÷ 8,6% = R$ 14,97"
+      "ticker": "AUAU3",
+      "texto": "V1 AUAU3 teto 0,29 → 1,85 (+538%) · Graham → Graham · Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,7% R$ 1,85 → usa o menor"
     },
     {
-      "cod": "V1",
-      "ticker": "BRSR6",
-      "texto": "V1 BRSR6 teto 9,80 → 13,66 (+39%) · Bazin projetivo → Bazin projetivo · DPA pago 3A (2023, 2024, 2025) R$ 1,17 ÷ 8,6% = R$ 13,66 → usa o menor (recuperação: ROE 5A 11,0% < 15%)"
+      "cod": "V2",
+      "ticker": "SMRE11",
+      "texto": "V2 SMRE11 margem 45% (preço 59,01 vs teto 106,54)"
+    },
+    {
+      "cod": "V2",
+      "ticker": "TRBL11",
+      "texto": "V2 TRBL11 margem 52% (preço 41,50 vs teto 85,78)"
     }
   ]
 };
