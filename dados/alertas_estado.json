@@ -91,10 +91,9 @@
       "saiu": "2026-12-18"
     },
     "analista:PETR4:provento": {
-      "ativo": false,
-      "desde": "2026-12-09",
-      "ultimoEnvio": "2026-12-09",
-      "saiu": "2026-12-10"
+      "ativo": true,
+      "desde": "2026-12-23",
+      "ultimoEnvio": "2026-12-23"
     },
     "analista:SCHD:provento": {
       "ativo": false,
@@ -127,9 +126,20 @@
       "saiu": "2026-12-19"
     },
     "analista:LOGG3:provento": {
-      "ativo": true,
+      "ativo": false,
       "desde": "2026-12-22",
-      "ultimoEnvio": "2026-12-22"
+      "ultimoEnvio": "2026-12-22",
+      "saiu": "2026-12-23"
+    },
+    "analista:TIMS3:provento": {
+      "ativo": true,
+      "desde": "2026-12-23",
+      "ultimoEnvio": "2026-12-23"
+    },
+    "analista:VTI:provento": {
+      "ativo": true,
+      "desde": "2026-12-23",
+      "ultimoEnvio": "2026-12-23"
     }
   }
 }
