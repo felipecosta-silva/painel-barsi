@@ -751,5 +751,44 @@ window.FEHMIR_LANC_ASSIST = [
     total: 26.61,
     moeda: "BRL",
     nota: "Nubank: 2 × R$ 13,30 = R$ 26,60 + R$ 0,01 de taxa (ordem ≤ 13,80, desconto de holding ≥ 22%; decisão 07/12). Posição: 7 ações"
+  },
+  {
+    id: "2026-12-23-RZAG11-V-1",
+    data: "2026-12-23",
+    tipo: "Venda",
+    ticker: "RZAG11",
+    cat: "FIIS",
+    quant: 20,
+    preco: 7.60,
+    taxa: 0.05,
+    total: 151.95,
+    moeda: "BRL",
+    nota: "Venda total por governança (vídeos 22/12): R$ 63,9 mi em fundo de terras da própria Riza, VP subindo só pela remarcação, cobertura 87%. 20 × R$ 7,60 = R$ 152,00 − R$ 0,05. Posição zerada"
+  },
+  {
+    id: "2026-12-23-RECR11-V-1",
+    data: "2026-12-23",
+    tipo: "Venda",
+    ticker: "RECR11",
+    cat: "FIIS",
+    quant: 9,
+    preco: 53.78,
+    taxa: 0.16,
+    total: 483.86,
+    moeda: "BRL",
+    nota: "Venda total por governança (vídeos 22/12): ata da Opea dá 3 anos de carência à Cortel (até 12/2029), não informada na live. 9 × R$ 53,78 = R$ 484,02 − R$ 0,16. Posição zerada"
+  },
+  {
+    id: "2026-12-23-TRXF11-V-1",
+    data: "2026-12-23",
+    tipo: "Venda",
+    ticker: "TRXF11",
+    cat: "FIIS",
+    quant: 6,
+    preco: 47.45,
+    taxa: 0.09,
+    total: 284.61,
+    moeda: "BRL",
+    nota: "Venda do restante por governança (vídeos 22/12): triangulação TRXF11 ↔ IVBP ↔ fundo com cotas do próprio TRXF11. 6 × R$ 47,45 = R$ 284,70 − R$ 0,09. Posição zerada (prejuízo de FII a compensar)"
   }
 ];
