@@ -1,9 +1,9 @@
 /* Gerado por tools/analista.py — não editar à mão. */
 window.FEHMIR_ALERTAS = {
  "meta": {
-  "gerado": "2026-12-23 03:28",
+  "gerado": "2026-12-24 03:34",
   "verificados": 106,
-  "ativos": 42,
+  "ativos": 35,
   "limiares": {
    "movimento_pp": 8,
    "janela": 5,
@@ -36,7 +36,7 @@ window.FEHMIR_ALERTAS = {
     "roe": null
    },
    "VULC3": {
-    "dpa12": 0.75,
+    "dpa12": 0.1,
     "lucro12m": 527004000.0,
     "roe": 18.82
    },
@@ -86,7 +86,7 @@ window.FEHMIR_ALERTAS = {
     "roe": null
    },
    "PETR4": {
-    "dpa12": 6.062,
+    "dpa12": 5.1099,
     "lucro12m": 140421000000.0,
     "roe": 27.82
    },
@@ -216,7 +216,7 @@ window.FEHMIR_ALERTAS = {
     "roe": -1.83
    },
    "CMIG4": {
-    "dpa12": 1.1394,
+    "dpa12": 1.1071,
     "lucro12m": 5515346000.0,
     "roe": 17.95
    },
@@ -246,12 +246,12 @@ window.FEHMIR_ALERTAS = {
     "roe": 24.98
    },
    "MTRE3": {
-    "dpa12": 0.3974,
+    "dpa12": 0.3549,
     "lucro12m": 72693000.0,
     "roe": 7.04
    },
    "VTI": {
-    "dpa12": 2.998,
+    "dpa12": 4.123,
     "lucro12m": null,
     "roe": null
    },
@@ -266,7 +266,7 @@ window.FEHMIR_ALERTAS = {
     "roe": 4.12
    },
    "CSMG3": {
-    "dpa12": 1.4658,
+    "dpa12": 1.1017,
     "lucro12m": 1267950000.0,
     "roe": 13.95
    },
@@ -411,7 +411,7 @@ window.FEHMIR_ALERTAS = {
     "roe": 22.61
    },
    "TIMS3": {
-    "dpa12": 0.9062,
+    "dpa12": 0.7304,
     "lucro12m": 3703212000.0,
     "roe": 14.67
    },
@@ -597,14 +597,14 @@ window.FEHMIR_ALERTAS = {
    }
   },
   "pareceres_pendentes": [
+   "PETR4",
    "TIMS3",
-   "VTI",
    "GARE11",
    "HGRE11",
-   "RECR11",
-   "RZAG11",
-   "PETR4",
-   "BRIT3"
+   "VTI",
+   "CSMG3",
+   "CSMG3",
+   "CSNA3"
   ]
  },
  "itens": [
@@ -613,78 +613,59 @@ window.FEHMIR_ALERTAS = {
    "ticker": "BBSE3",
    "tipo": "zona_compra",
    "prioridade": "alta",
-   "texto": "BBSE3 abaixo do preço de compra: R$ 35,82 ≤ R$ 41,15 (teto R$ 45,72, Bazin projetivo)",
+   "texto": "BBSE3 abaixo do preço de compra: R$ 36,26 ≤ R$ 41,15 (teto R$ 45,72, Bazin projetivo)",
    "numeros": {
-    "preco": 35.82,
+    "preco": 36.26,
     "compra": 41.15,
     "teto": 45.72
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
+    "data": "2026-12-23"
    },
    "carteira": true,
    "desde": "2026-10-31",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo",
    "parecer": true
   },
   {
-   "id": "ITSA4:zona_compra",
-   "ticker": "ITSA4",
-   "tipo": "zona_compra",
+   "id": "PETR4:provento",
+   "ticker": "PETR4",
+   "tipo": "provento",
    "prioridade": "alta",
-   "texto": "ITSA4 abaixo do preço de compra: R$ 12,70 ≤ R$ 12,81 (teto R$ 14,24, Bazin projetivo)",
+   "texto": "PETR4: proventos de 12 meses caíram 16% (R$ 6,0620 → R$ 5,1099 por cota/ação)",
    "numeros": {
-    "preco": 12.7,
-    "compra": 12.81,
-    "teto": 14.24
+    "dpa12": 5.1099,
+    "dpa12_antes": 6.062
    },
    "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
+    "fonte": "robô de preços (proventos)",
+    "data": "2026-12-24"
    },
    "carteira": true,
-   "desde": "2026-12-03",
-   "ultimo": "2026-12-23",
-   "estado": "ativo"
+   "desde": "2026-12-23",
+   "ultimo": "2026-12-24",
+   "estado": "ativo",
+   "parecer": true
   },
   {
    "id": "TIMS3:provento",
    "ticker": "TIMS3",
    "tipo": "provento",
    "prioridade": "alta",
-   "texto": "TIMS3: proventos de 12 meses caíram 38% (R$ 1,4723 → R$ 0,9062 por cota/ação)",
+   "texto": "TIMS3: proventos de 12 meses caíram 19% (R$ 0,9062 → R$ 0,7304 por cota/ação)",
    "numeros": {
-    "dpa12": 0.9062,
-    "dpa12_antes": 1.4723
+    "dpa12": 0.7304,
+    "dpa12_antes": 0.9062
    },
    "origem": {
     "fonte": "robô de preços (proventos)",
-    "data": "2026-12-23"
+    "data": "2026-12-24"
    },
    "carteira": true,
    "desde": "2026-12-23",
-   "ultimo": "2026-12-23",
-   "estado": "ativo"
-  },
-  {
-   "id": "VTI:provento",
-   "ticker": "VTI",
-   "tipo": "provento",
-   "prioridade": "alta",
-   "texto": "VTI: proventos de 12 meses caíram 24% (R$ 3,9490 → R$ 2,9980 por cota/ação)",
-   "numeros": {
-    "dpa12": 2.998,
-    "dpa12_antes": 3.949
-   },
-   "origem": {
-    "fonte": "robô de preços (proventos)",
-    "data": "2026-12-23"
-   },
-   "carteira": true,
-   "desde": "2026-12-23",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
@@ -692,39 +673,19 @@ window.FEHMIR_ALERTAS = {
    "ticker": "BRSR6",
    "tipo": "zona_compra",
    "prioridade": "alta",
-   "texto": "BRSR6 abaixo do preço de compra: R$ 11,43 ≤ R$ 12,14 (teto R$ 13,48, Bazin projetivo)",
+   "texto": "BRSR6 abaixo do preço de compra: R$ 12,09 ≤ R$ 12,12 (teto R$ 13,47, Bazin projetivo)",
    "numeros": {
-    "preco": 11.43,
-    "compra": 12.14,
-    "teto": 13.48
+    "preco": 12.09,
+    "compra": 12.12,
+    "teto": 13.47
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
+    "data": "2026-12-23"
    },
    "carteira": false,
    "desde": "2026-12-22",
-   "ultimo": "2026-12-23",
-   "estado": "ativo"
-  },
-  {
-   "id": "EGIE3:zona_compra",
-   "ticker": "EGIE3",
-   "tipo": "zona_compra",
-   "prioridade": "alta",
-   "texto": "EGIE3 abaixo do preço de compra: R$ 25,99 ≤ R$ 26,14 (teto R$ 29,04, Bazin projetivo)",
-   "numeros": {
-    "preco": 25.99,
-    "compra": 26.14,
-    "teto": 29.04
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
-   },
-   "carteira": false,
-   "desde": "2026-12-17",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
@@ -743,7 +704,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": true,
    "desde": "2026-12-23",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo",
    "parecer": true
   },
@@ -763,48 +724,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": true,
    "desde": "2026-12-22",
-   "ultimo": "2026-12-23",
-   "estado": "ativo",
-   "parecer": true
-  },
-  {
-   "id": "RECR11:movimento",
-   "ticker": "RECR11",
-   "tipo": "movimento",
-   "prioridade": "media",
-   "texto": "RECR11 −16,8% em 5 pregões (IFIX (XFIX11) +1,6%)",
-   "numeros": {
-    "var": -16.79,
-    "var_indice": 1.62,
-    "preco": 52.1
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
-   },
-   "carteira": true,
-   "desde": "2026-12-17",
-   "ultimo": "2026-12-23",
-   "estado": "ativo",
-   "parecer": true
-  },
-  {
-   "id": "RZAG11:documento",
-   "ticker": "RZAG11",
-   "tipo": "documento",
-   "prioridade": "media",
-   "texto": "RZAG11: Relatório Gerencial",
-   "numeros": {
-    "documentos": 1
-   },
-   "origem": {
-    "fonte": "CVM/Fundos.NET",
-    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1417256",
-    "data": "2026-12-21"
-   },
-   "carteira": true,
-   "desde": "2026-12-22",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo",
    "parecer": true
   },
@@ -826,7 +746,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": true,
    "desde": "2026-10-27",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
@@ -834,19 +754,19 @@ window.FEHMIR_ALERTAS = {
    "ticker": "BTLG11",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "BTLG11 abaixo do preço de compra: R$ 96,50 ≤ R$ 99,78 (teto R$ 105,03, Bazin por rendimento) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "texto": "BTLG11 abaixo do preço de compra: R$ 98,00 ≤ R$ 99,69 (teto R$ 104,93, Bazin por rendimento) — mas a classe FIIs está em 43% (meta 32%): aportes pausados",
    "numeros": {
-    "preco": 96.5,
-    "compra": 99.78,
-    "teto": 105.03
+    "preco": 98.0,
+    "compra": 99.69,
+    "teto": 104.93
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
+    "data": "2026-12-23"
    },
    "carteira": true,
    "desde": "2026-12-18",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
@@ -854,19 +774,19 @@ window.FEHMIR_ALERTAS = {
    "ticker": "GARE11",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "GARE11 abaixo do preço de compra: R$ 7,98 ≤ R$ 10,62 (teto R$ 11,18, Bazin por rendimento) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "texto": "GARE11 abaixo do preço de compra: R$ 8,00 ≤ R$ 10,61 (teto R$ 11,17, Bazin por rendimento) — mas a classe FIIs está em 43% (meta 32%): aportes pausados",
    "numeros": {
-    "preco": 7.98,
-    "compra": 10.62,
-    "teto": 11.18
+    "preco": 8.0,
+    "compra": 10.61,
+    "teto": 11.17
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
+    "data": "2026-12-23"
    },
    "carteira": true,
    "desde": "2026-10-24",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo",
    "parecer": true
   },
@@ -875,123 +795,39 @@ window.FEHMIR_ALERTAS = {
    "ticker": "GGRC11",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "GGRC11 abaixo do preço de compra: R$ 8,25 ≤ R$ 10,03 (teto R$ 10,56, Bazin por rendimento) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "texto": "GGRC11 abaixo do preço de compra: R$ 8,30 ≤ R$ 10,02 (teto R$ 10,55, Bazin por rendimento) — mas a classe FIIs está em 43% (meta 32%): aportes pausados",
    "numeros": {
-    "preco": 8.25,
-    "compra": 10.03,
-    "teto": 10.56
+    "preco": 8.3,
+    "compra": 10.02,
+    "teto": 10.55
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
-   },
-   "carteira": true,
-   "desde": "2026-10-24",
-   "ultimo": "2026-12-23",
-   "estado": "ativo",
-   "parecer": true
-  },
-  {
-   "id": "PETR4:provento",
-   "ticker": "PETR4",
-   "tipo": "provento",
-   "prioridade": "info",
-   "texto": "PETR4: proventos de 12 meses subiram 24% (R$ 4,8747 → R$ 6,0620 por cota/ação)",
-   "numeros": {
-    "dpa12": 6.062,
-    "dpa12_antes": 4.8747
-   },
-   "origem": {
-    "fonte": "robô de preços (proventos)",
     "data": "2026-12-23"
    },
    "carteira": true,
-   "desde": "2026-12-23",
-   "ultimo": "2026-12-23",
-   "estado": "ativo",
-   "parecer": true
-  },
-  {
-   "id": "RECR11:zona_compra",
-   "ticker": "RECR11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "RECR11 abaixo do preço de compra: R$ 52,10 ≤ R$ 65,74 (teto R$ 73,05, P/VP perto de 1 + spread) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 52.1,
-    "compra": 65.74,
-    "teto": 73.05
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
-   },
-   "carteira": true,
-   "desde": "2026-12-11",
-   "ultimo": "2026-12-23",
-   "estado": "ativo",
-   "parecer": true
-  },
-  {
-   "id": "RZAG11:zona_compra",
-   "ticker": "RZAG11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "RZAG11 abaixo do preço de compra: R$ 7,39 ≤ R$ 7,40 (teto R$ 8,71, P/VP perto de 1 + spread) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 7.39,
-    "compra": 7.4,
-    "teto": 8.71
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
-   },
-   "carteira": true,
-   "desde": "2026-12-16",
-   "ultimo": "2026-12-23",
-   "estado": "ativo",
-   "parecer": true
-  },
-  {
-   "id": "TRXF11:zona_compra",
-   "ticker": "TRXF11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "TRXF11 abaixo do preço de compra: R$ 46,99 ≤ R$ 65,82 (teto R$ 69,28, Bazin por rendimento) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 46.99,
-    "compra": 65.82,
-    "teto": 69.28
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
-   },
-   "carteira": true,
    "desde": "2026-10-24",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo",
    "parecer": true
   },
   {
-   "id": "ALZR11:zona_compra",
-   "ticker": "ALZR11",
-   "tipo": "zona_compra",
+   "id": "VTI:provento",
+   "ticker": "VTI",
+   "tipo": "provento",
    "prioridade": "info",
-   "texto": "ALZR11 abaixo do preço de compra: R$ 9,56 ≤ R$ 9,64 (teto R$ 10,71, Bazin por rendimento) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "texto": "VTI: proventos de 12 meses subiram 38% (R$ 2,9980 → R$ 4,1230 por cota/ação)",
    "numeros": {
-    "preco": 9.56,
-    "compra": 9.64,
-    "teto": 10.71
+    "dpa12": 4.123,
+    "dpa12_antes": 2.998
    },
    "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
+    "fonte": "robô de preços (proventos)",
+    "data": "2026-12-24"
    },
-   "carteira": false,
-   "desde": "2026-12-22",
-   "ultimo": "2026-12-23",
+   "carteira": true,
+   "desde": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
@@ -1012,108 +848,66 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-10-27",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
-   "id": "BRIT3:provento",
-   "ticker": "BRIT3",
-   "tipo": "provento",
+   "id": "CSMG3:movimento",
+   "ticker": "CSMG3",
+   "tipo": "movimento",
    "prioridade": "info",
-   "texto": "BRIT3: proventos de 12 meses caíram 100% (R$ 0,0411 → R$ 0,0000 por cota/ação)",
+   "texto": "CSMG3 −10,2% em 5 pregões (Ibovespa +2,1%)",
    "numeros": {
-    "dpa12": 0,
-    "dpa12_antes": 0.0411
+    "var": -10.19,
+    "var_indice": 2.06,
+    "preco": 57.66
    },
    "origem": {
-    "fonte": "robô de preços (proventos)",
+    "fonte": "robô de preços (Yahoo)",
     "data": "2026-12-23"
    },
    "carteira": false,
-   "desde": "2026-12-23",
-   "ultimo": "2026-12-23",
+   "desde": "2026-12-24",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
-   "id": "BRST3:provento",
-   "ticker": "BRST3",
+   "id": "CSMG3:provento",
+   "ticker": "CSMG3",
    "tipo": "provento",
    "prioridade": "info",
-   "texto": "BRST3: proventos de 12 meses caíram 100% (R$ 0,0411 → R$ 0,0000 por cota/ação)",
+   "texto": "CSMG3: proventos de 12 meses caíram 25% (R$ 1,4658 → R$ 1,1017 por cota/ação)",
    "numeros": {
-    "dpa12": 0,
-    "dpa12_antes": 0.0411
+    "dpa12": 1.1017,
+    "dpa12_antes": 1.4658
    },
    "origem": {
     "fonte": "robô de preços (proventos)",
-    "data": "2026-12-23"
+    "data": "2026-12-24"
    },
    "carteira": false,
-   "desde": "2026-12-23",
-   "ultimo": "2026-12-23",
+   "desde": "2026-12-24",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
-  },
-  {
-   "id": "CPFE3:politica_dividendos",
-   "ticker": "CPFE3",
-   "tipo": "politica_dividendos",
-   "prioridade": "info",
-   "texto": "CPFE3: possível mudança de política de dividendos — confirmar documento (payout 3A 20% vs 5A 45%, razão 0,45×, dif 25 p.p.)",
-   "numeros": {
-    "payout3a": 20.1,
-    "payout5a": 44.6,
-    "razao": 0.45,
-    "diff_pp": 24.6
-   },
-   "origem": {
-    "fonte": "histórico e CVM (payout)",
-    "data": "2021–2025"
-   },
-   "carteira": false,
-   "desde": "2026-12-23",
-   "ultimo": "2026-12-23",
-   "estado": "ativo"
-  },
-  {
-   "id": "CPLE3:politica_dividendos",
-   "ticker": "CPLE3",
-   "tipo": "politica_dividendos",
-   "prioridade": "info",
-   "texto": "CPLE3: possível mudança de política de dividendos — confirmar documento (payout 3A 27% vs 5A 66%, razão 0,41×, dif 39 p.p.)",
-   "numeros": {
-    "payout3a": 26.9,
-    "payout5a": 66.3,
-    "razao": 0.41,
-    "diff_pp": 39.4
-   },
-   "origem": {
-    "fonte": "histórico e CVM (payout)",
-    "data": "2021–2025"
-   },
-   "carteira": false,
-   "desde": "2026-12-23",
-   "ultimo": "2026-12-23",
-   "estado": "ativo",
-   "parecer": true
   },
   {
    "id": "CSNA3:movimento",
    "ticker": "CSNA3",
    "tipo": "movimento",
    "prioridade": "info",
-   "texto": "CSNA3 +16,5% em 5 pregões (Ibovespa +2,1%)",
+   "texto": "CSNA3 +11,2% em 5 pregões (Ibovespa +2,1%)",
    "numeros": {
-    "var": 16.54,
-    "var_indice": 2.14,
-    "preco": 2.96
+    "var": 11.24,
+    "var_indice": 2.06,
+    "preco": 2.97
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
+    "data": "2026-12-23"
    },
    "carteira": false,
    "desde": "2026-12-23",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
@@ -1134,7 +928,27 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-11-25",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
+   "estado": "ativo"
+  },
+  {
+   "id": "IRBR3:movimento",
+   "ticker": "IRBR3",
+   "tipo": "movimento",
+   "prioridade": "info",
+   "texto": "IRBR3 −7,4% em 5 pregões (Ibovespa +2,1%)",
+   "numeros": {
+    "var": -7.38,
+    "var_indice": 2.06,
+    "preco": 58.35
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-23"
+   },
+   "carteira": false,
+   "desde": "2026-12-24",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
@@ -1155,7 +969,27 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-10-27",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
+   "estado": "ativo"
+  },
+  {
+   "id": "MFII11:movimento",
+   "ticker": "MFII11",
+   "tipo": "movimento",
+   "prioridade": "info",
+   "texto": "MFII11 +13,1% em 5 pregões (IFIX (XFIX11) +4,7%)",
+   "numeros": {
+    "var": 13.15,
+    "var_indice": 4.66,
+    "preco": 28.57
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-23"
+   },
+   "carteira": false,
+   "desde": "2026-12-24",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
@@ -1176,7 +1010,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-10-27",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
@@ -1184,39 +1018,19 @@ window.FEHMIR_ALERTAS = {
    "ticker": "PCIP11",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "PCIP11 abaixo do preço de compra: R$ 66,05 ≤ R$ 70,36 (teto R$ 78,18, P/VP perto de 1 + spread) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "texto": "PCIP11 abaixo do preço de compra: R$ 68,10 ≤ R$ 70,31 (teto R$ 78,12, P/VP perto de 1 + spread) — mas a classe FIIs está em 43% (meta 32%): aportes pausados",
    "numeros": {
-    "preco": 66.05,
-    "compra": 70.36,
-    "teto": 78.18
+    "preco": 68.1,
+    "compra": 70.31,
+    "teto": 78.12
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
+    "data": "2026-12-23"
    },
    "carteira": false,
    "desde": "2026-12-22",
-   "ultimo": "2026-12-23",
-   "estado": "ativo"
-  },
-  {
-   "id": "PMLL11:zona_compra",
-   "ticker": "PMLL11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "PMLL11 abaixo do preço de compra: R$ 96,00 ≤ R$ 98,50 (teto R$ 103,69, Bazin por rendimento) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 96.0,
-    "compra": 98.5,
-    "teto": 103.69
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
-   },
-   "carteira": false,
-   "desde": "2026-12-01",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
@@ -1224,19 +1038,19 @@ window.FEHMIR_ALERTAS = {
    "ticker": "PORD11",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "PORD11 abaixo do preço de compra: R$ 7,44 ≤ R$ 7,96 (teto R$ 8,84, P/VP perto de 1 + spread) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "texto": "PORD11 abaixo do preço de compra: R$ 7,63 ≤ R$ 7,95 (teto R$ 8,84, P/VP perto de 1 + spread) — mas a classe FIIs está em 43% (meta 32%): aportes pausados",
    "numeros": {
-    "preco": 7.44,
-    "compra": 7.96,
+    "preco": 7.63,
+    "compra": 7.95,
     "teto": 8.84
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
+    "data": "2026-12-23"
    },
    "carteira": false,
    "desde": "2026-12-22",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
@@ -1244,11 +1058,11 @@ window.FEHMIR_ALERTAS = {
    "ticker": "RBRR11",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "RBRR11 abaixo do preço de compra: R$ 63,00 ≤ R$ 67,87 (teto R$ 75,41, P/VP perto de 1 + spread) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "texto": "RBRR11 abaixo do preço de compra: R$ 63,00 ≤ R$ 67,83 (teto R$ 75,36, P/VP perto de 1 + spread) — mas a classe FIIs está em 43% (meta 32%): aportes pausados",
    "numeros": {
     "preco": 63.0,
-    "compra": 67.87,
-    "teto": 75.41
+    "compra": 67.83,
+    "teto": 75.36
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
@@ -1256,27 +1070,27 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-11-17",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
-   "id": "RECV3:movimento",
-   "ticker": "RECV3",
-   "tipo": "movimento",
+   "id": "RECR11:zona_compra",
+   "ticker": "RECR11",
+   "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "RECV3 +11,3% em 5 pregões (Ibovespa +2,1%)",
+   "texto": "RECR11 abaixo do preço de compra: R$ 54,37 ≤ R$ 65,70 (teto R$ 73,00, P/VP perto de 1 + spread) — mas a classe FIIs está em 43% (meta 32%): aportes pausados",
    "numeros": {
-    "var": 11.32,
-    "var_indice": 2.14,
-    "preco": 10.03
+    "preco": 54.37,
+    "compra": 65.7,
+    "teto": 73
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
+    "data": "2026-12-23"
    },
    "carteira": false,
-   "desde": "2026-12-23",
-   "ultimo": "2026-12-23",
+   "desde": "2026-12-11",
+   "ultimo": "2026-12-24",
    "estado": "ativo",
    "parecer": true
   },
@@ -1298,7 +1112,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-10-27",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo",
    "parecer": true
   },
@@ -1307,40 +1121,81 @@ window.FEHMIR_ALERTAS = {
    "ticker": "RZTR11",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "RZTR11 abaixo do preço de compra: R$ 66,50 ≤ R$ 73,44 (teto R$ 86,40, Bazin por rendimento) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "texto": "RZTR11 abaixo do preço de compra: R$ 67,67 ≤ R$ 73,38 (teto R$ 86,33, Bazin por rendimento) — mas a classe FIIs está em 43% (meta 32%): aportes pausados",
    "numeros": {
-    "preco": 66.5,
-    "compra": 73.44,
-    "teto": 86.4
+    "preco": 67.67,
+    "compra": 73.38,
+    "teto": 86.33
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
+    "data": "2026-12-23"
    },
    "carteira": false,
    "desde": "2026-11-03",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo",
    "parecer": true
+  },
+  {
+   "id": "TRXF11:zona_compra",
+   "ticker": "TRXF11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "TRXF11 abaixo do preço de compra: R$ 47,65 ≤ R$ 65,77 (teto R$ 69,23, Bazin por rendimento) — mas a classe FIIs está em 43% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 47.65,
+    "compra": 65.77,
+    "teto": 69.23
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-23"
+   },
+   "carteira": false,
+   "desde": "2026-10-24",
+   "ultimo": "2026-12-24",
+   "estado": "ativo",
+   "parecer": true
+  },
+  {
+   "id": "VAMO3:movimento",
+   "ticker": "VAMO3",
+   "tipo": "movimento",
+   "prioridade": "info",
+   "texto": "VAMO3 +12,2% em 5 pregões (Ibovespa +2,1%)",
+   "numeros": {
+    "var": 12.21,
+    "var_indice": 2.06,
+    "preco": 2.94
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-23"
+   },
+   "carteira": false,
+   "desde": "2026-12-24",
+   "ultimo": "2026-12-24",
+   "estado": "ativo"
   },
   {
    "id": "VGHF11:zona_compra",
    "ticker": "VGHF11",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "VGHF11 abaixo do preço de compra: R$ 3,82 ≤ R$ 4,31 (teto R$ 5,07, P/VP perto de 1 + spread) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "texto": "VGHF11 abaixo do preço de compra: R$ 3,95 ≤ R$ 4,31 (teto R$ 5,07, P/VP perto de 1 + spread) — mas a classe FIIs está em 43% (meta 32%): aportes pausados",
    "numeros": {
-    "preco": 3.82,
+    "preco": 3.95,
     "compra": 4.31,
     "teto": 5.07
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
+    "data": "2026-12-23"
    },
    "carteira": false,
    "desde": "2026-11-12",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
@@ -1348,19 +1203,19 @@ window.FEHMIR_ALERTAS = {
    "ticker": "VGIA11",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "VGIA11 abaixo do preço de compra: R$ 7,93 ≤ R$ 8,51 (teto R$ 10,01, P/VP perto de 1 + spread) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "texto": "VGIA11 abaixo do preço de compra: R$ 8,08 ≤ R$ 8,50 (teto R$ 10,00, P/VP perto de 1 + spread) — mas a classe FIIs está em 43% (meta 32%): aportes pausados",
    "numeros": {
-    "preco": 7.93,
-    "compra": 8.51,
-    "teto": 10.01
+    "preco": 8.08,
+    "compra": 8.5,
+    "teto": 10
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
+    "data": "2026-12-23"
    },
    "carteira": false,
    "desde": "2026-12-16",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
@@ -1368,19 +1223,19 @@ window.FEHMIR_ALERTAS = {
    "ticker": "VILG11",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "VILG11 abaixo do preço de compra: R$ 91,50 ≤ R$ 103,73 (teto R$ 109,18, Bazin por rendimento) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "texto": "VILG11 abaixo do preço de compra: R$ 91,98 ≤ R$ 103,63 (teto R$ 109,08, Bazin por rendimento) — mas a classe FIIs está em 43% (meta 32%): aportes pausados",
    "numeros": {
-    "preco": 91.5,
-    "compra": 103.73,
-    "teto": 109.18
+    "preco": 91.98,
+    "compra": 103.63,
+    "teto": 109.08
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
+    "data": "2026-12-23"
    },
    "carteira": false,
    "desde": "2026-10-24",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo",
    "parecer": true
   },
@@ -1389,19 +1244,19 @@ window.FEHMIR_ALERTAS = {
    "ticker": "VISC11",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "VISC11 abaixo do preço de compra: R$ 102,49 ≤ R$ 104,90 (teto R$ 110,42, Bazin por rendimento) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "texto": "VISC11 abaixo do preço de compra: R$ 104,59 ≤ R$ 104,80 (teto R$ 110,31, Bazin por rendimento) — mas a classe FIIs está em 43% (meta 32%): aportes pausados",
    "numeros": {
-    "preco": 102.49,
-    "compra": 104.9,
-    "teto": 110.42
+    "preco": 104.59,
+    "compra": 104.8,
+    "teto": 110.31
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
+    "data": "2026-12-23"
    },
    "carteira": false,
    "desde": "2026-11-26",
-   "ultimo": "2026-12-23",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
@@ -1409,38 +1264,38 @@ window.FEHMIR_ALERTAS = {
    "ticker": "VULC3",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "VULC3 abaixo do preço de compra: R$ 8,77 ≤ R$ 9,46 (teto R$ 12,61, P/L normalizado)",
+   "texto": "VULC3 abaixo do preço de compra: R$ 8,89 ≤ R$ 9,45 (teto R$ 12,60, P/L normalizado)",
    "numeros": {
-    "preco": 8.77,
-    "compra": 9.46,
-    "teto": 12.61
+    "preco": 8.89,
+    "compra": 9.45,
+    "teto": 12.6
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-22"
-   },
-   "carteira": false,
-   "desde": "2026-12-11",
-   "ultimo": "2026-12-23",
-   "estado": "ativo"
-  },
-  {
-   "id": "WEGE3:provento",
-   "ticker": "WEGE3",
-   "tipo": "provento",
-   "prioridade": "info",
-   "texto": "WEGE3: proventos de 12 meses caíram 76% (R$ 1,6378 → R$ 0,3993 por cota/ação)",
-   "numeros": {
-    "dpa12": 0.3993,
-    "dpa12_antes": 1.6378
-   },
-   "origem": {
-    "fonte": "robô de preços (proventos)",
     "data": "2026-12-23"
    },
    "carteira": false,
-   "desde": "2026-12-23",
-   "ultimo": "2026-12-23",
+   "desde": "2026-12-11",
+   "ultimo": "2026-12-24",
+   "estado": "ativo"
+  },
+  {
+   "id": "VULC3:provento",
+   "ticker": "VULC3",
+   "tipo": "provento",
+   "prioridade": "info",
+   "texto": "VULC3: proventos de 12 meses caíram 87% (R$ 0,7500 → R$ 0,1000 por cota/ação)",
+   "numeros": {
+    "dpa12": 0.1,
+    "dpa12_antes": 0.75
+   },
+   "origem": {
+    "fonte": "robô de preços (proventos)",
+    "data": "2026-12-24"
+   },
+   "carteira": false,
+   "desde": "2026-12-24",
+   "ultimo": "2026-12-24",
    "estado": "ativo"
   },
   {
@@ -1448,20 +1303,41 @@ window.FEHMIR_ALERTAS = {
    "ticker": "XPLG11",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "XPLG11 abaixo do preço de compra: R$ 83,40 ≤ R$ 93,38 (teto R$ 98,30, Bazin por rendimento) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "texto": "XPLG11 abaixo do preço de compra: R$ 86,15 ≤ R$ 93,30 (teto R$ 98,21, Bazin por rendimento) — mas a classe FIIs está em 43% (meta 32%): aportes pausados",
    "numeros": {
-    "preco": 83.4,
-    "compra": 93.38,
-    "teto": 98.3
+    "preco": 86.15,
+    "compra": 93.3,
+    "teto": 98.21
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-23"
+   },
+   "carteira": false,
+   "desde": "2026-10-24",
+   "ultimo": "2026-12-24",
+   "estado": "ativo"
+  },
+  {
+   "id": "ITSA4:zona_compra",
+   "ticker": "ITSA4",
+   "tipo": "zona_compra",
+   "prioridade": "alta",
+   "texto": "ITSA4 abaixo do preço de compra: R$ 12,70 ≤ R$ 12,81 (teto R$ 14,24, Bazin projetivo)",
+   "numeros": {
+    "preco": 12.7,
+    "compra": 12.81,
+    "teto": 14.24
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
     "data": "2026-12-22"
    },
-   "carteira": false,
-   "desde": "2026-10-24",
+   "carteira": true,
+   "desde": "2026-12-03",
    "ultimo": "2026-12-23",
-   "estado": "ativo"
+   "estado": "resolvido",
+   "resolvido": "2026-12-24"
   },
   {
    "id": "LOGG3:provento",
@@ -1485,6 +1361,27 @@ window.FEHMIR_ALERTAS = {
    "resolvido": "2026-12-23"
   },
   {
+   "id": "EGIE3:zona_compra",
+   "ticker": "EGIE3",
+   "tipo": "zona_compra",
+   "prioridade": "alta",
+   "texto": "EGIE3 abaixo do preço de compra: R$ 25,99 ≤ R$ 26,14 (teto R$ 29,04, Bazin projetivo)",
+   "numeros": {
+    "preco": 25.99,
+    "compra": 26.14,
+    "teto": 29.04
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-22"
+   },
+   "carteira": false,
+   "desde": "2026-12-17",
+   "ultimo": "2026-12-23",
+   "estado": "resolvido",
+   "resolvido": "2026-12-24"
+  },
+  {
    "id": "GGRC11:documento",
    "ticker": "GGRC11",
    "tipo": "documento",
@@ -1504,6 +1401,28 @@ window.FEHMIR_ALERTAS = {
    "estado": "resolvido",
    "parecer": true,
    "resolvido": "2026-12-22"
+  },
+  {
+   "id": "RECR11:movimento",
+   "ticker": "RECR11",
+   "tipo": "movimento",
+   "prioridade": "media",
+   "texto": "RECR11 −16,8% em 5 pregões (IFIX (XFIX11) +1,6%)",
+   "numeros": {
+    "var": -16.79,
+    "var_indice": 1.62,
+    "preco": 52.1
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-22"
+   },
+   "carteira": true,
+   "desde": "2026-12-17",
+   "ultimo": "2026-12-23",
+   "estado": "resolvido",
+   "parecer": true,
+   "resolvido": "2026-12-24"
   },
   {
    "id": "RECR11:documento",
@@ -1527,6 +1446,27 @@ window.FEHMIR_ALERTAS = {
    "resolvido": "2026-12-22"
   },
   {
+   "id": "RZAG11:documento",
+   "ticker": "RZAG11",
+   "tipo": "documento",
+   "prioridade": "media",
+   "texto": "RZAG11: Relatório Gerencial",
+   "numeros": {
+    "documentos": 1
+   },
+   "origem": {
+    "fonte": "CVM/Fundos.NET",
+    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1417256",
+    "data": "2026-12-21"
+   },
+   "carteira": true,
+   "desde": "2026-12-22",
+   "ultimo": "2026-12-23",
+   "estado": "resolvido",
+   "parecer": true,
+   "resolvido": "2026-12-24"
+  },
+  {
    "id": "PSSA3:provento",
    "ticker": "PSSA3",
    "tipo": "provento",
@@ -1545,6 +1485,28 @@ window.FEHMIR_ALERTAS = {
    "ultimo": "2026-12-18",
    "estado": "resolvido",
    "resolvido": "2026-12-19"
+  },
+  {
+   "id": "RZAG11:zona_compra",
+   "ticker": "RZAG11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "RZAG11 abaixo do preço de compra: R$ 7,39 ≤ R$ 7,40 (teto R$ 8,71, P/VP perto de 1 + spread) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 7.39,
+    "compra": 7.4,
+    "teto": 8.71
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-22"
+   },
+   "carteira": true,
+   "desde": "2026-12-16",
+   "ultimo": "2026-12-23",
+   "estado": "resolvido",
+   "parecer": true,
+   "resolvido": "2026-12-24"
   },
   {
    "id": "TRXF11:documento",
@@ -1568,6 +1530,27 @@ window.FEHMIR_ALERTAS = {
    "resolvido": "2026-12-22"
   },
   {
+   "id": "ALZR11:zona_compra",
+   "ticker": "ALZR11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "ALZR11 abaixo do preço de compra: R$ 9,56 ≤ R$ 9,64 (teto R$ 10,71, Bazin por rendimento) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 9.56,
+    "compra": 9.64,
+    "teto": 10.71
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-22"
+   },
+   "carteira": false,
+   "desde": "2026-12-22",
+   "ultimo": "2026-12-23",
+   "estado": "resolvido",
+   "resolvido": "2026-12-24"
+  },
+  {
    "id": "BPAC11:provento",
    "ticker": "BPAC11",
    "tipo": "provento",
@@ -1588,45 +1571,89 @@ window.FEHMIR_ALERTAS = {
    "resolvido": "2026-12-23"
   },
   {
-   "id": "BRAV3:movimento",
-   "ticker": "BRAV3",
-   "tipo": "movimento",
-   "prioridade": "info",
-   "texto": "BRAV3 −12,3% em 5 pregões (Ibovespa −2,7%)",
-   "numeros": {
-    "var": -12.34,
-    "var_indice": -2.68,
-    "preco": 10.58
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-16"
-   },
-   "carteira": false,
-   "desde": "2026-12-15",
-   "ultimo": "2026-12-17",
-   "estado": "resolvido",
-   "resolvido": "2026-12-18"
-  },
-  {
-   "id": "CSMG3:provento",
-   "ticker": "CSMG3",
+   "id": "BRIT3:provento",
+   "ticker": "BRIT3",
    "tipo": "provento",
    "prioridade": "info",
-   "texto": "CSMG3: proventos de 12 meses caíram 26% (R$ 1,9932 → R$ 1,4658 por cota/ação)",
+   "texto": "BRIT3: proventos de 12 meses caíram 100% (R$ 0,0411 → R$ 0,0000 por cota/ação)",
    "numeros": {
-    "dpa12": 1.4658,
-    "dpa12_antes": 1.9932
+    "dpa12": 0,
+    "dpa12_antes": 0.0411
    },
    "origem": {
     "fonte": "robô de preços (proventos)",
-    "data": "2026-12-18"
+    "data": "2026-12-23"
    },
    "carteira": false,
-   "desde": "2026-12-18",
-   "ultimo": "2026-12-18",
+   "desde": "2026-12-23",
+   "ultimo": "2026-12-23",
    "estado": "resolvido",
-   "resolvido": "2026-12-19"
+   "resolvido": "2026-12-24"
+  },
+  {
+   "id": "BRST3:provento",
+   "ticker": "BRST3",
+   "tipo": "provento",
+   "prioridade": "info",
+   "texto": "BRST3: proventos de 12 meses caíram 100% (R$ 0,0411 → R$ 0,0000 por cota/ação)",
+   "numeros": {
+    "dpa12": 0,
+    "dpa12_antes": 0.0411
+   },
+   "origem": {
+    "fonte": "robô de preços (proventos)",
+    "data": "2026-12-23"
+   },
+   "carteira": false,
+   "desde": "2026-12-23",
+   "ultimo": "2026-12-23",
+   "estado": "resolvido",
+   "resolvido": "2026-12-24"
+  },
+  {
+   "id": "CPFE3:politica_dividendos",
+   "ticker": "CPFE3",
+   "tipo": "politica_dividendos",
+   "prioridade": "info",
+   "texto": "CPFE3: possível mudança de política de dividendos — confirmar documento (payout 3A 20% vs 5A 45%, razão 0,45×, dif 25 p.p.)",
+   "numeros": {
+    "payout3a": 20.1,
+    "payout5a": 44.6,
+    "razao": 0.45,
+    "diff_pp": 24.6
+   },
+   "origem": {
+    "fonte": "histórico e CVM (payout)",
+    "data": "2021–2025"
+   },
+   "carteira": false,
+   "desde": "2026-12-23",
+   "ultimo": "2026-12-23",
+   "estado": "resolvido",
+   "resolvido": "2026-12-24"
+  },
+  {
+   "id": "CPLE3:politica_dividendos",
+   "ticker": "CPLE3",
+   "tipo": "politica_dividendos",
+   "prioridade": "info",
+   "texto": "CPLE3: possível mudança de política de dividendos — confirmar documento (payout 3A 27% vs 5A 66%, razão 0,41×, dif 39 p.p.)",
+   "numeros": {
+    "payout3a": 26.9,
+    "payout5a": 66.3,
+    "razao": 0.41,
+    "diff_pp": 39.4
+   },
+   "origem": {
+    "fonte": "histórico e CVM (payout)",
+    "data": "2021–2025"
+   },
+   "carteira": false,
+   "desde": "2026-12-23",
+   "ultimo": "2026-12-23",
+   "estado": "resolvido",
+   "parecer": true,
+   "resolvido": "2026-12-24"
   },
   {
    "id": "CURY3:movimento",
@@ -1732,26 +1759,6 @@ window.FEHMIR_ALERTAS = {
    "resolvido": "2026-12-23"
   },
   {
-   "id": "KLBN4:provento",
-   "ticker": "KLBN4",
-   "tipo": "provento",
-   "prioridade": "info",
-   "texto": "KLBN4: proventos de 12 meses caíram 100% (R$ 0,1806 → R$ 0,0000 por cota/ação)",
-   "numeros": {
-    "dpa12": 0,
-    "dpa12_antes": 0.1806
-   },
-   "origem": {
-    "fonte": "robô de preços (proventos)",
-    "data": "2026-12-17"
-   },
-   "carteira": false,
-   "desde": "2026-12-17",
-   "ultimo": "2026-12-17",
-   "estado": "resolvido",
-   "resolvido": "2026-12-18"
-  },
-  {
    "id": "MELK3:provento",
    "ticker": "MELK3",
    "tipo": "provento",
@@ -1770,6 +1777,49 @@ window.FEHMIR_ALERTAS = {
    "ultimo": "2026-12-18",
    "estado": "resolvido",
    "resolvido": "2026-12-19"
+  },
+  {
+   "id": "PMLL11:zona_compra",
+   "ticker": "PMLL11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "PMLL11 abaixo do preço de compra: R$ 96,00 ≤ R$ 98,50 (teto R$ 103,69, Bazin por rendimento) — mas a classe FIIs está em 53% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 96.0,
+    "compra": 98.5,
+    "teto": 103.69
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-22"
+   },
+   "carteira": false,
+   "desde": "2026-12-01",
+   "ultimo": "2026-12-23",
+   "estado": "resolvido",
+   "resolvido": "2026-12-24"
+  },
+  {
+   "id": "RECV3:movimento",
+   "ticker": "RECV3",
+   "tipo": "movimento",
+   "prioridade": "info",
+   "texto": "RECV3 +11,3% em 5 pregões (Ibovespa +2,1%)",
+   "numeros": {
+    "var": 11.32,
+    "var_indice": 2.14,
+    "preco": 10.03
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-22"
+   },
+   "carteira": false,
+   "desde": "2026-12-23",
+   "ultimo": "2026-12-23",
+   "estado": "resolvido",
+   "parecer": true,
+   "resolvido": "2026-12-24"
   },
   {
    "id": "SUZB3:movimento",
@@ -1854,24 +1904,24 @@ window.FEHMIR_ALERTAS = {
    "resolvido": "2026-12-23"
   },
   {
-   "id": "VULC3:provento",
-   "ticker": "VULC3",
+   "id": "WEGE3:provento",
+   "ticker": "WEGE3",
    "tipo": "provento",
    "prioridade": "info",
-   "texto": "VULC3: proventos de 12 meses subiram 15% (R$ 0,6500 → R$ 0,7500 por cota/ação)",
+   "texto": "WEGE3: proventos de 12 meses caíram 76% (R$ 1,6378 → R$ 0,3993 por cota/ação)",
    "numeros": {
-    "dpa12": 0.75,
-    "dpa12_antes": 0.65
+    "dpa12": 0.3993,
+    "dpa12_antes": 1.6378
    },
    "origem": {
     "fonte": "robô de preços (proventos)",
-    "data": "2026-12-18"
+    "data": "2026-12-23"
    },
    "carteira": false,
-   "desde": "2026-12-18",
-   "ultimo": "2026-12-18",
+   "desde": "2026-12-23",
+   "ultimo": "2026-12-23",
    "estado": "resolvido",
-   "resolvido": "2026-12-19"
+   "resolvido": "2026-12-24"
   },
   {
    "id": "XPLG11:movimento",

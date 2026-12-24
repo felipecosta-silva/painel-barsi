@@ -1,21 +1,16 @@
 // Gerado por tools/vigia.py — não editar à mão
 window.FEHMIR_VIGIA = {
-  "gerado": "2026-12-23 00:28",
+  "gerado": "2026-12-24 00:34",
   "itens": [
     {
       "cod": "V1",
-      "ticker": "AUAU3",
-      "texto": "V1 AUAU3 teto 0,29 → 1,85 (+538%) · Graham → Graham · Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA/10,7% R$ 1,85 → usa o menor"
+      "ticker": "JALL3",
+      "texto": "V1 JALL3 teto 0,07 → 1,41 (+1914%) · Graham → Bazin de meio de ciclo (mediana 5A × 0,75) · Bazin de meio de ciclo [mediana 5A R$ 0,23 × 0,75 = R$ 0,17 ÷ 12,2% = R$ 1,41]"
     },
     {
-      "cod": "V2",
-      "ticker": "SMRE11",
-      "texto": "V2 SMRE11 margem 45% (preço 59,01 vs teto 106,54)"
-    },
-    {
-      "cod": "V2",
-      "ticker": "TRBL11",
-      "texto": "V2 TRBL11 margem 52% (preço 41,50 vs teto 85,78)"
+      "cod": "V1",
+      "ticker": "PINE4",
+      "texto": "V1 PINE4 teto 2,80 → 4,39 (+57%) · Bazin projetivo → Bazin projetivo · DPA pago 3A (2023, 2024, 2025) R$ 0,38 ÷ 8,7% = R$ 4,39"
     }
   ]
 };
