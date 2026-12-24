@@ -1,18 +1,7 @@
 {
-  "gerado": "2026-12-23T16:12:18-03:00",
-  "ordens": [
-    {
-      "ticker": "BBSE3",
-      "quant": 1,
-      "limite": 35.0,
-      "limiteRegra": 35.0,
-      "ate": "2026-12-31",
-      "ultimo": 35.82,
-      "dataUltimo": "2026-12-22",
-      "noPreco": false
-    }
-  ],
-  "textoOrdens": "📋 Ordens do dia 23/12 (Nubank: valem só hoje)\n• BBSE3 · 1 × R$ 35,00 (pode subir até R$ 35,00) · último R$ 35,82\nTotal se todas executarem: R$ 35,00",
+  "gerado": "2026-12-24T00:00:35-03:00",
+  "ordens": [],
+  "textoOrdens": null,
   "tetos": {
     "ABCB4": {
       "teto": 23.35,
@@ -2239,223 +2228,223 @@
     }
   },
   "carteira": {
-    "total": 4659.22,
-    "dataPrecos": "2026-12-23",
+    "total": 4718.31,
+    "dataPrecos": "2026-12-24",
     "notaRendaFixa": "(só renda variável)",
     "ativos": {
       "ETH": {
         "quant": 0.01255857,
-        "preco": 8602.07,
-        "data": "2026-12-23",
-        "valor": 108.03,
-        "varDiaPct": 2.3,
+        "preco": 8658.4,
+        "data": "2026-12-24",
+        "valor": 108.74,
+        "varDiaPct": -0.8,
         "teto": null,
         "compra": null
       },
       "BTC": {
         "quant": 0.00080171,
-        "preco": 266716.75,
-        "data": "2026-12-23",
-        "valor": 213.83,
-        "varDiaPct": 4.8,
+        "preco": 266261.28,
+        "data": "2026-12-24",
+        "valor": 213.46,
+        "varDiaPct": -1.8,
         "teto": null,
         "compra": null
       },
       "CMIG4": {
         "quant": 10.0,
-        "preco": 11.04,
-        "data": "2026-12-22",
-        "valor": 110.4,
-        "varDiaPct": -2.5,
+        "preco": 10.87,
+        "data": "2026-12-23",
+        "valor": 108.7,
+        "varDiaPct": -1.5,
         "teto": 9.64,
         "compra": 8.68
       },
       "TAEE11": {
         "quant": 4.0,
-        "preco": 38.87,
-        "data": "2026-12-22",
-        "valor": 155.48,
-        "varDiaPct": -0.4,
+        "preco": 38.96,
+        "data": "2026-12-23",
+        "valor": 155.84,
+        "varDiaPct": 0.2,
         "teto": 29.35,
         "compra": 27.88
       },
       "BBSE3": {
         "quant": 4.0,
-        "preco": 35.82,
-        "data": "2026-12-22",
-        "valor": 143.28,
-        "varDiaPct": -0.5,
+        "preco": 36.26,
+        "data": "2026-12-23",
+        "valor": 145.04,
+        "varDiaPct": 1.2,
         "teto": 45.72,
         "compra": 41.15
       },
       "PETR4": {
         "quant": 7.0,
-        "preco": 40.8,
-        "data": "2026-12-22",
-        "valor": 285.6,
-        "varDiaPct": -1.9,
+        "preco": 41.04,
+        "data": "2026-12-23",
+        "valor": 287.28,
+        "varDiaPct": 0.6,
         "teto": 38.1,
         "compra": 30.48
       },
       "LOGG3": {
         "quant": 1.0,
-        "preco": 19.4,
-        "data": "2026-12-22",
-        "valor": 19.4,
-        "varDiaPct": -0.3,
+        "preco": 19.32,
+        "data": "2026-12-23",
+        "valor": 19.32,
+        "varDiaPct": -0.4,
         "teto": 9.48,
         "compra": 7.58
       },
       "TRXF11": {
         "quant": 6.0,
-        "preco": 46.99,
-        "data": "2026-12-22",
-        "valor": 281.94,
-        "varDiaPct": -1.3,
+        "preco": 47.65,
+        "data": "2026-12-23",
+        "valor": 285.9,
+        "varDiaPct": 1.4,
         "teto": 69.28,
         "compra": 65.82
       },
       "RECR11": {
         "quant": 9.0,
-        "preco": 52.1,
-        "data": "2026-12-22",
-        "valor": 468.9,
-        "varDiaPct": -1.2,
+        "preco": 54.37,
+        "data": "2026-12-23",
+        "valor": 489.33,
+        "varDiaPct": 4.4,
         "teto": 73.05,
         "compra": 65.74
       },
       "GARE11": {
         "quant": 51.0,
-        "preco": 7.98,
-        "data": "2026-12-22",
-        "valor": 406.98,
-        "varDiaPct": 1.9,
+        "preco": 8.0,
+        "data": "2026-12-23",
+        "valor": 408.0,
+        "varDiaPct": 0.3,
         "teto": 11.18,
         "compra": 10.62
       },
       "MXRF11": {
         "quant": 50.0,
-        "preco": 8.62,
-        "data": "2026-12-22",
-        "valor": 431.0,
-        "varDiaPct": 0.3,
+        "preco": 8.8,
+        "data": "2026-12-23",
+        "valor": 440.0,
+        "varDiaPct": 2.1,
         "teto": 8.91,
         "compra": 8.02
       },
       "GGRC11": {
         "quant": 35.0,
-        "preco": 8.25,
-        "data": "2026-12-22",
-        "valor": 288.75,
-        "varDiaPct": 1.0,
+        "preco": 8.3,
+        "data": "2026-12-23",
+        "valor": 290.5,
+        "varDiaPct": 0.6,
         "teto": 10.56,
         "compra": 10.03
       },
       "KNCA11": {
         "quant": 2.0,
-        "preco": 84.49,
-        "data": "2026-12-22",
-        "valor": 168.98,
-        "varDiaPct": -1.2,
+        "preco": 85.3,
+        "data": "2026-12-23",
+        "valor": 170.6,
+        "varDiaPct": 1.0,
         "teto": 79.85,
         "compra": 67.87
       },
       "RZAG11": {
         "quant": 20.0,
-        "preco": 7.39,
-        "data": "2026-12-22",
-        "valor": 147.8,
-        "varDiaPct": 0.5,
+        "preco": 7.59,
+        "data": "2026-12-23",
+        "valor": 151.8,
+        "varDiaPct": 2.7,
         "teto": 8.71,
         "compra": 7.4
       },
       "HGRE11": {
         "quant": 1.0,
-        "preco": 105.24,
-        "data": "2026-12-22",
-        "valor": 105.24,
-        "varDiaPct": 1.9,
+        "preco": 110.89,
+        "data": "2026-12-23",
+        "valor": 110.89,
+        "varDiaPct": 5.4,
         "teto": 116.03,
         "compra": 98.62
       },
       "VTI": {
         "quant": 0.05209268,
-        "preco": 2048.41,
-        "data": "2026-12-21",
-        "valor": 106.71,
-        "varDiaPct": 0.6,
+        "preco": 2045.92,
+        "data": "2026-12-23",
+        "valor": 106.58,
+        "varDiaPct": 0.8,
         "teto": null,
         "compra": null
       },
       "SOL": {
         "quant": 0.26817682,
-        "preco": 331.56,
-        "data": "2026-12-23",
-        "valor": 88.92,
-        "varDiaPct": 1.0,
+        "preco": 333.97,
+        "data": "2026-12-24",
+        "valor": 89.56,
+        "varDiaPct": -2.2,
         "teto": null,
         "compra": null
       },
       "TIMS3": {
         "quant": 7.0,
-        "preco": 21.68,
-        "data": "2026-12-22",
-        "valor": 151.76,
-        "varDiaPct": -0.4,
+        "preco": 21.83,
+        "data": "2026-12-23",
+        "valor": 152.81,
+        "varDiaPct": 0.7,
         "teto": 24.26,
         "compra": 20.62
       },
       "SCHD": {
         "quant": 1.81669824,
-        "preco": 193.52,
-        "data": "2026-12-21",
-        "valor": 351.57,
-        "varDiaPct": 0.0,
+        "preco": 194.98,
+        "data": "2026-12-23",
+        "valor": 354.22,
+        "varDiaPct": 0.5,
         "teto": null,
         "compra": null
       },
       "ISAE4": {
         "quant": 7.0,
-        "preco": 25.94,
-        "data": "2026-12-22",
-        "valor": 181.58,
-        "varDiaPct": -1.3,
+        "preco": 25.9,
+        "data": "2026-12-23",
+        "valor": 181.3,
+        "varDiaPct": -0.2,
         "teto": 19.55,
         "compra": 18.57
       },
       "BBDC4": {
         "quant": 5.0,
-        "preco": 14.06,
-        "data": "2026-12-22",
-        "valor": 70.3,
-        "varDiaPct": -1.0,
+        "preco": 14.22,
+        "data": "2026-12-23",
+        "valor": 71.1,
+        "varDiaPct": 1.1,
         "teto": 12.09,
         "compra": 10.88
       },
       "BTLG11": {
         "quant": 2.0,
-        "preco": 96.5,
-        "data": "2026-12-22",
-        "valor": 193.0,
-        "varDiaPct": -0.1,
+        "preco": 98.0,
+        "data": "2026-12-23",
+        "valor": 196.0,
+        "varDiaPct": 1.6,
         "teto": 105.03,
         "compra": 99.78
       },
       "ITSA4": {
         "quant": 11.0,
-        "preco": 12.7,
-        "data": "2026-12-22",
-        "valor": 139.7,
-        "varDiaPct": -1.5,
+        "preco": 12.82,
+        "data": "2026-12-23",
+        "valor": 141.02,
+        "varDiaPct": 0.9,
         "teto": 14.24,
         "compra": 12.81
       },
       "PSSA3": {
         "quant": 1.0,
-        "preco": 40.07,
-        "data": "2026-12-22",
-        "valor": 40.07,
-        "varDiaPct": -0.4,
+        "preco": 40.32,
+        "data": "2026-12-23",
+        "valor": 40.32,
+        "varDiaPct": 0.6,
         "teto": 36.56,
         "compra": 32.91
       }
@@ -2468,7 +2457,7 @@
       "condicao": "<=",
       "valor": 91.65,
       "texto": "até 2 cotas (reposição de shopping)",
-      "ultimo": 102.49,
+      "ultimo": 104.59,
       "disparada": false
     },
     {
@@ -2477,7 +2466,7 @@
       "condicao": "<=",
       "valor": 31.0,
       "texto": "gatilho com desconto após revisão da alavancagem",
-      "ultimo": 38.87,
+      "ultimo": 38.96,
       "disparada": false
     },
     {
@@ -2486,7 +2475,7 @@
       "condicao": "<=",
       "valor": 35.0,
       "texto": "ordem oportunística (limite 35,00 desde 17/12; após a 5ª ação, só depois do 4T26)",
-      "ultimo": 35.82,
+      "ultimo": 36.26,
       "disparada": false
     },
     {
@@ -2495,8 +2484,8 @@
       "condicao": "<=",
       "valor": 12.7,
       "texto": "CSLL de bancos 25% aprovada no Congresso (11/12): reforço só a ≤ 12,70",
-      "ultimo": 12.7,
-      "disparada": true
+      "ultimo": 12.82,
+      "disparada": false
     },
     {
       "ticker": "ISAE4",
@@ -2504,7 +2493,7 @@
       "condicao": "<=",
       "valor": 18.15,
       "texto": "ordem aberta",
-      "ultimo": 25.94,
+      "ultimo": 25.9,
       "disparada": false
     },
     {
@@ -2513,7 +2502,7 @@
       "condicao": "<=",
       "valor": 3.4,
       "texto": "saneamento (segmento que falta): teto conferido R$ 3,1–3,4 (lucro deprimido, dividendo baixo até ~2030); o 5,98 do painel é otimista",
-      "ultimo": 6.69,
+      "ultimo": 6.56,
       "disparada": false
     },
     {
@@ -2522,7 +2511,7 @@
       "condicao": "<=",
       "valor": 40.0,
       "texto": "1 ação (geração/distribuição; lucro estável, ROE 25%, DY ~8,7%); teto conferido R$ 42–44,7",
-      "ultimo": 41.76,
+      "ultimo": 42.28,
       "disparada": false
     },
     {
@@ -2531,7 +2520,7 @@
       "condicao": "<=",
       "valor": 42.0,
       "texto": "compounder com margem",
-      "ultimo": 46.93,
+      "ultimo": 47.09,
       "disparada": false
     },
     {
@@ -2540,7 +2529,7 @@
       "condicao": ">=",
       "valor": 7.5,
       "texto": "aporte R$ 40–50 até a meta de 5%",
-      "ultimo": 7.47,
+      "ultimo": 7.43,
       "disparada": false
     }
   ],
