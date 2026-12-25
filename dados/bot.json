@@ -1,5 +1,5 @@
 {
-  "gerado": "2026-12-24T16:02:12-03:00",
+  "gerado": "2026-12-24T23:51:03-03:00",
   "ordens": [],
   "textoOrdens": null,
   "tetos": {
@@ -2255,25 +2255,25 @@
     }
   },
   "carteira": {
-    "total": 3791.28,
-    "dataPrecos": "2026-12-24",
+    "total": 3810.22,
+    "dataPrecos": "2026-12-25",
     "notaRendaFixa": "(só renda variável)",
     "ativos": {
       "ETH": {
         "quant": 0.01255857,
-        "preco": 8658.4,
-        "data": "2026-12-24",
-        "valor": 108.74,
-        "varDiaPct": -0.8,
+        "preco": 8832.01,
+        "data": "2026-12-25",
+        "valor": 110.92,
+        "varDiaPct": 2.7,
         "teto": null,
         "compra": null
       },
       "BTC": {
         "quant": 0.00080171,
-        "preco": 266261.28,
-        "data": "2026-12-24",
-        "valor": 213.46,
-        "varDiaPct": -1.8,
+        "preco": 278931.33,
+        "data": "2026-12-25",
+        "valor": 223.62,
+        "varDiaPct": 5.2,
         "teto": null,
         "compra": null
       },
@@ -2369,19 +2369,19 @@
       },
       "VTI": {
         "quant": 0.05209268,
-        "preco": 2045.92,
-        "data": "2026-12-23",
-        "valor": 106.58,
-        "varDiaPct": 0.8,
+        "preco": 2057.02,
+        "data": "2026-12-24",
+        "valor": 107.16,
+        "varDiaPct": 0.7,
         "teto": null,
         "compra": null
       },
       "SOL": {
         "quant": 0.26817682,
-        "preco": 333.97,
-        "data": "2026-12-24",
-        "valor": 89.56,
-        "varDiaPct": -2.2,
+        "preco": 346.92,
+        "data": "2026-12-25",
+        "valor": 93.04,
+        "varDiaPct": 4.0,
         "teto": null,
         "compra": null
       },
@@ -2396,10 +2396,10 @@
       },
       "SCHD": {
         "quant": 1.81669824,
-        "preco": 194.98,
-        "data": "2026-12-23",
-        "valor": 354.22,
-        "varDiaPct": 0.5,
+        "preco": 196.38,
+        "data": "2026-12-24",
+        "valor": 356.76,
+        "varDiaPct": 0.9,
         "teto": null,
         "compra": null
       },
@@ -2529,7 +2529,7 @@
       "condicao": ">=",
       "valor": 7.5,
       "texto": "aporte R$ 40–50 até a meta de 5%",
-      "ultimo": 7.43,
+      "ultimo": 7.39,
       "disparada": false
     }
   ],
