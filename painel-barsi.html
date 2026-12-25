@@ -26486,6 +26486,21 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   }
   window.fehmirIdadeUteis = fehmirIdadeUteis;
 
+  // Rodada 58 (US4): data em que o dinheiro de uma venda cai na conta = n dias úteis da B3 depois do pregão.
+  function fehmirLiquidacaoB3(dataISO, n) {
+    const dISO = _normalizarDataISO(dataISO);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dISO)) return '';
+    const alvo = (n == null) ? 2 : n;
+    let cur = dISO, cont = 0, guard = 0;
+    while (cont < alvo && guard < 60) {
+      cur = _somarDiasISO(cur, 1);
+      if (fehmirDiaUtilB3(cur)) cont++;
+      guard++;
+    }
+    return cur;
+  }
+  window.fehmirLiquidacaoB3 = fehmirLiquidacaoB3;
+
   // T013: fehmirIdadePrecos(agora?)
   function fehmirIdadePrecos(agora) {
     const tickers = typeof fehmirTickersCarteiraB3 === 'function' ? fehmirTickersCarteiraB3() : [];
@@ -27492,16 +27507,30 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     return `${ano}-${String(mes - 1).padStart(2, '0')}`;
   }
 
-  function _calcularComprasMesSeparadas(mesKey) {
+  // Rodada 58 (US4): o aporte paga o dinheiro em reais que saiu no mês, como no Caixa (calcularResumoCaixa):
+  // compras em BRL (ações, FIIs, renda fixa, cripto) + remessas ao exterior; a compra em USD já foi paga pela remessa.
+  // Vendas de B3 (ações, FIIs, ETFs, BDRs) só ficam livres em D+2 úteis; as demais contam na data da venda.
+  const CATS_LIQ_D2 = /^(AÇÕES|ACOES|FIIS|ETFS|BDRS?)$/;
+  function _calcularComprasMesSeparadas(mesKey, hoje) {
     const k = String(mesKey || new Date().toISOString().slice(0, 7)).slice(0, 7);
+    const hj = _normalizarDataISO(hoje || new Date());
     const ext = (typeof carregarExtrato === 'function') ? carregarExtrato() : [];
-    let usado = 0;
-    let daReserva = 0;
-    let vendas = 0;
+    let usado = 0, daReserva = 0, vendas = 0, vendasLiquidadas = 0, vendasALiquidar = 0, remessas = 0, comprasUSD = 0;
     const porTicker = {};
-    ext.filter(t => t && String(t.data).startsWith(k) && /^(Compra|Venda)$/.test(t.tipo) && String(t.cat || '').toUpperCase() !== 'CAIXA' && !(typeof fehmirEhAjuste === 'function' && fehmirEhAjuste(t))).forEach(t => {
-      const v = (typeof _converterNumRobusto === 'function') ? _converterNumRobusto(t.total) : (parseFloat(t.total) || 0);
+    const aLiquidar = [];
+    const num = x => (typeof _converterNumRobusto === 'function') ? _converterNumRobusto(x) : (parseFloat(x) || 0);
+    ext.filter(t => t && String(t.data).startsWith(k) && /^(Compra|Venda|Remessa)$/.test(t.tipo) && !(typeof fehmirEhAjuste === 'function' && fehmirEhAjuste(t))).forEach(t => {
+      const v = num(t.total) > 0 ? num(t.total) : num(t.preco);
+      const cat = String(t.cat || '').toUpperCase();
+      if (t.tipo === 'Remessa') {
+        const rot = 'Remessa ' + (t.destino || t.ticker || '');
+        if (t.pagoCom === 'reserva') daReserva += v;
+        else { usado += v; remessas += v; porTicker[rot.trim()] = +((porTicker[rot.trim()] || 0) + v).toFixed(2); }
+        return;
+      }
+      if (cat === 'CAIXA') return;
       if (t.tipo === 'Compra') {
+        if (t.moeda === 'USD') { comprasUSD += v; return; }
         if (t.pagoCom === 'reserva') {
           daReserva += v;
         } else {
@@ -27510,20 +27539,32 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         }
       } else if (t.tipo === 'Venda') {
         vendas += v;
+        const liq = (CATS_LIQ_D2.test(cat) && t.moeda !== 'USD') ? fehmirLiquidacaoB3(t.data, 2) : _normalizarDataISO(t.data);
+        if (liq && hj && liq > hj) {
+          vendasALiquidar += v;
+          aLiquidar.push({ t: t.ticker, data: _normalizarDataISO(t.data), liquida: liq, valor: +v.toFixed(2) });
+        } else {
+          vendasLiquidadas += v;
+        }
       }
     });
     return {
       usado: +usado.toFixed(2),
       daReserva: +daReserva.toFixed(2),
       vendas: +vendas.toFixed(2),
+      vendasLiquidadas: +vendasLiquidadas.toFixed(2),
+      vendasALiquidar: +vendasALiquidar.toFixed(2),
+      aLiquidar,
+      remessas: +remessas.toFixed(2),
+      comprasUSD: +comprasUSD.toFixed(2),
       porTicker
     };
   }
 
-  function fehmirResumoAporteMes(mes) {
+  function fehmirResumoAporteMes(mes, hoje) {
     const k = String(mes || new Date().toISOString().slice(0, 7)).slice(0, 7);
     const aporte = typeof fehmirAporteDoMes === 'function' ? fehmirAporteDoMes(k) : 300;
-    const sep = _calcularComprasMesSeparadas(k);
+    const sep = _calcularComprasMesSeparadas(k, hoje);
     const ordRes = typeof fehmirOrdensResumo === 'function' ? fehmirOrdensResumo() : { porOrigem: { aporte: 0 } };
     const reservadoOrdens = +((ordRes.porOrigem && ordRes.porOrigem.aporte) || 0).toFixed(2);
     const sobra = +(aporte - sep.usado).toFixed(2);
@@ -27534,7 +27575,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     if (mesAnt) {
       const apAnt = typeof fehmirAporteDoMes === 'function' ? fehmirAporteDoMes(mesAnt) : 300;
       const sepAnt = _calcularComprasMesSeparadas(mesAnt);
-      sobraMesAnterior = +(apAnt - Math.max(0, sepAnt.usado - sepAnt.vendas)).toFixed(2);
+      // Rodada 58: vendas não alteram a sobra do aporte (FR-023); antes o mês com venda grande aparecia com o aporte inteiro "sobrando".
+      sobraMesAnterior = +(apAnt - sepAnt.usado).toFixed(2);
     }
 
     return {
@@ -27544,6 +27586,11 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       porTicker: sep.porTicker,
       daReserva: sep.daReserva,
       vendas: sep.vendas,
+      vendasLiquidadas: sep.vendasLiquidadas,
+      vendasALiquidar: sep.vendasALiquidar,
+      aLiquidar: sep.aLiquidar,
+      remessas: sep.remessas,
+      comprasUSD: sep.comprasUSD,
       reservadoOrdens,
       sobra,
       livre,
@@ -27594,7 +27641,11 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
     const extras = [];
     if (r.daReserva > 0) extras.push(`da reserva: <b>${fmtR(r.daReserva)}</b>`);
-    if (r.vendas > 0) extras.push(`vendas reinvestíveis: <b>${fmtR(r.vendas)}</b>`);
+    if (r.vendasLiquidadas > 0) extras.push(`vendas reinvestíveis: <b>${fmtR(r.vendasLiquidadas)}</b>`);
+    if (r.vendasALiquidar > 0) {
+      const datas = [...new Set(r.aLiquidar.map(x => x.liquida))].sort().map(d => d.slice(8, 10) + '/' + d.slice(5, 7)).join(', ');
+      extras.push(`vendas a liquidar: <b>${fmtR(r.vendasALiquidar)}</b> (caem em ${datas}; ainda não dá para usar)`);
+    }
 
     const tickersEntries = Object.entries(r.porTicker).sort((a, b) => b[1] - a[1]);
     const comprasListaHtml = tickersEntries.length > 0

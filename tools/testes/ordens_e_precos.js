@@ -28,6 +28,33 @@ return (async () => {
     check('T005 20/11 não é dia útil', fehmirDiaUtilB3('2026-11-20') === false, '');
     check('T005 08/02/2027 (Carnaval) não é dia útil', fehmirDiaUtilB3('2027-02-08') === false, '');
     check('T005 06/11 é dia útil', fehmirDiaUtilB3('2026-11-06') === true, '');
+    // ---------- Rodada 58 (US4): aporte com remessa e cripto, vendas a liquidar em D+2 úteis ----------
+    // Fixture = lançamentos reais de dezembro/2026 (dados/lancamentos_assistente.js), antes de qualquer lançamento de teste.
+    check('R58 venda de 23/12/2026 liquida em 29/12 (24 e 25/12 sem pregão, fim de semana)',
+      fehmirLiquidacaoB3('2026-12-23', 2) === '2026-12-29', `obtido ${fehmirLiquidacaoB3('2026-12-23', 2)}`);
+    const dez25 = fehmirResumoAporteMes('2026-12', '2026-12-25');
+    info.r58_dez25 = { aporte: dez25.aporte, usado: dez25.usado, sobra: dez25.sobra, vendasLiquidadas: dez25.vendasLiquidadas, vendasALiquidar: dez25.vendasALiquidar, aLiquidar: dez25.aLiquidar };
+    check('R58 dezembro: compras R$ 420,05 (inclui cripto e Tesouro) ⇒ sobra −R$ 20,05',
+      perto(dez25.usado, 420.05, 0.001) && perto(dez25.sobra, -20.05, 0.001) && dez25.aporte === 400,
+      `usado=${dez25.usado} sobra=${dez25.sobra} aporte=${dez25.aporte}`);
+    check('R58 em 25/12: vendas de 23/12 (R$ 920,42) a liquidar; a de 09/12 (R$ 255,41) já liquidada',
+      perto(dez25.vendasALiquidar, 920.42, 0.001) && perto(dez25.vendasLiquidadas, 255.41, 0.001) && dez25.aLiquidar.length === 3 && dez25.aLiquidar.every(x => x.liquida === '2026-12-29'),
+      `aLiquidar=${dez25.vendasALiquidar} liquidadas=${dez25.vendasLiquidadas} n=${dez25.aLiquidar.length}`);
+    const dez29 = fehmirResumoAporteMes('2026-12', '2026-12-29');
+    check('R58 em 29/12: as vendas de 23/12 já contam como liquidadas; a sobra do aporte não muda',
+      perto(dez29.vendasALiquidar, 0, 0.001) && perto(dez29.vendasLiquidadas, 1175.83, 0.001) && perto(dez29.sobra, dez25.sobra, 0.001),
+      `aLiquidar=${dez29.vendasALiquidar} liquidadas=${dez29.vendasLiquidadas} sobra=${dez29.sobra}`);
+    check('R58 sobra de novembro não soma a venda do XPML11: 400 − 408,72 = −8,72 (sem aviso de "sobraram")',
+      perto(dez25.sobraMesAnterior, -8.72, 0.001), `sobraMesAnterior=${dez25.sobraMesAnterior}`);
+    renderCardAporteMes('2026-12');
+    const cardDez = ((document.getElementById('card-aporte-mes') || {}).textContent || '').replace(/\s+/g, ' ');
+    info.r58_cartao = cardDez.slice(0, 300);
+    const out10 = fehmirResumoAporteMes('2026-10', '2026-12-25');
+    info.r58_out = { usado: out10.usado, remessas: out10.remessas, comprasUSD: out10.comprasUSD };
+    check('R58 outubro: a remessa de R$ 300 à Nomad conta no aporte e a compra do SCHD em USD não conta de novo',
+      perto(out10.remessas, 300, 0.001) && perto(out10.comprasUSD, 324.92, 0.001) && out10.porTicker['SCHD'] == null,
+      `remessas=${out10.remessas} comprasUSD=${out10.comprasUSD} usado=${out10.usado}`);
+
     const extIni = carregarExtrato().length;
     info.extratoPerfilLimpo = extIni;
     check('T005 Extrato do perfil limpo carrega', extIni > 0, `tamanho ${extIni}`);
@@ -197,8 +224,9 @@ return (async () => {
     const rb = fehmirResumoAporteMes(mesAtual);
     const am = fehmirAportesMes(mesAtual);
     const daReservaB = rb.daReserva;
-    check('T027(b) usado = compras do mês menos as da reserva',
-      perto(rb.usado + daReservaB, am.compras, 0.01), `mes=${mesAtual} usado=${rb.usado} daReserva=${daReservaB} compras=${am.compras}`);
+    // Rodada 58: o aporte conta o dinheiro em reais que saiu (remessa entra, compra em USD não), por isso soma remessas e tira as compras em USD.
+    check('T027(b) usado = compras do mês menos as da reserva (+ remessas − compras em USD)',
+      perto(rb.usado + daReservaB, am.compras + rb.remessas - rb.comprasUSD, 0.01), `mes=${mesAtual} usado=${rb.usado} daReserva=${daReservaB} compras=${am.compras} remessas=${rb.remessas} USD=${rb.comprasUSD}`);
     renderCardAporteMes(mesAtual);
     adicionarTransacao({ id: 'teste-aporte-100', data: hojeData, tipo: 'Compra', ticker: 'ITSA4', cat: 'AÇÕES', quant: 1, preco: 100, taxa: 0, total: 100, moeda: 'BRL' });
     await espera(100);
