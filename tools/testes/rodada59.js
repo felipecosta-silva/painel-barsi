@@ -93,7 +93,7 @@ return (async () => {
       return { t, teto: av && av.teto, sem: !!(av && av.semAlertaCompra), selo: av && av.seloRecorrente, ver: ver && ver.label };
     });
     check('C7. OUJP11, TRBL11, VCRA11, EGAF11 e SMRE11 saem da lista de compra (sem alerta e sem "Aportar")',
-      reais.every(r => r.sem && r.ver !== 'Aportar'), JSON.stringify(reais));
+      reais.every(r => (r.sem || !(r.teto > 0)) && r.ver !== 'Aportar'), JSON.stringify(reais)); // sem teto (ex.: OUJP11 sem cotação em 26/12) também fica fora da compra
     // armadilha 46: a lista de compra não pode ficar vazia (há FII com base conferida e preço ≤ compra?)
     const fiisCompra = Object.keys(U).filter(t => U[t] && U[t].macro === 'fiis').map(t => {
       const av = window.tetoOficial(t); const p = window.fehmirPrecoAtivo(t, { item: U[t] });
