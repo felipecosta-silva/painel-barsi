@@ -1,5 +1,5 @@
 {
-  "gerado": "2026-12-25T15:53:34-03:00",
+  "gerado": "2026-12-25T23:38:29-03:00",
   "ordens": [],
   "textoOrdens": null,
   "tetos": {
@@ -2255,25 +2255,25 @@
     }
   },
   "carteira": {
-    "total": 3810.22,
-    "dataPrecos": "2026-12-25",
+    "total": 3815.73,
+    "dataPrecos": "2026-12-26",
     "notaRendaFixa": "(só renda variável)",
     "ativos": {
       "ETH": {
         "quant": 0.01255857,
-        "preco": 8832.01,
-        "data": "2026-12-25",
-        "valor": 110.92,
-        "varDiaPct": 2.7,
+        "preco": 8979.49,
+        "data": "2026-12-26",
+        "valor": 112.77,
+        "varDiaPct": 1.9,
         "teto": null,
         "compra": null
       },
       "BTC": {
         "quant": 0.00080171,
-        "preco": 278931.33,
-        "data": "2026-12-25",
-        "valor": 223.62,
-        "varDiaPct": 5.2,
+        "preco": 282847.14,
+        "data": "2026-12-26",
+        "valor": 226.76,
+        "varDiaPct": 1.8,
         "teto": null,
         "compra": null
       },
@@ -2369,19 +2369,19 @@
       },
       "VTI": {
         "quant": 0.05209268,
-        "preco": 2057.02,
+        "preco": 2060.67,
         "data": "2026-12-24",
-        "valor": 107.16,
+        "valor": 107.35,
         "varDiaPct": 0.7,
         "teto": null,
         "compra": null
       },
       "SOL": {
         "quant": 0.26817682,
-        "preco": 346.92,
-        "data": "2026-12-25",
-        "valor": 93.04,
-        "varDiaPct": 4.0,
+        "preco": 345.78,
+        "data": "2026-12-26",
+        "valor": 92.73,
+        "varDiaPct": -0.1,
         "teto": null,
         "compra": null
       },
@@ -2396,9 +2396,9 @@
       },
       "SCHD": {
         "quant": 1.81669824,
-        "preco": 196.38,
+        "preco": 196.73,
         "data": "2026-12-24",
-        "valor": 356.76,
+        "valor": 357.4,
         "varDiaPct": 0.9,
         "teto": null,
         "compra": null
@@ -2455,9 +2455,36 @@
       "ticker": "VISC11",
       "tipo": "compra",
       "condicao": "<=",
-      "valor": 91.65,
-      "texto": "até 2 cotas (reposição de shopping)",
+      "valor": 98.5,
+      "texto": "1–2 cotas (shopping; recorrente pós-venda R$ 0,73 ⇒ teto ~R$ 98,5). Se o RG de dez/26 mostrar recorrente ≥ R$ 0,80 sem ganho de venda, o gatilho sobe para R$ 103,50",
       "ultimo": 104.59,
+      "disparada": false
+    },
+    {
+      "ticker": "VALE3",
+      "tipo": "compra",
+      "condicao": "<=",
+      "valor": 50.0,
+      "texto": "escada de giro, 1ª ação (aporte óbvio do Léo; ~15% de margem com minério ~US$ 90). Máx. 3% da carteira na VALE3",
+      "ultimo": 55.1,
+      "disparada": false
+    },
+    {
+      "ticker": "VALE3",
+      "tipo": "compra",
+      "condicao": "<=",
+      "valor": 46.8,
+      "texto": "escada de giro, 2ª ação (20% de margem com minério ~US$ 90)",
+      "ultimo": 55.1,
+      "disparada": false
+    },
+    {
+      "ticker": "VALE3",
+      "tipo": "compra",
+      "condicao": "<=",
+      "valor": 41.0,
+      "texto": "escada de giro, 3ª ação (minério em estresse)",
+      "ultimo": 55.1,
       "disparada": false
     },
     {
