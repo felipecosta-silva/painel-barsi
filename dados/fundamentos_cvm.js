@@ -1,20 +1,34 @@
 /* Gerado por tools/fundamentos_cvm.py — não editar à mão. */
 window.FEHMIR_FUND_CVM_META = {
-  "gerado": "2026-12-19 16:05",
+  "gerado": "2026-12-26 17:00",
   "fonte": "CVM Dados Abertos (ITR/DFP consolidado/individual 2026/2025)",
-  "total_ativos": 73,
+  "total_ativos": 72,
   "classes_compartilhadas": 10,
-  "ok": 73,
-  "falhas": [],
-  "sanidade_auditada": 56,
+  "ok": 72,
+  "falhas": [
+    {
+      "t": "BRSR6",
+      "motivo": "Valor de mercado implícito R$ 4.70 bi diverge -20.4% do mercado de referência R$ 5.90 bi (razão 0.80x)"
+    }
+  ],
+  "sanidade_auditada": 55,
   "sem_referencia": [
     "BPAC11",
     "BRAP4",
+    "BRBI11",
     "BRIT3",
+    "ECOR3",
     "ENGI11",
     "EVEN3",
     "HBRE3",
+    "IGTI11",
+    "JSLG3",
+    "MOTV3",
+    "MULT3",
+    "RAIL3",
     "RIAA3",
+    "SIMH3",
+    "TGMA3",
     "UNIP6"
   ],
   "ajustes_escala": [
@@ -35,6 +49,10 @@ window.FEHMIR_FUND_CVM_META = {
       "motivo": "Capital social reportado em milhares (453,446 mil ações); normalizado para unidades"
     },
     {
+      "t": "ECOR3",
+      "motivo": "Capital social reportado em milhares (696,334 mil ações); normalizado para unidades"
+    },
+    {
       "t": "LOGG3",
       "motivo": "Capital social reportado em milhares (87,859 mil ações); normalizado para unidades"
     },
@@ -53,62 +71,6 @@ window.FEHMIR_FUND_CVM_META = {
     {
       "t": "VULC3",
       "motivo": "Capital social reportado em milhares (317,982 mil ações); normalizado para unidades"
-    }
-  ],
-  "parcial": [
-    {
-      "tickers": [
-        "BRBI11"
-      ],
-      "em": "2026-12-25 21:35",
-      "ok": [
-        "BRBI11"
-      ],
-      "falhas": [],
-      "sem_referencia": [
-        "BRBI11"
-      ],
-      "ajustes_escala": []
-    },
-    {
-      "tickers": [
-        "ECOR3",
-        "IGTI11",
-        "JSLG3",
-        "MOTV3",
-        "MULT3",
-        "RAIL3",
-        "SIMH3",
-        "TGMA3"
-      ],
-      "em": "2026-12-25 21:40",
-      "ok": [
-        "ECOR3",
-        "IGTI11",
-        "JSLG3",
-        "MOTV3",
-        "MULT3",
-        "RAIL3",
-        "SIMH3",
-        "TGMA3"
-      ],
-      "falhas": [],
-      "sem_referencia": [
-        "ECOR3",
-        "IGTI11",
-        "JSLG3",
-        "MOTV3",
-        "MULT3",
-        "RAIL3",
-        "SIMH3",
-        "TGMA3"
-      ],
-      "ajustes_escala": [
-        {
-          "t": "ECOR3",
-          "motivo": "Capital social reportado em milhares (696,334 mil ações); normalizado para unidades"
-        }
-      ]
     }
   ]
 };
@@ -691,47 +653,6 @@ window.FEHMIR_FUND_CVM = {
     "aliquotaMedia3a": 12.48,
     "lucro12mNorm": 47583749.0,
     "lpaNorm": 0.11
-  },
-  "BRSR6": {
-    "lpa": 3.48,
-    "vpa": 29.11,
-    "roe": 11.95,
-    "pl_liquido": 11903716000.0,
-    "lucro12m": 1422457000.0,
-    "lucro12mCons": 1423263000.0,
-    "lair12m": null,
-    "aliquota12m": null,
-    "acoes": 408974000,
-    "ref": "3T26",
-    "demo": "con",
-    "fonte": "ITR/DFP CVM (3T26)",
-    "dividaLiquida": null,
-    "ebitda12m": null,
-    "dlEbitda": null,
-    "triYoY": -60.0,
-    "roeAnual": {
-      "2021": 12.51,
-      "2022": 9.05,
-      "2023": 10.44,
-      "2024": 7.17,
-      "2025": 15.67
-    },
-    "lucroAnual": {
-      "2020": 619662000.0,
-      "2021": 1084195000.0,
-      "2022": 841823000.0,
-      "2023": 1011454000.0,
-      "2024": 727253000.0,
-      "2025": 1713913000.0
-    },
-    "lpaAnual": {
-      "2020": 1.5152,
-      "2021": 2.651,
-      "2022": 2.0584,
-      "2023": 2.4731,
-      "2024": 1.7782,
-      "2025": 4.1908
-    }
   },
   "CMIG4": {
     "lpa": 1.93,
