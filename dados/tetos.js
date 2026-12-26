@@ -1,8 +1,8 @@
 /* Gerado por tools/exportar_tetos.js — não editar à mão. */
 window.FEHMIR_TETOS_META = {
- "gerado": "2026-12-25 03:16",
- "ativos": 250,
- "carteira": 22,
+ "gerado": "2026-12-26 03:13",
+ "ativos": 249,
+ "carteira": 21,
  "sem_dividendo_12m": [
   "BRST3",
   "DXCO3",
@@ -17,7 +17,7 @@ window.FEHMIR_TETOS_META = {
  ],
  "fonte": "fehmirAvaliar do painel-barsi.html (mesma régua do Radar) · carteira = Extrato inicial + lançamentos do assistente"
 };
-window.FEHMIR_CARTEIRA = {"ETH":0.01255857,"BTC":0.00080171,"CMIG4":10,"TAEE11":4,"BBSE3":4,"PETR4":7,"LOGG3":1,"GARE11":51,"MXRF11":50,"GGRC11":35,"KNCA11":2,"HGRE11":1,"VTI":0.05209268,"SOL":0.26817682,"TIMS3":7,"SCHD":1.81669824,"ISAE4":7,"BBDC4":5,"BTLG11":2,"ITSA4":11,"TESOURO-IPCA-2032":0.090177,"PSSA3":1};
+window.FEHMIR_CARTEIRA = {"ETH":0.01255857,"BTC":0.00080171,"CMIG4":10,"TAEE11":4,"BBSE3":4,"PETR4":7,"GARE11":51,"MXRF11":50,"GGRC11":35,"KNCA11":2,"HGRE11":1,"VTI":0.05209268,"SOL":0.26817682,"TIMS3":7,"SCHD":1.81669824,"ISAE4":7,"BBDC4":5,"BTLG11":2,"ITSA4":11,"TESOURO-IPCA-2032":0.090177,"PSSA3":1};
 window.FEHMIR_TETOS = {
  "BBSE3": {
   "teto": 45.72,
@@ -25,7 +25,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "Bazin projetivo",
   "setor": "Seguradoras",
-  "src": "Projetivo R$ 45,72 (LPA R$ 4,73 × payout realista 87% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (distribui quase tudo / sem onde reinvestir) · taxa 9% (régua do Léo) · DPA 5A R$ 2,67 (robô)÷9,0% = R$ 29,70 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 45,72) diverge 54% do histórico (R$ 29,70): confira premissa de dividendos",
+  "src": "Projetivo R$ 45,72 (LPA R$ 4,73 × payout realista 87% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (distribui quase tudo / sem onde reinvestir) · taxa 9% (régua do Léo) · DPA 5A R$ 2,67 (robô)÷9,0% = R$ 29,70 (conferência)",
   "preco": 36.26,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -38,7 +38,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "Bazin projetivo",
   "setor": "Seguradoras",
-  "src": "Projetivo R$ 15,20 (LPA R$ 1,52 × payout realista 90% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (distribui quase tudo / sem onde reinvestir) · taxa 9% (régua do Léo) · DPA 4A R$ 1,00 (robô)÷9,0% = R$ 11,11 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 15,20) diverge 37% do histórico (R$ 11,11): confira premissa de dividendos",
+  "src": "Projetivo R$ 15,20 (LPA R$ 1,52 × payout realista 90% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (distribui quase tudo / sem onde reinvestir) · taxa 9% (régua do Léo) · DPA 4A R$ 1,00 (robô)÷9,0% = R$ 11,11 (conferência)",
   "preco": 18.82,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -46,12 +46,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "PSSA3": {
-  "teto": 36.56,
-  "compra": 32.91,
-  "margemMin": 10,
-  "metodo": "Bazin projetivo",
+  "teto": 43.17,
+  "compra": 43.17,
+  "margemMin": 0,
+  "metodo": "Compounder (TIR 10A)",
   "setor": "Seguradoras",
-  "src": "Projetivo R$ 36,56 (LPA R$ 4,74 × payout realista 57% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · taxa 9% (régua do Léo) · LPA normalizado R$ 4,74 [LAIR 12m R$ 4,39 bi × (1 − alíquota média 3A 30,9%) vs 12m 15,2% · CVM; bruto R$ 5,82] · DPA 5A R$ 1,56 (robô)÷9,0% = R$ 17,31 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 36,56) diverge 111% do histórico (R$ 17,31): confira premissa de dividendos",
+  "src": "Compounder TIR 10A [g 8,3% = menor entre lucro 3A 43,9%, 5A 14,9% e ROE × retenção 8,3%] · pessimista 10,8% / base 13,0% / otimista 15,2% · entrada = base rende 12,0% ao ano · régua do setor seria R$ 36,56 · LPA normalizado R$ 4,74 (bruto R$ 5,82) · critério de dívida não se aplica a seguradora: caixa líquido R$ 16,1 bi",
   "preco": 40.32,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -137,12 +137,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": "payout mínimo de 25% aprovado para 2026–2027; aguardando normalização do ROE e revisão em fev/28"
  },
  "EGIE3": {
-  "teto": 29.04,
-  "compra": 26.14,
+  "teto": 15.7,
+  "compra": 14.13,
   "margemMin": 10,
   "metodo": "Bazin projetivo",
   "setor": "Elétricas · Geração/Distribuição",
-  "src": "Projetivo R$ 29,04 (LPA R$ 2,78 × payout realista 74% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · DPA 5A R$ 1,73 (robô)÷8,7% = R$ 19,95 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 29,04) diverge 46% do histórico (R$ 19,95): confira premissa de dividendos",
+  "src": "Projetivo R$ 15,70 (LPA R$ 2,78 × payout realista 74% → 40% (pago 12m; empresa reteve para investir) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · DPA 5A R$ 1,73 (robô)÷8,7% = R$ 19,95 (conferência)",
   "preco": 26.19,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -267,12 +267,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": "Dív.Líq/EBITDA 4,9× > limite 3,5× do setor"
  },
  "ENGI11": {
-  "teto": 16.99,
-  "compra": 15.29,
+  "teto": 14.81,
+  "compra": 13.33,
   "margemMin": 10,
   "metodo": "Bazin projetivo",
   "setor": "Elétricas · Geração/Distribuição",
-  "src": "Projetivo R$ 16,99 (LPA R$ 3,60 × payout realista 41% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (recuperação) · DPA 5A R$ 2,22 (robô)÷8,7% = R$ 25,55 → usa o menor (recuperação: LPA 12m 31% abaixo da média 3A) · ⚠️ Dív.Líq/EBITDA 3,6× > limite 3,5× do setor",
+  "src": "Projetivo R$ 14,81 (LPA R$ 3,14 (normalizado [LAIR 12m × (1 − alíquota média 3A 11,2%) · alíquota 12m 0,0% contra média 3A 11,2% · CVM; bruto R$ 3,60]) × payout realista 41% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (recuperação) · DPA 5A R$ 2,22 (robô)÷8,7% = R$ 25,55 → usa o menor (recuperação: LPA 12m 31% abaixo da média 3A) · ⚠️ Projetivo (R$ 14,81) diverge 42% do histórico (R$ 25,55): confira premissa de dividendos · ⚠️ Dív.Líq/EBITDA 3,6× > limite 3,5× do setor",
   "preco": 49.94,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -298,7 +298,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "Gordon / fluxo de dividendos",
   "setor": "Água & Saneamento",
-  "src": "Gordon / DDM [2 estágios: g1=2,7%, g2=3,5%, k=11,7%]: DDM R$ 32,90 · Histórico R$ 22,66 (só conferência) · ⚠️ Projetivo (R$ 32,93) diverge 45% do histórico (R$ 22,66): confira premissa de dividendos",
+  "src": "Gordon / DDM [2 estágios: g1=2,7%, g2=3,5%, k=11,7%]: DDM R$ 32,90 · Histórico R$ 22,66 (só conferência)",
   "preco": 57.66,
   "data": "2026-12-23",
   "base_dpa": "ddm_politica_nova",
@@ -311,7 +311,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "Gordon / fluxo de dividendos",
   "setor": "Água & Saneamento",
-  "src": "Gordon / DDM [2 estágios: g1=9,7%, g2=3,5%, k=12,7%]: DDM R$ 29,62 (lucro normalizado pela mediana 3A: LPA R$ 5,11, ROE 16,2%) · Histórico R$ 16,46 (só conferência) · ⚠️ Projetivo (R$ 7,36) diverge 55% do histórico (R$ 16,46): confira premissa de dividendos · +1,0 p.p. risco da empresa (estatal/capex > valor de mercado)",
+  "src": "Gordon / DDM [2 estágios: g1=9,7%, g2=3,5%, k=12,7%]: DDM R$ 29,62 (lucro normalizado pela mediana 3A: LPA R$ 5,11, ROE 16,2%) · Histórico R$ 16,46 (só conferência) · ⚠️ Projetivo (R$ 7,36) diverge 62% do pago 3A R$ 1,80 ÷ taxa (R$ 19,61): confira premissa de dividendos · +1,0 p.p. risco da empresa (estatal/capex > valor de mercado)",
   "preco": 34.05,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -324,7 +324,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "Gordon / fluxo de dividendos",
   "setor": "Água & Saneamento",
-  "src": "Gordon / DDM [2 estágios: g1=7,8%, g2=3,5%, k=11,7%]: DDM R$ 15,60 · Histórico R$ 3,21 (só conferência) · ⚠️ Projetivo (R$ 15,70) diverge 389% do histórico (R$ 3,21): confira premissa de dividendos",
+  "src": "Gordon / DDM [2 estágios: g1=7,8%, g2=3,5%, k=11,7%]: DDM R$ 15,60 · Histórico R$ 3,21 (só conferência)",
   "preco": 27.57,
   "data": "2026-12-23",
   "base_dpa": "ddm_politica_nova",
@@ -337,7 +337,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "Gordon / fluxo de dividendos",
   "setor": "Água & Saneamento",
-  "src": "Gordon / DDM [2 estágios: g1=9,7%, g2=3,5%, k=12,7%]: DDM R$ 5,92 (lucro normalizado pela mediana 3A: LPA R$ 1,02, ROE 16,2%) · Histórico R$ 3,35 (só conferência) · ⚠️ Projetivo (R$ 1,48) diverge 56% do histórico (R$ 3,35): confira premissa de dividendos · +1,0 p.p. risco da empresa (estatal/capex > valor de mercado)",
+  "src": "Gordon / DDM [2 estágios: g1=9,7%, g2=3,5%, k=12,7%]: DDM R$ 5,92 (lucro normalizado pela mediana 3A: LPA R$ 1,02, ROE 16,2%) · Histórico R$ 3,35 (só conferência) · ⚠️ Projetivo (R$ 1,48) diverge 63% do pago 3A R$ 0,37 ÷ taxa (R$ 4,00): confira premissa de dividendos · +1,0 p.p. risco da empresa (estatal/capex > valor de mercado)",
   "preco": 6.56,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -350,7 +350,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "Bazin projetivo",
   "setor": "Telecom",
-  "src": "Projetivo R$ 21,94 (LPA R$ 2,24 × payout realista 90% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (recuperação) · DPA 5A R$ 1,46 (robô)÷9,2% = R$ 15,92 → usa o menor (recuperação: ROE 5A 7,8% < 10%) · ⚠️ Projetivo (R$ 21,94) diverge 38% do histórico (R$ 15,92): confira premissa de dividendos",
+  "src": "Projetivo R$ 21,94 (LPA R$ 2,24 × payout realista 90% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (recuperação) · DPA 5A R$ 1,46 (robô)÷9,2% = R$ 15,92 → usa o menor (recuperação: ROE 5A 7,8% < 10%)",
   "preco": 36.1,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -358,12 +358,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "TIMS3": {
-  "teto": 24.26,
-  "compra": 20.62,
+  "teto": 16.03,
+  "compra": 13.63,
   "margemMin": 15,
   "metodo": "Bazin projetivo",
   "setor": "Telecom",
-  "src": "Política nova [guidance piso 2026 R$ 2,23 coberto por caixa livre (https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1586470&numSequencia=1111176&numVersao=1, 4T25+9M26)] ÷ 9,2% = R$ 24,26",
+  "src": "Política nova [guidance piso 2026 R$ 2,23 coberto por caixa livre (https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1586470&numSequencia=1111176&numVersao=1, 4T25+9M26)] só até 2026 (R$ 2,23 × 1 ano, valor presente R$ 2,04); depois payout sustentável 90% × LPA R$ 1,56 = R$ 1,40 ÷ 9,2% trazido a valor presente = R$ 13,99 → teto R$ 16,03 [DPA equivalente R$ 1,47] · payout pós-guidance: dossiê TIMS3 22/12/2026 (projeção do canal: payou",
   "preco": 21.83,
   "data": "2026-12-23",
   "base_dpa": "guidance_piso",
@@ -376,7 +376,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "Bazin projetivo",
   "setor": "Telecom",
-  "src": "Projetivo R$ 3,98 (LPA R$ 0,58 × payout realista 52% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · DPA 4A R$ 0,17 (robô; s/ extra 2025 −R$ 0,57)÷9,2% = R$ 1,88 (conferência) · ⚠️ projetivo 30%+ acima do pago — confirmar · ⚠️ Projetivo (R$ 3,98) diverge 111% do histórico (R$ 1,88): confira premissa de dividendos",
+  "src": "Projetivo R$ 3,98 (LPA R$ 0,58 × payout realista 52% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · DPA 4A R$ 0,17 (robô; s/ extra 2025 −R$ 0,57)÷9,2% = R$ 1,88 (conferência) · ⚠️ Projetivo (R$ 3,98) diverge 43% do pago 12m R$ 0,64 ÷ taxa (R$ 7,00): confira premissa de dividendos",
   "preco": 7.11,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -527,12 +527,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "KLBN4": {
-  "teto": 2.62,
-  "compra": 2.1,
+  "teto": 2.92,
+  "compra": 2.34,
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A, sem corte)",
   "setor": "Papel & Embalagens",
-  "src": "Bazin de meio de ciclo [classe KLBN11 ÷ 5] [mediana 5A R$ 0,24 × 1,00 = R$ 0,24 ÷ 9,0% = R$ 2,62] · taxa 9% (papel & embalagens, decisão 20/12/2026) · ⚠️ Projetivo (R$ 0,50) diverge 81% do histórico (R$ 2,62): confira premissa de dividendos · DPA validado por LPA de meio de ciclo (mediana 5A) R$ 0,44 × payout 64% = R$ 0,28 (LPA 12m R$ 0,07 no fundo do ciclo)",
+  "src": "Bazin de meio de ciclo [classe KLBN11 ÷ 5] [mediana 5A R$ 0,26 × 1,00 = R$ 0,26 ÷ 9,0% = R$ 2,92] · taxa 9% (papel & embalagens, decisão 20/12/2026) · ⚠️ Projetivo (R$ 0,43) diverge 86% do pago 3A R$ 0,28 ÷ taxa (R$ 3,12): confira premissa de dividendos · DPA validado por LPA de meio de ciclo (mediana 5A) R$ 0,44 × payout 64% = R$ 0,28 (LPA 12m R$ 0,06 no fundo do ciclo) · LPA normalizado R$ 0,06 [LAIR 12m × (1 − alíquota média 3A 21,5%) · alíquota 12m 12,9% contra média 3A 21,5% · CVM; bruto R$",
   "preco": 2.81,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -649,7 +649,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "Bazin projetivo",
   "setor": "Elétricas · Geração/Distribuição",
-  "src": "Projetivo R$ 49,37 (LPA R$ 6,60 × payout realista 65% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (recuperação) · DPA 4A R$ 1,16 (robô; excl. outlier 2025 R$ 4,54)÷8,7% = R$ 13,40 → usa o menor (recuperação: ROE 5A 6,0% < 10%) · ⚠️ Projetivo (R$ 49,37) diverge 268% do histórico (R$ 13,40): confira premissa de dividendos",
+  "src": "Projetivo R$ 15,56 (LPA R$ 2,08 (normalizado [LAIR 12m × (1 − alíquota média 3A 1,1%) · lucro 12m R$ 18,62 bi acima do LAIR R$ 5,95 bi (crédito fiscal ou não recorrente) · CVM; bruto R$ 6,60]) × payout realista 65% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (recuperação) · DPA 4A R$ 1,16 (robô; excl. outlier 2025 R$ 4,54)÷8,7% = R$ 13,40 → usa o menor (recuperação: ROE 5A 6,0% < 10%)",
   "preco": 49.85,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -662,12 +662,15 @@ window.FEHMIR_TETOS = {
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Logística/Renda urbana",
-  "src": "Rendimento inflado por prêmio de locação temporário de aluguel (CD Piracicaba II): R$ 0,09 por cota em out/26 (pagou R$ 0,82, gerou R$ 0,73). Teto pelo recorrente: R$ 0,73 × 12 = R$ 8,76 ÷ 8,91% = R$ 98,30 (pelo pago seria R$ 110,42). DY no preço de hoje: 10,2% pelo recorrente, 11,4% pelo pago. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Logística) = 8,91%",
+  "src": "⚠️ recorrente não conferido (último relatório conferido: 10/2026; sem alerta de compra até conferir) · ⚠️ vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado · Rendimento inflado por prêmio de locação temporário de aluguel (CD Piracicaba II): R$ 0,090 por cota em out/26 (pagou R$ 0,820, gerou R$ 0,730). Teto pelo recorrente: R$ 0,730 × 12 = R$ 8,76 ÷ 8,91% = R$ 98,30 (pelo pago seria R$ 110,42). DY no preço de hoje: 10,2% pelo recorrente, 11,4% pelo pago. · Tesouro IPCA+ 7,1",
   "preco": 86.15,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "recorrente não conferido",
+  "avisoVendaImoveis": "vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado"
  },
  "VILG11": {
   "teto": 109.18,
@@ -701,12 +704,15 @@ window.FEHMIR_TETOS = {
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Logística/Renda urbana",
-  "src": "Rendimento inflado por sem reserva acumulada (resultado acumulado R$ 0,00/cota; diferença sem lastro recorrente no mês): R$ 0,03 por cota em set/26 (pagou R$ 0,81, gerou R$ 0,78). Teto pelo recorrente: R$ 0,78 × 12 = R$ 9,36 ÷ 8,91% = R$ 105,03 (pelo pago seria R$ 108,54). DY no preço de hoje: 9,6% pelo recorrente, 9,9% pelo pago. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Logística) = 8,91%",
+  "src": "⚠️ recorrente não conferido (último relatório conferido: 09/2026; sem alerta de compra até conferir) · ⚠️ vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado · Rendimento inflado por sem reserva acumulada (resultado acumulado R$ 0,00/cota; diferença sem lastro recorrente no mês): R$ 0,030 por cota em set/26 (pagou R$ 0,810, gerou R$ 0,780). Teto pelo recorrente: R$ 0,780 × 12 = R$ 9,36 ÷ 8,91% = R$ 105,03 (pelo pago seria R$ 108,54). DY no preço de hoje: 9,6% pelo recorrente",
   "preco": 98,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "recorrente não conferido",
+  "avisoVendaImoveis": "vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado"
  },
  "GARE11": {
   "teto": 11.18,
@@ -714,25 +720,29 @@ window.FEHMIR_TETOS = {
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Logística/Renda urbana",
-  "src": "Dividendo 12m R$ 1,00 (robô) ÷ 8,91% = R$ 11,18 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Logística) = 8,91%",
+  "src": "⚠️ recorrente não conferido (último relatório conferido: 10/2026; sem alerta de compra até conferir) · ⚠️ vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado (venda em 11/2026) · Dividendo 12m R$ 1,00 (robô) ÷ 8,91% = R$ 11,18 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Logística) = 8,91%",
   "preco": 8,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "recorrente não conferido",
+  "avisoVendaImoveis": "vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado"
  },
  "VISC11": {
-  "teto": 110.42,
-  "compra": 104.9,
+  "teto": 97.4,
+  "compra": 92.53,
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Shoppings",
-  "src": "Rendimento inflado por não recorrente / reserva na média 2026 (média mensal recorrente 2026: R$ 0,90 − R$ 0,08 = R$ 0,82/cota; out/26 isolado 1,32 − 0,48 = 0,84; set/26 0,99 − 0,37 = 0,62; ago/26 0,76): R$ 0,02 por cota em out/26 (pagou R$ 0,84, gerou R$ 0,82). Teto pelo recorrente: R$ 0,82 × 12 = R$ 9,84 ÷ 8,91% = R$ 110,42 (pelo pago seria R$ 112,78). DY no preço de hoje: 9,4% pelo recorrente, 9,6% pelo pago. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Shoppings) = 8,91%",
+  "src": "⚠️ vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado (venda em 11/2026) · Rendimento inflado por ganho de venda Tacaruna + cotas PMLL11: R$ 0,117 por cota em média em set–nov/26 (pagou R$ 0,840, gerou R$ 0,723). Teto pelo recorrente: R$ 0,723 × 12 = R$ 8,68 ÷ 8,91% = R$ 97,40 (pelo pago seria R$ 112,78). DY no preço de hoje: 8,3% pelo recorrente, 9,6% pelo pago. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Shoppings) = 8,91%",
   "preco": 104.59,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "avisoVendaImoveis": "vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado"
  },
  "PMLL11": {
   "teto": 103.69,
@@ -740,12 +750,15 @@ window.FEHMIR_TETOS = {
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Shoppings",
-  "src": "Rendimento inflado por extraordinárias VISC11 (R$ 0,04) + Park Sul (R$ 0,03) líquidas de descasamento temporário (−R$ 0,05) = +R$ 0,02; restante (+R$ 0,21) via consumo de reserva acumulada: R$ 0,23 por cota em out/26 (pagou R$ 1,00, gerou R$ 0,77). Teto pelo recorrente: R$ 0,77 × 12 = R$ 9,24 ÷ 8,91% = R$ 103,69 (pelo pago seria R$ 133,09). DY no preço de hoje: 9,4% pelo recorrente, 12,0% pelo pago. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Shoppings) = 8,91%",
+  "src": "⚠️ recorrente não conferido (último relatório conferido: 10/2026; sem alerta de compra até conferir) · ⚠️ vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado · Rendimento inflado por extraordinárias VISC11 (R$ 0,04) + Park Sul (R$ 0,03) líquidas de descasamento temporário (−R$ 0,05) = +R$ 0,02; restante (+R$ 0,21) via consumo de reserva acumulada: R$ 0,230 por cota em out/26 (pagou R$ 1,000, gerou R$ 0,770). Teto pelo recorrente: R$ 0,770 × 12 = R$ 9,24 ÷ 8,91% = R$ 103,69 (",
   "preco": 98.6,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "recorrente não conferido",
+  "avisoVendaImoveis": "vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado"
  },
  "HSML11": {
   "teto": 76.75,
@@ -753,12 +766,15 @@ window.FEHMIR_TETOS = {
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Shoppings",
-  "src": "Rendimento inflado por venda de imóveis: R$ 0,18 por cota em out/26 (pagou R$ 0,75, gerou R$ 0,57). Teto pelo recorrente: R$ 0,57 × 12 = R$ 6,84 ÷ 8,91% = R$ 76,75 (pelo pago seria R$ 98,30). DY no preço de hoje: 8,3% pelo recorrente, 10,6% pelo pago. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Shoppings) = 8,91%",
+  "src": "⚠️ recorrente não conferido (último relatório conferido: 10/2026; sem alerta de compra até conferir) · ⚠️ vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado · Rendimento inflado por venda de imóveis: R$ 0,180 por cota em out/26 (pagou R$ 0,750, gerou R$ 0,570). Teto pelo recorrente: R$ 0,570 × 12 = R$ 6,84 ÷ 8,91% = R$ 76,75 (pelo pago seria R$ 98,30). DY no preço de hoje: 8,3% pelo recorrente, 10,6% pelo pago. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Shoppings",
   "preco": 82.45,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "recorrente não conferido",
+  "avisoVendaImoveis": "vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado"
  },
  "XPML11": {
   "teto": 67.33,
@@ -766,12 +782,15 @@ window.FEHMIR_TETOS = {
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Shoppings",
-  "src": "Rendimento inflado por reserva acumulada: R$ 0,42 por cota em set/26 (pagou R$ 0,92, gerou R$ 0,50). Teto pelo recorrente: R$ 0,50 × 12 = R$ 6,00 ÷ 8,91% = R$ 67,33 (pelo pago seria R$ 121,53). DY no preço de hoje: 6,6% pelo recorrente, 11,9% pelo pago. Fonte: vídeo, conferir no relatório gerencial. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Shoppings) = 8,91%",
+  "src": "⚠️ sem recorrente — não é sinal de compra · ⚠️ vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado · Rendimento inflado por reserva acumulada: R$ 0,420 por cota em set/26 (pagou R$ 0,920, gerou R$ 0,500). Teto pelo recorrente: R$ 0,500 × 12 = R$ 6,00 ÷ 8,91% = R$ 67,33 (pelo pago seria R$ 121,53). DY no preço de hoje: 6,6% pelo recorrente, 11,9% pelo pago. Fonte: vídeo, conferir no relatório gerencial. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Shoppings) = 8,91%",
   "preco": 91.03,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra",
+  "avisoVendaImoveis": "vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado"
  },
  "KNCA11": {
   "teto": 79.85,
@@ -779,20 +798,22 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "Fiagro · Crédito agro",
-  "src": "Dividendo 12m R$ 11,41 (robô) ÷ 14,3% = R$ 79,85 · recorrente não separado pela CVM",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 11,41 (robô) ÷ 14,3% = R$ 79,85 · recorrente não separado pela CVM",
   "preco": 85.3,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "KNIP11": {
-  "teto": 78.86,
-  "compra": 70.97,
+  "teto": 75.76,
+  "compra": 68.19,
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 10,48 (robô) ÷ 13,3% = R$ 78,86 · recorrente não separado pela CVM",
+  "src": "Dividendo 12m R$ 10,48 (robô) inclui 1 rendimento(s) semestral/anual (06/26 R$ 1,25): recorrente pelo mensal ordinário R$ 0,839 × 12 = R$ 10,07 ÷ 13,3% = R$ 75,76 · recorrente não separado pela CVM",
   "preco": 89.93,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -805,12 +826,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "Bazin por rendimento",
   "setor": "FII · Terras agrícolas (arrendamento)",
-  "src": "Dividendo projetado estrutural (R$ 9,60 ÷ 11,11% = R$ 86,40) · Dividendo 12m R$ 11,20 (robô) = R$ 100,80 (só conferência) · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,0% (· Terras agrícolas (arrendamento)) + 2,0% (DY > 13%) = 11,11%",
+  "src": "⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,65, DY 16,6%) · Dividendo projetado estrutural (R$ 9,60 ÷ 11,11% = R$ 86,40) · Dividendo 12m R$ 11,20 (robô) = R$ 100,80 (só conferência) · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,0% (· Terras agrícolas (arrendamento)) + 2,0% (DY > 13%) = 11,11%",
   "preco": 67.67,
   "data": "2026-12-23",
   "base_dpa": "estrutural_permanente",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "desconto grande — ler RG antes"
  },
  "RZAG11": {
   "teto": 8.71,
@@ -818,25 +841,29 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "Fiagro · Crédito agro",
-  "src": "Dividendo 12m R$ 1,38 (robô) ÷ 15,8% = R$ 8,71 · recorrente não separado pela CVM",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 1,38 (robô) ÷ 15,8% = R$ 8,71 · recorrente não separado pela CVM",
   "preco": 7.59,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "RBRR11": {
-  "teto": 75.41,
-  "compra": 67.87,
+  "teto": 66.02,
+  "compra": 59.41,
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 11,15 (robô) ÷ 14,8% = R$ 75,41 · recorrente não separado pela CVM",
+  "src": "⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,68, DY 15,5%) · Dividendo 12m R$ 11,15 (robô) inclui 1 rendimento(s) semestral/anual (12/26 R$ 2,20): recorrente pelo mensal ordinário R$ 0,814 × 12 = R$ 9,76 ÷ 14,8% = R$ 66,02 · recorrente não separado pela CVM",
   "preco": 63,
   "data": "2026-12-18",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "desconto grande — ler RG antes"
  },
  "RECR11": {
   "teto": 73.05,
@@ -844,12 +871,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 10,80 (robô) ÷ 14,8% = R$ 73,05",
+  "src": "⚠️ recorrente não conferido (último relatório conferido: 10/2026; sem alerta de compra até conferir) · ⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,57, DY 19,9%) · Dividendo 12m R$ 10,80 (robô) ÷ 14,8% = R$ 73,05",
   "preco": 54.37,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "recorrente não conferido"
  },
  "PORD11": {
   "teto": 8.84,
@@ -865,17 +894,19 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "MXRF11": {
-  "teto": 8.91,
-  "compra": 8.02,
+  "teto": 8.58,
+  "compra": 7.72,
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Rendimento inflado por regime caixa + consumo de reserva de correção monetária (R$ 12,00 mi = R$ 0,0212/cota): R$ 0,00 por cota em média em jun–set/26 (pagou R$ 0,10, gerou R$ 0,10). Teto pelo recorrente: R$ 0,10 × 12 = R$ 1,18 ÷ 13,3% = R$ 8,91 (pelo pago seria R$ 8,91). DY no preço de hoje: 13,5% pelo recorrente, 13,5% pelo pago.",
+  "src": "⚠️ recorrente não conferido (último relatório conferido: 09/2026; sem alerta de compra até conferir) · Rendimento inflado por regime caixa + consumo de reserva de correção monetária (R$ 12,00 mi = R$ 0,0212/cota): R$ 0,005 por cota em média em jul–set/26 (pagou R$ 0,100, gerou R$ 0,095). Teto pelo recorrente: R$ 0,095 × 12 = R$ 1,14 ÷ 13,3% = R$ 8,58 (pelo pago seria R$ 8,91). DY no preço de hoje: 13,0% pelo recorrente, 13,5% pelo pago.",
   "preco": 8.8,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "recorrente não conferido"
  },
  "PCIP11": {
   "teto": 78.18,
@@ -883,12 +914,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 10,39 (robô) ÷ 13,3% = R$ 78,18",
+  "src": "⚠️ sem recorrente — não é sinal de compra · ⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,68, DY 15,3%) · Dividendo 12m R$ 10,39 (robô) ÷ 13,3% = R$ 78,18",
   "preco": 68.1,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "VGHF11": {
   "teto": 5.07,
@@ -896,12 +929,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII · Fundo de fundos",
-  "src": "Dividendo 12m R$ 0,78 (robô) ÷ 15,3% = R$ 5,07 · recorrente não separado pela CVM",
+  "src": "⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,47, DY 19,6%) · Dividendo 12m R$ 0,78 (robô) ÷ 15,3% = R$ 5,07 · recorrente não separado pela CVM",
   "preco": 3.95,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "desconto grande — ler RG antes"
  },
  "KFOF11": {
   "teto": 69.62,
@@ -961,25 +996,29 @@ window.FEHMIR_TETOS = {
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Logística/Renda urbana",
-  "src": "Rendimento inflado por consumo de reserva acumulada (caiu de R$ 0,51 para R$ 0,04/cota em out/26; média 3m recorrente R$ 0,62): R$ 0,30 por cota em out/26 (pagou R$ 0,93, gerou R$ 0,63). Teto pelo recorrente: R$ 0,63 × 12 = R$ 7,56 ÷ 10,91% = R$ 69,28 (pelo pago seria R$ 108,14). DY no preço de hoje: 15,9% pelo recorrente, 24,8% pelo pago. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Logística) + 2,0% (DY > 13%) = 10,91%",
+  "src": "⚠️ recorrente não conferido (último relatório conferido: 10/2026; sem alerta de compra até conferir) · ⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,49, DY 23,6%) · ⚠️ vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado · Rendimento inflado por consumo de reserva acumulada (caiu de R$ 0,51 para R$ 0,04/cota em out/26; média 3m recorrente R$ 0,62): R$ 0,300 por cota em out/26 (pagou R$ 0,930, gerou R$ 0,630). Teto pelo recorrente: R$ 0,630 × 12 = R$ ",
   "preco": 47.65,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "recorrente não conferido",
+  "avisoVendaImoveis": "vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado"
  },
  "GGRC11": {
-  "teto": 10.56,
-  "compra": 10.03,
+  "teto": 8.63,
+  "compra": 8.2,
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Logística/Renda urbana",
-  "src": "Rendimento inflado por reserva acumulada: R$ 0,00 por cota em set/26 (pagou R$ 0,10, gerou R$ 0,10). Teto pelo recorrente: R$ 0,10 × 12 = R$ 1,15 ÷ 10,91% = R$ 10,56 (pelo pago seria R$ 11,00). DY no preço de hoje: 13,9% pelo recorrente, 14,5% pelo pago. Fonte: vídeo, conferir no relatório gerencial. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Logística) + 2,0% (DY > 13%) = 10,91%",
+  "src": "⚠️ vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado · Rendimento inflado por resultado sem lucro imobiliário (venda ao fundo da Suno): R$ 0,022 por cota em média em out–nov/26 (pagou R$ 0,100, gerou R$ 0,079). Teto pelo recorrente: R$ 0,079 × 12 = R$ 0,94 ÷ 10,91% = R$ 8,63 (pelo pago seria R$ 11,00). DY no preço de hoje: 11,3% pelo recorrente, 14,5% pelo pago. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Logística) + 2,0% (DY > 13%) = 10,91%",
   "preco": 8.3,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "avisoVendaImoveis": "vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado"
  },
  "LOGG3": {
   "teto": 9.48,
@@ -1008,12 +1047,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": "lucro do último tri caiu 76% a/a; Dív.Líq/EBITDA 4,5× > 2,5×"
  },
  "HGRE11": {
-  "teto": 116.03,
-  "compra": 98.62,
+  "teto": 102.91,
+  "compra": 87.47,
   "margemMin": 15,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Lajes corporativas",
-  "src": "Dividendo 12m R$ 11,50 (robô) ÷ 9,91% = R$ 116,03 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,8% (Lajes corporativas) = 9,91% · recorrente não separado pela CVM",
+  "src": "Dividendo 12m R$ 11,50 (robô) inclui 2 rendimento(s) semestral/anual (01/26 R$ 1,50, 07/26 R$ 1,50): recorrente pelo mensal ordinário R$ 0,850 × 12 = R$ 10,20 ÷ 9,91% = R$ 102,91 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,8% (Lajes corporativas) = 9,91% · recorrente não separado pela CVM",
   "preco": 110.89,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1052,12 +1091,12 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "P/VP com desconto + Bazin 5A",
   "setor": "Industrial & Bens de capital",
-  "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 2,65",
+  "src": "P/VP c/ desconto + Bazin 5A [menor entre VPA×0,9 R$ 8,43 e Bazin 5A R$ 2,65] = R$ 2,65 · ⚠️ Patrimônio (R$ 8,43) diverge 218% da renda 5A (R$ 2,65): laudos de reavaliação inflaram VPA · patrimônio não comprovado: falta venda registrada a ≥ 90% do valor contábil · LPA normalizado R$ 1,31 [LAIR 12m × (1 − alíquota média 3A 35,5%) · lucro 12m R$ 6,07 bi acima do LAIR R$ 4,13 bi (crédito fiscal ou não recorrente) · CVM; bruto R$ 3,02]",
   "preco": 15.86,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
-  "provisorio": true,
-  "provisorioMotivo": "sem VPA / Bazin 5A"
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "CSAN3": {
   "teto": 2.39,
@@ -1065,7 +1104,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,39 × 0,75 = R$ 0,29 ÷ 12,2% = R$ 2,39]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,39 × 0,75 = R$ 0,29 ÷ 12,2% = R$ 2,39]",
   "preco": 3.11,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1078,12 +1117,12 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "P/VP com desconto + Bazin 5A",
   "setor": "Industrial & Bens de capital",
-  "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 0,47",
+  "src": "P/VP c/ desconto + Bazin 5A [menor entre VPA×0,9 R$ 7,22 e Bazin 5A R$ 0,47] = R$ 0,47 · ⚠️ Patrimônio (R$ 7,22) diverge 1.430% da renda 5A (R$ 0,47): laudos de reavaliação inflaram VPA · patrimônio não comprovado: falta venda registrada a ≥ 90% do valor contábil",
   "preco": 15.83,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
-  "provisorio": true,
-  "provisorioMotivo": "sem VPA / Bazin 5A"
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "RENT3": {
   "teto": 12.78,
@@ -1104,7 +1143,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,70 × 0,75 = R$ 0,52 ÷ 12,2% = R$ 4,28]",
+  "src": "Bazin de meio de ciclo [DPA do cadastro (sem dividendo ano a ano) R$ 0,70 × 0,75 = R$ 0,52 ÷ 12,2% = R$ 4,28]",
   "preco": 21.6,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1125,12 +1164,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "KLBN11": {
-  "teto": 13.12,
-  "compra": 10.49,
+  "teto": 14.62,
+  "compra": 11.69,
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A, sem corte)",
   "setor": "Papel & Embalagens",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 1,18 × 1,00 = R$ 1,18 ÷ 9,0% = R$ 13,12] · taxa 9% (papel & embalagens, decisão 20/12/2026)",
+  "src": "Bazin de meio de ciclo [mediana 5A R$ 1,32 × 1,00 = R$ 1,32 ÷ 9,0% = R$ 14,62] · taxa 9% (papel & embalagens, decisão 20/12/2026)",
   "preco": 14.06,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1156,7 +1195,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,54 × 0,75 = R$ 0,40 ÷ 12,2% = R$ 3,30]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,54 × 0,75 = R$ 0,40 ÷ 12,2% = R$ 3,30]",
   "preco": 3.81,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1169,7 +1208,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,05 × 0,75 = R$ 0,03 ÷ 12,2% = R$ 0,28]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,05 × 0,75 = R$ 0,03 ÷ 12,2% = R$ 0,28]",
   "preco": 12.39,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1177,15 +1216,15 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "PETR3": {
-  "teto": 50.42,
-  "compra": 40.34,
+  "teto": 39.65,
+  "compra": 31.72,
   "margemMin": 20,
-  "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
+  "metodo": "Bazin projetivo (estrutural)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 8,20 × 0,75 = R$ 6,15 ÷ 12,2% = R$ 50,42]",
+  "src": "Mesmo método da classe PETR4 (dividendo 5A R$ 8,20 contra R$ 7,88, razão 1,041): R$ 38,10 × 1,041 = R$ 39,65 · Dividendo projetado estrutural (R$ 3,81 ÷ 10,0% = R$ 38,10) · DPA 5A R$ 6,53 (robô; s/ extra 2022 −R$ 6,73)÷10,0% = R$ 48,97 (só conferência)",
   "preco": 46.35,
   "data": "2026-12-23",
-  "base_dpa": "historico_5a",
+  "base_dpa": "estrutural_permanente",
   "provisorio": false,
   "provisorioMotivo": null
  },
@@ -1195,7 +1234,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "Bazin projetivo",
   "setor": "Bancos",
-  "src": "DPA pago 3A (2023, 2024, 2025) R$ 1,28 ÷ 11,7% = R$ 10,99 → usa o menor (recuperação: ROE 5A 12,4% < 15%) · +3,0 p.p. risco da empresa (banco em recuperação)",
+  "src": "Mesmo método da classe BBDC4 (dividendo 5A R$ 1,01 contra R$ 1,12, razão 0,909): R$ 12,09 × 0,909 = R$ 10,99 · Projetivo R$ 15,75 (LPA R$ 2,47 → R$ 2,25 [lucro × 0,909 pela CSLL 25% (aprovada 11/12/26)] × payout realista 82% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g 0 (recuperação) · DPA pago 3A (2023, 2024, 2025) R$ 1,41 ÷ 11,7% = R$ 12,09 → usa o menor (recuperação: ROE 5A 12,4% < 15%) · +3,0 p.p. risco da empresa (banco em recuperação)",
   "preco": 13.07,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1221,7 +1260,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,90 × 0,75 = R$ 0,68 ÷ 12,2% = R$ 5,55]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,90 × 0,75 = R$ 0,68 ÷ 12,2% = R$ 5,55]",
   "preco": 11.16,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1234,12 +1273,12 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "P/VP com desconto + Bazin 5A",
   "setor": "Outros",
-  "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 7,63",
+  "src": "P/VP c/ desconto + Bazin 5A [menor entre VPA×0,9 R$ 12,82 e Bazin 5A R$ 7,63] = R$ 7,63 · ⚠️ Patrimônio (R$ 12,82) diverge 68% da renda 5A (R$ 7,63): laudos de reavaliação inflaram VPA · patrimônio não comprovado: falta venda registrada a ≥ 90% do valor contábil",
   "preco": 28.16,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
-  "provisorio": true,
-  "provisorioMotivo": "sem VPA / Bazin 5A"
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "USIM5": {
   "teto": 3.28,
@@ -1247,7 +1286,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,53 × 0,75 = R$ 0,40 ÷ 12,2% = R$ 3,28]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,53 × 0,75 = R$ 0,40 ÷ 12,2% = R$ 3,28]",
   "preco": 4.57,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1273,7 +1312,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,72 × 0,75 = R$ 0,54 ÷ 12,2% = R$ 4,43]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,72 × 0,75 = R$ 0,54 ÷ 12,2% = R$ 4,43]",
   "preco": 4.84,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1286,7 +1325,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,75 × 0,75 = R$ 0,56 ÷ 12,2% = R$ 4,60]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,75 × 0,75 = R$ 0,56 ÷ 12,2% = R$ 4,60]",
   "preco": 31.72,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1312,7 +1351,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 1,69 × 0,75 = R$ 1,27 ÷ 12,2% = R$ 10,39]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 1,69 × 0,75 = R$ 1,27 ÷ 12,2% = R$ 10,39]",
   "preco": 18.49,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1325,12 +1364,12 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "P/VP com desconto + Bazin 5A",
   "setor": "Industrial & Bens de capital",
-  "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 1,83",
+  "src": "P/VP c/ desconto + Bazin 5A [menor entre VPA×0,9 R$ 9,11 e Bazin 5A R$ 1,83] = R$ 1,83 · ⚠️ Patrimônio (R$ 9,11) diverge 397% da renda 5A (R$ 1,83): laudos de reavaliação inflaram VPA · patrimônio não comprovado: falta venda registrada a ≥ 90% do valor contábil",
   "preco": 5.69,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
-  "provisorio": true,
-  "provisorioMotivo": "sem VPA / Bazin 5A"
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "ECOR3": {
   "teto": 0.85,
@@ -1338,12 +1377,12 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "P/VP com desconto + Bazin 5A",
   "setor": "Industrial & Bens de capital",
-  "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 0,85",
+  "src": "P/VP c/ desconto + Bazin 5A [menor entre VPA×0,9 R$ 5,84 e Bazin 5A R$ 0,85] = R$ 0,85 · ⚠️ Patrimônio (R$ 5,84) diverge 586% da renda 5A (R$ 0,85): laudos de reavaliação inflaram VPA · patrimônio não comprovado: falta venda registrada a ≥ 90% do valor contábil",
   "preco": 6.86,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
-  "provisorio": true,
-  "provisorioMotivo": "sem VPA / Bazin 5A"
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "JHSF3": {
   "teto": 7.42,
@@ -1351,7 +1390,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 25,
   "metodo": "Bazin projetivo (estrutural)",
   "setor": "Construção & Incorporação",
-  "src": "Dividendo projetado estrutural (R$ 0,83 ÷ 11,2% = R$ 7,42) · DPA 5A R$ 0,35 (robô)÷11,2% = R$ 2,68 (só conferência) · ⚠️ Projetivo (R$ 7,42) diverge 176% do histórico (R$ 2,68): confira premissa de dividendos",
+  "src": "Dividendo projetado estrutural (R$ 0,83 ÷ 11,2% = R$ 7,42) · DPA 5A R$ 0,35 (robô)÷11,2% = R$ 2,68 (só conferência) · LPA normalizado R$ 2,77 [LAIR 12m × (1 − alíquota média 3A 18,5%) · alíquota 12m 5,9% contra média 3A 18,5% · CVM; bruto R$ 3,20]",
   "preco": 9.74,
   "data": "2026-12-23",
   "base_dpa": "estrutural_permanente",
@@ -1377,7 +1416,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,35 × 0,75 = R$ 0,26 ÷ 12,2% = R$ 2,13]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,35 × 0,75 = R$ 0,26 ÷ 12,2% = R$ 2,13]",
   "preco": 11.48,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1385,12 +1424,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "GMAT3": {
-  "teto": 3.57,
-  "compra": 2.68,
+  "teto": 2.81,
+  "compra": 2.11,
   "margemMin": 25,
   "metodo": "P/L normalizado",
   "setor": "Varejo & Consumo",
-  "src": "P/L normalizado [LPA R$ 0,47 × (1 − 15%) ÷ 11,2%] = R$ 3,57 · Bazin 5A R$ 1,89 (conferência)",
+  "src": "P/L normalizado [LPA R$ 0,37 × (1 − 15%) ÷ 11,2%] = R$ 2,81 · Bazin 5A R$ 1,89 (conferência) · LPA normalizado R$ 0,37 [LAIR 12m × (1 − alíquota média 3A 5,2%) · lucro 12m R$ 1,07 bi acima do LAIR R$ 0,91 bi (crédito fiscal ou não recorrente) · CVM; bruto R$ 0,47]",
   "preco": 4.27,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1403,7 +1442,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin projetivo (estrutural)",
   "setor": "Outros",
-  "src": "Dividendo projetado estrutural (R$ 2,18 ÷ 11,2% = R$ 19,48) · DPA 5A R$ 0,68 (robô; s/ extra 2024 −R$ 1,12)÷11,2% = R$ 6,09 (só conferência) · ⚠️ Projetivo (R$ 19,48) diverge 220% do histórico (R$ 6,09): confira premissa de dividendos",
+  "src": "Dividendo projetado estrutural (R$ 2,18 ÷ 11,2% = R$ 19,48) · DPA 5A R$ 0,68 (robô; s/ extra 2024 −R$ 1,12)÷11,2% = R$ 6,09 (só conferência) · ⚠️ Projetivo (R$ 19,48) diverge 134% do pago 3A R$ 0,93 ÷ taxa (R$ 8,34): confira premissa de dividendos",
   "preco": 27.25,
   "data": "2026-12-23",
   "base_dpa": "estrutural_permanente",
@@ -1411,12 +1450,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": "até o FFO do 4T26"
  },
  "POMO3": {
-  "teto": 2.35,
-  "compra": 1.88,
+  "teto": 2.54,
+  "compra": 2.03,
   "margemMin": 20,
   "metodo": "Graham",
   "setor": "Industrial & Bens de capital",
-  "src": "Graham √[22,5 × LPA R$ 0,86 × VPA R$ 3,44] = R$ 8,16 · trava cíclica/dívida (lucro do último tri caiu 42% a/a): Bazin mediana 5A (R$ 0,25 ÷ 10,7%) = R$ 2,35 → vale o menor (R$ 2,35)",
+  "src": "Mesmo método da classe POMO4 (dividendo 5A R$ 0,42 contra R$ 0,42, razão 0,989): R$ 2,57 × 0,989 = R$ 2,54 · Graham √[22,5 × LPA R$ 0,86 × VPA R$ 3,44] = R$ 8,16 · trava cíclica/dívida (lucro do último tri caiu 42% a/a): Bazin mediana 5A (R$ 0,27 ÷ 10,7%) = R$ 2,57 → vale o menor (R$ 2,57)",
   "preco": 2.95,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1455,7 +1494,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 25,
   "metodo": "P/L normalizado",
   "setor": "Varejo & Consumo",
-  "src": "P/L normalizado [LPA 12m R$ 3,07 > 1,5× mediana 5A (R$ 0,47) → min(LPA×(1−15%), med 5A) = R$ 0,47 ÷ 11,2%] = R$ 4,18 · Bazin 5A R$ 0,83 (conferência)",
+  "src": "P/L normalizado [LPA 12m R$ 2,59 > 1,5× mediana 5A (R$ 0,47) → min(LPA×(1−15%), med 5A) = R$ 0,47 ÷ 11,2%] = R$ 4,18 · Bazin 5A R$ 0,83 (conferência) · LPA normalizado R$ 2,59 [LAIR 12m × (1 − alíquota média 3A 28,3%) · alíquota 12m 14,8% contra média 3A 28,3% · CVM; bruto R$ 3,07]",
   "preco": 5.26,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1502,12 +1541,12 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "KLBN3": {
-  "teto": 2.62,
-  "compra": 2.1,
+  "teto": 2.92,
+  "compra": 2.34,
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A, sem corte)",
   "setor": "Papel & Embalagens",
-  "src": "Bazin de meio de ciclo [classe KLBN11 ÷ 5] [mediana 5A R$ 0,24 × 1,00 = R$ 0,24 ÷ 9,0% = R$ 2,62] · taxa 9% (papel & embalagens, decisão 20/12/2026)",
+  "src": "Mesmo método da classe KLBN4 (dividendo 5A R$ 0,24 contra R$ 0,24, razão 1,000): R$ 2,92 × 1,000 = R$ 2,92 · Bazin de meio de ciclo [classe KLBN11 ÷ 5] [mediana 5A R$ 0,26 × 1,00 = R$ 0,26 ÷ 9,0% = R$ 2,92] · taxa 9% (papel & embalagens, decisão 20/12/2026) · ⚠️ Projetivo (R$ 0,43) diverge 86% do pago 3A R$ 0,28 ÷ taxa (R$ 3,12): confira premissa de dividendos · DPA validado por LPA de meio de ciclo (mediana 5A) R$ 0,44 × payout 64% = R$ 0,28 (LPA 12m R$ 0,06 no fundo do ciclo) · LPA normalizado",
   "preco": 2.81,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1515,17 +1554,17 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "TGMA3": {
-  "teto": 16.51,
-  "compra": 13.21,
+  "teto": 14.14,
+  "compra": 11.31,
   "margemMin": 20,
   "metodo": "P/VP com desconto + Bazin 5A",
   "setor": "Industrial & Bens de capital",
-  "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 16,51",
+  "src": "P/VP c/ desconto + Bazin 5A [menor entre VPA×0,9 R$ 14,14 e Bazin 5A R$ 16,51] = R$ 14,14 · patrimônio não comprovado: falta venda registrada a ≥ 90% do valor contábil · LPA normalizado R$ 4,12 [LAIR 12m × (1 − alíquota média 3A 26,4%) · alíquota 12m 21,0% contra média 3A 26,4% · CVM; bruto R$ 4,42]",
   "preco": 30.97,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
-  "provisorio": true,
-  "provisorioMotivo": "sem VPA / Bazin 5A"
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "IGTI11": {
   "teto": 5.11,
@@ -1533,12 +1572,12 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "P/VP com desconto + Bazin 5A",
   "setor": "Outros",
-  "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 5,11",
+  "src": "P/VP c/ desconto + Bazin 5A [menor entre VPA×0,9 R$ 12,04 e Bazin 5A R$ 5,11] = R$ 5,11 · ⚠️ Patrimônio (R$ 12,04) diverge 136% da renda 5A (R$ 5,11): laudos de reavaliação inflaram VPA · patrimônio não comprovado: falta venda registrada a ≥ 90% do valor contábil",
   "preco": 22.94,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
-  "provisorio": true,
-  "provisorioMotivo": "sem VPA / Bazin 5A"
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "SHUL4": {
   "teto": 2.65,
@@ -1585,7 +1624,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,14 × 0,75 = R$ 0,11 ÷ 12,2% = R$ 0,87]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,14 × 0,75 = R$ 0,11 ÷ 12,2% = R$ 0,87]",
   "preco": 11.46,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1598,7 +1637,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 1,30 × 0,75 = R$ 0,98 ÷ 12,2% = R$ 8,01]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 1,30 × 0,75 = R$ 0,98 ÷ 12,2% = R$ 8,01]",
   "preco": 16.7,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1650,12 +1689,12 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "P/VP com desconto + Bazin 5A",
   "setor": "Industrial & Bens de capital",
-  "src": "P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 2,65",
+  "src": "P/VP c/ desconto + Bazin 5A [menor entre VPA×0,9 R$ 3,81 e Bazin 5A R$ 2,65] = R$ 2,65 · ⚠️ Patrimônio (R$ 3,81) diverge 44% da renda 5A (R$ 2,65): laudos de reavaliação inflaram VPA · patrimônio não comprovado: falta venda registrada a ≥ 90% do valor contábil",
   "preco": 6.15,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
-  "provisorio": true,
-  "provisorioMotivo": "sem VPA / Bazin 5A"
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "ABCB4": {
   "teto": 23.35,
@@ -1676,7 +1715,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,23 × 0,75 = R$ 0,17 ÷ 12,2% = R$ 1,41]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,23 × 0,75 = R$ 0,17 ÷ 12,2% = R$ 1,41]",
   "preco": 2.13,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1689,7 +1728,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,93 × 0,75 = R$ 0,70 ÷ 12,2% = R$ 5,71]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,93 × 0,75 = R$ 0,70 ÷ 12,2% = R$ 5,71]",
   "preco": 17.1,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1697,17 +1736,17 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "ITUB3": {
-  "teto": 10.69,
-  "compra": 9.62,
+  "teto": 34.32,
+  "compra": 30.88,
   "margemMin": 10,
-  "metodo": "Bazin projetivo",
+  "metodo": "P/VP justo (banco forte)",
   "setor": "Bancos",
-  "src": "DPA pago 3A (2023, 2024, 2025) R$ 2,56 ÷ 8,7% = R$ 29,49 · ⚠️ Dividendo de 12 meses (R$ 0,93) 64% abaixo da média (R$ 2,56) e sem LPA para conferir ⇒ teto reduzido para R$ 10,69",
+  "src": "Mesmo método da classe ITUB4 (dividendo 5A R$ 1,88 contra R$ 1,88, razão 1,000): R$ 34,32 × 1,000 = R$ 34,32 · Banco forte [ROE 2021 18,1% · 2022 18,5% · 2023 18,5% · 2024 20,5% · 2025 21,6%] → P/VP justo = (ROE 20,8% → 18,9% [lucro × 0,909 pela CSLL 25% (aprovada 11/12/26)] − g 4,6%) ÷ (k 13,3% − g) = 1,65 × VPA R$ 20,80 = R$ 34,32 · conferência Bazin (DPA 5A R$ 1,88 ÷ 8,7%) = R$ 21,61",
   "preco": 44.19,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
-  "provisorio": true,
-  "provisorioMotivo": "dividendo de 12 meses 64% abaixo da média; sem lucro para conferir"
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "SOJA3": {
   "teto": 3.06,
@@ -1715,7 +1754,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,50 × 0,75 = R$ 0,37 ÷ 12,2% = R$ 3,06]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,50 × 0,75 = R$ 0,37 ÷ 12,2% = R$ 3,06]",
   "preco": 4.17,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1728,7 +1767,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,70 × 0,75 = R$ 0,53 ÷ 12,2% = R$ 4,32]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,70 × 0,75 = R$ 0,53 ÷ 12,2% = R$ 4,32]",
   "preco": 4.66,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1762,17 +1801,17 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "BRBI11": {
-  "teto": 5.52,
-  "compra": 4.97,
+  "teto": 9.85,
+  "compra": 8.87,
   "margemMin": 10,
-  "metodo": "Bazin projetivo",
+  "metodo": "P/VP justo (banco forte)",
   "setor": "Bancos",
-  "src": "DPA pago 3A (2023, 2024, 2025) R$ 1,71 ÷ 8,7% = R$ 19,68 · ⚠️ Dividendo de 12 meses (R$ 0,48) 72% abaixo da média (R$ 1,71) e sem LPA para conferir ⇒ teto reduzido para R$ 5,52",
+  "src": "Banco forte [ROE 2021 26,1% · 2022 18,7% · 2023 19,1% · 2024 23,8% · 2025 22,1%] → P/VP justo = (ROE 17,0% → 15,4% [lucro × 0,909 pela CSLL 25% (aprovada 11/12/26)] − g 4,6%) ÷ (k 13,3% − g) = 1,24 × VPA R$ 7,92 = R$ 9,85 · conferência Bazin (DPA 5A R$ 1,71 ÷ 8,7%) = R$ 19,68",
   "preco": 9.11,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
-  "provisorio": true,
-  "provisorioMotivo": "dividendo de 12 meses 72% abaixo da média; sem lucro para conferir"
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BMOB3": {
   "teto": 7.3,
@@ -1832,7 +1871,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 0,48 × 0,75 = R$ 0,36 ÷ 12,2% = R$ 2,98]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,48 × 0,75 = R$ 0,36 ÷ 12,2% = R$ 2,98]",
   "preco": 4.36,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1923,7 +1962,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 2,68 × 0,75 = R$ 2,01 ÷ 12,2% = R$ 16,49]",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 2,68 × 0,75 = R$ 2,01 ÷ 12,2% = R$ 16,49]",
   "preco": 15.69,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1936,7 +1975,7 @@ window.FEHMIR_TETOS = {
   "margemMin": 20,
   "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
   "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)",
-  "src": "Bazin de meio de ciclo [mediana 5A R$ 9,04 × 0,75 = R$ 6,78 ÷ 12,2% = R$ 55,59] · Proj R$ 3,97 (conferência) · ⚠️ DPA histórico (R$ 6,78) > 1,5× lucro sustentável (LPA de meio de ciclo (mediana 5A) R$ 7,05 × payout 50% = R$ 3,53) ⇒ teto reduzido para R$ 28,92 (P/L 33,2)",
+  "src": "Bazin de meio de ciclo [média 5A dos anos válidos R$ 9,04 × 0,75 = R$ 6,78 ÷ 12,2% = R$ 55,59] · Proj R$ 3,97 (conferência) · ⚠️ DPA histórico (R$ 6,78) > 1,5× lucro sustentável (LPA de meio de ciclo (mediana 5A) R$ 7,05 × payout 50% = R$ 3,53) ⇒ teto reduzido para R$ 28,92 (P/L 33,2)",
   "preco": 42.77,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
@@ -1970,17 +2009,17 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": null
  },
  "ITSA3": {
-  "teto": 4.04,
-  "compra": 3.64,
+  "teto": 14.18,
+  "compra": 12.76,
   "margemMin": 10,
   "metodo": "Bazin projetivo",
   "setor": "Bancos",
-  "src": "DPA pago 3A (2023, 2024, 2025) R$ 0,96 ÷ 8,7% = R$ 10,99 · ⚠️ Dividendo de 12 meses (R$ 0,35) 63% abaixo da média (R$ 0,96) e sem LPA para conferir ⇒ teto reduzido para R$ 4,04",
+  "src": "Mesmo método da classe ITSA4 (dividendo 5A R$ 0,73 contra R$ 0,74, razão 0,996): R$ 14,24 × 0,996 = R$ 14,18 · Projetivo R$ 14,24 (LPA R$ 1,69 → R$ 1,55 [lucro × 0,909 pela CSLL 25% (aprovada 11/12/26) s/ ~90% Itaú → fator 0,918] × payout realista 65% (3A, com extras recorrentes) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · DPA pago 3A (2023, 2024, 2025) R$ 0,96 ÷ 8,7% = R$ 10,99 (conferência)",
   "preco": 13.15,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
-  "provisorio": true,
-  "provisorioMotivo": "dividendo de 12 meses 63% abaixo da média; sem lucro para conferir"
+  "provisorio": false,
+  "provisorioMotivo": null
  },
  "BRAP3": {
   "teto": 14.5,
@@ -1996,15 +2035,15 @@ window.FEHMIR_TETOS = {
   "provisorioMotivo": "VALE3: lucro do DCF supõe minério de US$ 91,6; a US$ 85 o teto é R$ 48,53"
  },
  "CMIG3": {
-  "teto": 15.53,
-  "compra": 13.98,
+  "teto": 10.35,
+  "compra": 9.31,
   "margemMin": 10,
-  "metodo": "Bazin projetivo",
+  "metodo": "Bazin projetivo (estrutural)",
   "setor": "Elétricas · Geração/Distribuição",
-  "src": "DPA 5A R$ 1,35 (robô)÷8,7% = R$ 15,53",
+  "src": "Mesmo método da classe CMIG4 (dividendo 5A R$ 1,35 contra R$ 1,26, razão 1,073): R$ 9,64 × 1,073 = R$ 10,35 · Dividendo projetado em fases (2026–2028 (capex R$ 44 bi) R$ 0,73 · 2029+ (pós-revisão tarifária) R$ 1,00) a 9,7% = R$ 9,64 (sem volta: R$ 7,53) · DPA 5A R$ 1,26 (robô)÷9,7% = R$ 12,98 (só conferência) · +1,0 p.p. risco da empresa (estatal/capex > valor de mercado)",
   "preco": 17.08,
   "data": "2026-12-23",
-  "base_dpa": "historico_5a",
+  "base_dpa": "estrutural_fases",
   "provisorio": false,
   "provisorioMotivo": null
  },
@@ -2131,12 +2170,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Rendimento inflado por ganho não recorrente: R$ 0,04 por cota em set/26 (pagou R$ 0,10, gerou R$ 0,06). Teto pelo recorrente: R$ 0,06 × 12 = R$ 0,72 ÷ 14,8% = R$ 4,87 (pelo pago seria R$ 8,59). DY no preço de hoje: 10,6% pelo recorrente, 18,7% pelo pago.",
+  "src": "⚠️ recorrente não conferido (último relatório conferido: 09/2026; sem alerta de compra até conferir) · ⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,67, DY 18,7%) · Rendimento inflado por ganho não recorrente: R$ 0,040 por cota em set/26 (pagou R$ 0,100, gerou R$ 0,060). Teto pelo recorrente: R$ 0,060 × 12 = R$ 0,72 ÷ 14,8% = R$ 4,87 (pelo pago seria R$ 8,59). DY no preço de hoje: 10,6% pelo recorrente, 18,7% pelo pago.",
   "preco": 6.79,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "recorrente não conferido"
  },
  "TEPP11": {
   "teto": 9.66,
@@ -2157,12 +2198,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Híbrido",
-  "src": "Dividendo 12m R$ 1,07 (dividendo do cadastro, não do robô — conferir) ÷ 11,41% = R$ 9,38 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,41% · recorrente não separado pela CVM",
+  "src": "⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,52, DY 21,7%) · Dividendo 12m R$ 1,07 (dividendo do cadastro, não do robô — conferir) ÷ 11,41% = R$ 9,38 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,41% · recorrente não separado pela CVM",
   "preco": 4.92,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "desconto grande — ler RG antes"
  },
  "HGBS11": {
   "teto": 16.56,
@@ -2170,12 +2213,15 @@ window.FEHMIR_TETOS = {
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Shoppings",
-  "src": "Rendimento inflado por lucro de vendas acumulado (Jardim Sul 19%, I Fashion Outlet): R$ 0,05 por cota em out/26 (pagou R$ 0,17, gerou R$ 0,12). Teto pelo recorrente: R$ 0,12 × 12 = R$ 1,48 ÷ 8,91% = R$ 16,56 (pelo pago seria R$ 22,56). DY no preço de hoje: 8,3% pelo recorrente, 11,2% pelo pago. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Shoppings) = 8,91%",
+  "src": "⚠️ recorrente não conferido (último relatório conferido: 10/2026; sem alerta de compra até conferir) · ⚠️ vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado · Rendimento inflado por lucro de vendas acumulado (Jardim Sul 19%, I Fashion Outlet): R$ 0,047 por cota em out/26 (pagou R$ 0,170, gerou R$ 0,123). Teto pelo recorrente: R$ 0,123 × 12 = R$ 1,48 ÷ 8,91% = R$ 16,56 (pelo pago seria R$ 22,56). DY no preço de hoje: 8,3% pelo recorrente, 11,2% pelo pago. · Tesouro IPCA+ 7,1",
   "preco": 17.87,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "recorrente não conferido",
+  "avisoVendaImoveis": "vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado"
  },
  "RBRX11": {
   "teto": 6.93,
@@ -2183,25 +2229,29 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII · Fundo de fundos",
-  "src": "Dividendo 12m R$ 1,06 (dividendo do cadastro, não do robô — conferir) ÷ 15,3% = R$ 6,93 · recorrente não separado pela CVM",
+  "src": "⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,65, DY 16,6%) · Dividendo 12m R$ 1,06 (dividendo do cadastro, não do robô — conferir) ÷ 15,3% = R$ 6,93 · recorrente não separado pela CVM",
   "preco": 6.37,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "desconto grande — ler RG antes"
  },
  "SNAG11": {
-  "teto": 9.88,
-  "compra": 8.4,
+  "teto": 9.4,
+  "compra": 7.99,
   "margemMin": 15,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "Fiagro · Crédito agro",
-  "src": "Dividendo 12m R$ 1,56 (robô) ÷ 15,8% = R$ 9,88 · recorrente não separado pela CVM",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 1,56 (robô) inclui 1 rendimento(s) semestral/anual (02/26 R$ 0,20): recorrente pelo mensal ordinário R$ 0,124 × 12 = R$ 1,48 ÷ 15,8% = R$ 9,40 · recorrente não separado pela CVM",
   "preco": 9.44,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "CPSH11": {
   "teto": 12.1,
@@ -2235,12 +2285,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Logística/Renda urbana",
-  "src": "Dividendo 12m R$ 7,58 (dividendo do cadastro, não do robô — conferir) ÷ 8,91% = R$ 85,06 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Logística) = 8,91%",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 7,58 (dividendo do cadastro, não do robô — conferir) ÷ 8,91% = R$ 85,06 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Logística) = 8,91%",
   "preco": 60.35,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "KNCR11": {
   "teto": 102.13,
@@ -2287,12 +2339,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Híbrido",
-  "src": "Dividendo 12m R$ 1,18 (dividendo do cadastro, não do robô — conferir) ÷ 11,41% = R$ 10,32 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,41% · recorrente não separado pela CVM",
+  "src": "⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,64, DY 21,7%) · Dividendo 12m R$ 1,18 (dividendo do cadastro, não do robô — conferir) ÷ 11,41% = R$ 10,32 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,41% · recorrente não separado pela CVM",
   "preco": 5.43,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "desconto grande — ler RG antes"
  },
  "RURA11": {
   "teto": 7.52,
@@ -2300,12 +2354,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "Fiagro · Crédito agro",
-  "src": "Dividendo 12m R$ 1,19 (robô) ÷ 15,8% = R$ 7,52 · recorrente não separado pela CVM",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 1,19 (robô) ÷ 15,8% = R$ 7,52 · recorrente não separado pela CVM",
   "preco": 7.37,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "SNME11": {
   "teto": 12.44,
@@ -2339,12 +2395,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "Fiagro · Crédito agro",
-  "src": "Dividendo 12m R$ 1,38 (dividendo do cadastro, não do robô — conferir) ÷ 15,8% = R$ 8,71 · recorrente não separado pela CVM",
+  "src": "⚠️ sem recorrente — não é sinal de compra · ⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,69, DY 20,3%) · Dividendo 12m R$ 1,38 (dividendo do cadastro, não do robô — conferir) ÷ 15,8% = R$ 8,71 · recorrente não separado pela CVM",
   "preco": 6.79,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "AJFI11": {
   "teto": 7.46,
@@ -2352,12 +2410,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Shoppings",
-  "src": "Dividendo 12m R$ 0,67 (dividendo do cadastro, não do robô — conferir) ÷ 8,91% = R$ 7,46 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Shoppings) = 8,91%",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 0,67 (dividendo do cadastro, não do robô — conferir) ÷ 8,91% = R$ 7,46 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Shoppings) = 8,91%",
   "preco": 8.27,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "BTCI11": {
   "teto": 8.69,
@@ -2378,12 +2438,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "Fiagro · Crédito agro",
-  "src": "Dividendo 12m R$ 1,58 (robô) ÷ 15,8% = R$ 10,01 · recorrente não separado pela CVM",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 1,58 (robô) ÷ 15,8% = R$ 10,01 · recorrente não separado pela CVM",
   "preco": 8.08,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "AZPL11": {
   "teto": 10.27,
@@ -2521,12 +2583,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 13,59 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 102,26",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 13,59 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 102,26",
   "preco": 90.53,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "BODB11": {
   "teto": 7.83,
@@ -2534,12 +2598,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 1,04 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 7,83",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 1,04 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 7,83",
   "preco": 7.19,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "ICRI11": {
   "teto": 93.68,
@@ -2560,12 +2626,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 12,30 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 92,55",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 12,30 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 92,55",
   "preco": 85.5,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "KNHF11": {
   "teto": 87.02,
@@ -2599,12 +2667,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 10,15 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 76,37",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 10,15 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 76,37",
   "preco": 64.28,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "HGRU11": {
   "teto": 133.49,
@@ -2625,12 +2695,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 8,50 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 63,96",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 8,50 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 63,96",
   "preco": 93.3,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "KNHY11": {
   "teto": 92.7,
@@ -2690,12 +2762,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 9,93 (dividendo do cadastro, não do robô — conferir) ÷ 14,8% = R$ 67,14 · recorrente não separado pela CVM",
+  "src": "⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,65, DY 17,6%) · Dividendo 12m R$ 9,93 (dividendo do cadastro, não do robô — conferir) ÷ 14,8% = R$ 67,14 · recorrente não separado pela CVM",
   "preco": 56.29,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "desconto grande — ler RG antes"
  },
  "CPTI11": {
   "teto": 84.65,
@@ -2703,12 +2777,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 11,25 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 84,65",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 11,25 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 84,65",
   "preco": 75.62,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "IFRA11": {
   "teto": 70.35,
@@ -2716,25 +2792,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 9,35 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 70,35",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 9,35 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 70,35",
   "preco": 86.03,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
- },
- "OUJP11": {
-  "teto": 126.89,
-  "compra": 114.2,
-  "margemMin": 10,
-  "metodo": "Bazin por rendimento",
-  "setor": "FII Tijolo · Híbrido",
-  "src": "Dividendo 12m R$ 14,48 (dividendo do cadastro, não do robô — conferir) ÷ 11,41% = R$ 126,89 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,41% · recorrente não separado pela CVM",
-  "preco": 53,
-  "data": "2026-12-23",
-  "base_dpa": "historico_5a",
-  "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "XPCI11": {
   "teto": 79.46,
@@ -2755,12 +2820,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 13,10 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 98,57",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 13,10 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 98,57",
   "preco": 90,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "KORE11": {
   "teto": 83.41,
@@ -2820,12 +2887,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 10,27 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 77,25 · recorrente não separado pela CVM",
+  "src": "⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,66, DY 15,8%) · Dividendo 12m R$ 10,27 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 77,25 · recorrente não separado pela CVM",
   "preco": 64.78,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "desconto grande — ler RG antes"
  },
  "FATN11": {
   "teto": 90.8,
@@ -2833,12 +2902,15 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Lajes corporativas",
-  "src": "Rendimento inflado por venda de imóveis: R$ 0,05 por cota em out/26 (pagou R$ 0,80, gerou R$ 0,75). Teto pelo recorrente: R$ 0,75 × 12 = R$ 9,00 ÷ 9,91% = R$ 90,80 (pelo pago seria R$ 96,86). DY no preço de hoje: 11,3% pelo recorrente, 12,1% pelo pago. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,8% (Lajes corporativas) = 9,91%",
+  "src": "⚠️ recorrente não conferido (último relatório conferido: 10/2026; sem alerta de compra até conferir) · ⚠️ vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado · Rendimento inflado por venda de imóveis: R$ 0,050 por cota em out/26 (pagou R$ 0,800, gerou R$ 0,750). Teto pelo recorrente: R$ 0,750 × 12 = R$ 9,00 ÷ 9,91% = R$ 90,80 (pelo pago seria R$ 96,86). DY no preço de hoje: 11,3% pelo recorrente, 12,1% pelo pago. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,8% (Lajes co",
   "preco": 79.3,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "recorrente não conferido",
+  "avisoVendaImoveis": "vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado"
  },
  "ITRI11": {
   "teto": 59.61,
@@ -2846,12 +2918,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII · Fundo de fundos",
-  "src": "Rendimento inflado por ganho não recorrente: R$ 0,06 por cota em out/26 (pagou R$ 0,75, gerou R$ 0,69). Teto pelo recorrente: R$ 0,69 × 12 = R$ 8,22 ÷ 13,8% = R$ 59,61 (pelo pago seria R$ 74,69). DY no preço de hoje: 11,4% pelo recorrente, 14,3% pelo pago.",
+  "src": "⚠️ recorrente não conferido (último relatório conferido: 10/2026; sem alerta de compra até conferir) · Rendimento inflado por ganho não recorrente: R$ 0,065 por cota em out/26 (pagou R$ 0,750, gerou R$ 0,685). Teto pelo recorrente: R$ 0,685 × 12 = R$ 8,22 ÷ 13,8% = R$ 59,61 (pelo pago seria R$ 74,69). DY no preço de hoje: 11,4% pelo recorrente, 14,3% pelo pago.",
   "preco": 72,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "recorrente não conferido"
  },
  "BROF11": {
   "teto": 73.25,
@@ -2859,12 +2933,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Lajes corporativas",
-  "src": "Dividendo 12m R$ 7,26 (dividendo do cadastro, não do robô — conferir) ÷ 9,91% = R$ 73,25 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,8% (Lajes corporativas) = 9,91%",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 7,26 (dividendo do cadastro, não do robô — conferir) ÷ 9,91% = R$ 73,25 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,8% (Lajes corporativas) = 9,91%",
   "preco": 59.9,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "RZAK11": {
   "teto": 86.54,
@@ -2885,12 +2961,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 12,59 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 94,73",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 12,59 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 94,73",
   "preco": 90.3,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "WTSP11": {
   "teto": 70.13,
@@ -2898,12 +2976,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Híbrido",
-  "src": "Dividendo 12m R$ 6,60 (dividendo do cadastro, não do robô — conferir) ÷ 9,41% = R$ 70,13 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,3% (Híbrido) = 9,41%",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 6,60 (dividendo do cadastro, não do robô — conferir) ÷ 9,41% = R$ 70,13 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,3% (Híbrido) = 9,41%",
   "preco": 60,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "TVRI11": {
   "teto": 110.41,
@@ -2911,12 +2991,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Híbrido",
-  "src": "Dividendo 12m R$ 12,60 (dividendo do cadastro, não do robô — conferir) ÷ 11,41% = R$ 110,41 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,41%",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 12,60 (dividendo do cadastro, não do robô — conferir) ÷ 11,41% = R$ 110,41 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,41%",
   "preco": 81.57,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "DIVS11": {
   "teto": 97.36,
@@ -2924,12 +3006,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 14,40 (dividendo do cadastro, não do robô — conferir) ÷ 14,8% = R$ 97,36",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 14,40 (dividendo do cadastro, não do robô — conferir) ÷ 14,8% = R$ 97,36",
   "preco": 89.78,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "KDIF11": {
   "teto": 105.34,
@@ -2937,12 +3021,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 14,00 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 105,34",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 14,00 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 105,34",
   "preco": 113.15,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "BPML11": {
   "teto": 79.18,
@@ -2950,12 +3036,15 @@ window.FEHMIR_TETOS = {
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Shoppings",
-  "src": "Rendimento inflado por venda de imóveis: R$ 0,20 por cota em set/26 (pagou R$ 0,92, gerou R$ 0,72). Teto pelo recorrente: R$ 0,72 × 12 = R$ 8,64 ÷ 10,91% = R$ 79,18 (pelo pago seria R$ 101,18). DY no preço de hoje: 10,6% pelo recorrente, 13,5% pelo pago. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Shoppings) + 2,0% (DY > 13%) = 10,91%",
+  "src": "⚠️ recorrente não conferido (último relatório conferido: 09/2026; sem alerta de compra até conferir) · ⚠️ vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado · Rendimento inflado por venda de imóveis: R$ 0,200 por cota em set/26 (pagou R$ 0,920, gerou R$ 0,720). Teto pelo recorrente: R$ 0,720 × 12 = R$ 8,64 ÷ 10,91% = R$ 79,18 (pelo pago seria R$ 101,18). DY no preço de hoje: 10,6% pelo recorrente, 13,5% pelo pago. · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Shoppi",
   "preco": 81.53,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "recorrente não conferido",
+  "avisoVendaImoveis": "vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado"
  },
  "HSLG11": {
   "teto": 96.95,
@@ -2976,12 +3065,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 5,30 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 39,88",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 5,30 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 39,88",
   "preco": 45.9,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "TRBL11": {
   "teto": 85.78,
@@ -2989,12 +3080,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Logística/Renda urbana",
-  "src": "Dividendo 12m R$ 9,36 (dividendo do cadastro, não do robô — conferir) ÷ 10,91% = R$ 85,78 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Logística) + 2,0% (DY > 13%) = 10,91%",
+  "src": "⚠️ sem recorrente — não é sinal de compra · ⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,54, DY 22,0%) · Dividendo 12m R$ 9,36 (dividendo do cadastro, não do robô — conferir) ÷ 10,91% = R$ 85,78 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Logística) + 2,0% (DY > 13%) = 10,91%",
   "preco": 42.61,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "BTRU11": {
   "teto": 9.54,
@@ -3002,12 +3095,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Logística/Renda urbana",
-  "src": "Dividendo 12m R$ 0,85 (dividendo do cadastro, não do robô — conferir) ÷ 8,91% = R$ 9,54 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Logística) = 8,91%",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 0,85 (dividendo do cadastro, não do robô — conferir) ÷ 8,91% = R$ 9,54 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Logística) = 8,91%",
   "preco": 87,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "CLIN11": {
   "teto": 105.16,
@@ -3041,12 +3136,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 7,67 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 57,71",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 7,67 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 57,71",
   "preco": 70.55,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "HABT11": {
   "teto": 76.81,
@@ -3054,12 +3151,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII Papel · CRI",
-  "src": "Dividendo 12m R$ 11,36 (dividendo do cadastro, não do robô — conferir) ÷ 14,8% = R$ 76,81 · recorrente não separado pela CVM",
+  "src": "⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,62, DY 18,4%) · Dividendo 12m R$ 11,36 (dividendo do cadastro, não do robô — conferir) ÷ 14,8% = R$ 76,81 · recorrente não separado pela CVM",
   "preco": 61.87,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "desconto grande — ler RG antes"
  },
  "EGAF11": {
   "teto": 100.95,
@@ -3067,12 +3166,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "Fiagro · Crédito agro",
-  "src": "Dividendo 12m R$ 15,94 (dividendo do cadastro, não do robô — conferir) ÷ 15,8% = R$ 100,95 · recorrente não separado pela CVM",
+  "src": "⚠️ sem recorrente — não é sinal de compra · ⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,63, DY 25,3%) · Dividendo 12m R$ 15,94 (dividendo do cadastro, não do robô — conferir) ÷ 15,8% = R$ 100,95 · recorrente não separado pela CVM",
   "preco": 63.1,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "RBRL11": {
   "teto": 87.53,
@@ -3106,12 +3207,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Híbrido",
-  "src": "Dividendo 12m R$ 10,45 (dividendo do cadastro, não do robô — conferir) ÷ 11,41% = R$ 91,57 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,41%",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 10,45 (dividendo do cadastro, não do robô — conferir) ÷ 11,41% = R$ 91,57 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,41%",
   "preco": 69.71,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "CNES11": {
   "teto": 0.52,
@@ -3119,12 +3222,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Híbrido",
-  "src": "Dividendo 12m R$ 0,05 (dividendo do cadastro, não do robô — conferir) ÷ 9,41% = R$ 0,52 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,3% (Híbrido) = 9,41% · recorrente não separado pela CVM",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 0,05 (dividendo do cadastro, não do robô — conferir) ÷ 9,41% = R$ 0,52 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,3% (Híbrido) = 9,41% · recorrente não separado pela CVM",
   "preco": 1.67,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "VCRA11": {
   "teto": 63.14,
@@ -3132,12 +3237,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "Fiagro · Crédito agro",
-  "src": "Dividendo 12m R$ 9,97 (dividendo do cadastro, não do robô — conferir) ÷ 15,8% = R$ 63,14 · recorrente não separado pela CVM",
+  "src": "⚠️ sem recorrente — não é sinal de compra · ⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,44, DY 21,2%) · Dividendo 12m R$ 9,97 (dividendo do cadastro, não do robô — conferir) ÷ 15,8% = R$ 63,14 · recorrente não separado pela CVM",
   "preco": 47.01,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "TOPP11": {
   "teto": 62.58,
@@ -3145,12 +3252,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "FII · Fundo de fundos",
-  "src": "Dividendo 12m R$ 8,63 (dividendo do cadastro, não do robô — conferir) ÷ 13,8% = R$ 62,58 · recorrente não separado pela CVM",
+  "src": "⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,58, DY 14,2%) · Dividendo 12m R$ 8,63 (dividendo do cadastro, não do robô — conferir) ÷ 13,8% = R$ 62,58 · recorrente não separado pela CVM",
   "preco": 60.9,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "desconto grande — ler RG antes"
  },
  "RCRB11": {
   "teto": 140.04,
@@ -3171,12 +3280,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 15,
   "metodo": "P/VP perto de 1 + spread",
   "setor": "Fiagro · Crédito agro",
-  "src": "Dividendo 12m R$ 0,66 (dividendo do cadastro, não do robô — conferir) ÷ 14,3% = R$ 4,62",
+  "src": "⚠️ sem recorrente — não é sinal de compra · Dividendo 12m R$ 0,66 (dividendo do cadastro, não do robô — conferir) ÷ 14,3% = R$ 4,62",
   "preco": 10.32,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "RZLC11": {
   "teto": 1289.4,
@@ -3210,12 +3321,14 @@ window.FEHMIR_TETOS = {
   "margemMin": 10,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Híbrido",
-  "src": "Dividendo 12m R$ 12,16 (dividendo do cadastro, não do robô — conferir) ÷ 11,41% = R$ 106,54 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,41%",
+  "src": "⚠️ sem recorrente — não é sinal de compra · ⚠️ desconto grande: risco de crédito ou de gestão; ler RG antes (P/VP 0,56, DY 20,1%) · Dividendo 12m R$ 12,16 (dividendo do cadastro, não do robô — conferir) ÷ 11,41% = R$ 106,54 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 3,3% (Híbrido) + 2,0% (DY > 13%) = 11,41%",
   "preco": 60.4,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
-  "provisorioMotivo": null
+  "provisorioMotivo": null,
+  "semAlertaCompra": true,
+  "selo": "sem recorrente — não é sinal de compra"
  },
  "ADSH11": {
   "teto": 3.25,
