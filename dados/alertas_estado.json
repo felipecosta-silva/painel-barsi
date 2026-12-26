@@ -21,10 +21,11 @@
       "ultimoEnvio": "2026-11-25"
     },
     "auto:GGRC11:compra": {
-      "ativo": true,
+      "ativo": false,
       "valor": 8.3,
       "desde": "2026-11-25",
-      "ultimoEnvio": "2026-11-25"
+      "ultimoEnvio": "2026-11-25",
+      "saiu": "2026-12-26"
     },
     "auto:BTLG11:compra": {
       "ativo": true,
@@ -145,6 +146,12 @@
       "desde": "2026-12-23",
       "ultimoEnvio": "2026-12-23",
       "saiu": "2026-12-25"
+    },
+    "auto:PSSA3:compra": {
+      "ativo": true,
+      "valor": 40.32,
+      "desde": "2026-12-26",
+      "ultimoEnvio": "2026-12-26"
     }
   }
 }
