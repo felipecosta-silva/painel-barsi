@@ -4700,7 +4700,7 @@ function fehmirVeredito(r) {
   if (preco <= compra && tv.diverg != null && tv.diverg > 35)
     return { label: "Conferir teto", status: "warning", motivo: `${base}. A margem só existe no modelo otimista: os modelos divergem ${Math.round(tv.diverg)}% (${tv.diverg_par || "projetivo × histórico"}). Não aportar até o dividendo confirmar o teto.` };
   if (preco <= compra && tv.semAlertaCompra)
-    return { label: "Conferir teto", status: "warning", motivo: `${base}. ${tv.seloRecorrente || "recorrente não conferido"}: o último relatório gerencial conferido tem 2 meses ou mais. O teto segue pelo pago, mas não vira compra até conferir o recorrente.` };
+    return { label: "Conferir teto", status: "warning", motivo: `${base}. ${tv.seloRecorrente || "recorrente não conferido"}: ${tv.seloMotivo || "o último relatório gerencial conferido tem 2 meses ou mais. O teto segue pelo pago, mas não vira compra até conferir o recorrente."}` };
   if (preco <= compra) {
     const pc = _pesoClasses();
     const pesoCls = ehFii ? pc.fiis : pc.acoes;
@@ -19887,8 +19887,32 @@ initCollapsibleBlocks();
   window.fehmirChecarReguladaEstavel = fehmirChecarReguladaEstavel;
 
   // Rodada 43: normaliza LPA de seguradora com alíquota efetiva distorcida (ex.: PSSA3 3T26 com IR diferido positivo)
+  // Rodada 59 (B.2): toda empresa (não só seguradora) com lucro de 12m inflado por imposto usa o LPA normalizado
+  // [LAIR 12m × (1 − alíquota média 3A)]: lucro 12m acima do LAIR (crédito fiscal / operação descontinuada, AXIA3)
+  // ou alíquota 12m ≥ 5 p.p. abaixo da média 3A. Só reduz (fator < 1): nunca sobe o LPA (armadilha 56).
+  function fehmirNormalizarLpaImposto(a, lpaBruto) {
+    const nada = { lpa: lpaBruto, normalizado: false, src: "" };
+    if (!a || !a.t || !(lpaBruto > 0)) return nada;
+    const CVM = (typeof window !== "undefined" && window.FEHMIR_FUND_CVM) ? window.FEHMIR_FUND_CVM[a.t] : null;
+    if (!CVM || !(CVM.lucro12m > 0) || !(CVM.lucro12mNorm > 0) || !(CVM.lair12m > 0) || CVM.aliquotaMedia3a == null) return nada;
+    const lucroAcimaLair = Number(CVM.lucro12m) > Number(CVM.lair12m);
+    const quedaAliq = CVM.aliquota12m != null ? Number(CVM.aliquotaMedia3a) - Number(CVM.aliquota12m) : 0;
+    if (!lucroAcimaLair && !(quedaAliq >= 5)) return nada;
+    const fator = Number(CVM.lucro12mNorm) / Number(CVM.lucro12m);
+    if (!(fator > 0 && fator < 1)) return nada;
+    const lpaN = Number((lpaBruto * fator).toFixed(2));
+    const motivo = lucroAcimaLair
+      ? "lucro 12m R$ " + fmtN(Number(CVM.lucro12m) / 1e9, 2) + " bi acima do LAIR R$ " + fmtN(Number(CVM.lair12m) / 1e9, 2) + " bi (crédito fiscal ou não recorrente)"
+      : "alíquota 12m " + fmtN(Number(CVM.aliquota12m), 1) + "% contra média 3A " + fmtN(Number(CVM.aliquotaMedia3a), 1) + "%";
+    return {
+      lpa: lpaN, normalizado: true, caminho: "imposto_generico",
+      src: "LPA normalizado " + fR(lpaN) + " [LAIR 12m × (1 − alíquota média 3A " + fmtN(Number(CVM.aliquotaMedia3a), 1) + "%) · " + motivo + " · CVM; bruto " + fR(lpaBruto) + "]"
+    };
+  }
+  window.fehmirNormalizarLpaImposto = fehmirNormalizarLpaImposto;
+
   function fehmirNormalizarLpaSeguradora(a, S, lpaBruto, m) {
-    if (!S || S.id !== "seguro" || !a || !a.t) return { lpa: lpaBruto, normalizado: false, src: "" };
+    if (!S || S.id !== "seguro" || !a || !a.t) return fehmirNormalizarLpaImposto(a, lpaBruto);
     const CVM = (typeof window !== "undefined" && window.FEHMIR_FUND_CVM) ? window.FEHMIR_FUND_CVM[a.t] : null;
     const quedaAliq = (CVM && CVM.aliquotaMedia3a != null && CVM.aliquota12m != null)
       ? (Number(CVM.aliquotaMedia3a) - Number(CVM.aliquota12m))
@@ -19930,8 +19954,58 @@ initCollapsibleBlocks();
   }
   window.fehmirNormalizarLpaSeguradora = fehmirNormalizarLpaSeguradora;
 
-  // Preço-teto de ação: resultado do método recomendado pelo setor (§21.9)
+  // Rodada 59 (B.6): classes da mesma empresa (ON × PN) com o mesmo dividendo usam o mesmo método.
+  // A classe sem dado próprio (sem CVM e sem política: ITUB3, ITSA3, CMIG3, PETR3) herda o teto da classe
+  // com dado (ITUB4, ITSA4, CMIG4, PETR4), ajustado pela razão dos dividendos de 5A, se a razão ficar em ±10%.
+  let _univClasseCache = null, _univClasseEm = 0;
+  function fehmirClasseIrmaRef(t) {
+    const mm = String(t || "").match(/^([A-Z]{4})(3|4|5|6)$/);
+    if (!mm) return null;
+    const CVM = (typeof window !== "undefined" && window.FEHMIR_FUND_CVM) ? window.FEHMIR_FUND_CVM : {};
+    const POL = (typeof window !== "undefined" && window.FEHMIR_POLITICA_DIV) ? window.FEHMIR_POLITICA_DIV : {};
+    const rico = x => !!(CVM[x] && !CVM[x].classeRef) || !!POL[x];
+    if (rico(t)) return null;
+    const MK = (typeof window !== "undefined" && Array.isArray(window.FEHMIR_MERCADO)) ? window.FEHMIR_MERCADO : [];
+    const dpaDe = x => { const r = MK.find(y => y && y.t === x); return r ? (r.dpa5 > 0 ? { v: Number(r.dpa5), base: "5A" } : (r.dpa12 > 0 ? { v: Number(r.dpa12), base: "12m" } : null)) : null; };
+    for (const c of ["4", "3", "6", "5"]) {
+      const sib = mm[1] + c;
+      if (sib === t || !rico(sib)) continue;
+      const dT = dpaDe(t), dS = dpaDe(sib);
+      if (!dT || !dS || dT.base !== dS.base) return { sib, razao: null, dT, dS };
+      return { sib, razao: dT.v / dS.v, dT, dS };
+    }
+    return null;
+  }
+  window.fehmirClasseIrmaRef = fehmirClasseIrmaRef;
+
   function tetoAcao(a, m) {
+    const r = tetoAcaoBase(a, m);
+    if (!a || !a.t || a._semClasseIrma) return r;
+    // Holding pelo NAV (BRAP3/BRAP4): o teto não depende do dividendo e as duas classes já usam o mesmo método e o mesmo NAV.
+    if (r && /holding/i.test(String(r.metodo || ""))) return r;
+    const ref = fehmirClasseIrmaRef(a.t);
+    if (!ref || ref.razao == null || Math.abs(ref.razao - 1) > 0.10) return r;
+    if (!_univClasseCache || Date.now() - _univClasseEm > 2000) {
+      _univClasseCache = (typeof window !== "undefined" && typeof window.fehmirUniverso === "function") ? window.fehmirUniverso() : null;
+      _univClasseEm = Date.now();
+    }
+    const aSib = _univClasseCache && _univClasseCache[ref.sib];
+    if (!aSib) return r;
+    const rs = tetoAcaoBase(Object.assign({}, aSib, { _semClasseIrma: true }), m);
+    if (!(rs && rs.teto > 0)) return r;
+    const teto = rs.teto * ref.razao;
+    const src = "Mesmo método da classe " + ref.sib + " (dividendo " + ref.dT.base + " " + fR(ref.dT.v) + " contra " + fR(ref.dS.v) +
+      ", razão " + fmtN(ref.razao, 3) + "): " + fR(rs.teto) + " × " + fmtN(ref.razao, 3) + " = " + fR(teto) + " · " + rs.src;
+    return Object.assign({}, r, {
+      teto, proj: rs.proj != null ? rs.proj * ref.razao : rs.proj, hist: rs.hist != null ? rs.hist * ref.razao : rs.hist,
+      base_dpa: rs.base_dpa, metodo: rs.metodo, motivo: rs.motivo, src, diverg: rs.diverg, diverg_par: rs.diverg_par,
+      baseTeto: rs.baseTeto, motivoBase: rs.motivoBase, provisorio: rs.provisorio, provisorioMotivo: rs.provisorioMotivo,
+      classeIrma: ref.sib, classeIrmaRazao: ref.razao
+    });
+  }
+
+  // Preço-teto de ação: resultado do método recomendado pelo setor (§21.9)
+  function tetoAcaoBase(a, m) {
     const split = !!a.splitSuspeito;
     const S = setorDe(a);
     const em = escolherMetodo(a, m);
@@ -20166,6 +20240,26 @@ initCollapsibleBlocks();
           }
         }
       }
+      // Rodada 59 (B.5): guidance não é perpétuo. Com `pos_guidance.payout` cadastrado, o guidance vale só até o
+      // ano dele; depois, payout sustentável × LPA (perpetuidade sem g, conservador). polDpa vira o DPA
+      // equivalente (valor presente × taxa), para o teto continuar sendo polDpa ÷ taxa.
+      if (!ehCustomPol && polDpa > 0 && (base_dpa === "guidance_piso" || base_dpa === "fcf") &&
+          pol.pos_guidance && Number(pol.pos_guidance.payout) > 0 && lpa > 0 && req > 0) {
+        const rG = req / 100;
+        const anosG = Math.max(1, Number(pol.guidance.ano || anoAtual) - anoAtual + 1);
+        const payPos = Number(pol.pos_guidance.payout);
+        const dpaPos = lpa * payPos;
+        let pvG = 0;
+        for (let t = 1; t <= anosG; t++) pvG += polDpa / Math.pow(1 + rG, t);
+        const pvPos = (dpaPos / rG) / Math.pow(1 + rG, anosG);
+        const pvTot = pvG + pvPos;
+        const dpaGuid = polDpa;
+        polDpa = pvTot * rG;
+        polSrc += " só até " + (pol.guidance.ano || anoAtual) + " (" + fR(dpaGuid) + " × " + anosG + " ano" + (anosG > 1 ? "s" : "") +
+          ", valor presente " + fR(pvG) + "); depois payout sustentável " + fmtN(payPos * 100, 0) + "% × LPA " + fR(lpa) + " = " + fR(dpaPos) +
+          " ÷ " + fmtN(req, 1) + "% trazido a valor presente = " + fR(pvPos) + " → teto " + fR(pvTot) + " [DPA equivalente " + fR(polDpa) + "]" +
+          (pol.pos_guidance.fonte ? " · payout pós-guidance: " + pol.pos_guidance.fonte : "");
+      }
       // 2. Com >= 1 ano fechado desde `desde`: média dos anos fechados sem extraordinários
       if (!ehCustomPol && polDpa == null && anosFechados.length >= 1 && HY && HY.dpaAno) {
         const dpaPuros = anosFechados.map(y => {
@@ -20214,7 +20308,9 @@ initCollapsibleBlocks();
       }
     }
     const gTxt = gi.limitado ? ("g real " + fmtN(g, 1) + "% (limite)") : (g > 0 ? ("g real " + fmtN(g, 1) + "%") : ("g 0 (" + gi.motivoZero + ")"));
-    const lpaProjSrcTxt = aplicouCsllLpa ? (fR(lpaAntesCsll) + " → " + fR(lpa) + " [" + csllSrcTxt + "]") : fR(lpa);
+    // Rodada 59 (B.2): LPA normalizado por imposto (fora de seguradora) aparece no rótulo do projetivo
+    const lpaNormGenTxt = (normLpaInfo.normalizado && normLpaInfo.caminho === "imposto_generico") ? " (normalizado " + normLpaInfo.src.replace(/^LPA normalizado R\$\s?[\d.,]+ /, "") + ")" : "";
+    const lpaProjSrcTxt = (aplicouCsllLpa ? (fR(lpaAntesCsll) + " → " + fR(lpa) + " [" + csllSrcTxt + "]") : fR(lpa)) + lpaNormGenTxt;
 
     const radar = typeof RADAR_DATA !== "undefined" ? RADAR_DATA : [];
     const r = radar.find(x => x.t === a.t);
@@ -20253,6 +20349,26 @@ initCollapsibleBlocks();
         const dpa3 = anos.reduce((acc, [, v]) => acc + v, 0) / anos.length;
         hist = dpa3 / (req / 100);
         histSrc = "DPA pago " + anos.length + "A (" + anos.map(([y]) => y).join(", ") + ") " + fR(dpa3) + " ÷ " + fmtN(req, 1) + "% = " + fR(hist);
+      }
+    }
+
+    // Rodada 59 (B.7): os avisos "projetivo acima do pago" e "diverge do histórico" comparam com o patamar
+    // RECENTE do pagamento (maior entre o DPA 5A, a média dos 3 últimos anos fechados sem extras e o DPA 12m).
+    // Quem mudou de patamar (PSSA3, CXSE3, BBSE3) não acende aviso só porque a média de 5A ficou para trás.
+    let histConf = hist, histConfSrc = "";
+    if (!split && hist > 0 && req > 0) {
+      const fatorCicloConf = S.ciclico ? (S.haircut || 1) : 1;
+      const candConf = [];
+      if (histFonte3A && histFonte3A.dpaAno) {
+        const ultAnoC = new Date().getFullYear() - 1;
+        const anosC = [ultAnoC - 2, ultAnoC - 1, ultAnoC].map(String)
+          .map(y => Number(histFonte3A.dpaAno[y] || 0) - Number((histFonte3A.dpaAnoExtra && histFonte3A.dpaAnoExtra[y]) || 0)).filter(v => v > 0);
+        if (anosC.length >= 2) candConf.push(["pago 3A", anosC.reduce((x, y) => x + y, 0) / anosC.length]);
+      }
+      if (HY && HY.dpa12 > 0) candConf.push(["pago 12m", Number(HY.dpa12)]);
+      for (const [rot, d] of candConf) {
+        const v = d * fatorCicloConf / (req / 100);
+        if (v > histConf) { histConf = v; histConfSrc = rot + " " + fR(d); }
       }
     }
 
@@ -20326,7 +20442,7 @@ initCollapsibleBlocks();
       baseTeto = "projetivo";
       motivoBase = "regulada";
       let aviso30 = "";
-      if (hist != null && hist > 0 && proj > 1.30 * hist) {
+      if (histConf != null && histConf > 0 && proj > 1.30 * histConf) {
         aviso30 = " · ⚠️ projetivo 30%+ acima do pago — confirmar";
       }
       src = "Projetivo " + fR(proj) + " (LPA " + lpaProjSrcTxt + " × " + payLabel + " × (1 + g) ÷ (taxa − g)) · " + gTxt +
@@ -20508,7 +20624,16 @@ initCollapsibleBlocks();
     else if (/^Bazin de meio de ciclo/.test(em.metodo)) {
       let dpaMediana = null;
       let tetoCiclo = null;
-      const anos5 = ["2021", "2022", "2023", "2024", "2025"];
+      // Rodada 59 (B.1): 5 últimos anos fechados derivados da data, e mediana de verdade (o 3º de 5 ordenados).
+      // Antes, a unit sem histórico próprio (KLBN11) caía no dpa5 do mercado.js, que é a MÉDIA, com rótulo de mediana.
+      const anoFechC = new Date().getFullYear() - 1;
+      const anos5 = [4, 3, 2, 1, 0].map(k => String(anoFechC - k));
+      const medianaAnos5 = (dpaAno) => {
+        if (!dpaAno) return null;
+        const vv = anos5.map(y => dpaAno[y] != null ? Number(dpaAno[y]) : 0).sort((x, y) => x - y);
+        return vv[2];
+      };
+      let dpaMedianaRotulo = "mediana 5A";
       const haircutBazin = (S && S.haircut != null) ? Number(S.haircut) : 0.75;
       // Regra E (classes/unit em Papel & Embalagens: KLBN4 = KLBN3 = KLBN11 ÷ 5)
       let classeRefMsg = "";
@@ -20518,27 +20643,32 @@ initCollapsibleBlocks();
         const hyU = typeof fehmirObterHist === "function" ? fehmirObterHist(unitTk) : (window.FEHMIR_HIST && window.FEHMIR_HIST[unitTk]);
         const mkU = (typeof window !== "undefined" && Array.isArray(window.FEHMIR_MERCADO)) ? window.FEHMIR_MERCADO.find(x => x && x.t === unitTk) : null;
         let dpaUnit = null;
-        if (hyU && hyU.dpaAno) {
-          const vU = anos5.map(y => hyU.dpaAno[y] != null ? Number(hyU.dpaAno[y]) : 0);
-          dpaUnit = [...vU].sort((x, y) => x - y)[2];
-        } else if (hyU && hyU.dpa5 > 0) dpaUnit = Number(hyU.dpa5);
-        else if (mkU && mkU.dpa5 > 0) dpaUnit = Number(mkU.dpa5);
+        if (hyU && hyU.dpaAno) dpaUnit = medianaAnos5(hyU.dpaAno);
+        else if (mkU && mkU.dpaAno) dpaUnit = medianaAnos5(mkU.dpaAno);
+        else if (hyU && hyU.dpa5 > 0) { dpaUnit = Number(hyU.dpa5); dpaMedianaRotulo = "média 5A dos anos válidos"; }
+        else if (mkU && mkU.dpa5 > 0) { dpaUnit = Number(mkU.dpa5); dpaMedianaRotulo = "média 5A dos anos válidos"; }
         if (dpaUnit > 0) {
           dpaMediana = dpaUnit / uc.div;
           classeRefMsg = " [classe " + unitTk + " ÷ " + uc.div + "]";
         }
       }
       if (!(dpaMediana > 0)) {
+        dpaMedianaRotulo = "mediana 5A";
+        // Sem histórico próprio, o número continua a média dos anos válidos do mercado.js (dpa5): a mediana
+        // dos 5 anos com zeros de antes da listagem derrubava SOJA3/RAIZ55/USIM. Só o rótulo passa a dizer "média".
+        const mkUnitA = (UNIT_COMPOSICAO[a.t] && S.id === "papel_embalagem" && typeof window !== "undefined" && Array.isArray(window.FEHMIR_MERCADO))
+          ? window.FEHMIR_MERCADO.find(x => x && x.t === a.t) : null;
         if (HY && HY.dpaAno) {
-          const vals = anos5.map(y => HY.dpaAno[y] != null ? Number(HY.dpaAno[y]) : 0);
-          const sorted = [...vals].sort((x, y) => x - y);
-          dpaMediana = sorted[2];
+          dpaMediana = medianaAnos5(HY.dpaAno);
+        } else if (mkUnitA && mkUnitA.dpaAno) {
+          // A própria unit (KLBN11) usa a mesma mediana do mercado.js que as classes usam (KLBN4 = KLBN11 ÷ 5)
+          dpaMediana = medianaAnos5(mkUnitA.dpaAno);
         } else if (HY && HY.dpa5 > 0) {
-          dpaMediana = HY.dpa5;
+          dpaMediana = HY.dpa5; dpaMedianaRotulo = "média 5A dos anos válidos";
         } else if (a.dpa5a > 0) {
-          dpaMediana = a.dpa5a;
+          dpaMediana = a.dpa5a; dpaMedianaRotulo = "média 5A dos anos válidos";
         } else if (a.dpa > 0) {
-          dpaMediana = a.dpa;
+          dpaMediana = a.dpa; dpaMedianaRotulo = "DPA do cadastro (sem dividendo ano a ano)";
         }
       }
       const dpaCorte = (dpaMediana != null && dpaMediana > 0) ? dpaMediana * haircutBazin : null;
@@ -20554,7 +20684,7 @@ initCollapsibleBlocks();
           (refHistC ? (teto < tetoPolC ? " · limitado pelo ciclo 5A (" + fR(refHistC) + ") → " + fR(teto) : " · ciclo 5A " + fR(refHistC) + " (só conferência)") : "");
       } else if (tetoCiclo != null && tetoCiclo > 0) {
         teto = tetoCiclo;
-        src = "Bazin de meio de ciclo" + classeRefMsg + " [mediana 5A " + fR(dpaMediana) + " × " + fmtN(haircutBazin, 2) + " = " + fR(dpaCorte) + " ÷ " + fmtN(req, 1) + "% = " + fR(tetoCiclo) + "]" +
+        src = "Bazin de meio de ciclo" + classeRefMsg + " [" + dpaMedianaRotulo + " " + fR(dpaMediana) + " × " + fmtN(haircutBazin, 2) + " = " + fR(dpaCorte) + " ÷ " + fmtN(req, 1) + "% = " + fR(tetoCiclo) + "]" +
           (em.taxaSetorFonte ? " · taxa " + em.taxaSetorFonte : "") +
           (proj && S.id !== "papel_embalagem" ? " · Proj " + fR(proj) + " (conferência)" : "");
       } else {
@@ -20601,7 +20731,7 @@ initCollapsibleBlocks();
           baseTeto = "projetivo";
           motivoBase = "qualidade";
           let aviso30 = "";
-          if (hist != null && hist > 0 && proj > 1.30 * hist) {
+          if (histConf != null && histConf > 0 && proj > 1.30 * histConf) {
             aviso30 = " · ⚠️ projetivo 30%+ acima do pago — confirmar";
           }
           src = "Projetivo " + fR(proj) + " (LPA " + lpaProjSrcTxt + " × " + payLabel + (S.haircut ? " × " + fmtN(S.haircut * 100, 0) + "%" : "") + " × (1 + g) ÷ (taxa − g)) · " + gTxt +
@@ -20681,11 +20811,12 @@ initCollapsibleBlocks();
     // C. Bazin projetivo vs Bazin 5A (somente métodos puramente de dividendo)
     else if (!["Graham", "P/L normalizado", "Sem dados aplicáveis"].includes(em.metodo)) {
       if (proj > 0 && hist > 0) {
-        const dVal = Math.abs(proj / hist - 1) * 100;
+        const histCmp = (histConf > hist) ? histConf : hist;
+        const dVal = Math.abs(proj / histCmp - 1) * 100;
         if (dVal > 35) {
           diverg = dVal;
-          diverg_par = "projetivo " + fR(proj) + " × histórico " + ((histSrc.match(/(\d)A\b/) || [])[1] || "5") + "A " + fR(hist);
-          src += " · ⚠️ Projetivo (" + fR(proj) + ") diverge " + fmtN(diverg, 0) + "% do histórico (" + fR(hist) + "): confira premissa de dividendos";
+          diverg_par = "projetivo " + fR(proj) + " × " + (histCmp > hist ? histConfSrc : "histórico " + ((histSrc.match(/(\d)A\b/) || [])[1] || "5") + "A") + " " + fR(histCmp);
+          src += " · ⚠️ Projetivo (" + fR(proj) + ") diverge " + fmtN(diverg, 0) + "% do " + (histCmp > hist ? histConfSrc + " ÷ taxa" : "histórico") + " (" + fR(histCmp) + "): confira premissa de dividendos";
         }
       }
     }
@@ -20871,6 +21002,10 @@ initCollapsibleBlocks();
     for (const mp of motivosProvExtra) if (mp && !motivosProv.includes(mp)) motivosProv.push(mp);
     provisorio = motivosProv.length > 0;
     provisorioMotivo = motivosProv.length ? motivosProv.join("; ") : null;
+    // Rodada 59 (B.2): todo método que usou o LPA normalizado por imposto diz isso no src
+    if (normLpaInfo.normalizado && normLpaInfo.caminho === "imposto_generico" && src && !/\(normalizado/.test(src) && lpa > 0) {
+      src += " · " + normLpaInfo.src;
+    }
 
     return {
       teto,
@@ -20968,9 +21103,12 @@ initCollapsibleBlocks();
       const q = qOf(s); if (!q || !s.preco) return;
       const r = radar.find(x => x.t === s.t);
       const tv = tetoAcao(Object.assign({}, r || {}, s), m);
-      const teto = tv.teto, src = tv.src;
+      // Rodada 59: o Conselheiro usa o teto oficial (inclui a camada de compounder da spec 010: WEGE3, PSSA3)
+      const tOfA = typeof window.tetoOficial === "function" ? window.tetoOficial(Object.assign({}, r || {}, s)) : null;
+      const usaOf = !!(tOfA && tOfA.teto > 0);
+      const teto = usaOf ? tOfA.teto : tv.teto, src = usaOf ? tOfA.src : tv.src;
       const risco = tv.S.base ? "baixo" : (tv.S.ciclico ? "alto" : "médio");
-      rows.push({ t: s.t, nome: tv.S.nome, diverg: tv.diverg, diverg_par: tv.diverg_par, margemMin: tv.S.margemMin, deterioracao: !!s.deterioracao, quarentena: !!s.quarentena, cls, classe: "acao", q, preco: s.preco, pm: s.pm, teto, src, ideal: s.ideal !== undefined ? s.ideal : null,
+      rows.push({ t: s.t, nome: tv.S.nome, diverg: tv.diverg, diverg_par: tv.diverg_par, margemMin: (usaOf && tOfA.margemMin != null) ? tOfA.margemMin : tv.S.margemMin, deterioracao: !!s.deterioracao, quarentena: !!s.quarentena, cls, classe: "acao", q, preco: s.preco, pm: s.pm, teto, src, ideal: s.ideal !== undefined ? s.ideal : null,
         range: s.range, risco, trap: typeof isTrapAsset === "function" ? isTrapAsset(r || s) : false, divHist: s.divHist, saldo: q * s.preco });
     };
     (typeof BASE_STOCKS !== "undefined" ? BASE_STOCKS : []).forEach(s => addStock(s, "base"));
@@ -21991,6 +22129,32 @@ initCollapsibleBlocks();
   }
   window.fehmirStatusRecorrenteFii = fehmirStatusRecorrenteFii;
 
+  // Rodada 59 (C): (1) FII sem recorrente conferido e sem resultado da CVM nos últimos 3 meses ⇒ selo
+  // "sem recorrente — não é sinal de compra"; (2) P/VP < 0,70 e DY sobre o preço > 14% ⇒ aviso de desconto
+  // grande (risco de crédito ou de gestão). Os dois tiram o FII da lista "abaixo da compra" e dos alertas.
+  function fehmirFiiSemBase(t, renda, preco, hoje) {
+    const tk = String(t || "").trim().toUpperCase();
+    if (!tk) return null;
+    const mapa = (typeof window !== "undefined" && window.FEHMIR_FII_RESULTADO) ? window.FEHMIR_FII_RESULTADO : {};
+    const reg = mapa[tk];
+    const lista = Array.isArray(reg) ? reg : (reg && Array.isArray(reg.meses) ? reg.meses : []);
+    const [anoH, mesH] = _parseHojeAnoMes019(hoje);
+    const idxH = anoH * 12 + mesH;
+    const idxMes = s => { const mt = String(s || "").match(/^(\d{4})-(\d{2})/); return mt ? parseInt(mt[1], 10) * 12 + parseInt(mt[2], 10) : null; };
+    const recentes = lista.filter(m => { const i = m && idxMes(m.mes); return i != null && idxH - i >= 0 && idxH - i <= 3; });
+    const temConferido = recentes.some(m => m.conferido === true && m.recorrente != null && isFinite(m.recorrente));
+    const temCvm = recentes.some(m => m.resultadoTotal != null && isFinite(m.resultadoTotal) && Number(m.resultadoTotal) > 0);
+    const PV = (typeof window !== "undefined" && window.FEHMIR_FII_PVP) ? window.FEHMIR_FII_PVP[tk] : null;
+    const MK = (typeof window !== "undefined" && Array.isArray(window.FEHMIR_MERCADO)) ? window.FEHMIR_MERCADO.find(x => x && x.t === tk) : null;
+    const pvp = (PV && PV.pvp > 0) ? Number(PV.pvp) : ((MK && MK.pvp > 0) ? Number(MK.pvp) : null);
+    const dy = (renda > 0 && preco > 0) ? renda / preco * 100 : null;
+    const selo = (!temConferido && !temCvm) ? "sem recorrente — não é sinal de compra" : null;
+    const avisoDesconto = (pvp != null && pvp < 0.70 && dy != null && dy > 14) ? "desconto grande: risco de crédito ou de gestão; ler RG antes" : null;
+    if (!selo && !avisoDesconto) return null;
+    return { ticker: tk, selo, avisoDesconto, pvp, dy, temConferido, temCvm };
+  }
+  window.fehmirFiiSemBase = fehmirFiiSemBase;
+
   function _parseHojeAnoMes019(hoje) {
     if (typeof hoje === "string" && /^\d{4}-\d{2}/.test(hoje)) {
       const p = hoje.split("-");
@@ -22248,6 +22412,27 @@ initCollapsibleBlocks();
   }
   window.fehmirTrocaFii = fehmirTrocaFii;
 
+  // Rodada 59 (B.4): FII que paga rendimento semestral/anual muito acima do mensal (HGRE11: 10 × 0,85 + 2 × 1,50)
+  // usa o ritmo mensal ordinário. Janela = 365 dias até o último pregão do robô. Só vale com ≥ 6 pagamentos
+  // ordinários e 1 ou 2 pagamentos > 1,5 × a mediana (semestral/anual). Nunca sobe a renda.
+  function fehmirRendaOrdinariaFii(hF) {
+    if (!hF || !Array.isArray(hF.ev) || !(hF.dpa12 > 0)) return null;
+    const fim = hF.d1 ? new Date(hF.d1 + "T12:00:00") : new Date();
+    const ini = new Date(fim.getTime() - 365 * 86400000).toISOString().slice(0, 10);
+    const evs = hF.ev.filter(e => Array.isArray(e) && e[0] > ini && e[0] <= fim.toISOString().slice(0, 10) && Number(e[1]) > 0);
+    if (evs.length < 7) return null;
+    const vals = evs.map(e => Number(e[1])).sort((x, y) => x - y);
+    const med = vals.length % 2 ? vals[(vals.length - 1) / 2] : (vals[vals.length / 2 - 1] + vals[vals.length / 2]) / 2;
+    const extras = evs.filter(e => Number(e[1]) > 1.5 * med);
+    const ords = evs.filter(e => Number(e[1]) <= 1.5 * med);
+    if (extras.length < 1 || extras.length > 2 || ords.length < 6) return null;
+    const mediaOrd = ords.reduce((acc, e) => acc + Number(e[1]), 0) / ords.length;
+    const rendaOrd = mediaOrd * 12;
+    if (!(rendaOrd < Number(hF.dpa12))) return null;
+    return { rendaOrd, mediaOrd, extras, nOrd: ords.length, dpa12: Number(hF.dpa12) };
+  }
+  window.fehmirRendaOrdinariaFii = fehmirRendaOrdinariaFii;
+
   // Régua setorial única para o painel inteiro (usada também pelo "Onde Aportar Hoje")
   window.fehmirAvaliar = function (a) {
     const m = loadMacro();
@@ -22259,14 +22444,19 @@ initCollapsibleBlocks();
       // Dividendo de 12 meses pago segundo o robô (spec 003, FR-013); sem robô, o cadastro — com aviso
       const hF = typeof fehmirObterHist === "function" ? fehmirObterHist(a.t) : (window.FEHMIR_HIST && window.FEHMIR_HIST[a.t]);
       const doRobo = hF && hF.dpa12 > 0;
-      const renda = doRobo ? hF.dpa12 : (a.rend ? a.rend * 12 : a.dpa);
+      const rendaOrdFii = doRobo ? fehmirRendaOrdinariaFii(hF) : null;
+      const renda = doRobo ? (rendaOrdFii ? rendaOrdFii.rendaOrd : hF.dpa12) : (a.rend ? a.rend * 12 : a.dpa);
       const irAtivoFii = fiiAjusteIrAtivo(sub);
       const reqStrFii = req ? fmtN(req, irAtivoFii ? 2 : 1) : "—";
       const taxaFormulaFii = (!sub.papel && em.taxaExplicada) ? " · " + em.taxaExplicada : "";
       const histFii = renda && req ? renda / (req / 100) : null;
       let teto = histFii;
       let srcFii = histFii != null
-        ? "Dividendo 12m " + fR(renda) + (doRobo ? " (robô)" : " (dividendo do cadastro, não do robô — conferir)") + " ÷ " + reqStrFii + "% = " + fR(histFii) + taxaFormulaFii
+        ? (rendaOrdFii
+          ? "Dividendo 12m " + fR(rendaOrdFii.dpa12) + " (robô) inclui " + rendaOrdFii.extras.length + " rendimento(s) semestral/anual (" +
+            rendaOrdFii.extras.map(e => e[0].slice(5, 7) + "/" + e[0].slice(2, 4) + " " + fR(Number(e[1]))).join(", ") + "): recorrente pelo mensal ordinário R$ " +
+            fmtN(rendaOrdFii.mediaOrd, 3) + " × 12 = " + fR(renda) + " ÷ " + reqStrFii + "% = " + fR(histFii) + taxaFormulaFii
+          : "Dividendo 12m " + fR(renda) + (doRobo ? " (robô)" : " (dividendo do cadastro, não do robô — conferir)") + " ÷ " + reqStrFii + "% = " + fR(histFii) + taxaFormulaFii)
         : "Renda anual ÷ " + (req ? reqStrFii + "%" : "—") + taxaFormulaFii;
       let projFii = null;
       let baseDpaFii = "historico_5a";
@@ -22320,8 +22510,10 @@ initCollapsibleBlocks();
         if (recFii) {
           teto = recFii.teto;
           const mesTexto = _fmtPeriodoRecFii(recFii.meses, true);
-          srcFii = ("Rendimento inflado por " + (recFii.origem || "venda de imóveis") + ": " + fR(recFii.inflado) + " por cota " + mesTexto +
-            " (pagou " + fR(recFii.pagoMes) + ", gerou " + fR(recFii.recMes) + "). Teto pelo recorrente: " + fR(recFii.recMes) + " × 12 = " + fR(recFii.rendaRec) +
+          // Rodada 59 (B.3): valores por cota com 3 casas (MXRF11 mostrava "R$ 0,00" e "R$ 0,10 × 12 = R$ 1,18").
+          const fR3 = v => "R$ " + fmtN(Number(v), 3);
+          srcFii = ("Rendimento inflado por " + (recFii.origem || "venda de imóveis") + ": " + fR3(recFii.inflado) + " por cota " + mesTexto +
+            " (pagou " + fR3(recFii.pagoMes) + ", gerou " + fR3(recFii.recMes) + "). Teto pelo recorrente: " + fR3(recFii.recMes) + " × 12 = " + fR(recFii.rendaRec) +
             " ÷ " + reqStrFii + "% = " + fR(recFii.teto) + " (pelo pago seria " + fR(recFii.tetoPago) + ")." +
             (recFii.dyRec != null && recFii.dyPago != null ? " DY no preço de hoje: " + fmtN(recFii.dyRec, 1) + "% pelo recorrente, " + fmtN(recFii.dyPago, 1) + "% pelo pago." : "") +
             (recFii.conferido === false ? " Fonte: vídeo, conferir no relatório gerencial." : "") +
@@ -22343,11 +22535,21 @@ initCollapsibleBlocks();
       }
       // Rodada 56 C.3/C.4: aviso de venda de imóveis e selo "recorrente não conferido" (sem alerta de compra)
       const stRecFii = (typeof fehmirStatusRecorrenteFii === "function") ? fehmirStatusRecorrenteFii(a.t) : null;
-      const seloRecFii = stRecFii && stRecFii.selo ? stRecFii.selo : null;
+      const seloRecFiiC4 = stRecFii && stRecFii.selo ? stRecFii.selo : null;
       const avisoVendaFii = stRecFii && stRecFii.avisoVenda ? stRecFii.avisoVenda : null;
+      // Rodada 59 (C): FII sem base conferida não é sinal de compra (o padrão do TRXF11).
+      const semBaseFii = fehmirFiiSemBase(a.t, renda, pF);
+      const seloRecFii = seloRecFiiC4 || (semBaseFii && semBaseFii.selo) || (semBaseFii && semBaseFii.avisoDesconto ? "desconto grande — ler RG antes" : null);
+      const seloMotivoFii = seloRecFiiC4
+        ? "o último relatório gerencial conferido tem 2 meses ou mais. O teto segue pelo pago, mas não vira compra até conferir o recorrente."
+        : (semBaseFii && semBaseFii.selo
+          ? "não há recorrente conferido nem resultado da CVM nos últimos 3 meses. O teto vem só do pago: não é sinal de compra."
+          : (semBaseFii && semBaseFii.avisoDesconto ? semBaseFii.avisoDesconto + "." : null));
       // Avisos no início do src: o tetos.js corta o src em 500 caracteres
       const avisosRecFii = [];
-      if (seloRecFii) avisosRecFii.push("⚠️ " + seloRecFii + " (último relatório conferido: " + stRecFii.ultimoConferido.split("-").reverse().join("/") + "; sem alerta de compra até conferir)");
+      if (seloRecFiiC4) avisosRecFii.push("⚠️ " + seloRecFiiC4 + " (último relatório conferido: " + stRecFii.ultimoConferido.split("-").reverse().join("/") + "; sem alerta de compra até conferir)");
+      if (semBaseFii && semBaseFii.selo && !seloRecFiiC4) avisosRecFii.push("⚠️ " + semBaseFii.selo);
+      if (semBaseFii && semBaseFii.avisoDesconto) avisosRecFii.push("⚠️ " + semBaseFii.avisoDesconto + " (P/VP " + fmtN(semBaseFii.pvp, 2) + ", DY " + fmtN(semBaseFii.dy, 1) + "%)");
       if (avisoVendaFii) avisosRecFii.push("⚠️ " + avisoVendaFii + (stRecFii.vendaMes ? " (venda em " + stRecFii.vendaMes.split("-").reverse().join("/") + ")" : ""));
       if (avisosRecFii.length) srcFii = avisosRecFii.join(" · ") + " · " + srcFii;
       const motivosProvFii = [];
@@ -22386,7 +22588,9 @@ initCollapsibleBlocks();
         provisorio: provisorioFii,
         provisorioMotivo: provisorioMotivoFii,
         seloRecorrente: seloRecFii,
+        seloMotivo: seloMotivoFii,
         semAlertaCompra: !!seloRecFii,
+        semBaseFii: semBaseFii,
         avisoVendaImoveis: avisoVendaFii,
         statusRecorrente: stRecFii
       };
@@ -28142,8 +28346,19 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     if (roe5 == null) return { aprovado: false, motivo: "reprovado na qualidade de compounder: falta ROE anual" };
     if (roe5 < COMPOUNDER_PARAMS.roeMin) return { aprovado: false, motivo: `reprovado na qualidade de compounder: ROE médio de 5 anos ${roe5.toFixed(1).replace(".", ",")}% < 15%` };
     const dl = C.dlEbitda;
-    if (dl != null && dl > COMPOUNDER_PARAMS.dlEbitdaMax) return { aprovado: false, motivo: `reprovado na qualidade de compounder: dívida líquida/EBITDA ${dl.toFixed(1).replace(".", ",")} > 2` };
-    const selo = dl == null ? "não autoriza compra" : null;
+    // Rodada 59 (E, aprovado pelo Felipe em 25/12 só para a PSSA3): seguradora não tem EBITDA comparável.
+    // O critério "dívida líquida/EBITDA ≤ 2" vira "sem dívida financeira relevante / caixa líquido".
+    const ehSeguradora = !!(S && S.id === "seguro");
+    let criterioDivida = null, selo = null;
+    if (ehSeguradora) {
+      const dLiq = C.dividaLiquida;
+      if (dLiq == null) return { aprovado: false, motivo: "reprovado na qualidade de compounder: seguradora sem dívida líquida na CVM para conferir" };
+      if (dLiq > 0) return { aprovado: false, motivo: `reprovado na qualidade de compounder: seguradora com dívida financeira líquida de R$ ${(dLiq / 1e9).toFixed(2).replace(".", ",")} bi (exige caixa líquido)` };
+      criterioDivida = `critério de dívida não se aplica a seguradora: caixa líquido R$ ${(-dLiq / 1e9).toFixed(1).replace(".", ",")} bi`;
+    } else {
+      if (dl != null && dl > COMPOUNDER_PARAMS.dlEbitdaMax) return { aprovado: false, motivo: `reprovado na qualidade de compounder: dívida líquida/EBITDA ${dl.toFixed(1).replace(".", ",")} > 2` };
+      selo = dl == null ? "não autoriza compra" : null;
+    }
 
     // Crescimento de referência: menor entre CAGR 3A, CAGR 5A e o sustentável do Léo (ROE × retenção)
     const y0 = anosL[0];
@@ -28166,7 +28381,12 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
     const preco = precoDe(t, a);
     if (!(preco > 0)) return { aprovado: false, motivo: "sem cotação" };
-    const lpa0 = C.lpa, plAtual = preco / lpa0, anos = COMPOUNDER_PARAMS.anos;
+    // Rodada 59: LPA de partida normalizado quando o lucro 12m está inflado por imposto (PSSA3: alíquota 12m 15% contra 31% na média 3A)
+    const normC = (typeof window.fehmirNormalizarLpaImposto === "function") ? window.fehmirNormalizarLpaImposto({ t }, Number(C.lpa)) : null;
+    const lpaNormSeg = (ehSeguradora && C.lpaNorm > 0 && C.lpaNorm < C.lpa) ? Number(C.lpaNorm) : null;
+    const lpa0 = lpaNormSeg || (normC && normC.normalizado ? normC.lpa : C.lpa);
+    const lpa0Src = lpa0 < C.lpa ? `LPA normalizado R$ ${lpa0.toFixed(2).replace(".", ",")} (bruto R$ ${Number(C.lpa).toFixed(2).replace(".", ",")})` : null;
+    const plAtual = preco / lpa0, anos = COMPOUNDER_PARAMS.anos;
     const avisos = [];
     const cenarios = ["pessimista", "base", "otimista"].map(nome => {
       let g = gRef * COMPOUNDER_PARAMS.multCenario[nome];
@@ -28196,7 +28416,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     const macro = fehmirMacroReal();
     const tesouroNominal = (macro.ntnb != null && ipca12 != null) ? ((1 + macro.ntnb / 100) * (1 + ipca12 / 100) - 1) * 100 : null;
     return {
-      aprovado: true, motivo: selo ? "dívida não conferida" : "", selo, t, preco, lpa0, plAtual, payout, roe5,
+      aprovado: true, motivo: selo ? "dívida não conferida" : "", selo, criterioDivida, lpa0Src, t, preco, lpa0, plAtual, payout, roe5,
       cagr3, cagr5, gSust, gRef, cenarios, ipca12, retornoMin, precoEntrada, exigeG, conferenciaLeo,
       tesouroNominal, dlEbitda: dl, avisos
     };
@@ -28216,7 +28436,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         const c = fehmirCompounder(a.t, a);
         if (!c.aprovado || c.precoEntrada == null || c.selo) return Object.assign({}, av, { compounder: c });
         const src = `Compounder TIR 10A [g ${pct(c.gRef)} = menor entre lucro 3A ${pct(c.cagr3)}, 5A ${pct(c.cagr5)} e ROE × retenção ${pct(c.gSust)}] · ` +
-          c.cenarios.map(x => `${x.nome} ${pct(x.tir)}`).join(" / ") + ` · entrada = base rende ${c.retornoMin.toFixed(1).replace(".", ",")}% ao ano · régua do setor seria R$ ${av && av.teto ? av.teto.toFixed(2).replace(".", ",") : "—"}`;
+          c.cenarios.map(x => `${x.nome} ${pct(x.tir)}`).join(" / ") + ` · entrada = base rende ${c.retornoMin.toFixed(1).replace(".", ",")}% ao ano · régua do setor seria R$ ${av && av.teto ? av.teto.toFixed(2).replace(".", ",") : "—"}` +
+          (c.lpa0Src ? ` · ${c.lpa0Src}` : "") + (c.criterioDivida ? ` · ${c.criterioDivida}` : "");
         return Object.assign({}, av, {
           teto: c.precoEntrada, margemMin: 0, metodo: "Compounder (TIR 10A)", src,
           compounder: c, tetoRegraSetor: av ? av.teto : null

@@ -161,14 +161,33 @@ return (async () => {
     `teto=${avSemLpaOk && avSemLpaOk.teto} esp=${espSemLpaOk} prov=${avSemLpaOk && avSemLpaOk.provisorio}`
   );
 
-  // 9. Rodada 45: Caso real BRBI11 => provisorio: true e teto <= preco
-  const avBrbi = u.BRBI11 ? window.fehmirAvaliar(u.BRBI11) : null;
+  // 9. Rodada 45: BRBI11 sem lucro da CVM => provisorio: true e teto <= preco.
+  // Rodada 59 (A.1): a BRBI11 entrou no robo da CVM. A regra da R45 continua testada com a CVM retirada (fixture);
+  // o caso real passa a ter LPA/VPA da CVM, sai do provisorio "sem lucro" e bate o FEHMIR_TETOS.
+  const cvmBrbiOrig = window.FEHMIR_FUND_CVM && window.FEHMIR_FUND_CVM.BRBI11;
+  let avBrbi = null;
+  if (u.BRBI11) {
+    if (cvmBrbiOrig) delete window.FEHMIR_FUND_CVM.BRBI11;
+    try {
+      const fixBrbi = Object.assign({}, u.BRBI11, { lpa: null, vpa: null, pl: null, pvp: null, roe: null });
+      avBrbi = window.fehmirAvaliar(fixBrbi);
+    } finally {
+      if (cvmBrbiOrig) window.FEHMIR_FUND_CVM.BRBI11 = cvmBrbiOrig;
+    }
+  }
   check(
-    '9. Rodada 45: Caso real BRBI11 marca provisório e reduz teto abaixo do preço',
+    '9. Rodada 45: BRBI11 sem lucro da CVM (fixture) marca provisório e reduz teto abaixo do preço',
     avBrbi && avBrbi.provisorio === true &&
     String(avBrbi.provisorioMotivo || '').includes('abaixo da média; sem lucro para conferir') &&
     avBrbi.teto > 0 && avBrbi.teto <= (u.BRBI11.preco || 0),
     `BRBI11 teto=${avBrbi && avBrbi.teto}, preco=${u.BRBI11 && u.BRBI11.preco}, prov=${avBrbi && avBrbi.provisorio}, motivo=${avBrbi && avBrbi.provisorioMotivo}`
+  );
+  const avBrbiReal = u.BRBI11 ? window.fehmirAvaliar(u.BRBI11) : null;
+  check(
+    '9b. Rodada 59: BRBI11 real usa o lucro da CVM (sem o provisório "sem lucro") e bate FEHMIR_TETOS ±1%',
+    avBrbiReal && cvmBrbiOrig && Number(cvmBrbiOrig.lpa) > 0 &&
+    !String(avBrbiReal.provisorioMotivo || '').includes('sem lucro para conferir') && bateComRef('BRBI11', avBrbiReal),
+    `teto=${avBrbiReal && avBrbiReal.teto}, metodo=${avBrbiReal && avBrbiReal.metodo}, prov=${avBrbiReal && avBrbiReal.provisorio}`
   );
 
   // 10. Rodada 45 (revisão): Cíclicas ficam fora da regra sem LPA + sem_dividendo_12m em FEHMIR_TETOS_META

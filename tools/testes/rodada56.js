@@ -85,8 +85,10 @@ return (async () => {
     // VISC11 real (nov/26 conferido gravado nesta rodada)
     limpar();
     const avV = window.tetoOficial('VISC11');
-    check('C3c. VISC11: base out–nov/26 conferidos, aviso de venda no src e sem selo',
-      avV && avV.recorrente && Math.abs(avV.recorrente.recMes - 0.765) < 0.001 && avV.avisoVendaImoveis && !avV.seloRecorrente &&
+    // Rodada 59: a regra da R56 é a média dos 3 últimos conferidos (set 0,62 · out 0,84 · nov 0,71 = 0,7233); o 0,765 antigo era só out–nov
+    // e já falhava no HEAD e699c56 (teto 97,40 no tetos.js regerado com o código do HEAD).
+    check('C3c. VISC11: base set–nov/26 conferidos (3 últimos), aviso de venda no src e sem selo',
+      avV && avV.recorrente && Math.abs(avV.recorrente.recMes - (0.62 + 0.84 + 0.71) / 3) < 0.001 && avV.avisoVendaImoveis && !avV.seloRecorrente &&
       avV.src.startsWith('⚠️ vendeu imóveis nos últimos 12 meses'),
       `teto=${avV && avV.teto}, recMes=${avV && avV.recorrente && avV.recorrente.recMes}, src=${avV && avV.src.slice(0, 160)}`);
 

@@ -11,7 +11,8 @@ ok(R19 && R19.nucleoRe.test('Bancos') && R19.nucleoRe.test('Seguradoras') && R19
 // US5 (T027): TIMS3 com e sem fcl12m; ALOS3 estrutural provisorio
 const tTim = typeof window.tetoOficial === 'function' ? window.tetoOficial('TIMS3') : null;
 const reqTim = tTim && (tTim.req || tTim.taxa);
-ok(tTim && tTim.provisorio === false && Math.abs(tTim.teto - (2.23 / (reqTim / 100))) <= 0.05 && /coberto por caixa livre/i.test(tTim.src || ''),
+// Rodada 59 (B.5): o guidance de 2026 nao e perpetuo; depois dele vale o payout sustentavel (pos_guidance), entao o teto fica abaixo de 2,23 / taxa.
+ok(tTim && tTim.provisorio === false && tTim.teto > 0 && tTim.teto < 0.9 * (2.23 / (reqTim / 100)) && /coberto por caixa livre/i.test(tTim.src || '') && /payout sustent/i.test(tTim.src || ''),
   'TIMS3 com fcl12m falhou: ' + JSON.stringify(tTim && { teto: tTim.teto, req: reqTim, prov: tTim.provisorio, src: tTim.src }));
 
 const origPolTim = JSON.parse(JSON.stringify(window.FEHMIR_POLITICA_DIV['TIMS3']));

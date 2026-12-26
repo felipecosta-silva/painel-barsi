@@ -5,6 +5,10 @@ window.FEHMIR_POLITICA_DIV = {
     "desde": "2026-02-25",
     "documento": "https://ri.tim.com.br/ (Fato Relevante CVM/RI - Atualização do Plano Estratégico 2026-2028 de 25/02/2026)",
     "guidance": { "ano": 2026, "valor_min": 5.3e9, "valor_max": 5.5e9 },
+    "pos_guidance": {
+      "payout": 0.90,
+      "fonte": "dossiê TIMS3 22/12/2026 (projeção do canal: payout de 110% em 2027 e de 90% em 2028 por capex em fibra); Rodada 59 B.5: guidance de 2026 não é perpétuo"
+    },
     "payout_min": null,
     "premissa": "Guidance oficial de remuneração aos acionistas para 2026 entre R$ 5,3 bi e R$ 5,5 bi sob a forma de dividendos e JCP.",
     "nota": "Guidance oficial de remuneração aos acionistas para 2026 entre R$ 5,3 bi e R$ 5,5 bi sob a forma de dividendos e JCP.",

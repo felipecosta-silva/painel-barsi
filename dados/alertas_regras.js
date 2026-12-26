@@ -14,6 +14,7 @@ window.FEHMIR_ALERTAS_REGRAS = {
   vigiar: ["CMIG4", "VALE3", "PMLL11"],
   // Decisões que bloqueiam o alerta automático (revisar quando o motivo cair).
   silenciar: {
+    "TIMS3:venda": "teto 16,03 (R59) supõe payout de 90% do LPA depois de 2026, projeção de canal e não do RI; o dossiê (teto pelo piso do guidance ~R$ 23,7) manda manter as 7. Rever quando a TIM anunciar a remuneração de 2027 (até abr/27)",
     "TRXF11:compra": "acima de 5% da carteira e recorrente R$ 0,63 contra R$ 0,93 pago; esperar o relatório de nov/26",
     "RZAG11:compra": "sem folga; esperar o relatório de out/26 (Uniggel em RJ)"
   },

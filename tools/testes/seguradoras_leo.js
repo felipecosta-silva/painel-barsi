@@ -15,6 +15,7 @@ return (async () => {
     : null;
   const ntnbAt = (typeof loadMacro === 'function' && loadMacro().ntnb != null) ? Number(loadMacro().ntnb) : 6.5;
 
+  let compOrig = null;
   let fichaPssaTxt = '';
   let fichaBbseTxt = '';
   try {
@@ -27,6 +28,16 @@ return (async () => {
       `teto=${avBbse && avBbse.teto}, taxa=${avBbse && avBbse.taxa}, src=${avBbse && avBbse.src}`
     );
 
+    // Rodada 59 (E): a PSSA3 entrou na lista de compounders (TIR 10A). Os casos 2 e 3 testam a régua do setor,
+    // que continua por baixo (é o que vale se ela for reprovada na qualidade): tiro a PSSA3 da lista só aqui.
+    compOrig = window.FEHMIR_COMPOUNDERS && Array.isArray(window.FEHMIR_COMPOUNDERS.ativos) ? window.FEHMIR_COMPOUNDERS.ativos : null;
+    const comCompounder = compOrig ? window.fehmirAvaliar(Object.assign({}, u.PSSA3 || {}, { t: 'PSSA3' })) : null;
+    check(
+      '2a. Rodada 59: PSSA3 aprovada usa a TIR 10A e o src mostra a régua do setor por baixo',
+      !compOrig || (comCompounder && /Compounder/.test(String(comCompounder.src || '')) && /régua do setor seria/.test(String(comCompounder.src || ''))),
+      `src=${comCompounder && comCompounder.src}`
+    );
+    if (compOrig) window.FEHMIR_COMPOUNDERS.ativos = compOrig.filter(x => x && x.t !== 'PSSA3');
     // 2. PSSA3 com LPA inflado => normalizado e teto < 46
     const pssaInfl = Object.assign({}, u.PSSA3 || {}, { t: 'PSSA3', setor: 'Seguradoras', lpa: 7.50, payout: 57, preco: 45.50 });
     const avPssa = window.fehmirAvaliar(pssaInfl);
@@ -51,6 +62,8 @@ return (async () => {
       );
       window.FEHMIR_FUND_CVM.PSSA3 = JSON.parse(JSON.stringify(cvmOrigPssa));
     }
+
+    if (compOrig) window.FEHMIR_COMPOUNDERS.ativos = compOrig;
 
     // 4. CXSE3 também com taxa 9% (régua do Léo)
     const avCxse = u.CXSE3 ? window.fehmirAvaliar(u.CXSE3) : null;
@@ -88,6 +101,7 @@ return (async () => {
       );
     }
   } finally {
+    if (compOrig) window.FEHMIR_COMPOUNDERS.ativos = compOrig;
     if (window.FEHMIR_FUND_CVM && cvmOrigPssa) {
       window.FEHMIR_FUND_CVM.PSSA3 = cvmOrigPssa;
     }

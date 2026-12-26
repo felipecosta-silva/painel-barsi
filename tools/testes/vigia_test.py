@@ -323,6 +323,43 @@ def test_r56_egie3_virou_compra_gera_v7() -> None:
         assert len(enviadas3) == 1 and "V7 XPTO3 teto subiu 22%" in enviadas3[0] and "V1 XPTO3" not in enviadas3[0], enviadas3
 
 
+def test_r59_v3_classes_mesmo_dividendo() -> None:
+    """Rodada 59 B.6: ON x PN com o mesmo dividendo (5A dentro de 10%) e tetos > 10% diferentes geram V3."""
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        _gravar_metas_robos(d, mercado="2026-12-23 22:45", historico="2026-12-24 01:35", cvm="2026-12-19 16:05", fii="2026-12-20 15:30")
+        merc = [
+            {"t": "ITUB3", "dpa5": 1.8775, "dpa12": 0.93}, {"t": "ITUB4", "dpa5": 1.8775, "dpa12": 0.93},
+            {"t": "SAPR3", "dpa5": 0.28, "dpa12": 0.10}, {"t": "SAPR4", "dpa5": 0.3081, "dpa12": 0.11},
+            {"t": "CMIG3", "dpa5": 1.80, "dpa12": 1.3}, {"t": "CMIG4", "dpa5": 1.2578, "dpa12": 1.1},
+        ]
+        (d / "mercado.js").write_text(
+            "window.FEHMIR_MERCADO_META = " + json.dumps({"gerado": "2026-12-23 22:45"}) + ";\n"
+            "window.FEHMIR_MERCADO = " + json.dumps(merc) + ";\n", encoding="utf-8")
+        antes, depois = d / "antes.js", d / "depois.js"
+        carteira = {"ITUB4": 1}
+        tetos = {
+            "ITUB3": {"teto": 10.69, "compra": 9.62, "preco": 44.19, "data": "2026-12-23", "metodo": "Bazin"},
+            "ITUB4": {"teto": 34.32, "compra": 30.88, "preco": 39.23, "data": "2026-12-23", "metodo": "P/VP"},
+            "SAPR3": {"teto": 5.40, "compra": 4.86, "preco": 6.0, "data": "2026-12-23", "metodo": "Gordon"},
+            "SAPR4": {"teto": 5.92, "compra": 5.33, "preco": 6.56, "data": "2026-12-23", "metodo": "Gordon"},
+            "CMIG3": {"teto": 15.53, "compra": 13.98, "preco": 17.08, "data": "2026-12-23", "metodo": "Bazin"},
+            "CMIG4": {"teto": 9.64, "compra": 8.68, "preco": 10.87, "data": "2026-12-23", "metodo": "fases"},
+        }
+        _gravar_tetos(antes, gerado="2026-12-23 03:28", carteira=carteira, tetos=tetos)
+        _gravar_tetos(depois, gerado="2026-12-24 03:33", carteira=carteira, tetos=tetos)
+        enviadas = _rodar(d, antes, depois, "2026-12-24")
+        itens = alertas.ler_js_json(d / "vigia.js", "FEHMIR_VIGIA")["itens"]
+        v3 = [x for x in itens if x["cod"] == "V3"]
+        # ITUB3 x ITUB4: mesmo dividendo, tetos 221% diferentes -> V3, e vai ao Telegram (ITUB4 na carteira)
+        assert any(x["ticker"] == "ITUB3" and x.get("par") == "ITUB4" and "mesmo dividendo 5A" in x["texto"] for x in v3), v3
+        assert any("V3 ITUB3" in m for m in enviadas), enviadas
+        # SAPR3 x SAPR4: dividendo 9% diferente, tetos 9,6% diferentes -> sem V3 (abaixo de 10%)
+        assert not any(x["ticker"] == "SAPR3" for x in v3), v3
+        # CMIG3 x CMIG4: dividendo 43% diferente -> nao e "mesmo dividendo", sem V3
+        assert not any(x["ticker"] == "CMIG3" for x in v3), v3
+
+
 if __name__ == "__main__":
     test_caso_limpo_nao_dispara()
     test_todas_checagens_v1_a_v6_e_estado()
@@ -330,4 +367,5 @@ if __name__ == "__main__":
     test_foto_do_estado_pega_rodada_publicada()
     test_r56_foto_23_24_dez_sem_jall3_pine4()
     test_r56_egie3_virou_compra_gera_v7()
+    test_r59_v3_classes_mesmo_dividendo()
     print("[OK] vigia_test.py: todos os testes (limpo, V1-V6, estado 2x, foto do estado e falha de testes) passaram.")

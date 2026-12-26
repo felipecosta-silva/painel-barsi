@@ -119,11 +119,12 @@ return (async () => {
       oe && oe.vencida === true && oe.comprometido === 0 && re.porOrigem.aporte === 0,
       `vencida=${oe && oe.vencida} comprometido=${oe && oe.comprometido} aporte=${re.porOrigem.aporte}`);
 
-    // (f) PSSA3
-    const sf = fehmirOrdemSalvar({ t: 'PSSA3', quant: 1, limite: 40, validade: amanhaIso, origem: 'aporte' });
+    // (f) ativo que a régua não aprova. Era a PSSA3; desde a Rodada 59 (E) ela está na régua de compounder (aprovada
+    // pelo Felipe em 25/12) e a R$ 40 fica abaixo da entrada de ~R$ 43. Troca pela EGIE3 (teto ~15,70, preço ~26).
+    const sf = fehmirOrdemSalvar({ t: 'EGIE3', quant: 1, limite: 26, validade: amanhaIso, origem: 'aporte' });
     const of = fehmirOrdens().find(o => o.id === sf.ordem.id);
-    info.vereditoPSSA3 = of && of.veredito;
-    check('T012(f) PSSA3 ⇒ régua não aprova', of && of.reguaNaoAprova === true && of.veredito !== 'Aportar',
+    info.vereditoEGIE3 = of && of.veredito;
+    check('T012(f) EGIE3 ⇒ régua não aprova', of && of.reguaNaoAprova === true && of.veredito !== 'Aportar',
       `veredito=${of && of.veredito}`);
 
     // (g) "só hoje" (FR-025)

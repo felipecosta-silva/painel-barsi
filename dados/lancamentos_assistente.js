@@ -790,5 +790,18 @@ window.FEHMIR_LANC_ASSIST = [
     total: 284.61,
     moeda: "BRL",
     nota: "Venda do restante por governança (vídeos 22/12): triangulação TRXF11 ↔ IVBP ↔ fundo com cotas do próprio TRXF11. 6 × R$ 47,45 = R$ 284,70 − R$ 0,09. Posição zerada (prejuízo de FII a compensar)"
+  },
+  {
+    id: "2026-11-23-LOGG3-V-1",
+    data: "2026-11-23",
+    tipo: "Venda",
+    ticker: "LOGG3",
+    cat: "AÇÕES",
+    quant: 1,
+    preco: 19.67,
+    taxa: 0.01,
+    total: 19.66,
+    moeda: "BRL",
+    nota: "Venda lançada pelo Felipe no painel em 23/11 (dossiê LOGG3, 23/11): 1 × R$ 19,67 = R$ 19,67 − R$ 0,01. Posição zerada. Gravada aqui para os robôs (bot.json, analista, tetos.js) pararem de contar a LOGG3; o painel não duplica o lançamento manual igual (Rodada 59 D)"
   }
 ];

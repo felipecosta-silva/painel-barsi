@@ -92,7 +92,9 @@ return (async () => {
   const avK3 = u.KLBN3 ? window.fehmirAvaliar(u.KLBN3) : null;
   const avK4 = u.KLBN4 ? window.fehmirAvaliar(u.KLBN4) : null;
   const mkK11 = Array.isArray(window.FEHMIR_MERCADO) ? window.FEHMIR_MERCADO.find(x => x && x.t === 'KLBN11') : null;
-  const espK11 = (mkK11 && mkK11.dpa5 > 0) ? (mkK11.dpa5 / 0.09) : null;
+  // Rodada 59 (B.1): meio de ciclo pela MEDIANA dos 5 anos fechados (dpaAno), não pela média dpa5 do mercado.js
+  const medK11 = (() => { const da = mkK11 && mkK11.dpaAno; if (!da) return null; const ano = new Date().getFullYear(); const v = [1,2,3,4,5].map(i => Number(da[String(ano - i)]) || 0).sort((x, y) => x - y); return v[2] > 0 ? v[2] : null; })();
+  const espK11 = medK11 ? (medK11 / 0.09) : ((mkK11 && mkK11.dpa5 > 0) ? (mkK11.dpa5 / 0.09) : null);
   check(
     'R53.2 Klabin: setor Papel & Embalagens, 9% sem corte, KLBN11 +-2% e KLBN4 = KLBN3 = KLBN11 / 5',
     avK11 && avK3 && avK4 &&

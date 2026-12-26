@@ -368,5 +368,50 @@
     "cnpj": "30.306.294/0001-45",
     "nome": "BANCO BTG PACTUAL S/A",
     "cd_cvm": "22616"
+  },
+  "BRBI11": {
+    "cnpj": "10.739.356/0001-03",
+    "nome": "BRBI BR PARTNERS S.A",
+    "cd_cvm": "25860"
+  },
+  "MOTV3": {
+    "cnpj": "02.846.056/0001-97",
+    "nome": "MOTIVA INFRAESTRUTURA DE MOBILIDADE S.A.",
+    "cd_cvm": "18821"
+  },
+  "RAIL3": {
+    "cnpj": "02.387.241/0001-60",
+    "nome": "RUMO S.A.",
+    "cd_cvm": "17450"
+  },
+  "MULT3": {
+    "cnpj": "07.816.890/0001-53",
+    "nome": "MULTIPLAN - EMPREEND IMOBILIARIOS S.A.",
+    "cd_cvm": "20982"
+  },
+  "SIMH3": {
+    "cnpj": "07.415.333/0001-20",
+    "nome": "SIMPAR S.A.",
+    "cd_cvm": "25003"
+  },
+  "ECOR3": {
+    "cnpj": "04.149.454/0001-80",
+    "nome": "ECORODOVIAS INFRAESTRUTURA E LOGISTICA S.A.",
+    "cd_cvm": "19453"
+  },
+  "TGMA3": {
+    "cnpj": "02.351.144/0001-18",
+    "nome": "TEGMA GESTAO LOGISTICA SA",
+    "cd_cvm": "20800"
+  },
+  "IGTI11": {
+    "cnpj": "60.543.816/0001-93",
+    "nome": "IGUATEMI S.A.",
+    "cd_cvm": "8672"
+  },
+  "JSLG3": {
+    "cnpj": "52.548.435/0001-79",
+    "nome": "JSL S.A.",
+    "cd_cvm": "22020"
   }
 }

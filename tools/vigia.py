@@ -213,6 +213,50 @@ def avaliar_vigia(
                 "texto": f"V3 {unit} {alertas.br(t_unit)} vs {sub} {alertas.br(t_sub)} (esperado {mult}x = {alertas.br(esperado)}, desvio {pct_desv}%)",
             })
 
+    # V3 (Rodada 59 B.6): classes da mesma empresa (ON x PN, final 3/4/5/6) com o mesmo dividendo
+    # (dividendo 5A, ou 12m, dentro de 10%) e tetos que diferem mais de 10%.
+    merc_lista = alertas.ler_js_json(Path(dados_dir) / "mercado.js", "FEHMIR_MERCADO", []) or []
+    dpa_merc = {}
+    for m in merc_lista if isinstance(merc_lista, list) else []:
+        if isinstance(m, dict) and m.get("t"):
+            dpa_merc[str(m["t"])] = (_num(m.get("dpa5"), positive=True), _num(m.get("dpa12"), positive=True))
+    por_raiz: dict[str, list[str]] = {}
+    for tk in tetos_depois:
+        mt = re.match(r"^([A-Z]{4})([3456])$", str(tk))
+        if mt:
+            por_raiz.setdefault(mt.group(1), []).append(str(tk))
+    for raiz, tks in sorted(por_raiz.items()):
+        tks = sorted(tks)
+        for i in range(len(tks)):
+            for j in range(i + 1, len(tks)):
+                a_tk, b_tk = tks[i], tks[j]
+                ta = _num((tetos_depois.get(a_tk) or {}).get("teto"), positive=True)
+                tb = _num((tetos_depois.get(b_tk) or {}).get("teto"), positive=True)
+                da5, da12 = dpa_merc.get(a_tk, (None, None))
+                db5, db12 = dpa_merc.get(b_tk, (None, None))
+                if da5 and db5:
+                    da, db, base = da5, db5, "5A"
+                elif da12 and db12:
+                    da, db, base = da12, db12, "12m"
+                else:
+                    continue
+                if ta is None or tb is None or abs(da / db - 1) > TOLERANCIA_CLASSES:
+                    continue
+                # holding pelo NAV (BRAP3/BRAP4): teto igual nas duas classes, nao depende do dividendo
+                ma = str((tetos_depois.get(a_tk) or {}).get("metodo") or "")
+                mb = str((tetos_depois.get(b_tk) or {}).get("metodo") or "")
+                if "holding" in ma.lower() and "holding" in mb.lower():
+                    continue
+                # desvio dos tetos alem do que a diferenca de dividendo explica (BBDC3 = BBDC4 x 0,91 nao e incoerente)
+                desvio = abs((ta / tb) / (da / db) - 1)
+                if desvio > TOLERANCIA_CLASSES:
+                    itens.append({
+                        "cod": "V3",
+                        "ticker": a_tk,
+                        "par": b_tk,
+                        "texto": f"V3 {a_tk} {alertas.br(ta)} vs {b_tk} {alertas.br(tb)} (mesmo dividendo {base}: {alertas.br(da)} x {alertas.br(db)}; tetos diferem {round(desvio * 100)}% além da diferença de dividendo)",
+                    })
+
     # V4: ativo da carteira perdeu teto ou total de tetos caiu > 5%
     carteira_base = carteira_depois or carteira_antes
     for tk in sorted(carteira_base):
@@ -300,6 +344,8 @@ def avaliar_vigia(
         tks = {x["ticker"]}
         if x["cod"] == "V3":
             tks |= {sub for (unit, sub) in PROPORCOES_UNITS if unit == x["ticker"]}
+            if x.get("par"):
+                tks.add(x["par"])
         return any(t in cart_set or t in virou_compra for t in tks)
 
     for x in itens:

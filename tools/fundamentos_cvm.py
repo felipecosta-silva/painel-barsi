@@ -36,7 +36,12 @@ UNITS = {
     "SAPR11": {"fator": 5, "ref_ticker": "SAPR4"},
     "ALUP11": {"fator": 3, "ref_ticker": "ALUP4"},
     "KLBN11": {"fator": 5, "ref_ticker": "KLBN4"},
-    "BPAC11": {"fator": 3, "ref_ticker": "BPAC3"}
+    "BPAC11": {"fator": 3, "ref_ticker": "BPAC3"},
+    # BRBI11 = 1 ON + 2 PN (Anúncio de Início da oferta, 26/01/2022, e fato relevante à CVM).
+    # Conferido no ITR 3T26: 200.546.184 ON + 114.440.928 PN = 314.987.112 ações ÷ 3 = 105,0 mi de units.
+    "BRBI11": {"fator": 3, "ref_ticker": "BRBI4"},
+    # IGTI11 = 1 ON + 2 PN (manual de procedimentos operacionais da B3 para as units da Iguatemi; RI ri.iguatemi.com.br).
+    "IGTI11": {"fator": 3, "ref_ticker": "IGTI3"}
 }
 
 
@@ -229,7 +234,38 @@ def roe_anual(cnpjs, ano_atual, saida_aliquota=None):
     return saida_roe, saida_lucro
 
 
+def _tickers_parciais(argv):
+    """--tickers A,B: modo parcial (Rodada 59). Calcula só essas empresas e funde no arquivo atual,
+    sem reescrever o meta inteiro (armadilha 42)."""
+    for i, a in enumerate(argv):
+        if a == "--tickers" and i + 1 < len(argv):
+            return [t.strip().upper() for t in argv[i + 1].split(",") if t.strip()]
+        if a.startswith("--tickers="):
+            return [t.strip().upper() for t in a.split("=", 1)[1].split(",") if t.strip()]
+    return None
+
+
+def _ler_saida_atual():
+    """Lê META, CLASSES e dados do fundamentos_cvm.js atual (para o modo parcial)."""
+    if not SAIDA.exists():
+        return None
+    texto = SAIDA.read_text(encoding="utf-8")
+    partes = {}
+    for nome in ("FEHMIR_FUND_CVM_META", "FEHMIR_FUND_CVM_CLASSES", "FEHMIR_FUND_CVM"):
+        marca = f"window.{nome} = "
+        ini = texto.find(marca)
+        if ini == -1:
+            return None
+        ini += len(marca)
+        fim = texto.find(";\n", ini)
+        if fim == -1:
+            fim = texto.rfind(";")
+        partes[nome] = json.loads(texto[ini:fim])
+    return partes
+
+
 def main():
+    parciais = _tickers_parciais(sys.argv[1:])
     if not MAPA_PATH.exists():
         print(f"Erro: {MAPA_PATH} não encontrado.")
         return 1
@@ -338,6 +374,16 @@ def main():
         div_unit = UNITS[prim_t]["fator"] if prim_t in UNITS else 1
         for sec_t, _ in pares_ord[1:]:
             classes_map[sec_t] = {"ref": prim_t, "div": div_unit}
+
+    if parciais:
+        cnpjs_parciais = {mapa[t]["cnpj"] for t in parciais if t in mapa}
+        faltam = [t for t in parciais if t not in mapa]
+        if faltam:
+            print(f"Erro: {faltam} fora do mapa_cnpj.json.")
+            return 1
+        mapa_primario = {t: i for t, i in mapa_primario.items() if i["cnpj"] in cnpjs_parciais}
+        classes_map = {t: c for t, c in classes_map.items() if c["ref"] in mapa_primario}
+        print(f"Modo parcial: {sorted(mapa_primario)}")
 
     print(f"Processando {len(mapa_primario)} empresas únicas por CNPJ ({len(classes_map)} classes compartilhadas)...")
 
@@ -631,6 +677,32 @@ def main():
         "sem_referencia": sorted(list(set(sem_referencia))),
         "ajustes_escala": ajustes_escala
     }
+
+    if parciais:
+        atual = _ler_saida_atual()
+        if atual is None:
+            print("Erro: modo parcial precisa do dados/fundamentos_cvm.js atual.")
+            return 1
+        meta_atual = atual["FEHMIR_FUND_CVM_META"]
+        dados_full = atual["FEHMIR_FUND_CVM"]
+        classes_full = atual["FEHMIR_FUND_CVM_CLASSES"]
+        for t in mapa_primario:
+            dados_full.pop(t, None)
+        dados_full.update(dados)
+        classes_full.update(classes_map)
+        # O meta do arquivo continua o da última execução completa; o parcial fica registrado à parte.
+        meta_atual["total_ativos"] = len(dados_full)
+        meta_atual["ok"] = len(dados_full)
+        meta_atual["classes_compartilhadas"] = len(classes_full)
+        meta_atual.setdefault("parcial", []).append({
+            "tickers": sorted(mapa_primario),
+            "em": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "ok": sorted(dados),
+            "falhas": falhas,
+            "sem_referencia": sorted(set(sem_referencia)),
+            "ajustes_escala": ajustes_escala,
+        })
+        meta, dados, classes_map = meta_atual, dict(sorted(dados_full.items())), classes_full
 
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     conteudo = (

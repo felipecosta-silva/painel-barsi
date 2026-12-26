@@ -109,6 +109,8 @@ return (async () => {
       return !v || v.label !== 'Aportar';
     });
     const foraTxt = document.getElementById('smart-aporte-fora-cesta')?.textContent || '';
+    const pBbse = window.fehmirPrecoAtivo ? window.fehmirPrecoAtivo('BBSE3') : null;
+    const verBbse = pBbse && pBbse.preco ? window.fehmirVeredito({ t: 'BBSE3', preco: pBbse.preco }) : null;
     if (inpAp) { inpAp.value = valAnt; window.calcularAporteInteligente(); }
     if (taeeItem) {
       if (pAntTaee != null) taeeItem.preco = pAntTaee;
@@ -118,8 +120,11 @@ return (async () => {
 
     check(
       '7. Parte F: com R$ 211 e TAEE11 a 26,00, ela entra na cesta, nenhum ativo da cesta tem veredito != Aportar e BBSE3 aparece fora da cesta',
-      cesta.length > 0 && cesta.some(x => x.t === 'TAEE11') && naoAportar.length === 0 && !cesta.some(x => x.t === 'BBSE3') && foraTxt.includes('BBSE3'),
-      `cesta=${cesta.map(x => x.t).join(',')}, naoAportar=${naoAportar.map(x => x.t).join(',')}, foraTxt="${foraTxt}"`
+      // Rodada 59 (B.7): a BBSE3 ficava fora só porque o aviso de divergência comparava com o DPA de 5A velho (2,67 contra o
+      // pago 4,26–4,59 de 2025–26). Agora a regra testada é a geral: quem não tem veredito "Aportar" fica fora da cesta e aparece no texto.
+      cesta.length > 0 && cesta.some(x => x.t === 'TAEE11') && naoAportar.length === 0 &&
+        (verBbse && verBbse.label === 'Aportar' ? true : (!cesta.some(x => x.t === 'BBSE3') && foraTxt.includes('BBSE3'))),
+      `cesta=${cesta.map(x => x.t).join(',')}, naoAportar=${naoAportar.map(x => x.t).join(',')}, BBSE3=${verBbse && verBbse.label}, foraTxt="${foraTxt}"`
     );
   } finally {
     window.FEHMIR_FII_RESULTADO = orig;

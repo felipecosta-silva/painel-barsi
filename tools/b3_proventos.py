@@ -65,19 +65,10 @@ def obter_classe_ticker(ticker):
         return "UNT"
     return None
 
-def buscar_proventos_b3(ticker):
-    target_type = obter_classe_ticker(ticker)
-    if not target_type:
-        return {"ok": False, "erro": f"Classe não mapeada para ticker {ticker}", "por_ano": {}, "eventos": []}
-    
-    trading_name = descobrir_trading_name(ticker)
-    if not trading_name:
-        return {"ok": False, "erro": f"tradingName não encontrado na B3 para {ticker}", "por_ano": {}, "eventos": []}
-    
+def _baixar_dividendos(ticker, trading_name):
     page = 1
     total_pages = 1
     todos_results = []
-    
     while page <= total_pages:
         payload = json.dumps({"language": "pt-br", "pageNumber": page, "pageSize": 120, "tradingName": trading_name})
         b64 = base64.b64encode(payload.encode("utf-8")).decode("ascii")
@@ -96,6 +87,42 @@ def buscar_proventos_b3(ticker):
         page += 1
         if page <= total_pages:
             time.sleep(1)
+    return todos_results
+
+
+def _variantes_nome(trading_name):
+    """Outras grafias do mesmo nome ("S/A" <-> "S.A."), sem inventar empresa."""
+    alts = []
+    for a, b in (("S/A", "S.A."), ("S.A.", "S/A")):
+        if a in trading_name:
+            alts.append(trading_name.replace(a, b))
+    return [x for x in alts if x != trading_name]
+
+
+def buscar_proventos_b3(ticker):
+    target_type = obter_classe_ticker(ticker)
+    if not target_type:
+        return {"ok": False, "erro": f"Classe não mapeada para ticker {ticker}", "por_ano": {}, "eventos": []}
+
+    trading_name = descobrir_trading_name(ticker)
+    if not trading_name:
+        return {"ok": False, "erro": f"tradingName não encontrado na B3 para {ticker}", "por_ano": {}, "eventos": []}
+
+    todos_results = _baixar_dividendos(ticker, trading_name)
+    if not todos_results:
+        # Rodada 59: o nome do cadastro da B3 ("KLABIN S/A", "CURY S/A") às vezes não é o nome da
+        # lista de proventos ("KLABIN S.A."): a busca voltava vazia e "ok". Tenta a outra grafia e corrige o cache.
+        for alt in _variantes_nome(trading_name):
+            res_alt = _baixar_dividendos(ticker, alt)
+            if res_alt:
+                print(f"Aviso: B3 sem proventos para '{trading_name}'; usando '{alt}' ({ticker})")
+                codigo = re.sub(r'\d+$', '', ticker).upper()
+                cache = carregar_cache()
+                cache[ALIASES_CODIGO.get(codigo, codigo)] = alt
+                salvar_cache(cache)
+                trading_name, todos_results = alt, res_alt
+                break
+
 
     por_ano = {}
     eventos = []
