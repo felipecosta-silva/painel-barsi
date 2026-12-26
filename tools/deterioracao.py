@@ -9,8 +9,10 @@ Regras aprovadas pelo Felipe em 26/12/2026 (nao alterar os numeros sem nova apro
   D1 (amarelo)  ret_ativo <= -10% e rel <= -7 p.p.            -> investigar em ate 2 pregoes
   D2 (vermelho) (ret_ativo <= -15% e rel <= -10 p.p.)
                 ou (amarelo e documento de governanca em 30 dias) -> vender METADE (floor(qtd/2), min 1)
+  ACOES (aprovado 26/12, depois da calibracao: 9 "vender metade" falsos em 1 ano so na carteira):
+                a queda de preco sozinha fica em D1; D2 de acao exige amarelo + documento de governanca.
   D3 (2a metade) depois do D2: mais -10 p.p. relativo ao indice desde o D2,
-                ou 40 pregoes sem tese confirmada               -> vender o restante
+                ou 40 pregoes sem tese confirmada E ainda <= -5 p.p. vs indice desde o D2 -> vender o restante
   Anti-spam: cada nivel envia uma vez; reenvia se subir de nivel ou a cada 10 pregoes ainda ativo.
   Some quando rel volta acima de -3 p.p. (amarelo: rel de 20 pregoes; vermelho: rel acumulado
   desde a base do D2, para a janela movel nao apagar o D2 antes dos 40 pregoes do D3).
@@ -33,6 +35,7 @@ D1_RET, D1_REL = -0.10, -0.07
 D2_RET, D2_REL = -0.15, -0.10
 D3_REL_EXTRA = -0.10            # queda relativa adicional desde o D2
 D3_PREGOES_SEM_TESE = 40
+D3_TEMPO_REL_MIN = -0.05        # D3 por tempo so se ainda >= 5 p.p. pior que o indice desde o D2 (26/12)
 LIMPA_REL = -0.03               # some quando rel volta acima de -3 p.p.
 REENVIO_PREGOES = 10
 GOV_DIAS = 30                   # documento de governanca nos ultimos 30 dias
@@ -128,8 +131,11 @@ def docs_governanca(ticker: str, novidades: dict, hoje: dt.date, hist: dict | No
         resumo = doc.get("resumo")
         resumo_txt = " ".join(resumo) if isinstance(resumo, list) else str(resumo or "")
         titulo = str(doc.get("titulo") or "")
-        motivo = "gravidade crítica" if str(doc.get("gravidade") or "").lower() == "critico" else None
-        if motivo is None:
+        grav = str(doc.get("gravidade") or "").lower()
+        motivo = "gravidade crítica" if grav == "critico" else None
+        # revisao 26/12: palavra-chave so conta em documento que o robo de novidades nao marcou como rotina
+        # (BBSE3 03/11 "chamamento de candidatos ao conselho", gravidade info, citava "partes relacionadas")
+        if motivo is None and grav != "info":
             pal = palavra_governanca(titulo + " " + resumo_txt)
             if pal:
                 motivo = f"“{pal}”"
@@ -233,9 +239,10 @@ def avaliar_ticker(ticker: str, *, hist: dict, qtd: float, indice: str, novidade
     gov = docs_governanca(tk, novidades or {}, dia, hist, fii)
     amarelo = cond_d1 or bool(ep)
     nivel = 0
-    if cond_d2 or (amarelo and gov):
+    # acao: preco sozinho nao vende (ciclo/juros/commodity); FII: preco sozinho vende (licao TRXF11)
+    if (cond_d2 and fii) or (amarelo and gov):
         nivel = 2
-    elif cond_d1:
+    elif cond_d1 or cond_d2:
         nivel = 1
     motivo_d3 = None
     if ep and ep["nivel"] >= 2 and ep.get("d2_data"):
@@ -245,7 +252,7 @@ def avaliar_ticker(ticker: str, *, hist: dict, qtd: float, indice: str, novidade
         tese_ok = tese_dt is not None and tese_dt.isoformat() >= ep["d2_data"]
         if rel_d2 <= D3_REL_EXTRA:
             motivo_d3 = f"{_pct(rel_d2).replace('%', ' p.p.')} vs {nome_idx} desde o D2 de {_ddmm(ep['d2_data'])}"
-        elif n_d2 >= D3_PREGOES_SEM_TESE and not tese_ok:
+        elif n_d2 >= D3_PREGOES_SEM_TESE and not tese_ok and rel_d2 <= D3_TEMPO_REL_MIN:
             motivo_d3 = f"{n_d2} pregões desde o D2 de {_ddmm(ep['d2_data'])} sem tese confirmada"
         if motivo_d3:
             nivel = 3

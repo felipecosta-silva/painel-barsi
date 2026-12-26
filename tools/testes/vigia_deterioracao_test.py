@@ -85,14 +85,16 @@ def test_fixtures_d1_d2() -> None:
     casos = [
         ("ativo −12%, índice −1% ⇒ D1", -0.12, -0.01, None, 1),
         ("ativo −12%, índice −8% ⇒ nada (queda do mercado)", -0.12, -0.08, None, 0),
-        ("ativo −16%, índice −2% ⇒ D2", -0.16, -0.02, None, 2),
+        ("FII −16%, índice −2% ⇒ D2 (preço sozinho vende FII)", -0.16, -0.02, None, 2),
+        ("AÇÃO −16%, índice −2% ⇒ só D1 (26/12: preço sozinho não vende ação)", -0.16, -0.02, None, 1),
+        ("AÇÃO −16%, índice −2% + 'troca do CEO por conflito de interesse' ⇒ D2", -0.16, -0.02, "Fato Relevante: conflito de interesse na diretoria", 2),
         ("ativo −11%, índice −1% + 'substituição do gestor' ⇒ D2", -0.11, -0.01, "Fato Relevante: substituição do gestor do fundo", 2),
     ]
     for nome, ra, ri, doc, esperado in casos:
         h = _hist_queda(ra, ri)
         hoje = _ultimo_dia(h)
         nov = {"AAAA3": [{"data": (hoje - dt.timedelta(days=5)).isoformat(), "titulo": doc, "gravidade": "atencao", "resumo": []}]} if doc else {}
-        r = D.avaliar_ticker("AAAA3", hist=h, qtd=11, indice="^BVSP", novidades=nov, hoje=hoje)
+        r = D.avaliar_ticker("AAAA3", hist=h, qtd=11, indice="^BVSP", novidades=nov, hoje=hoje, fii=nome.startswith("FII"))
         check(nome, r["linha"]["nivel"] == esperado, json.dumps(r["linha"], ensure_ascii=False))
         if esperado == 2:
             check(f"  {nome}: vende metade (5 de 11) e manda ao Telegram",
@@ -104,6 +106,10 @@ def test_fixtures_d1_d2() -> None:
     nov = {"AAAA3": [{"data": (hoje - dt.timedelta(days=45)).isoformat(), "titulo": "Renúncia do administrador", "resumo": []}]}
     r = D.avaliar_ticker("AAAA3", hist=h, qtd=11, indice="^BVSP", novidades=nov, hoje=hoje)
     check("documento de governança com mais de 30 dias não promove a D2", r["linha"]["nivel"] == 1)
+    # documento de rotina (gravidade info) com palavra-chave nao conta (BBSE3 03/11/2026)
+    nov = {"AAAA3": [{"data": hoje.isoformat(), "titulo": "Chamamento para indicação de candidatos ao Conselho", "gravidade": "info", "resumo": ["política de transações com partes relacionadas"]}]}
+    r = D.avaliar_ticker("AAAA3", hist=h, qtd=11, indice="^BVSP", novidades=nov, hoje=hoje)
+    check("documento de rotina (info) com 'partes relacionadas' não promove a D2", r["linha"]["nivel"] == 1)
     # gravidade critica sem palavra conta
     nov = {"AAAA3": [{"data": hoje.isoformat(), "titulo": "Comunicado", "gravidade": "critico", "resumo": []}]}
     r = D.avaliar_ticker("AAAA3", hist=h, qtd=1, indice="^BVSP", novidades=nov, hoje=hoje)
@@ -128,11 +134,11 @@ def test_palavras_governanca() -> None:
 
 
 # ---------------------------------------------------------------- criterio 3
-def _rodar_dias(h: dict, tk: str, qtd: float, indice: str = "^BVSP", novidades=None, tese=None, desde: int = D.JANELA):
+def _rodar_dias(h: dict, tk: str, qtd: float, indice: str = "^BVSP", novidades=None, tese=None, desde: int = D.JANELA, fii: bool = True):
     est, saidas = None, []
     for d in h[tk]["d"][desde:]:
         r = D.avaliar_ticker(tk, hist=h, qtd=qtd, indice=indice, novidades=novidades, estado=est,
-                             hoje=dt.date.fromisoformat(d), tese_confirmada=tese)
+                             hoje=dt.date.fromisoformat(d), tese_confirmada=tese, fii=fii)
         est = r["estado"]
         saidas.append((d, r))
     return saidas
@@ -161,7 +167,7 @@ def test_d3_e_antispam() -> None:
           all(b - a > 1 for (a, ca), (b, cb) in zip(zip(idx, cods), list(zip(idx, cods))[1:]) if ca == cb), str(list(zip(idx, cods))))
 
     # D3 por tempo: 40 pregões sem tese confirmada; com tese confirmada nao dispara
-    ativo2 = _caminho(n, [(0, 100.0), (20, 100.0), (21, 84.0), (79, 84.0)])
+    ativo2 = _caminho(n, [(0, 100.0), (20, 100.0), (21, 84.0), (40, 79.0), (79, 79.0)])  # segue ~6 p.p. pior desde o D2
     h2 = {"AAAA3": {"d": datas, "c": ativo2}, "^BVSP": {"d": datas, "c": [1000.0] * n}}
     s2 = _rodar_dias(h2, "AAAA3", 10)
     d2_dia = next(d for d, r in s2 if r["enviar"] and r["item"]["cod"] == "D2")
@@ -171,6 +177,17 @@ def test_d3_e_antispam() -> None:
     s3 = _rodar_dias(h2, "AAAA3", 10, tese=datas[30] + " · RI confirmou o guidance")
     check("D3 por tempo não dispara com tese confirmada depois do D2",
           not any(r["item"] and r["item"]["cod"] == "D3" for _, r in s3))
+
+    # 26/12: D3 por tempo só se ainda >= 5 p.p. pior que o índice desde o D2 (ativo se recuperando não vende)
+    ativo5 = _caminho(n, [(0, 100.0), (20, 100.0), (21, 84.0), (30, 84.0), (40, 92.0), (79, 92.0)])
+    h5 = {"AAAA3": {"d": datas, "c": ativo5}, "^BVSP": {"d": datas, "c": [1000.0] * n}}
+    s5 = _rodar_dias(h5, "AAAA3", 10)
+    check("D3 por tempo NÃO dispara com o ativo +9,5% desde o D2 (recuperando)",
+          any(r["item"] and r["item"]["cod"] == "D2" for _, r in s5) and not any(r["item"] and r["item"]["cod"] == "D3" for _, r in s5))
+    # ação: queda de preço sem documento nunca passa de D1 ao longo dos dias
+    s6 = _rodar_dias(h2, "AAAA3", 10, fii=False)
+    check("AÇÃO −16% por 60 pregões sem documento: só D1, nunca D2/D3",
+          all((r["item"] is None) or r["item"]["cod"] == "D1" for _, r in s6) and any(r["item"] for _, r in s6))
 
     # some quando rel volta acima de −3 p.p. (amarelo)
     ativo3 = _caminho(n, [(0, 100.0), (20, 100.0), (21, 88.0), (30, 99.0), (79, 99.0)])
