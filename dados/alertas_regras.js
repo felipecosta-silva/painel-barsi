@@ -1,7 +1,7 @@
 // Regras manuais de alerta do Painel Barsi (Rodada 32-B)
 // CMIG4, VALE3 e PMLL11 foram omitidos conforme revisão 32: o robô cobre automaticamente via preço <= compra do dados/tetos.js.
 window.FEHMIR_ALERTAS_REGRAS = {
-  atualizado: "2026-12-25",
+  atualizado: "2026-12-26",
   // Regra de oportunidade em Renda Fixa longo prazo (Rodada 41 — fonte única para painel e alertas.py).
   rendaFixa: {
     ipcaEsperado: 5.2,        // Focus/IPCA corrente; o Claude atualiza (30/11/26: Focus IPCA 2027 5,19%, 7ª alta; era 4,6)
@@ -14,15 +14,26 @@ window.FEHMIR_ALERTAS_REGRAS = {
   vigiar: ["CMIG4", "VALE3", "PMLL11"],
   // Decisões que bloqueiam o alerta automático (revisar quando o motivo cair).
   silenciar: {
-    "TIMS3:venda": "teto 16,03 (R59) supõe payout de 90% do LPA depois de 2026, projeção de canal e não do RI; o dossiê (teto pelo piso do guidance ~R$ 23,7) manda manter as 7. Rever quando a TIM anunciar a remuneração de 2027 (até abr/27)",
+    "TIMS3:venda": "proteção manual:TIMS3:protecao vale (26/12). Teto 16,03 (R59) supõe payout de 90% do LPA depois de 2026, projeção de canal e não do RI; o dossiê (teto pelo piso do guidance ~R$ 23,7) manda manter as 7. Rever quando a TIM anunciar a remuneração de 2027 (até abr/27)",
     "TRXF11:compra": "acima de 5% da carteira e recorrente R$ 0,63 contra R$ 0,93 pago; esperar o relatório de nov/26",
     "RZAG11:compra": "sem folga; esperar o relatório de out/26 (Uniggel em RJ)"
   },
   // Ordens para remontar todo dia no Nubank (ordem limitada vale só até o fechamento). Rodada 48 lê este bloco.
   ordensDia: [
-    { ticker: "BBSE3", quant: 1, limite: 35.00, limiteRegra: 35.00, ate: "2026-12-31", texto: "aporte de dezembro: falta 1 (1 executada a 32,50 em 09/12); sem tolerância desde 17/12 (Goldman/JPM/BBA venda, risco de renovação com o BB)" }
+    { ticker: "ITSA4", quant: 15, limite: 12.70, desde: "2027-01-04", ate: "2027-01-29", texto: "aporte de janeiro (aprovado 26/12): consenso máximo dos canais; teto 14,46" },
+    { ticker: "BBSE3", quant: 1, limite: 35.00, desde: "2027-01-04", ate: "2027-01-29", texto: "aporte de janeiro (aprovado 26/12): completa a 5ª ação; sem tolerância (risco de renovação com o BB)" },
+    { ticker: "PSSA3", quant: 1, limite: 40.50, limiteRegra: 43.17, desde: "2027-01-04", ate: "2027-01-29", texto: "aporte de janeiro (aprovado 26/12): régua de compounder R59, entrada 43,17" }
   ],
   regras: [
+    {
+      id: "manual:TIMS3:protecao",
+      ticker: "TIMS3",
+      tipo: "venda",
+      condicao: "<=",
+      valor: 19.60,
+      texto: "PROTEÇÃO (aprovada 26/12): vender as 7 se cair a R$ 19,60 (−10% de 21,83) sem o Ibovespa cair junto. Vender também se a TIM anunciar remuneração de 2027 < R$ 1,80/ação. Quando a spec 017 entrar, a queda relativa ao índice substitui este preço fixo",
+      fonte: "aprovado pelo Felipe 26/12/2026 · lição TRXF11"
+    },
     {
       id: "manual:VISC11:compra",
       ticker: "VISC11",

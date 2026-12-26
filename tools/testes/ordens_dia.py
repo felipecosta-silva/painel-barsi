@@ -96,10 +96,22 @@ def main() -> int:
     # 8. Conferência dinâmica contra os dados reais de dados/alertas_regras.js
     real = carregar_dados(ROOT / "dados")
     assert len(real["ordens_dia"]) >= 1, f"ordensDia vazio: {real['ordens_dia']}"
-    msg_real = montar_ordens_dia(real, hoje=dt.date(2026, 12, 9))
+    # data de conferência: o 1º dia útil dentro da janela (desde..ate) da 1ª ordem real
+    o0 = real["ordens_dia"][0]
+    dia = dt.date.fromisoformat(o0.get("desde") or "2026-12-09")
+    while dia.weekday() >= 5:
+        dia += dt.timedelta(days=1)
+    msg_real = montar_ordens_dia(real, hoje=dia)
     assert msg_real is not None, "Esperava mensagem não vazia para ordensDia real"
     for o in real["ordens_dia"]:
-        assert str(o["ticker"]).upper() in msg_real, f"Ticker real ausente: {o}"
+        if (o.get("desde") or "") <= dia.isoformat() <= (o.get("ate") or "9999"):
+            assert str(o["ticker"]).upper() in msg_real, f"Ticker real ausente: {o}"
+
+    # 9. 'desde' no futuro: a ordem do mês seguinte não aparece antes da hora (26/12)
+    d_desde = dict(d_por_ativo)
+    d_desde["ordens_dia"] = [{"ticker": "ITSA4", "quant": 15, "limite": 12.70, "desde": "2027-01-04", "ate": "2027-01-29"}]
+    assert montar_ordens_dia(d_desde, hoje=dt.date(2026, 12, 28)) is None
+    assert "ITSA4" in (montar_ordens_dia(d_desde, hoje=dt.date(2027, 1, 4)) or "")
 
     print("OK ordens_dia: 8/8 cenários passaram (válida, vencida, já no preço + data, vazia, feriados 2026/27, sábado, data por ativo + pVelho, real).")
     return 0

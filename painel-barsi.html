@@ -27929,6 +27929,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       const q = Number(o && o.quant), lim = Number(o && o.limite);
       if (!tk || !(q > 0) || !(lim > 0) || tickersPainel.has(tk)) return;
       if (o.ate && hojeOd && String(o.ate) < hojeOd) return;
+      if (o.desde && hojeOd && String(o.desde) > hojeOd) return; // ordem de mês futuro não pesa no aporte de hoje
       ordensDiaRes.push({ t: tk, quant: q, limite: lim, valor: +(q * lim).toFixed(2), ate: o.ate || null });
     });
     const reservadoOrdensDia = +ordensDiaRes.reduce((s, o) => s + o.valor, 0).toFixed(2);

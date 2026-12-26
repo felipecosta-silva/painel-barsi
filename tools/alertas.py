@@ -705,6 +705,9 @@ def listar_ordens_dia(dados: dict, hoje: dt.date | None = None) -> list[dict]:
         ate_dt = _parse_data_iso(ate_raw)
         if ate_dt is not None and ate_dt < hoje_d:
             continue
+        desde_dt = _parse_data_iso(item.get("desde"))
+        if desde_dt is not None and desde_dt > hoje_d:
+            continue
 
         lim_regra = item.get("limiteRegra")
         lim_regra_val = round(float(lim_regra), 4) if isinstance(lim_regra, (int, float)) and float(lim_regra) > 0 else None
