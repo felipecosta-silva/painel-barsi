@@ -57,3 +57,10 @@ specs/
 
 # Estudos de vídeos de terceiros (transcrições/resumos do Adeus INSS etc.): só local
 estudos/
+
+# Spec 020 — robô Investidor10: nada local no git
+painel-investidor10/
+tools/investidor10/inspecao/
+tools/investidor10/capturas/
+tools/investidor10/estado*.json
+tools/investidor10/config.json

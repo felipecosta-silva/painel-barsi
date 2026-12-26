@@ -1,0 +1,13 @@
+{
+  "corte": "2026-12-08",
+  "_origemCorte": "prints do Investidor10 de 08/12/2026",
+  "liberado": false,
+  "maxItens": 10,
+  "pausaAcaoMs": [1000, 3000],
+  "pausaItemMs": [4000, 8000],
+  "headless": false,
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "carteira": "Carteira 1",
+  "carteiraUrl": null,
+  "resumoClaude": true
+}

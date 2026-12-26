@@ -45,6 +45,16 @@ const PY_TESTES = [
   { arq: 'tetos_leo_test.py', nome: 'Spec 014: tetos do Léo (dados conferidos e propositor/aprovar sobre transcrições)' }
 ];
 
+const NODE_TESTES = [
+  { arq: 'investidor10_pendentes_test.js', nome: 'Spec 020: pendentes do robô Investidor10 (corte, filtros, estado, iguais, arquivo real)' },
+  { arq: 'investidor10_trava_test.js', nome: 'Spec 020: trava anti-duplicação do robô Investidor10 (site falso)' }
+];
+
+function rodarNode(arq) {
+  const script = path.join(__dirname, arq);
+  return spawnSync(process.execPath, [script], { encoding: 'utf8', timeout: 300000 });
+}
+
 function rodarPython(arq) {
   const script = path.join(__dirname, arq);
   for (const exe of (process.platform === 'win32' ? ['python', 'py', 'python3'] : ['python3', 'python'])) {
@@ -73,6 +83,14 @@ function rodarPython(arq) {
     if (!passou) falhou++;
     console.log(`${passou ? 'OK   ' : 'FALHA'} ${t.nome} (${t.arq}, ${Math.round((Date.now() - ini) / 1000)} s)`);
     if (!passou) console.log('      ' + ((r.stdout || '').split('\n').filter(l => /FALHA|Error|Traceback/.test(l)).join('\n      ') + '\n      ' + (r.stderr || '')).slice(0, 1500));
+  }
+  for (const t of NODE_TESTES.filter(x => !filtro || x.arq.includes(filtro))) {
+    const ini = Date.now();
+    const r = rodarNode(t.arq);
+    const passou = r.status === 0;
+    if (!passou) falhou++;
+    console.log(`${passou ? 'OK   ' : 'FALHA'} ${t.nome} (${t.arq}, ${Math.round((Date.now() - ini) / 1000)} s)`);
+    if (!passou) console.log('      ' + ((r.stdout || '') + '\n      ' + (r.stderr || '')).slice(0, 1500));
   }
   console.log(falhou ? `\n${falhou} teste(s) falharam.` : '\nTodos os testes passaram.');
   setTimeout(() => process.exit(falhou ? 1 : 0), 800);

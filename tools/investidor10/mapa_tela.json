@@ -1,0 +1,62 @@
+{
+  "versao": 2,
+  "conferidoEm": null,
+  "urls": {
+    "entrada": "https://investidor10.com.br/login/",
+    "carteira": null,
+    "lancamentos": null
+  },
+  "sessao": {
+    "seletorLogado": null,
+    "seletorNomeCarteira": null
+  },
+  "suporta": {
+    "categorias": ["AÇÕES", "FIIS"],
+    "moedas": ["BRL"],
+    "fracao": false
+  },
+  "novoLancamento": {
+    "abrir": null,
+    "abaPorCategoria": {
+      "AÇÕES": null,
+      "FIIS": null
+    },
+    "buscaAtivo": null,
+    "sugestaoAtivo": null,
+    "tipoCompra": null,
+    "tipoVenda": null,
+    "data": null,
+    "quant": null,
+    "preco": null,
+    "taxa": null,
+    "formatoData": "dd/mm/yyyy",
+    "decimalTaxa": true,
+    "salvar": null,
+    "cancelar": null,
+    "sucesso": null,
+    "erro": null
+  },
+  "lista": {
+    "abrir": null,
+    "filtroAtivo": null,
+    "linha": null,
+    "colunas": {
+      "ativo": null,
+      "tipo": null,
+      "data": null,
+      "quant": null,
+      "preco": null
+    },
+    "proximaPagina": null,
+    "formatos": {
+      "data": "dd/mm/yyyy",
+      "virgulaDecimal": true,
+      "compraTexto": "Compra",
+      "vendaTexto": "Venda"
+    }
+  },
+  "tempos": {
+    "esperaSeletorMs": 15000,
+    "esperaPaginaMs": 30000
+  }
+}

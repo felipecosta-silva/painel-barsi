@@ -1,0 +1,47 @@
+{
+  "versao": 1,
+  "ultimaSimulacao": null,
+  "ultimaAgendada": null,
+  "sincronizados": {
+    "2026-12-09-PSSA3-C-1": {
+      "quando": "2026-12-20T21:00:00",
+      "resultado": "lancado",
+      "digital": "f8a53293ebd02ecd2463f6cd0cc8ba4e60925acf",
+      "campos": {
+        "ticker": "PSSA3",
+        "tipo": "Compra",
+        "data": "2026-12-09",
+        "quant": 1,
+        "preco": 42,
+        "taxa": 0.02
+      }
+    },
+    "2026-12-10-TRXF11-V-1": {
+      "quando": "2026-12-20T21:01:00",
+      "resultado": "lancado",
+      "digital": "0000000000000000000000000000000000000000",
+      "campos": {
+        "ticker": "TRXF11",
+        "tipo": "Venda",
+        "data": "2026-12-10",
+        "quant": 5,
+        "preco": 51.1,
+        "taxa": 0.09
+      }
+    },
+    "2026-12-09-APAGADO-C-1": {
+      "quando": "2026-12-20T21:02:00",
+      "resultado": "lancado",
+      "digital": "1111111111111111111111111111111111111111",
+      "campos": {
+        "ticker": "WEGE3",
+        "tipo": "Compra",
+        "data": "2026-12-09",
+        "quant": 2,
+        "preco": 40,
+        "taxa": 0.01
+      }
+    }
+  },
+  "falhas": []
+}
