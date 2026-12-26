@@ -102,7 +102,32 @@ def detecta_tributacao_fii(doc: dict) -> bool:
 
 
 def tickers_ativos_carteira():
-    """Lê do painel-barsi.html os tickers de Ações e FIIs com posição aberta."""
+    """Ativos BR com posição aberta (dados/tetos.js FEHMIR_CARTEIRA), com CNPJ resolvido como no radar de
+    documentos (tools/documentos.py: mapa_cnpj.json, aliases verificados e cache da CVM). Revisão 26/12/2026:
+    a versão antiga lia blocos fixos do painel e o MAPA_CNPJ de outubro (vigiava TRXF11/RECR11 vendidos e
+    deixava de fora BBDC4, ITSA4, PSSA3, TIMS3, ISAE4 e BTLG11). Cai na leitura antiga só se isso falhar."""
+    try:
+        import documentos as _docs  # noqa: WPS433
+        cart = _docs.carteira_br()
+        meta = {}
+        try:
+            _, meta = _docs.ler_documentos()
+        except Exception:
+            meta = {}
+        cias, fiis_c, sem = _docs.classificar(cart, (meta or {}).get("cnpjs_cvm") or {})
+        if sem:
+            print(f"[aviso] sem CNPJ (fora das novidades): {', '.join(sem)}", flush=True)
+        if cias or fiis_c:
+            MAPA_CNPJ.update(cias)
+            MAPA_CNPJ.update(fiis_c)
+            return sorted(set(cias) | set(fiis_c))
+    except Exception as ex:  # noqa: BLE001
+        print(f"[aviso] carteira por dados/tetos.js falhou ({ex}); usando a leitura antiga do painel", flush=True)
+    return _tickers_painel_antigo()
+
+
+def _tickers_painel_antigo():
+    """Leitura antiga: blocos BASE_STOCKS/OUT_OF_BASE/FIIS do painel-barsi.html."""
     if not PAINEL.exists():
         return list(MAPA_CNPJ.keys())
     html = PAINEL.read_text(encoding="utf-8", errors="ignore")
@@ -553,10 +578,14 @@ def main():
 
     # 3. Processamento de Resumos via Gemini (se chave presente)
     # Documentos elegíveis: qualquer documento com resumido_ia == False (respeitando limite de 12 por execução)
+    # Revisão 26/12/2026: só conta o documento que sobrevive ao corte de 6 por ativo (passo 4). Um documento
+    # "novo" mais antigo que os 6 era resumido (ou falhava), cortado na gravação e voltava como novo no dia
+    # seguinte: o robô falhava sem salvar nada (24/12 e 26/12).
     pendentes_ia = []
     for tk in sorted(cache.keys()):
+        mantidos = {x.get("id") for x in sorted(cache[tk], key=lambda x: x.get("data", ""), reverse=True)[:6]}
         for d in cache[tk]:
-            if not d.get("resumido_ia", False):
+            if not d.get("resumido_ia", False) and d.get("id") in mantidos:
                 pendentes_ia.append((tk, d))
     # Mais recentes primeiro (o que acabou de sair importa mais); no empate, Fato Relevante antes de relatório
     pendentes_ia.sort(key=lambda p: (p[1].get("data", ""), "fato" in (p[1].get("tipo", "").lower())), reverse=True)
@@ -626,7 +655,7 @@ def main():
     # 5. Autoteste e Contagem dos 21 Ativos
     print("================ CONTAGEM POR ATIVO (AUTOTESTE) ================", flush=True)
     avisos_fii = []
-    todos_21 = sorted(list(MAPA_CNPJ.keys()))
+    todos_21 = sorted(tickers)
     for tk in todos_21:
         docs_ativo = saida_limpa.get(tk, [])
         qtd = len(docs_ativo)
