@@ -22,7 +22,8 @@ window.FEHMIR_ALERTAS_REGRAS = {
   ordensDia: [
     { ticker: "ITSA4", quant: 15, limite: 12.70, desde: "2027-01-04", ate: "2027-01-29", texto: "aporte de janeiro (aprovado 26/12): consenso máximo dos canais; teto 14,46" },
     { ticker: "BBSE3", quant: 1, limite: 35.00, desde: "2027-01-04", ate: "2027-01-29", texto: "aporte de janeiro (aprovado 26/12): completa a 5ª ação; sem tolerância (risco de renovação com o BB)" },
-    { ticker: "PSSA3", quant: 1, limite: 40.50, limiteRegra: 43.17, desde: "2027-01-04", ate: "2027-01-29", texto: "aporte de janeiro (aprovado 26/12): régua de compounder R59, entrada 43,17" }
+    { ticker: "PSSA3", quant: 1, limite: 40.50, limiteRegra: 43.17, desde: "2027-01-04", ate: "2027-01-29", texto: "aporte de janeiro (aprovado 26/12): régua de compounder R59, entrada 43,17" },
+    { ticker: "GGRC11", tipo: "venda", quant: 17, limite: 8.20, desde: "2027-01-04", ate: "2027-01-08", texto: "VENDA de metade (aprovada 26/12): recorrente out 0,0835 / nov 0,0739 < 0,09 (gatilho cumprido) e Renault −14,5% em 2027. As outras 18 só pelo RG de dez/26 (fim de jan): vender se recorrente < 0,09 ou sem guidance 2027" }
   ],
   regras: [
     {

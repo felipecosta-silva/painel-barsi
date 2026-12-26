@@ -28422,6 +28422,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       if (!tk || !(q > 0) || !(lim > 0) || tickersPainel.has(tk)) return;
       if (o.ate && hojeOd && String(o.ate) < hojeOd) return;
       if (o.desde && hojeOd && String(o.desde) > hojeOd) return; // ordem de mês futuro não pesa no aporte de hoje
+      if (String(o.tipo || '').toLowerCase() === 'venda') return; // venda não reserva dinheiro do aporte
       ordensDiaRes.push({ t: tk, quant: q, limite: lim, valor: +(q * lim).toFixed(2), ate: o.ate || null });
     });
     const reservadoOrdensDia = +ordensDiaRes.reduce((s, o) => s + o.valor, 0).toFixed(2);

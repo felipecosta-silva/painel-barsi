@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
-from alertas import FERIADOS_B3, carregar_dados, montar_ordens_dia  # noqa: E402
+from alertas import FERIADOS_B3, carregar_dados, listar_ordens_dia, montar_ordens_dia  # noqa: E402
 
 
 def _fx(ordens: list[dict], precos: dict[str, float], gerado: str = "2026-12-08 07:54") -> dict:
@@ -113,7 +113,22 @@ def main() -> int:
     assert montar_ordens_dia(d_desde, hoje=dt.date(2026, 12, 28)) is None
     assert "ITSA4" in (montar_ordens_dia(d_desde, hoje=dt.date(2027, 1, 4)) or "")
 
-    print("OK ordens_dia: 8/8 cenários passaram (válida, vencida, já no preço + data, vazia, feriados 2026/27, sábado, data por ativo + pVelho, real).")
+    # 10. ordem de venda (26/12, GGRC11): "VENDER", preço mínimo, "já no preço" quando último >= limite, fora do total de compras
+    d_v = dict(d_por_ativo)
+    d_v["ordens_dia"] = [
+        {"ticker": "GGRC11", "tipo": "venda", "quant": 17, "limite": 8.20},
+        {"ticker": "ITSA4", "quant": 15, "limite": 12.70},
+    ]
+    d_v["precos"] = {"GGRC11": 8.30, "ITSA4": 13.00}
+    lv = listar_ordens_dia(d_v, hoje=dt.date(2027, 1, 4))
+    gg = [o for o in lv if o["ticker"] == "GGRC11"][0]
+    assert gg["tipo"] == "venda" and gg["noPreco"] is True, gg
+    mv = montar_ordens_dia(d_v, hoje=dt.date(2027, 1, 4)) or ""
+    assert "VENDER GGRC11" in mv and "preço mínimo" in mv, mv
+    assert "Total se todas executarem: R$ 190,50" in mv, mv
+    assert "Vendas: entram ~R$ 139,40" in mv, mv
+
+    print("OK ordens_dia: 10/10 cenários passaram (válida, vencida, já no preço + data, vazia, feriados 2026/27, sábado, data por ativo + pVelho, real).")
     return 0
 
 

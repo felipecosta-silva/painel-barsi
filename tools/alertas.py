@@ -715,10 +715,15 @@ def listar_ordens_dia(dados: dict, hoje: dt.date | None = None) -> list[dict]:
         dt_cot = _parse_data_iso(precos_data.get(ticker)) or dt_merc
         ultimo_raw = precos.get(ticker)
         ultimo_val = float(ultimo_raw) if isinstance(ultimo_raw, (int, float)) and float(ultimo_raw) > 0 else None
-        no_preco = bool(ultimo_val is not None and ultimo_val <= lim)
+        venda = str(item.get("tipo") or "compra").strip().lower() == "venda"
+        if venda:
+            no_preco = bool(ultimo_val is not None and ultimo_val >= lim)
+        else:
+            no_preco = bool(ultimo_val is not None and ultimo_val <= lim)
 
         out.append({
             "ticker": ticker,
+            "tipo": "venda" if venda else "compra",
             "quant": int(q) if q.is_integer() else q,
             "limite": lim,
             "limiteRegra": lim_regra_val,
@@ -740,11 +745,16 @@ def formatar_ordens_dia(ordens: list[dict], hoje: dt.date | None = None) -> str 
 
     linhas = [f"📋 Ordens do dia {hoje_d.strftime('%d/%m')} (Nubank: valem só hoje)"]
     total = 0.0
+    total_venda = 0.0
     for o in ordens:
         tk = o["ticker"]
         q = float(o["quant"])
         lim = float(o["limite"])
-        total += q * lim
+        venda = o.get("tipo") == "venda"
+        if venda:
+            total_venda += q * lim
+        else:
+            total += q * lim
         lim_regra = o.get("limiteRegra")
         subir = (
             f" (pode subir até R$ {br(float(lim_regra))})"
@@ -766,9 +776,15 @@ def formatar_ordens_dia(ordens: list[dict], hoje: dt.date | None = None) -> str 
             ult_txt = f"último R$ {br(u)}{data_suf}{velho_suf}{ja_no_preco}"
         else:
             ult_txt = "último indisponível"
-        linhas.append(f"• {tk} · {_formatar_qtd(q)} × R$ {br(lim)}{subir} · {ult_txt}")
+        if venda:
+            linhas.append(f"• VENDER {tk} · {_formatar_qtd(q)} × R$ {br(lim)} (preço mínimo) · {ult_txt}")
+        else:
+            linhas.append(f"• {tk} · {_formatar_qtd(q)} × R$ {br(lim)}{subir} · {ult_txt}")
 
-    linhas.append(f"Total se todas executarem: R$ {br(total)}")
+    if total > 0:
+        linhas.append(f"Total se todas executarem: R$ {br(total)}")
+    if total_venda > 0:
+        linhas.append(f"Vendas: entram ~R$ {br(total_venda)} (liquida em D+2)")
     return "\n".join(linhas)
 
 
