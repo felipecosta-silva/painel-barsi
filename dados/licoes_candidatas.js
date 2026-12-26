@@ -356,5 +356,19 @@ window.FEHMIR_LICOES = [
     "data": "2026-12-19",
     "contagem": 1,
     "status": "candidata"
+  },
+  {
+    "texto": "Renda garantida e multas protegem o dividendo presente, mas mascaram vacância real e passivos de aquisição que exigirão caixa futuro.",
+    "ticker": "HGRE11",
+    "data": "2026-12-26",
+    "contagem": 1,
+    "status": "candidata"
+  },
+  {
+    "texto": "Cortes em projeções de vendas exigem checagem da sinistralidade e do payout para medir a resiliência imediata do fluxo de dividendos.",
+    "ticker": "BBSE3",
+    "data": "2026-12-26",
+    "contagem": 1,
+    "status": "candidata"
   }
 ];

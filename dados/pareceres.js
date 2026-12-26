@@ -209,25 +209,27 @@ window.FEHMIR_PARECERES = {
   },
   "BBSE3": {
     "fatos": [
-      "Revisão para baixo no guidance de prêmios emitidos da Brasilseg para 2026, passando de [-3% a +2%] para [-15% a -11%], impulsionada por desempenho fraco em rural, prestamista e vida.",
-      "Resultado operacional não decorrente de juros (ex-holding) recuou 1,2% em 9M26, mantendo o guidance original (-7% a -3%) sustentado por sinistralidade favorável.",
-      "Crescimento de reservas de PGBL/VGBL da Brasilprev atingiu +12,6% em 9M26, superando a faixa projetada de +8% a +11%.",
-      "Renúncia da conselheira Maria Carolina Ferreira Lacerda ao Conselho de Administração e ao CTPR, abrindo chamamento para eleição de representante dos minoritários em AGE prevista para 14/12/2026."
+      "Aprovação de distribuição de 100% do lucro líquido do exercício de 2026 em dividendos, com pagamento em até 60 dias após a divulgação dos resultados em 15/02/2027.",
+      "Revisão para baixo do guidance de prêmios emitidos da Brasilseg de '-3% a +2%' para '-15% a -11%', decorrente de retração em seguro rural, prestamista e vida.",
+      "Manutenção do guidance de resultado operacional ex-holding (-7% a -3%), com recuo de apenas 1,2% em 9M26 vs 9M25 devido a sinistralidade favorável.",
+      "Crescimento das reservas de previdência da Brasilprev em +12,6% em 9M26, superando a faixa de guidance anual (+8% a +11%).",
+      "Renúncia da conselheira independente eleita pelos minoritários Maria Carolina Ferreira Lacerda e abertura de processo para eleição em separado em AGE."
     ],
-    "atribuicao": "ativo | Desaceleração operacional concentrada na emissão de seguros da Brasilseg, compensada parcialmente pela força da previdência e baixa sinistralidade.",
+    "atribuicao": "ativo: predomina a dinâmica operacional interna, marcada pela desaceleração de prêmios da Brasilseg contrabalanceada pela força da Brasilprev e pela decisão de payout de 100%.",
     "risco": "idiossincratico",
-    "risco_motivo": "Contração relevante no volume de prêmios emitidos nos segmentos rural e prestamista, com potencial de reduzir as receitas auferidas nos exercícios seguintes.",
-    "caixa_vs_contabil": "A redução na emissão de prêmios impacta o volume contratado imediatamente, mas o impacto no lucro e no caixa é amortecido no curto prazo pelo diferimento de prêmios ganhos e sinistralidade controlada.",
+    "risco_motivo": "Desaceleração comercial severa na emissão de prêmios da Brasilseg (-15% a -11%), com potencial de impactar a formação de receita operacional futura se mantida.",
+    "caixa_vs_contabil": "O payout de 100% converterá integralmente o lucro contábil em desembolso de caixa em dividendos no início de 2027, ao passo que a redução de prêmios afeta a entrada futura de caixa operacional.",
     "gatilhos": [
-      "Deterioração do resultado operacional não decorrente de juros abaixo da faixa projetada (-7%).",
-      "Aumento significativo da taxa de sinistralidade simultâneo à retração dos prêmios.",
-      "Redução recorrente no fluxo de proventos distribuídos decorrente da menor geração operacional."
+      "Deterioração do resultado operacional não decorrente de juros abaixo do guidance projetado",
+      "Aumento expressivo da taxa de sinistralidade que comprometa o lucro líquido distribuível",
+      "Queda persistente na captação líquida e reservas da Brasilprev nos trimestres seguintes"
     ],
     "parecer": "atencao",
     "confianca": "alta",
-    "licao_generica": "Queda na emissão de prêmios sinaliza receitas futuras menores, mas baixa sinistralidade e float financeiro podem amortecer o caixa de curto prazo.",
-    "data": "2026-11-21",
+    "licao_generica": "Cortes em projeções de vendas exigem checagem da sinistralidade e do payout para medir a resiliência imediata do fluxo de dividendos.",
+    "data": "2026-12-26",
     "fontes": [
+      "cvm_023159IPE181220260170015212-60",
       "cvm_023159IPE031120260136690064-95",
       "cvm_023159IPE031120260115042650-19",
       "cvm_023159IPE231020260110957071-32"
@@ -290,31 +292,31 @@ window.FEHMIR_PARECERES = {
   },
   "HGRE11": {
     "fatos": [
-      "Conclusão da aquisição de 6 ativos corporativos (JMA, IPO, Módulo Rebouças, Spot Leblon, Pátio São Paulo e One Eleven), somando R$ 787,6 milhões e 30.511 m² de ABL própria.",
-      "Obrigações de aquisição a pagar no curto prazo atingem R$ 376,0 milhões, superando a disponibilidade de caixa e renda fixa de R$ 204,3 milhões.",
-      "Vacância física subiu para 7,9% com a incorporação do Edifício IPO (100% vago), enquanto a vacância financeira recuou para 5,5% por conta de Renda Mínima Garantida (RMG) de 12 meses.",
-      "Redução da concentração no maior locatário (Totvs) de 24% para 17% da receita, com entrada de novos locatários de relevância como Nubank e WeWork.",
-      "Gestão estuda proposta de consolidação de 6 fundos imobiliários tendo o HGRE11 como consolidador."
+      "Conclusão da aquisição da Torre D do Rochaverá Corporate Towers por R$ 287,90 milhões, com R$ 201,53 milhões à vista e R$ 86,37 milhões a pagar em até 180 dias; inquilino Drinstats anunciou rescisão antecipada que reduzirá a ocupação do ativo de 93% para 59%, compensada por 12,7 meses de aluguel à vista recebidos em janeiro de 2027.",
+      "Aquisição consolidada recente de 7 ativos somando mais de R$ 1,08 bilhão e cap rate médio ponderado de 8,3% a.a., incluindo JMA, IPO, Módulo Rebouças, Spot Leblon, Pátio São Paulo e One Eleven.",
+      "Existência de R$ 376,0 milhões em obrigações de curto prazo por aquisições frente a R$ 204,3 milhões disponíveis em caixa e aplicações de renda fixa, dependendo de nova emissão de cotas ou desinvestimentos.",
+      "Vacância física consolidada subiu para 7,9% com a incorporação do Edifício IPO (100% vago), enquanto a vacância financeira recuou para 5,5% amparada por Renda Mínima Garantida (RMG) de 12 meses.",
+      "Gestora estuda propor assembleia para consolidação de seis fundos (PVBI, RBRP, RBRK, TOPP, BLMO e PATC) tendo o HGRE11 como veículo consolidador."
     ],
-    "atribuicao": "ativo: intensa expansão do portfólio físico e assunção de compromissos vultosos de aquisição a prazo dominam a dinâmica do fundo.",
+    "atribuicao": "fluxo: forte pressão sobre o fluxo de caixa gerada pelo descasamento entre compromissos de aquisição de curto prazo e disponibilidades, além do uso de RMG e multas para sustentar distribuições.",
     "risco": "idiossincratico",
-    "risco_motivo": "Descompasso de liquidez no curto prazo (obrigações a pagar de R$ 376 mi versus R$ 204,3 mi em caixa), atrelado ao risco de desocupação do IPO após o fim da RMG e exposição a crédito monousuário como WeWork.",
-    "caixa_vs_contabil": "A vacância financeira de 5,5% é amortecida temporariamente pela RMG de 12 meses no Edifício IPO, que sustenta a receita de caixa imediata, mas posterga o impacto da vacância física de 7,9% e a pressão dos desembolsos das parcelas a prazo.",
+    "risco_motivo": "Agressivo plano de expansão com elevado volume de parcelas a pagar corrigidas por IPCA mais juros, dependência de captação de recursos e risco de comercialização de áreas vagas após o término de RMGs e multas.",
+    "caixa_vs_contabil": "A distribuição contábil permanece estável em R$ 0,85/cota protegida por RMG no IPO, multa rescisória de 12,7 meses da Drinstats e reserva de R$ 3,04/cota, mas o caixa real enfrentará saídas expressivas de capital para quitar aquisições parceladas superiores ao caixa livre.",
     "gatilhos": [
-      "Incapacidade de honrar os R$ 376 milhões em obrigações de curto prazo via novas emissões ou desinvestimentos.",
-      "Não ocupação do imóvel IPO Corporate Boutique ao término do período de 12 meses da Renda Mínima Garantida.",
-      "Inadimplência ou pedido de rescisão/revisão drástica por locatários concentrados, como a WeWork no Edifício One Eleven."
+      "Fracasso na captação da 10ª emissão de cotas ou insucesso na alienação de ativos para honrar os compromissos de curto prazo superiores a R$ 376 milhões.",
+      "Incapacidade de comercializar o Edifício IPO e a área desocupada pela Drinstats na Torre D antes do término dos períodos de RMG e compensação rescisória.",
+      "Consumo material da reserva acumulada de lucros (R$ 3,04/cota) para subsidiar custos financeiros de parcelas de aquisição corrigidas por IPCA + juros."
     ],
     "parecer": "atencao",
     "confianca": "alta",
-    "licao_generica": "Rendas mínimas garantidas e aquisições parceladas podem mascarar momentaneamente a vacância real e a sobrecarga sobre o caixa do fundo.",
-    "data": "2026-12-13",
+    "licao_generica": "Renda garantida e multas protegem o dividendo presente, mas mascaram vacância real e passivos de aquisição que exigirão caixa futuro.",
+    "data": "2026-12-26",
     "fontes": [
+      "fnet_1418106",
       "fnet_1407805",
       "fnet_1399096",
       "fnet_1397977",
-      "fnet_1393468",
-      "fnet_1390198"
+      "fnet_1393468"
     ]
   },
   "TRXF11": {
