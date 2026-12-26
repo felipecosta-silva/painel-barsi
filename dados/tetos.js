@@ -1,6 +1,6 @@
 /* Gerado por tools/exportar_tetos.js — não editar à mão. */
 window.FEHMIR_TETOS_META = {
- "gerado": "2026-12-26 03:13",
+ "gerado": "2026-12-26 05:48",
  "ativos": 249,
  "carteira": 21,
  "sem_dividendo_12m": [
@@ -720,14 +720,12 @@ window.FEHMIR_TETOS = {
   "margemMin": 5,
   "metodo": "Bazin por rendimento",
   "setor": "FII Tijolo · Logística/Renda urbana",
-  "src": "⚠️ recorrente não conferido (último relatório conferido: 10/2026; sem alerta de compra até conferir) · ⚠️ vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado (venda em 11/2026) · Dividendo 12m R$ 1,00 (robô) ÷ 8,91% = R$ 11,18 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Logística) = 8,91%",
+  "src": "⚠️ vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado (venda em 11/2026) · Dividendo 12m R$ 1,00 (robô) ÷ 8,91% = R$ 11,18 · Tesouro IPCA+ 7,19% − IR 15% = 6,11% + prêmio 2,8% (Logística) = 8,91%",
   "preco": 8,
   "data": "2026-12-23",
   "base_dpa": "historico_5a",
   "provisorio": false,
   "provisorioMotivo": null,
-  "semAlertaCompra": true,
-  "selo": "recorrente não conferido",
   "avisoVendaImoveis": "vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado"
  },
  "VISC11": {

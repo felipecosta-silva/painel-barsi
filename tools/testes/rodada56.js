@@ -92,17 +92,27 @@ return (async () => {
       avV.src.startsWith('⚠️ vendeu imóveis nos últimos 12 meses'),
       `teto=${avV && avV.teto}, recMes=${avV && avV.recorrente && avV.recorrente.recMes}, src=${avV && avV.src.slice(0, 160)}`);
 
-    // C.4: GARE11 (último conferido out/26) com selo, teto pelo pago e sem compra
+    // C.4: fixture — GARE11 com o último conferido em out/26 (nov sem conferência) ganha selo, teto pelo pago e sem compra.
+    // (26/12: o RG de nov/26 foi conferido nos dados reais; o cenário da R56 passou a ser fixture.)
+    const origFiiC4 = window.FEHMIR_FII_RESULTADO;
+    const fixC4 = JSON.parse(JSON.stringify(origFiiC4));
+    fixC4.GARE11 = fixC4.GARE11.map(m => m.mes === '2026-11' ? Object.assign({}, m, { recorrente: null, naoRecorrente: null, conferido: false }) : m);
+    window.FEHMIR_FII_RESULTADO = fixC4; limpar();
     const avG = window.tetoOficial('GARE11');
     const verG = window.fehmirVeredito({ t: 'GARE11', preco: 8.00 });
     const hG = window.fehmirObterHist('GARE11');
     const tetoPagoG = hG.dpa12 / ((avG.req || avG.taxa) / 100);
-    check('C4. GARE11: selo "recorrente não conferido", teto pelo pago, veredito "Conferir teto" a R$ 8,00',
+    check('C4. Fixture GARE11 (nov sem conferência): selo "recorrente não conferido", teto pelo pago, veredito "Conferir teto" a R$ 8,00',
       avG.seloRecorrente === 'recorrente não conferido' && avG.semAlertaCompra === true && Math.abs(avG.teto - tetoPagoG) < 0.02 &&
       verG.label === 'Conferir teto' && avG.src.includes('vendeu imóveis'),
       `selo=${avG.seloRecorrente}, teto=${avG.teto} (pago ${tetoPagoG.toFixed(2)}), ver=${verG.label}`);
+    window.FEHMIR_FII_RESULTADO = origFiiC4; limpar();
+    // C4b: o tetos.js publicado leva o mesmo selo que o painel calcula com os dados reais (nov/26 conferido ⇒ sem selo)
+    const avGr = window.tetoOficial('GARE11');
     const tjs = (window.FEHMIR_TETOS || {}).GARE11 || {};
-    check('C4b. tetos.js leva o selo do GARE11 para o alertas.py e o bot', tjs.semAlertaCompra === true && tjs.selo === 'recorrente não conferido', JSON.stringify(tjs).slice(0, 200));
+    check('C4b. tetos.js e painel concordam no selo do GARE11 (dados reais)',
+      (tjs.selo || null) === (avGr.seloRecorrente || null) && !!tjs.semAlertaCompra === !!avGr.semAlertaCompra,
+      `tetos.js selo=${tjs.selo} sem=${tjs.semAlertaCompra} · painel selo=${avGr.seloRecorrente} sem=${avGr.semAlertaCompra}`);
 
     // ---------- D1: ordens do dia no cartão do aporte ----------
     window.FEHMIR_ALERTAS_REGRAS.ordensDia = [
