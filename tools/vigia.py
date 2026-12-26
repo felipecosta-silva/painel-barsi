@@ -2,7 +2,8 @@
 
 Compara o dados/tetos.js novo com o anterior (git show HEAD:dados/tetos.js por padrao)
 e confere coerencia numerica entre classes, saltos, margens altas, sumicos, datas
-dos precos e atraso dos robos. Gera dados/vigia.js, dados/vigia_estado.json e envia
+dos precos e atraso dos robos. Desde a spec 017 tambem roda o vigia de deterioracao
+(tools/deterioracao.py: queda relativa ao indice + governanca, itens D1/D2/D3 da carteira). Gera dados/vigia.js, dados/vigia_estado.json e envia
 alerta no Telegram apenas quando surge algum item novo (sem bloquear a publicacao).
 
 Uso:
@@ -30,6 +31,7 @@ except (ImportError, ZoneInfoNotFoundError):
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import alertas
+import deterioracao
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -57,6 +59,7 @@ LIMITE_QUEDA_TOTAL_TETOS = 0.05   # V4: queda > 5% na quantidade total de ativos
 LIMITE_PRECO_VELHO_UTEIS = 3      # V5: ativo da carteira com data > 3 dias uteis atras
 LIMITE_ALTA_VIROU_COMPRA = 0.20   # V7 (Rodada 56 A.3): teto subiu >= 20% e o preco ficou <= compra
 CABECALHO_VIGIA = "Conferência do robô — não é ordem de compra/venda."  # Rodada 56 A.2
+CABECALHO_DETERIORACAO = "📉 Queda relativa ao índice (lição TRXF11): 🟡 investigar em 2 pregões · 🔴 vender a quantidade indicada no próximo pregão, salvo documento oficial que desminta."
 COD_SISTEMA = ("V6",)             # robos parados: nao sao ativo, sempre vao ao Telegram
 
 ROBOS_ESPERADOS: list[tuple[str, str, str, int]] = [
@@ -355,6 +358,19 @@ def avaliar_vigia(
     chaves_atuais = {f"{x['cod']}|{x['ticker']}|{x['texto']}": x for x in itens}
     novos = [x for ch, x in chaves_atuais.items() if ch not in avisados_ant and x["telegram"]]
 
+    # Spec 017: queda relativa ao indice + governanca (D1/D2/D3), so ativos BR da carteira.
+    # Anti-spam proprio (estado["deterioracao"]): os itens D ficam no vigia.js todo dia enquanto ativos,
+    # mas so vao ao Telegram quando sobem de nivel ou apos 10 pregoes ainda ativos.
+    det = avaliar_deterioracao(
+        carteira=carteira_depois or carteira_antes,
+        tetos=tetos_depois,
+        dados_dir=Path(dados_dir),
+        estado=estado_ant.get("deterioracao") if isinstance(estado_ant.get("deterioracao"), dict) else {},
+        hoje=hoje,
+    )
+    itens = det["itens"] + itens
+    novos = det["enviar"] + novos
+
     agora_str = dt_hoje.strftime("%Y-%m-%d 00:00") if dt_hoje else _agora_brt().strftime("%Y-%m-%d %H:%M")
     # So guarda como avisado o que foi (ou iria) ao Telegram: se o ativo entrar na carteira depois, o aviso sai.
     avisados_novo = {ch: avisados_ant.get(ch, hoje.isoformat()) for ch, x in chaves_atuais.items() if x["telegram"]}
@@ -368,14 +384,25 @@ def avaliar_vigia(
             for tk, v in (tetos_depois or {}).items()
         },
     }
-    estado_novo = {"atualizado": agora_str, "avisados": avisados_novo, "foto": foto}
+    estado_novo = {"atualizado": agora_str, "avisados": avisados_novo, "foto": foto, "deterioracao": det["estado"]}
 
     mensagem = ""
     if novos:
         dd_mm = hoje.strftime("%d/%m")
         qtd = len(novos)
         cab = f"🔎 Vigia {dd_mm}: {'1 ponto' if qtd == 1 else f'{qtd} pontos'} para conferir"
-        mensagem = CABECALHO_VIGIA + "\n" + cab + "\n" + "\n".join(x["texto"] for x in novos)
+        # revisao 26/12: o cabecalho "nao e ordem" vale para V1-V7; os itens D (spec 017) vem num bloco proprio
+        det_txt = [x["texto"] for x in novos if str(x.get("cod", "")).startswith("D")]
+        conf_txt = [x["texto"] for x in novos if not str(x.get("cod", "")).startswith("D")]
+        partes = []
+        if det_txt:
+            partes.append(CABECALHO_DETERIORACAO + "\n" + "\n".join(det_txt))
+        if conf_txt:
+            partes.append(CABECALHO_VIGIA + "\n" + "\n".join(conf_txt))
+        if det_txt:
+            mensagem = cab + "\n" + "\n\n".join(partes)
+        else:
+            mensagem = CABECALHO_VIGIA + "\n" + cab + "\n" + "\n".join(conf_txt)
 
     return {
         "gerado": agora_str,
@@ -383,11 +410,28 @@ def avaliar_vigia(
         "novos": novos,
         "mensagem": mensagem,
         "estado_novo": estado_novo,
+        "deterioracao": {
+            "ativos": {x["ticker"]: {k: x.get(k) for k in ("cod", "nivel", "sinal", "selo", "inicio", "ret", "retIndice", "rel", "indice", "texto")}
+                       for x in det["itens"]},
+            "tabela": det["tabela"],
+        },
     }
 
 
+def avaliar_deterioracao(*, carteira: dict, tetos: dict, dados_dir: Path, estado: dict, hoje: dt.date) -> dict:
+    """Spec 017: le historico.js, novidades.js e alertas_regras.js (teseConfirmada) e roda deterioracao.py."""
+    hist = alertas.ler_js_json(dados_dir / "historico.js", "FEHMIR_HIST", {}) or {}
+    novidades = alertas.ler_js_json(dados_dir / "novidades.js", "FEHMIR_NOVIDADES", {}) or {}
+    regras = alertas.ler_js_json(dados_dir / "alertas_regras.js", "FEHMIR_ALERTAS_REGRAS", {}) or {}
+    tese = regras.get("teseConfirmada") if isinstance(regras, dict) else None
+    return deterioracao.avaliar_carteira(
+        carteira=carteira or {}, hist=hist, tetos=tetos or {}, novidades=novidades, estado=estado,
+        hoje=hoje, eh_fii_teto=alertas._eh_fii_teto, tese_confirmada=tese if isinstance(tese, dict) else None,
+    )
+
+
 def _gravar_saidas(dados_js: Path, estado_path: Path, res: dict) -> None:
-    payload_js = {"gerado": res["gerado"], "itens": res["itens"]}
+    payload_js = {"gerado": res["gerado"], "itens": res["itens"], "deterioracao": res.get("deterioracao") or {"ativos": {}, "tabela": []}}
     dados_js.write_text(
         "// Gerado por tools/vigia.py — não editar à mão\n"
         f"window.FEHMIR_VIGIA = {json.dumps(payload_js, ensure_ascii=False, indent=2)};\n",

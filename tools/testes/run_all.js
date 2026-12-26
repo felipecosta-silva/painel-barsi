@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { avaliar } = require('./cdp');
+const { spawnSync } = require('child_process');
 
 const TESTES = [
   { arq: 'camada_e_precos.js', nome: 'Camada de dados e hora dos preços', ok: v => v && v.falhas === 0 },
@@ -26,8 +27,24 @@ const TESTES = [
   { arq: 'varredura_r47.js', nome: 'Varredura Rodada 47 e Rodada 50 (A–H, BBAS3, WEGE3, ITUB4)', ok: v => v && v.falhas === 0 },
   { arq: 'csll_e_ciclicas_r52_r53.js', nome: 'CSLL de bancos (R52) e cíclicas / Papel & Embalagens Klabin (R53)', ok: v => v && v.falhas === 0 },
   { arq: 'rodada56.js', nome: 'Rodada 56: payout pago 12m, FII pelo recorrente conferido, selo e itens D1–D3', ok: v => v && v.falhas === 0 },
-  { arq: 'rodada59.js', nome: 'Rodada 59: mediana, classes ON × PN, FII sem base, LOGG3 vendida e PSSA3 compounder', ok: v => v && v.falhas === 0 }
+  { arq: 'rodada59.js', nome: 'Rodada 59: mediana, classes ON × PN, FII sem base, LOGG3 vendida e PSSA3 compounder', ok: v => v && v.falhas === 0 },
+  { arq: 'deterioracao_selo.js', nome: 'Spec 017: selo 🟡/🔴 do vigia de deterioração na Carteira e na Ficha', ok: v => v && v.falhas === 0 }
 ];
+
+// Testes Python (sem rede), rodados com python3/python. Spec 017: vigia de deterioração.
+const PY_TESTES = [
+  { arq: 'vigia_deterioracao_test.py', nome: 'Vigia de deterioração: queda relativa + governança (Spec 017)' }
+];
+
+function rodarPython(arq) {
+  const script = path.join(__dirname, arq);
+  for (const exe of (process.platform === 'win32' ? ['python', 'py', 'python3'] : ['python3', 'python'])) {
+    const r = spawnSync(exe, [script], { encoding: 'utf8', timeout: 300000, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) });
+    if (r.error && r.error.code === 'ENOENT') continue;
+    return r;
+  }
+  return { status: 1, stdout: '', stderr: 'python não encontrado' };
+}
 
 (async () => {
   const filtro = process.argv[2];
@@ -39,6 +56,14 @@ const TESTES = [
     if (!passou) falhou++;
     console.log(`${passou ? 'OK   ' : 'FALHA'} ${t.nome} (${t.arq}, ${Math.round((Date.now() - ini) / 1000)} s)`);
     if (!passou) console.log('      ' + (r.excecao || JSON.stringify(r.valor)).slice(0, 1500) + (r.erros.length ? '\n      erros JS: ' + r.erros.slice(0, 5).join(' | ') : ''));
+  }
+  for (const t of PY_TESTES.filter(x => !filtro || x.arq.includes(filtro))) {
+    const ini = Date.now();
+    const r = rodarPython(t.arq);
+    const passou = r.status === 0;
+    if (!passou) falhou++;
+    console.log(`${passou ? 'OK   ' : 'FALHA'} ${t.nome} (${t.arq}, ${Math.round((Date.now() - ini) / 1000)} s)`);
+    if (!passou) console.log('      ' + ((r.stdout || '').split('\n').filter(l => /FALHA|Error|Traceback/.test(l)).join('\n      ') + '\n      ' + (r.stderr || '')).slice(0, 1500));
   }
   console.log(falhou ? `\n${falhou} teste(s) falharam.` : '\nTodos os testes passaram.');
   setTimeout(() => process.exit(falhou ? 1 : 0), 800);

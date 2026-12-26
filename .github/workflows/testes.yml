@@ -10,6 +10,8 @@ on:
       - 'bot/**'
       - 'dados/**'
       - 'tools/testes/**'
+      - 'tools/deterioracao.py'
+      - 'tools/vigia.py'
       - '.github/workflows/testes.yml'
   workflow_dispatch:
 

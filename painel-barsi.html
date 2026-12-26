@@ -6605,7 +6605,7 @@ function renderMeusAtivos() {
     if (!aberto || !ls.length) return `<div class="ma-card">${head}</div>`;
     const ths = ['Ativo', 'Quant.', 'Preço médio', 'Preço atual', 'Variação', 'Rentab.', 'Saldo', 'Proventos', ...(rendaVar ? ['P/L', 'P/VP', 'DY 12m', 'DY s/ PM', 'ROE'] : []), '% Carteira', '% Ideal', ...(rendaVar ? ['Veredito'] : [])];
     const trs = ls.map(x => `<tr class="clickable-row" onclick="openModal('${x.t}')">
-        <td class="ticker"><b>${x.t}</b>${(typeof fehmirIconeVendaPapel === 'function' ? fehmirIconeVendaPapel(x.t, x.preco) : '')}${(typeof fehmirBadgeOrdemAtivo === 'function' ? fehmirBadgeOrdemAtivo(x.t) : '')}</td>
+        <td class="ticker"><b>${x.t}</b>${(typeof fehmirSeloDeterioracao === 'function' ? fehmirSeloDeterioracao(x.t) : '')}${(typeof fehmirIconeVendaPapel === 'function' ? fehmirIconeVendaPapel(x.t, x.preco) : '')}${(typeof fehmirBadgeOrdemAtivo === 'function' ? fehmirBadgeOrdemAtivo(x.t) : '')}</td>
         <td class="tabular">${fmtQ(x.q)}</td>
         <td class="tabular">${fmtR(x.pm)}</td>
         <td class="tabular" style="font-weight:700"${fehmirTitle(x.t)}>${fmtR(x.preco)}${x.est ? ' <span style="font-size:10px;color:var(--warning);font-weight:600">(estimado)</span>' : ''}${(typeof fehmirSubIdadePreco === 'function' ? fehmirSubIdadePreco(x.t) : '')}</td>
@@ -25129,7 +25129,7 @@ Taxa exigida do setor: ${fmt(retEsp.taxa * 100, 1)}% a.a. real">
 
     if (window.__fehmirAnaliseAtiva !== t) return;
     out.innerHTML = `<section class="cb-card">
-      <div class="an-head"><div><div class="an-tk">${t}</div><div class="cb-sub" style="margin:0">${a.nome || a.setor || (a.tipo ? "FII " + a.tipo : "")} · método: <b>${av.metodo}</b></div></div>
+      <div class="an-head"><div><div class="an-tk">${t}${typeof fehmirSeloDeterioracao === "function" ? fehmirSeloDeterioracao(t) : ""}</div><div class="cb-sub" style="margin:0">${a.nome || a.setor || (a.tipo ? "FII " + a.tipo : "")} · método: <b>${av.metodo}</b></div></div>
         <div class="an-ver" style="border-color:${cor};color:${cor}">${ver}</div></div>
       <div class="an-kpis">
         <div><span>Preço</span><b>${R(preco)}</b></div><div><span>DY 12m</span><b>${fmt(a.dy, 1)}%</b></div>
@@ -26639,6 +26639,18 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 </script>
 <script>
+/* Spec 017: selo do vigia de deterioração (queda relativa ao índice). Só lê dados/vigia.js; nada recalculado aqui. */
+function fehmirSeloDeterioracao(t) {
+  const V = window.FEHMIR_VIGIA, A = V && V.deterioracao && V.deterioracao.ativos;
+  const x = A && A[String(t || '').toUpperCase()];
+  if (!x || !x.nivel) return '';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const verm = x.nivel >= 2;
+  const ini = x.inicio ? String(x.inicio).slice(0, 10).split('-').reverse().slice(0, 2).join('/') : '';
+  const cor = verm ? 'var(--critical, #dc2626)' : 'var(--warning, #b45309)';
+  return ' <span class="det-selo" data-nivel="' + x.nivel + '" style="font-size:10px; padding:1px 6px; border-radius:999px; border:1px solid ' + cor + '; color:' + cor + '; font-weight:700; white-space:nowrap" title="' + esc(x.texto || '') + '">' +
+    esc((x.sinal || (verm ? '🔴' : '🟡')) + ' ' + (x.cod || '') + ' ' + (x.selo || '') + (ini ? ' · desde ' + ini : '')) + '</span>';
+}
 function toggleVigiaLista() {
   const el = document.getElementById('vigia-lista');
   if (el) el.style.display = el.style.display === 'none' ? '' : 'none';
