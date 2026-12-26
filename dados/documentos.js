@@ -238,7 +238,7 @@ window.FEHMIR_DOCUMENTOS = {
    "tipo": "fato_relevante",
    "titulo": "Acordo com Parte Relacionada",
    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601805&numSequencia=1126511&numVersao=1",
-   "analisado": false
+   "analisado": true
   },
   {
    "id": "cvm_002453IPE141220260148674889-29",
@@ -362,7 +362,7 @@ window.FEHMIR_DOCUMENTOS = {
    "tipo": "fato_relevante",
    "titulo": "Fato Relevante (ref. 22/12/2026)",
    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1419034",
-   "analisado": false
+   "analisado": true
   },
   {
    "id": "fnet_1416486",
@@ -370,7 +370,7 @@ window.FEHMIR_DOCUMENTOS = {
    "tipo": "relatorio_gerencial",
    "titulo": "Relatório Gerencial (ref. 30/11/2026)",
    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1416486",
-   "analisado": false
+   "analisado": true
   },
   {
    "id": "fnet_1409006",
@@ -378,7 +378,7 @@ window.FEHMIR_DOCUMENTOS = {
    "tipo": "fato_relevante",
    "titulo": "Fato Relevante (ref. 11/12/2026)",
    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1409006",
-   "analisado": false
+   "analisado": true
   },
   {
    "id": "fnet_1401255",
@@ -468,7 +468,7 @@ window.FEHMIR_DOCUMENTOS = {
    "tipo": "fato_relevante",
    "titulo": "Fato Relevante (ref. 18/12/2026)",
    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1416408",
-   "analisado": false
+   "analisado": true
   },
   {
    "id": "fnet_1411649",
@@ -476,7 +476,7 @@ window.FEHMIR_DOCUMENTOS = {
    "tipo": "relatorio_gerencial",
    "titulo": "Relatório Gerencial (ref. 30/11/2026)",
    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1411649",
-   "analisado": false
+   "analisado": true
   },
   {
    "id": "fnet_1398820",
@@ -542,7 +542,7 @@ window.FEHMIR_DOCUMENTOS = {
    "tipo": "fato_relevante",
    "titulo": "Fato Relevante (ref. 21/12/2026)",
    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1418106",
-   "analisado": false
+   "analisado": true
   },
   {
    "id": "fnet_1407805",
