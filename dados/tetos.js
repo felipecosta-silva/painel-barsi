@@ -1,6 +1,6 @@
 /* Gerado por tools/exportar_tetos.js — não editar à mão. */
 window.FEHMIR_TETOS_META = {
- "gerado": "2026-12-26 05:48",
+ "gerado": "2026-12-26 16:17",
  "ativos": 249,
  "carteira": 21,
  "sem_dividendo_12m": [
@@ -2112,10 +2112,10 @@ window.FEHMIR_TETOS = {
  },
  "KNSC11": {
   "teto": 8.34,
-  "compra": 7.51,
-  "margemMin": 10,
+  "compra": 7.92,
+  "margemMin": 5,
   "metodo": "P/VP perto de 1 + spread",
-  "setor": "FII Papel · CRI",
+  "setor": "FII Papel · CRI High Grade (CDI)",
   "src": "Dividendo 12m R$ 1,11 (dividendo do cadastro, não do robô — conferir) ÷ 13,3% = R$ 8,34 · recorrente não separado pela CVM",
   "preco": 8.43,
   "data": "2026-12-23",
@@ -2294,10 +2294,10 @@ window.FEHMIR_TETOS = {
  },
  "KNCR11": {
   "teto": 102.13,
-  "compra": 91.92,
-  "margemMin": 10,
+  "compra": 97.03,
+  "margemMin": 5,
   "metodo": "P/VP perto de 1 + spread",
-  "setor": "FII Papel · CRI",
+  "setor": "FII Papel · CRI High Grade (CDI)",
   "src": "Dividendo 12m R$ 13,57 (robô) ÷ 13,3% = R$ 102,13 · recorrente não separado pela CVM",
   "preco": 104.1,
   "data": "2026-12-23",

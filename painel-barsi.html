@@ -12165,7 +12165,9 @@ function fehmirParesSugeridos(t, max) {
   const grupoDe = x => fii ? (window.fiiSubDe ? window.fiiSubDe(x) : null) : (window.setorDe ? window.setorDe(x) : null);
   const g = grupoDe(base);
   if (!g) return { grupo: '', pares: [] };
-  return { grupo: g.nome || g.id, pares: ordenar(cands.filter(x => (grupoDe(itens[x]) || {}).id === g.id)) };
+  // papel_hg compara com todo o papel (grupo "papel"): a margem é outra, o segmento é o mesmo
+  const chave = s => s ? (s.grupo || s.id) : null;
+  return { grupo: g.nome || g.id, pares: ordenar(cands.filter(x => chave(grupoDe(itens[x])) === chave(g))) };
 }
 window.fehmirParesSugeridos = fehmirParesSugeridos;
 
@@ -19672,6 +19674,10 @@ initCollapsibleBlocks();
       chave: "Contratos de arrendamento (prazo, indexador), qualidade do arrendatário, valorização da terra", armadilha: "Arrendatário único em crise de safra; laudo de terra otimista" },
     { id: "papel", margemMin: 10, nome: "FII Papel · CRI", papel: true, extra: 0, match: /papel|cr[eé]dito|\bcri|receb/i,
       chave: "Indexador (IPCA × CDI), spread médio, LTV, High Grade × High Yield, concentração, PDD, reserva", armadilha: "DY alto = crédito pior; inadimplência marcada com atraso" },
+    // 26/12/2026 (aprovado pelo Felipe): papel CDI de primeira linha pede 5% de desconto, não 10%. O teto já exige o retorno de papel
+    // (NTN-B + IPCA + 1,5); com mais 10% o KNCR11/KNSC11/MXRF11 nunca chegaram à compra em 5 anos. Só entra por ticker (FII_SUB_TICKER).
+    { id: "papel_hg", grupo: "papel", margemMin: 5, nome: "FII Papel · CRI High Grade (CDI)", papel: true, extra: 0, match: /(?!)/,
+      chave: "Rating dos devedores, LTV, % em CDI, concentração, PDD; P/VP ancorado perto de 1", armadilha: "Dividendo cai junto com a Selic; P/VP acima de 1 não é margem" },
     { id: "shopping", margemMin: 5, nome: "FII Tijolo · Shoppings", premio: 2.8, match: /shopping|malls/i,
       chave: "Vendas/m², NOI/m², ocupação, inadimplência, vendas mesmas lojas", armadilha: "DY inflado por venda de participação (PMLL11)" },
     { id: "lajes", margemMin: 15, nome: "FII Tijolo · Lajes corporativas", premio: 3.8, match: /laje|corporat|escrit/i,
@@ -19696,8 +19702,8 @@ initCollapsibleBlocks();
     ALZR11: "hibrido", KNRI11: "hibrido",
     MANA11: "hibrido", KNUQ11: "hibrido", KORE11: "hibrido",
     // Papel / Recebíveis Imobiliários / FI-Infra
-    RECR11: "papel", MXRF11: "papel", KNIP11: "papel", RBRR11: "papel", PCIP11: "papel", KNCR11: "papel",
-    CPTS11: "papel", KNSC11: "papel", VGIR11: "papel", BTCI11: "papel", MCCI11: "papel", KNHY11: "papel",
+    RECR11: "papel", MXRF11: "papel", KNIP11: "papel", RBRR11: "papel", PCIP11: "papel", KNCR11: "papel_hg",
+    CPTS11: "papel", KNSC11: "papel_hg", VGIR11: "papel", BTCI11: "papel", MCCI11: "papel", KNHY11: "papel",
     RBRY11: "papel", IRIM11: "papel", PSEC11: "papel", VGII11: "papel", VCJR11: "papel", VRTA11: "papel",
     HABT11: "papel", VGIP11: "papel", PORD11: "papel", XPCI11: "papel", RPRI11: "papel", HGCR11: "papel", RZAK11: "papel",
     AFHI11: "papel", BISE11: "papel", KDIF11: "papel", JURO11: "papel", JMBI11: "papel", AZIN11: "papel",

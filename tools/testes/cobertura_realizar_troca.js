@@ -131,7 +131,8 @@ try {
   const trxf = window.fehmirCoberturaFii('TRXF11', '2026-12-01');
   ok(trxf && trxf.coberturaPct === 68 && trxf.cor === 'vermelho' && trxf.folegoMeses < 1, 'TRXF11 deveria dar 68% vermelho <1 mes: ' + JSON.stringify(trxf));
   const gare = window.fehmirCoberturaFii('GARE11', '2026-12-01');
-  ok(gare && gare.cor === 'verde' && gare.aviso === null && gare.coberturaPct === 100, 'GARE11 sem alerta: ' + JSON.stringify(gare));
+  // 26/12: GARE11 nov/26 conferido (recorrente 0,088 × pago 0,083 = 106%); verde sem alerta com cobertura >= 100%
+  ok(gare && gare.cor === 'verde' && gare.aviso === null && gare.coberturaPct >= 100, 'GARE11 sem alerta: ' + JSON.stringify(gare));
   delete window.FEHMIR_FII_RESULTADO['HGRE11'];
   const hgre = window.fehmirCoberturaFii('HGRE11', '2026-12-01');
   ok(hgre && hgre.status === 'sem_dado' && /sem dado de resultado/i.test(hgre.aviso), 'Sem dado falhou: ' + JSON.stringify(hgre));
