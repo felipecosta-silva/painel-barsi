@@ -28,18 +28,27 @@ const TESTES = [
   { arq: 'csll_e_ciclicas_r52_r53.js', nome: 'CSLL de bancos (R52) e cíclicas / Papel & Embalagens Klabin (R53)', ok: v => v && v.falhas === 0 },
   { arq: 'rodada56.js', nome: 'Rodada 56: payout pago 12m, FII pelo recorrente conferido, selo e itens D1–D3', ok: v => v && v.falhas === 0 },
   { arq: 'rodada59.js', nome: 'Rodada 59: mediana, classes ON × PN, FII sem base, LOGG3 vendida e PSSA3 compounder', ok: v => v && v.falhas === 0 },
-  { arq: 'deterioracao_selo.js', nome: 'Spec 017: selo 🟡/🔴 do vigia de deterioração na Carteira e na Ficha', ok: v => v && v.falhas === 0 }
+  { arq: 'deterioracao_selo.js', nome: 'Spec 017: selo 🟡/🔴 do vigia de deterioração na Carteira e na Ficha', ok: v => v && v.falhas === 0 },
+  { arq: 'documentos_selo.js', nome: 'Spec 013: selo documento novo na Ficha (dados/documentos.js)', ok: v => v && v.falhas === 0 },
+  { arq: 'placar.js', nome: 'Spec 015: Placar das decisões (fixture 3 decisões, arquivo real e ausente, filtro erros)', ok: v => v && v.falhas === 0 },
+  { arq: 'ir_automatico.js', nome: 'Spec 016: IR automático (caso real dez/26, sintéticos, cartão, aviso de DARF, fase 2)', ok: v => v && v.falhas === 0 },
+  { arq: 'tetos_leo_ficha.js', nome: 'Spec 014: bloco do Léo na Ficha (título, desatualizado, divergência > 20%, compra Léo × nossa, a conferir, dcf_leo)', ok: v => v && v.falhas === 0 }
 ];
 
 // Testes Python (sem rede), rodados com python3/python. Spec 017: vigia de deterioração.
 const PY_TESTES = [
-  { arq: 'vigia_deterioracao_test.py', nome: 'Vigia de deterioração: queda relativa + governança (Spec 017)' }
+  { arq: 'vigia_deterioracao_test.py', nome: 'Vigia de deterioração: queda relativa + governança (Spec 017)' },
+  { arq: 'documentos_test.py', nome: 'Spec 013: radar de documentos (PMLL11 1390466 com data fixa, idempotência, fila e marcar)' },
+  { arq: 'decisoes_test.py', nome: 'Spec 015: diário de decisões (carga dos lançamentos, validação, sem duplicar)' },
+  { arq: 'placar_conferencia.py', nome: 'Spec 015: conferência independente do Placar em Python (fixture e arquivo real)' },
+  { arq: 'ir_conferencia.py', nome: 'Spec 016: conferência independente do IR em Python (caso real dez/26 e sintéticos)' },
+  { arq: 'tetos_leo_test.py', nome: 'Spec 014: tetos do Léo (dados conferidos e propositor/aprovar sobre transcrições)' }
 ];
 
 function rodarPython(arq) {
   const script = path.join(__dirname, arq);
   for (const exe of (process.platform === 'win32' ? ['python', 'py', 'python3'] : ['python3', 'python'])) {
-    const r = spawnSync(exe, [script], { encoding: 'utf8', timeout: 300000, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) });
+    const r = spawnSync(exe, [script], { encoding: 'utf8', timeout: 300000, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' }) });
     if (r.error && r.error.code === 'ENOENT') continue;
     return r;
   }

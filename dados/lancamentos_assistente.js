@@ -240,6 +240,7 @@ window.FEHMIR_LANC_ASSIST = [
     id: "2025-11-12-CPLE3-V-1",
     ajuste: true,
     data: "2026-10-01",
+    data_ir: "2025-11-12", // spec 016: a apuração de IR usa a data real da venda; o Extrato segue com a data do lançamento
     tipo: "Venda",
     ticker: "CPLE3",
     cat: "AÇÕES",

@@ -39,6 +39,25 @@ def tickers_do_painel():
     return sorted(achados)
 
 
+def tickers_com_decisao(hoje=None, meses=12):
+    """Spec 015 (FR-011): tickers de dados/decisoes.js com decisão nos últimos `meses` (placar em aberto), lidos do arquivo."""
+    arq = RAIZ / "dados" / "decisoes.js"
+    if not arq.exists():
+        return []
+    txt = arq.read_text(encoding="utf-8", errors="ignore")
+    m = re.search(r"window\.FEHMIR_DECISOES\s*=\s*", txt)
+    if not m:
+        return []
+    try:
+        lista, _ = json.JSONDecoder().raw_decode(txt[m.end():])
+    except ValueError:
+        return []
+    hoje = hoje or datetime.date.today()
+    corte = (hoje - datetime.timedelta(days=round(meses * 30.44) + 7)).isoformat()
+    return sorted({str(d.get("ticker") or "").upper() for d in lista
+                   if isinstance(d, dict) and str(d.get("data") or "") >= corte and re.fullmatch(r"[A-Z]{4}\d{1,2}", str(d.get("ticker") or "").upper())})
+
+
 def baixar(simbolo, tentativas=3):
     url = ("https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.request.quote(simbolo)
            + "?range=10y&interval=1wk&events=div")  # 10 anos semanais: dividendos e anos completos
@@ -321,7 +340,7 @@ def main():
         alvos = {t: t + ".SA" for t in args}
         print(f"Atualizando especificamente {len(alvos)} ativo(s): {', '.join(args)}...")
     else:
-        tickers = sorted(set(tickers_do_painel()) | set(TICKERS_EXTRAS))
+        tickers = sorted(set(tickers_do_painel()) | set(TICKERS_EXTRAS) | set(tickers_com_decisao()))
         alvos = {t: t + ".SA" for t in tickers}
         alvos.update(INDICES)
         alvos.update(INTL_ATIVOS)

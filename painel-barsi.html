@@ -11,6 +11,8 @@ body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;ba
 <script src="dados/mercado.js"></script>
 
 <script src="dados/novidades.js"></script>
+<script src="dados/documentos.js"></script>
+<script src="dados/decisoes.js"></script>
 <script src="dados/pareceres.js"></script>
 <script src="dados/licoes_candidatas.js"></script>
 <script src="dados/lancamentos_painel.js"></script>
@@ -3151,6 +3153,25 @@ tr.clickable-row:hover { background: var(--surface-2) !important; }
     </div>
   </section>
 
+  <!-- ================= 📊 PLACAR DAS DECISÕES (SPEC 015) ================= -->
+  <section class="panel collapsible-block" id="panel-placar">
+    <div class="panel-head collapsible-head" onclick="toggleBlockCollapse('panel-placar', event)">
+      <div>
+        <h2 style="display:flex; align-items:center; gap:8px;">
+          <span>📊 Placar das decisões</span>
+        </h2>
+        <p class="panel-note">Cada decisão (comprar, vender, manter, não comprar, suspender ordem) medida 6 e 12 meses depois: retorno total com proventos contra o CDI (Ibovespa/IFIX só informativo).</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="collapsed-summary-pill" id="placar-summary-pill">—</span>
+        <button class="block-toggle-btn" aria-label="Recolher ou expandir"><span class="icon">▾</span> <span class="txt">Recolher</span></button>
+      </div>
+    </div>
+    <div class="block-body" id="placar-body" style="padding:16px 20px;">
+      <!-- Injetado via renderPlacar() -->
+    </div>
+  </section>
+
   <!-- Painel Dividido em 2 Colunas: Alocação vs Evolução (Investidor 10) -->
   <section class="panel collapsible-block" id="panel-visao-geral">
     <div class="panel-head collapsible-head" onclick="toggleBlockCollapse('panel-visao-geral', event)">
@@ -3504,6 +3525,21 @@ tr.clickable-row:hover { background: var(--surface-2) !important; }
         <p style="font-size:11px; color:var(--muted); margin:8px 0 0; text-align:right;">* IFIX acompanhado via ETF XFIX11 (ETF de baixa liquidez: pode descolar do índice oficial).</p>
       </div>
     </div>
+  </section>
+
+  <!-- ===================== SPEC 016: IR DO MÊS (apuração pelo Extrato; PM só para IR) ===================== -->
+  <section class="panel collapsible-block" id="panel-ir-mes">
+    <div class="panel-head collapsible-head" onclick="toggleBlockCollapse('panel-ir-mes', event)">
+      <div>
+        <h2 style="display:flex; align-items:center; gap:8px;"><span>🧾 IR do mês (renda variável)</span></h2>
+        <p class="panel-note">Apuração automática a partir do Extrato: vendas, resultado pelo PM (o único uso do PM), isenção de ações, prejuízo a compensar e DARF. Não é sinal de compra nem de venda.</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="collapsed-summary-pill" id="ir-summary-pill">—</span>
+        <button class="block-toggle-btn" aria-label="Recolher ou expandir"><span class="icon">▾</span> <span class="txt">Recolher</span></button>
+      </div>
+    </div>
+    <div class="block-body" id="ir-mes-body" style="padding:16px 20px;"></div>
   </section>
 
   <!-- ===================== SECTION: EXTRATO & HISTÓRICO DE APORTES ===================== -->
@@ -9357,6 +9393,18 @@ function switchModalTab(tabId) {
   }
 }
 
+// Spec 013: documentos oficiais novos (Fundos.NET/CVM) ainda não analisados, entregues nos últimos 7 dias corridos.
+window.FEHMIR_DOCUMENTOS_TIPOS = { relatorio_gerencial: 'Relatório Gerencial', fato_relevante: 'Fato Relevante', comunicado: 'Comunicado', aviso_rendimento: 'Aviso de rendimento', itr: 'ITR', dfp: 'DFP', release: 'Release', aviso_acionistas: 'Aviso aos acionistas' };
+window.fehmirDocumentosNovos = function (ticker, dias) {
+  const base = window.FEHMIR_DOCUMENTOS;
+  if (!base || !ticker || !Array.isArray(base[ticker])) return [];
+  const lim = (dias == null ? 7 : dias) * 86400000;
+  const agora = Date.now();
+  return base[ticker].filter(d => d && !d.analisado && d.data && d.url
+    && (agora - new Date(String(d.data).slice(0, 10) + 'T12:00:00').getTime()) <= lim)
+    .sort((a, b) => String(b.data).localeCompare(String(a.data)));
+};
+
 function openModal(ticker) {
   const tUpper = (ticker || '').trim().toUpperCase();
 
@@ -9843,6 +9891,28 @@ function openModal(ticker) {
         elTrocaFiiRow.innerHTML = '';
       }
     }
+    // Spec 013: selo "documento novo" (dados/documentos.js, robô tools/documentos.py): item não analisado dos últimos 7 dias
+    let elDocRow = document.getElementById('m-doc-row');
+    if (!elDocRow && elPolRow.parentNode) {
+      elDocRow = document.createElement('div');
+      elDocRow.id = 'm-doc-row';
+      elDocRow.style.marginTop = '6px';
+      elPolRow.parentNode.insertBefore(elDocRow, elPolRow.nextSibling);
+    }
+    if (elDocRow) {
+      const docsNovos = (typeof window.fehmirDocumentosNovos === 'function') ? window.fehmirDocumentosNovos(r.t) : [];
+      if (docsNovos.length) {
+        const escD = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        elDocRow.style.display = 'block';
+        elDocRow.innerHTML = `<div class="m-doc-selo" style="padding:7px 12px; background:var(--surface-2); border:1px solid #d97706; border-radius:8px; font-size:12px; color:var(--ink); line-height:1.5;">
+          ${docsNovos.map(d => `<div>📄 <b>documento novo:</b> ${escD(window.FEHMIR_DOCUMENTOS_TIPOS[d.tipo] || d.tipo)} · ${escD(String(d.data).split('-').reverse().join('/'))} · ${escD(d.titulo)} · <a href="${escD(d.url)}" target="_blank" rel="noopener">abrir</a></div>`).join('')}
+          <div style="color:var(--muted);font-size:11px;margin-top:2px;">A leitura do painel pode estar desatualizada até o documento ser analisado (fila em estudos/documentos/FILA.md).</div>
+        </div>`;
+      } else {
+        elDocRow.style.display = 'none';
+        elDocRow.innerHTML = '';
+      }
+    }
     // Comparação com teto do Léo (Geração Dividendos) — só exibição fora das commodities já avaliadas pelo Léo
     let elLeoRow = document.getElementById('m-leo-row');
     if (!elLeoRow && elPolRow.parentNode) {
@@ -9854,20 +9924,40 @@ function openModal(ticker) {
     if (elLeoRow) {
       const leo = (typeof window !== "undefined" && window.FEHMIR_TETOS_LEO) ? window.FEHMIR_TETOS_LEO[r.t] : null;
       const ehOficialLeo = (av && (av.base_dpa === "dcf_leo" || (av.S && av.S.id === "commodity" && av.taxaFonte)));
-      if (leo && leo.teto > 0 && !ehOficialLeo) {
+      const propLeo = (Array.isArray(window.FEHMIR_TETOS_LEO_PROPOSTAS) ? window.FEHMIR_TETOS_LEO_PROPOSTAS : [])
+        .filter(p => p && p.t === r.t && p.conferido !== true && p.valor > 0);
+      if (((leo && leo.teto > 0) || propLeo.length) && !ehOficialLeo) {
         elLeoRow.style.display = 'block';
+        const escL = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const _fLR = v => 'R$ ' + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        const divPct = (tetoRegua && isFinite(tetoRegua) && tetoRegua > 0) ? ((leo.teto / tetoRegua - 1) * 100) : null;
+        const _dLR = d => d ? String(d).split('-').reverse().join('/') : '';
+        // spec 014: teto a conferir (conferido:false) nunca entra em comparação nem alerta
+        const leoOk = !!(leo && leo.teto > 0 && leo.conferido !== false);
+        const divPct = (leoOk && tetoRegua && isFinite(tetoRegua) && tetoRegua > 0) ? ((leo.teto / tetoRegua - 1) * 100) : null;
         const divAbs = divPct != null ? Math.abs(divPct) : 0;
-        const dtLeo = leo.data ? String(leo.data).split('-').reverse().join('/') : '';
-        const idadeDias = leo.data ? Math.round((Date.now() - new Date(leo.data + 'T12:00:00Z').getTime()) / 86400000) : 0;
-        const antigoAviso = idadeDias > 365 ? ` <span style="color:#b45309;font-weight:700;">(estudo com &gt;12 meses)</span>` : '';
+        const idadeDias = (leoOk && leo.data) ? Math.round((Date.now() - new Date(leo.data + 'T12:00:00Z').getTime()) / 86400000) : 0;
+        const desatualizado = idadeDias > 365;
+        const seloDesat = desatualizado ? ` <span class="m-leo-desatualizado" style="display:inline-block;padding:0 6px;border-radius:6px;background:#e5e7eb;color:#4b5563;font-size:11px;font-weight:700;">desatualizado</span>` : '';
+        const pctTxt = divPct != null ? `${divPct >= 0 ? '+' : '−'}${Math.round(divAbs)}%` : '';
+        // FR-004/FR-005: aviso > 20% só para o teto; desatualizado mostra o percentual em cinza (sem alarme)
         const divAviso = (divPct != null && divAbs > 20)
-          ? `<div style="margin-top:4px;color:#b45309;font-weight:700;">⚠️ Diverge ${divPct >= 0 ? '+' : ''}${Math.round(divPct)}% da régua do painel (apenas comparação; não altera o teto oficial)</div>`
+          ? (desatualizado
+            ? `<div class="m-leo-diverge m-leo-diverge-cinza" style="margin-top:4px;color:var(--muted);">nossa régua diverge do professor (±${pctTxt.replace(/^[+−]/, '')}; estudo desatualizado)</div>`
+            : `<div class="m-leo-diverge" style="margin-top:4px;color:#b45309;font-weight:700;">⚠️ nossa régua diverge do professor: conferir premissa (${pctTxt})</div>`)
           : '';
+        const nossaCompra = (r && r._compraRegua > 0 && isFinite(r._compraRegua)) ? r._compraRegua : null;
+        const compraLinha = (leoOk && leo.compra > 0)
+          ? `<div class="m-leo-compra" style="margin-top:2px;">compra Léo ≤ <b>${_fLR(leo.compra)}</b>${leo.margem ? ` (margem ${leo.margem}%${leo.data_compra ? ', ' + _dLR(leo.data_compra) : ''})` : ''}${nossaCompra ? ` · nossa compra <b>${_fLR(nossaCompra)}</b>` : ''}</div>`
+          : '';
+        const tituloLeo = leoOk
+          ? `🦁 <b>Léo: ${_fLR(leo.teto)}</b> (${escL(leo.metodo || 'método não informado')}, ${_dLR(leo.data)})${seloDesat} <span style="color:var(--muted);">· só comparação</span>`
+          : (leo && leo.teto > 0 ? `🦁 <b>Léo:</b> <span style="color:var(--muted);">teto ${_fLR(leo.teto)} a conferir (fora da comparação)</span>` : `🦁 <b>Léo:</b> <span style="color:var(--muted);">sem teto conferido</span>`);
+        const propLinhas = propLeo.map(p => `<div class="m-leo-aconferir" style="margin-top:2px;color:var(--muted);">a conferir: ${p.campo === 'compra' ? 'compra' : 'teto'} ${_fLR(p.valor)} · ${_dLR(p.data)} · ${escL(p.video || '')} ${escL(p.timestamp || '')}</div>`).join('');
         elLeoRow.innerHTML = `<div style="padding:7px 12px; background:var(--surface-2); border:1px solid var(--line); border-radius:8px; font-size:12px; color:var(--ink); line-height:1.4;">
-          🦁 <b>Léo (Geração Dividendos) — só comparação:</b> Teto <b>${_fLR(leo.teto)}</b> (${leo.metodo || ''}${leo.taxa_ou_k ? ' · ' + leo.taxa_ou_k : ''}) · ${dtLeo} ${leo.timestamp || ''}${antigoAviso}
-          ${leo.faixa_entrada ? `<div style="color:var(--muted);margin-top:2px;">Entrada Léo: ${leo.faixa_entrada} · Vídeo: ${leo.video || ''}</div>` : ''}
+          ${tituloLeo}
+          ${leo && leo.teto > 0 ? `<div style="color:var(--muted);margin-top:2px;">Vídeo: ${escL(leo.video || '')} ${escL(leo.timestamp || '')}${leo.faixa_entrada ? ` · Entrada Léo: ${escL(leo.faixa_entrada)}` : ''}</div>` : ''}
+          ${compraLinha}
+          ${propLinhas}
           ${divAviso}
         </div>`;
       } else {
@@ -13313,6 +13403,7 @@ function recalcularCarteira() {
   renderCaixaInvestir();
   if (typeof renderGraficosAlocacao === 'function') renderGraficosAlocacao();
   if (typeof renderSaudeCarteira === 'function') renderSaudeCarteira();
+  if (typeof window.renderPlacar === 'function') window.renderPlacar();
   if (typeof renderOverview === 'function') renderOverview();
 }
 
@@ -14761,6 +14852,194 @@ function toggleSaudePilar(id) {
 
 window.calcularSaudeCarteira = calcularSaudeCarteira;
 window.renderSaudeCarteira = renderSaudeCarteira;
+
+/* ================= SPEC 015: PLACAR DAS DECISÕES (dados/decisoes.js) =================
+   Funções puras (testáveis com fixture): preço em uma data, retorno total com proventos, índice, CDI acumulado e o placar.
+   Regras de acerto num objeto só (Respostas de 25/12/2026): comprar/manter acertam se o retorno total bater o CDI;
+   não comprar acerta se o ativo render menos que o CDI (ou que a alternativa indicada); vender/suspender ordem acertam
+   se o ativo render menos que o destino do dinheiro (alternativa) ou, sem destino, que o CDI. Ibovespa/IFIX: só informativo. */
+window.REGRAS_PLACAR = {
+  janelas: [6, 12],
+  acerto: { comprar: 'bate_cdi', manter: 'bate_cdi', nao_comprar: 'abaixo_alternativa_ou_cdi', vender: 'abaixo_alternativa_ou_cdi', suspender_ordem: 'abaixo_alternativa_ou_cdi' },
+  indicePorClasse: { acao: 'ibov', fii: 'ifix' },
+  jcpLiquido: 0.85,     // JCP entra líquido (15% de IR) quando o provento vier marcado como JCP (ev[i][2] === 'jcp')
+  folgaSerieDias: 7     // índice/CDI precisam cobrir as pontas da janela com no máximo esta folga
+};
+function _plPad(n) { return String(n).padStart(2, '0'); }
+function _plHojeIso() { const d = new Date(); return d.getFullYear() + '-' + _plPad(d.getMonth() + 1) + '-' + _plPad(d.getDate()); }
+function _plDias(a, b) { return Math.round((new Date(b + 'T12:00:00Z') - new Date(a + 'T12:00:00Z')) / 86400000); }
+window.fehmirPlacarSomarMeses = function (iso, meses) {
+  const [a, m, d] = String(iso).slice(0, 10).split('-').map(Number);
+  const base = new Date(Date.UTC(a, m - 1 + meses, 1));
+  const ult = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth() + 1, 0)).getUTCDate();
+  return base.getUTCFullYear() + '-' + _plPad(base.getUTCMonth() + 1) + '-' + _plPad(Math.min(d, ult));
+};
+// Último fechamento ≤ data: diário (FEHMIR_HIST) ou, fora da janela diária, mensal (FEHMIR_HIST_MENSAL). Sem dado ⇒ null.
+window.fehmirPlacarPreco = function (t, data, hist, histMensal) {
+  const h = hist && hist[t];
+  if (h && Array.isArray(h.d) && h.d.length && h.d[0] <= data) {
+    for (let k = h.d.length - 1; k >= 0; k--) if (h.d[k] <= data) { if (h.c[k] > 0) return { p: h.c[k], data: h.d[k], fonte: 'diario' }; break; }
+  }
+  const m = histMensal && histMensal[t];
+  if (m && m.i && Array.isArray(m.c)) {
+    const [a, mm, dd] = String(data).split('-').map(Number);
+    const ultDia = new Date(Date.UTC(a, mm, 0)).getUTCDate();
+    let alvoA = a, alvoM = mm;
+    if (dd < ultDia) { alvoM--; if (alvoM === 0) { alvoM = 12; alvoA--; } }
+    const [ia, im] = m.i.split('-').map(Number);
+    const idx = (alvoA - ia) * 12 + (alvoM - im);
+    if (idx >= 0 && idx < m.c.length && m.c[idx] > 0) return { p: m.c[idx], data: alvoA + '-' + _plPad(alvoM), fonte: 'mensal' };
+  }
+  return null;
+};
+// Retorno total = (P_final + Σ proventos com data-com em (d0, d1]) ÷ P0 − 1
+window.fehmirPlacarRetornoTotal = function (t, d0, p0, d1, hist, histMensal) {
+  if (!(p0 > 0) || !t || !d0 || !d1) return null;
+  const pf = window.fehmirPlacarPreco(t, d1, hist, histMensal);
+  if (!pf) return null;
+  const R = window.REGRAS_PLACAR;
+  const ev = (hist && hist[t] && Array.isArray(hist[t].ev)) ? hist[t].ev : [];
+  let prov = 0;
+  ev.forEach(e => {
+    if (!e || !(e[1] > 0) || !(e[0] > d0 && e[0] <= d1)) return;
+    prov += e[2] === 'jcp' ? e[1] * R.jcpLiquido : e[1];
+  });
+  return { retorno: (pf.p + prov) / p0 - 1, pFinal: pf.p, dataPreco: pf.data, fontePreco: pf.fonte, proventos: prov };
+};
+// Índice (Ibovespa/IFIX de FEHMIR_BENCH: [[data, valor]]): I(d1)/I(d0) − 1
+window.fehmirPlacarRetornoIndice = function (serie, d0, d1) {
+  if (!Array.isArray(serie) || !serie.length) return null;
+  const folga = window.REGRAS_PLACAR.folgaSerieDias;
+  const em = d => { let v = null; for (let i = serie.length - 1; i >= 0; i--) if (serie[i][0] <= d) { v = serie[i]; break; } return v; };
+  const a = em(d0), b = em(d1);
+  if (!a || !b || !(a[1] > 0) || _plDias(a[0], d0) > folga || _plDias(b[0], d1) > folga) return null;
+  return b[1] / a[1] - 1;
+};
+// CDI acumulado pelos fatores diários (taxa % ao dia) com data em (d0, d1]
+window.fehmirPlacarCdi = function (serie, d0, d1) {
+  if (!Array.isArray(serie) || !serie.length) return null;
+  const folga = window.REGRAS_PLACAR.folgaSerieDias;
+  if (serie[0][0] > d0 && _plDias(d0, serie[0][0]) > folga) return null;
+  if (_plDias(serie[serie.length - 1][0], d1) > folga) return null;
+  let f = 1;
+  serie.forEach(([d, tx]) => { if (d > d0 && d <= d1 && isFinite(tx)) f *= 1 + tx / 100; });
+  return f - 1;
+};
+window.fehmirPlacarAvaliar = function (dec, janela, hist, bench, hoje, histMensal) {
+  const R = window.REGRAS_PLACAR;
+  const dataFinal = window.fehmirPlacarSomarMeses(dec.data, janela);
+  const completa = dataFinal <= hoje;
+  const dAval = completa ? dataFinal : hoje;
+  const rt = window.fehmirPlacarRetornoTotal(dec.ticker, dec.data, dec.preco, dAval, hist, histMensal);
+  const idxKey = R.indicePorClasse[dec.classe];
+  const ri = (bench && idxKey) ? window.fehmirPlacarRetornoIndice(bench[idxKey], dec.data, dAval) : null;
+  const rc = bench ? window.fehmirPlacarCdi(bench.cdi, dec.data, dAval) : null;
+  let ralt = rc, altNome = 'CDI';
+  if (dec.alternativa && String(dec.alternativa).toUpperCase() !== 'CDI') {
+    altNome = String(dec.alternativa).toUpperCase();
+    const pa = window.fehmirPlacarPreco(altNome, dec.data, hist, histMensal);
+    const ra = pa ? window.fehmirPlacarRetornoTotal(altNome, dec.data, pa.p, dAval, hist, histMensal) : null;
+    ralt = ra ? ra.retorno : null;
+  }
+  const regra = R.acerto[dec.decisao];
+  let ok = null;
+  if (rt) {
+    if (regra === 'bate_cdi' && rc != null) ok = rt.retorno > rc;
+    else if (regra === 'abaixo_alternativa_ou_cdi' && ralt != null) ok = rt.retorno < ralt;
+  }
+  const veredito = ok == null ? 'sem_dado' : (ok ? 'acerto' : 'erro');
+  return {
+    id: dec.id, janela, dataFinal, completa,
+    retornoTotal: rt ? rt.retorno : null, proventos: rt ? rt.proventos : null, pFinal: rt ? rt.pFinal : null, fontePreco: rt ? rt.fontePreco : null,
+    retornoIndice: ri, indice: idxKey || null, retornoCdi: rc, retornoAlternativa: ralt, alternativa: altNome,
+    resultado: completa ? veredito : 'em_andamento', parcial: completa ? null : veredito
+  };
+};
+// FR-006: placar de uma janela. Decisões do mesmo `grupo` contam uma vez (a primeira) na taxa de acerto.
+window.fehmirPlacar = function (decisoes, hist, bench, hoje, janelaMeses, histMensal) {
+  const lista = (Array.isArray(decisoes) ? decisoes : []).filter(d => d && d.id && d.data && d.ticker && d.preco > 0 && d.decisao);
+  const itens = lista.map(d => Object.assign({ decisao: d.decisao, classe: d.classe, grupo: d.grupo || d.id },
+    window.fehmirPlacarAvaliar(d, janelaMeses, hist, bench, hoje, histMensal)));
+  const placar = { janela: janelaMeses, avaliadas: 0, acertos: 0, taxa: null, emAndamento: 0, semDado: 0, porTipo: {}, porClasse: {} };
+  const vistos = new Set();
+  itens.slice().sort((a, b) => String(a.id).localeCompare(String(b.id))).forEach(it => {
+    if (vistos.has(it.grupo)) return;
+    vistos.add(it.grupo);
+    if (it.resultado === 'em_andamento') { placar.emAndamento++; return; }
+    if (it.resultado === 'sem_dado') { placar.semDado++; return; }
+    const ac = it.resultado === 'acerto' ? 1 : 0;
+    placar.avaliadas++; placar.acertos += ac;
+    (placar.porTipo[it.decisao] = placar.porTipo[it.decisao] || { n: 0, acertos: 0 }).n++;
+    placar.porTipo[it.decisao].acertos += ac;
+    (placar.porClasse[it.classe] = placar.porClasse[it.classe] || { n: 0, acertos: 0 }).n++;
+    placar.porClasse[it.classe].acertos += ac;
+  });
+  placar.taxa = placar.avaliadas ? placar.acertos / placar.avaliadas : null;
+  return { itens, placar };
+};
+window.__placarFiltro = window.__placarFiltro || 'todas';
+window.renderPlacar = function (filtro) {
+  if (filtro) window.__placarFiltro = filtro;
+  const el = document.getElementById('placar-body');
+  const pill = document.getElementById('placar-summary-pill');
+  if (!el) return;
+  const decs = Array.isArray(window.FEHMIR_DECISOES) ? window.FEHMIR_DECISOES : [];
+  if (!decs.length) {
+    el.innerHTML = '<div class="fg-muted" style="font-size:13px;">Sem decisões registradas (dados/decisoes.js ausente ou vazio).</div>';
+    if (pill) pill.textContent = 'sem decisões';
+    return;
+  }
+  const hoje = _plHojeIso();
+  const H = window.FEHMIR_HIST || {}, B = window.FEHMIR_BENCH || null, M = window.FEHMIR_HIST_MENSAL || null;
+  const precisaMensal = !M && !window._mensalTentou && decs.some(d => { const h = H[d.ticker]; return !h || !h.d || !h.d.length || h.d[0] > d.data; });
+  if (precisaMensal && typeof window.fehmirCarregarMensal === 'function') window.fehmirCarregarMensal(() => window.renderPlacar());
+  const res = {};
+  window.REGRAS_PLACAR.janelas.forEach(j => { res[j] = window.fehmirPlacar(decs, H, B, hoje, j, M); });
+  const pct = v => v == null || !isFinite(v) ? '—' : (v >= 0 ? '+' : '') + (v * 100).toFixed(2).replace('.', ',') + '%';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const brl = v => v > 0 ? 'R$ ' + Number(v).toFixed(2).replace('.', ',') : '—';
+  const NOMES = { comprar: 'Comprar', vender: 'Vender', manter: 'Manter', nao_comprar: 'Não comprar', suspender_ordem: 'Suspender ordem' };
+  const CLASSES = { acao: 'Ações', fii: 'FIIs' };
+  const taxaTxt = g => g && g.n ? `${g.acertos}/${g.n} (${Math.round(g.acertos / g.n * 1000) / 10}%)`.replace('.', ',') : '—';
+  const cel = it => {
+    if (!it) return '—';
+    const ref = it.alternativa !== 'CDI' && /vender|suspender|nao_comprar/.test(it.decisao) ? `${it.alternativa} ${pct(it.retornoAlternativa)}` : `CDI ${pct(it.retornoCdi)}`;
+    const idx = it.retornoIndice != null ? ` · ${it.indice === 'ifix' ? 'IFIX' : 'Ibov'} ${pct(it.retornoIndice)}` : '';
+    if (it.resultado === 'em_andamento') return `<span class="placar-parcial" style="color:var(--muted);">parcial ${pct(it.retornoTotal)}<br><small>${ref}${idx} · até ${it.dataFinal.split('-').reverse().join('/')}</small></span>`;
+    if (it.resultado === 'sem_dado') return '<span style="color:var(--muted);">sem dado</span>';
+    const cor = it.resultado === 'acerto' ? '#047857' : '#b91c1c';
+    return `<span class="placar-${it.resultado}" style="color:${cor};font-weight:700;">${it.resultado === 'acerto' ? '✔ acerto' : '✘ erro'} ${pct(it.retornoTotal)}</span><br><small style="color:var(--muted);">${ref}${idx}${it.fontePreco === 'mensal' ? ' · preço mensal' : ''}</small>`;
+  };
+  const p6 = res[6].placar, p12 = res[12].placar;
+  if (pill) pill.textContent = p6.avaliadas ? `6m: ${taxaTxt({ n: p6.avaliadas, acertos: p6.acertos })}` : `${decs.length} decisões · em andamento`;
+  const resumo = [6, 12].map(j => {
+    const p = res[j].placar;
+    const linhas = Object.keys(NOMES).filter(k => p.porTipo[k]).map(k => `${NOMES[k]} ${taxaTxt(p.porTipo[k])}`).join(' · ') || '—';
+    const cls = Object.keys(CLASSES).filter(k => p.porClasse[k]).map(k => `${CLASSES[k]} ${taxaTxt(p.porClasse[k])}`).join(' · ') || '—';
+    return `<div class="placar-resumo" data-janela="${j}" style="flex:1;min-width:240px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);font-size:12.5px;line-height:1.5;">
+      <b>${j} meses:</b> ${p.avaliadas ? `<b class="placar-taxa">${taxaTxt({ n: p.avaliadas, acertos: p.acertos })}</b> de acerto` : 'nenhuma janela completa ainda'} · ${p.emAndamento} em andamento${p.semDado ? ` · ${p.semDado} sem dado` : ''}
+      <div class="placar-por-tipo">Por tipo: ${linhas}</div><div class="placar-por-classe">Por classe: ${cls}</div></div>`;
+  }).join('');
+  const it6 = {}, it12 = {};
+  res[6].itens.forEach(i => { it6[i.id] = i; });
+  res[12].itens.forEach(i => { it12[i.id] = i; });
+  let linhas = decs.filter(d => it6[d.id]).slice().sort((a, b) => String(b.data).localeCompare(String(a.data)) || String(a.id).localeCompare(String(b.id)));
+  if (window.__placarFiltro === 'erros') linhas = linhas.filter(d => it6[d.id].resultado === 'erro' || (it12[d.id] && it12[d.id].resultado === 'erro'));
+  const btn = (k, txt) => `<button class="placar-filtro" data-filtro="${k}" onclick="renderPlacar('${k}')" style="padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:${window.__placarFiltro === k ? 'var(--ink)' : 'var(--surface)'};color:${window.__placarFiltro === k ? 'var(--surface)' : 'var(--ink)'};font-size:12px;cursor:pointer;">${txt}</button>`;
+  el.innerHTML = `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">${resumo}</div>
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;font-size:12px;">${btn('todas', 'Todas')}${btn('erros', 'Só erros')}
+      <span style="color:var(--muted);">Antes de completar a janela o resultado aparece em cinza como "parcial" e não entra na taxa.</span></div>
+    <div style="overflow-x:auto;"><table class="placar-tabela" style="width:100%;border-collapse:collapse;font-size:12.5px;">
+      <thead><tr style="text-align:left;border-bottom:1px solid var(--line);"><th>Data</th><th>Ativo</th><th>Decisão</th><th>Preço</th><th>Teto / compra</th><th>Motivo</th><th>6 meses</th><th>12 meses</th></tr></thead>
+      <tbody>${linhas.map(d => `<tr data-id="${esc(d.id)}" style="border-bottom:1px solid var(--line);vertical-align:top;">
+        <td>${esc(String(d.data).split('-').reverse().join('/'))}</td><td><b>${esc(d.ticker)}</b></td><td>${esc(NOMES[d.decisao] || d.decisao)}</td>
+        <td>${brl(d.preco)}</td><td>${d.teto > 0 || d.compra > 0 ? `${brl(d.teto)} / ${brl(d.compra)}` : '—'}</td>
+        <td style="white-space:normal;min-width:220px;max-width:380px;">${esc(d.motivo || '')}${d.dossie ? `<br><a href="${esc(d.dossie)}" target="_blank" rel="noopener" style="font-size:11px;">dossiê</a>` : ''}</td>
+        <td style="white-space:normal;min-width:130px;">${cel(it6[d.id])}</td><td style="white-space:normal;min-width:130px;">${cel(it12[d.id])}</td></tr>`).join('') || '<tr><td colspan="8" style="color:var(--muted);padding:8px 0;">Nenhuma decisão neste filtro.</td></tr>'}</tbody>
+    </table></div>`;
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { try { window.renderPlacar(); } catch (e) { console.warn('Placar:', e); } });
+else setTimeout(() => { try { window.renderPlacar(); } catch (e) { console.warn('Placar:', e); } }, 0);
 window.toggleSaudePilar = toggleSaudePilar;
 window.extrairContextoSaudePainel = extrairContextoSaudePainel;
 
@@ -16001,6 +16280,205 @@ function atualizarCalculadoraMeta() {
 }
 window.atualizarCalculadoraMeta = atualizarCalculadoraMeta;
 
+/* ================= SPEC 016: CONTROLE AUTOMÁTICO DE IR (RENDA VARIÁVEL) =================
+   Apuração mensal a partir do Extrato (só leitura). O PM aqui serve só para IR (constituição III): nada desta seção vira
+   critério, aviso ou sugestão de compra ou venda. Parâmetros num lugar só, com vigência (mudou a lei ⇒ muda aqui). */
+window.REGRAS_IR = {
+  vigencia: '2026-01-01',
+  acoes: { aliquota: 0.15, isencaoVendasMes: 20000, prejuizoMesIsentoCompensa: true },  // units de ações contam como ações
+  etfBdr: { aliquota: 0.15, isencao: false },          // ETF de renda variável e BDR: 15% sem isenção; compensam com ações
+  fii: { aliquota: 0.20, isencao: null },              // FII e Fiagro
+  darf: { codigo: '6015', minimo: 10.00, vencimento: 'ultimo_dia_util_mes_seguinte' },
+  irrf: { aliquota: 0.00005, dispensaAte: 1.00 },      // "dedo-duro" 0,005% sobre as vendas; dispensado até R$ 1,00
+  pmConferir: { RECR11: 'PM 80,07 do cadastro inicial: conferir no extrato da corretora', RZAG11: 'PM 8,68 do cadastro inicial: conferir no extrato da corretora' },
+  chaveDarfPago: 'barsi-ir-darf-pago',                 // { "AAAA-MM": "AAAA-MM-DD" } — nunca no Extrato
+  chavePrejuizoInicial: 'barsi-ir-prejuizo-inicial'    // { acoes, fii } anterior a out/2026 (padrão 0)
+};
+window.fehmirCategoriaIR = function (l) {
+  const cat = String((l && l.cat) || '').toUpperCase();
+  const tk = String((l && l.ticker) || '').toUpperCase();
+  if (cat === 'FIIS' || cat === 'FII') return 'fii';
+  if (cat.startsWith('A')) return /^[A-Z]{4}3[2-5]$/.test(tk) ? 'etf_bdr' : 'acoes';
+  if (cat === 'ETFS' && /^[A-Z]{4}11$/.test(tk)) return 'etf_bdr';
+  if (cat === 'CRIPTO' || cat === 'ETFS' || cat === 'EXTERIOR' || cat === 'INTERNACIONAL') return 'fase2';
+  return 'ignorar';
+};
+window.fehmirVencimentoDarf = function (mesISO) {
+  const [a, m] = String(mesISO).slice(0, 7).split('-').map(Number);
+  const ultimo = new Date(Date.UTC(a, m + 1, 0, 12));
+  const iso = d => d.toISOString().slice(0, 10);
+  for (let i = 0; i < 10; i++) {
+    const s = iso(ultimo);
+    const util = typeof window.fehmirDiaUtilB3 === 'function' ? window.fehmirDiaUtilB3(s) : (ultimo.getUTCDay() % 6 !== 0);
+    if (util) return s;
+    ultimo.setUTCDate(ultimo.getUTCDate() - 1);
+  }
+  return iso(ultimo);
+};
+// PM com taxas por ticker (ordem do Extrato) e vendas apuradas; o mês fiscal da venda usa data_ir quando houver.
+window.fehmirPosicoesFiscais = function (extrato) {
+  const assistDataIr = {};
+  (window.FEHMIR_LANC_ASSIST || []).forEach(l => { if (l && l.id && l.data_ir) assistDataIr[l.id] = l.data_ir; });
+  const ops = (Array.isArray(extrato) ? extrato : []).map((l, i) => ({ l, i }))
+    .filter(o => o.l && /^(Compra|Reinvestimento|Venda)$/.test(String(o.l.tipo || '')) && o.l.ticker && o.l.data);
+  ops.sort((x, y) => (x.l.data < y.l.data ? -1 : x.l.data > y.l.data ? 1 : 0) || ((x.l.tipo === 'Venda') - (y.l.tipo === 'Venda')) || (x.i - y.i));
+  const pos = {}, vendas = [], fase2 = [], avisos = [];
+  const diasCompra = {};
+  ops.forEach(({ l }) => {
+    const c = window.fehmirCategoriaIR(l);
+    if (c === 'ignorar') return;
+    const tk = String(l.ticker).toUpperCase(), q = Number(l.quant) || 0, p = Number(l.preco) || 0;
+    const st = pos[tk] = pos[tk] || { ticker: tk, categoria: c, quant: 0, custoTotal: 0, pm: null, avisos: [] };
+    const av = txt => { if (!st.avisos.includes(txt)) st.avisos.push(txt); };
+    if (l.tipo !== 'Venda') {
+      st.quant += q;
+      st.custoTotal += q * p + (Number(l.taxa) || 0);
+      if (l.taxa === undefined || l.taxa === null || l.taxa === '') av('PM sem taxa de compra');
+      st.pm = st.quant > 0 ? st.custoTotal / st.quant : null;
+      (diasCompra[tk] = diasCompra[tk] || new Set()).add(l.data);
+      return;
+    }
+    const dataIr = l.data_ir || (l.id && assistDataIr[l.id]) || l.data;
+    const bruto = q * p, taxa = Number(l.taxa) || 0;
+    if (c === 'fase2') { fase2.push({ data: dataIr, ticker: tk, cat: l.cat, quant: q, precoVenda: p, valorBruto: bruto }); return; }
+    if (q > st.quant + 1e-9) av('venda maior que a posição no Extrato (evento societário sem lançamento?)');
+    const dayTrade = !!(diasCompra[tk] && diasCompra[tk].has(l.data));
+    if (dayTrade) av('day trade: conferir à mão');
+    const pm = st.quant > 0 ? st.custoTotal / st.quant : null;
+    const custo = pm != null ? q * pm : null;
+    vendas.push({ data: dataIr, dataLanc: l.data, ticker: tk, categoria: c, quant: q, precoVenda: p, valorBruto: bruto, taxas: taxa,
+      pm, custo, resultado: custo != null ? bruto - taxa - custo : null, dayTrade, semTaxaCompra: st.avisos.includes('PM sem taxa de compra') });
+    st.custoTotal -= custo || 0;
+    st.quant -= q;
+    if (st.quant <= 1e-9) { st.quant = 0; st.custoTotal = 0; st.pm = null; } else st.pm = st.custoTotal / st.quant;
+  });
+  Object.keys(window.REGRAS_IR.pmConferir || {}).forEach(tk => { if (pos[tk]) { const t = window.REGRAS_IR.pmConferir[tk]; if (!pos[tk].avisos.includes(t)) pos[tk].avisos.push(t); } });
+  Object.values(pos).forEach(st => { if (st.avisos.length) avisos.push({ ticker: st.ticker, avisos: st.avisos.slice() }); });
+  return { posicoes: pos, vendas, fase2, avisos };
+};
+// FR-004 a FR-008: meses fiscais com isenção, compensação por categoria, IRRF, DARF (mínimo e acúmulo) e vencimento.
+window.fehmirApurarIR = function (extrato, opts) {
+  const R = window.REGRAS_IR, o = opts || {};
+  const pf = window.fehmirPosicoesFiscais(extrato);
+  const ini = o.prejuizoInicial || {};
+  let prejA = Math.abs(Number(ini.acoes) || 0), prejF = Math.abs(Number(ini.fii) || 0), acum = 0;
+  const porMes = {};
+  pf.vendas.forEach(v => { const m = v.data.slice(0, 7); if (!o.ateMes || m <= o.ateMes) (porMes[m] = porMes[m] || []).push(v); });
+  const soma = (vs, f) => vs.reduce((s, v) => s + (f(v) || 0), 0);
+  const meses = Object.keys(porMes).sort().map(mes => {
+    const vs = porMes[mes];
+    const vAc = vs.filter(v => v.categoria === 'acoes'), vEt = vs.filter(v => v.categoria === 'etf_bdr'), vFi = vs.filter(v => v.categoria === 'fii');
+    const vendasIsencao = soma(vAc, v => v.valorBruto);
+    const lucroAcao = soma(vAc, v => v.resultado), lucroEtf = soma(vEt, v => v.resultado), lucroFii = soma(vFi, v => v.resultado);
+    const isento = vendasIsencao <= R.acoes.isencaoVendasMes;
+    const tribA = lucroEtf + (isento ? (lucroAcao < 0 && R.acoes.prejuizoMesIsentoCompensa ? lucroAcao : 0) : lucroAcao);
+    const prejAntesA = prejA, prejAntesF = prejF;
+    let baseA = 0, usadoA = 0, baseF = 0, usadoF = 0;
+    if (tribA < 0) prejA += -tribA; else { usadoA = Math.min(prejA, tribA); prejA -= usadoA; baseA = tribA - usadoA; }
+    if (lucroFii < 0) prejF += -lucroFii; else { usadoF = Math.min(prejF, lucroFii); prejF -= usadoF; baseF = lucroFii - usadoF; }
+    const irA = baseA * R.acoes.aliquota, irF = baseF * R.fii.aliquota;
+    let irrf = soma(vs, v => v.valorBruto) * R.irrf.aliquota;
+    if (irrf <= R.irrf.dispensaAte) irrf = 0;
+    const acumAnterior = acum;
+    const total = Math.max(0, irA + irF - irrf) + acumAnterior;
+    let darf = total, abaixoMinimo = false;
+    if (total < R.darf.minimo) { darf = 0; acum = total; abaixoMinimo = total > 0; } else acum = 0;
+    return {
+      mes, vendas: vs,
+      porCategoria: {
+        acoes: { vendasBrutas: soma(vAc.concat(vEt), v => v.valorBruto), vendasIsencao, vendasLiquidas: soma(vAc.concat(vEt), v => v.valorBruto - v.taxas),
+          lucro: lucroAcao + lucroEtf, lucroAcoes: lucroAcao, lucroEtfBdr: lucroEtf, isento, prejuizoAnterior: prejAntesA, prejuizoUsado: usadoA, base: baseA, ir: irA },
+        fii: { vendasBrutas: soma(vFi, v => v.valorBruto), vendasLiquidas: soma(vFi, v => v.valorBruto - v.taxas), lucro: lucroFii,
+          prejuizoAnterior: prejAntesF, prejuizoUsado: usadoF, base: baseF, ir: irF }
+      },
+      ir: irA + irF, irrf, darfAcumuladoAnterior: acumAnterior, darf, abaixoMinimo, acumulaProximo: acum,
+      vencimento: window.fehmirVencimentoDarf(mes), codigo: R.darf.codigo, prejuizoFinal: { acoes: prejA, fii: prejF }
+    };
+  });
+  return { meses, prejuizo: { acoes: prejA, fii: prejF }, darfAcumulado: acum, vendas: pf.vendas, fase2: pf.fase2, posicoes: pf.posicoes, avisos: pf.avisos };
+};
+// Vendas brutas de ações (com units, sem ETF/BDR) do mês — base da isenção de R$ 20 mil (FR-011: mesma conta em todo o painel)
+window.fehmirVendasIsencaoMes = function (extrato, mesISO) {
+  const pf = window.fehmirPosicoesFiscais(extrato);
+  return pf.vendas.filter(v => v.categoria === 'acoes' && v.data.slice(0, 7) === mesISO).reduce((s, v) => s + v.valorBruto, 0);
+};
+function _irLerJSON(k, d) { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+window.fehmirIrMarcarPago = function (mes, pago) {
+  const k = window.REGRAS_IR.chaveDarfPago, m = _irLerJSON(k, {});
+  if (pago) { const d = new Date(); m[mes] = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); } else delete m[mes];
+  try { localStorage.setItem(k, JSON.stringify(m)); } catch (e) {}
+  if (typeof window.renderIrMes === 'function') window.renderIrMes();
+};
+window.fehmirIrSalvarPrejuizoInicial = function () {
+  const a = parseFloat(String((document.getElementById('ir-prej-ini-acoes') || {}).value || '0').replace(',', '.')) || 0;
+  const f = parseFloat(String((document.getElementById('ir-prej-ini-fii') || {}).value || '0').replace(',', '.')) || 0;
+  try { localStorage.setItem(window.REGRAS_IR.chavePrejuizoInicial, JSON.stringify({ acoes: Math.abs(a), fii: Math.abs(f) })); } catch (e) {}
+  if (typeof window.renderIrMes === 'function') window.renderIrMes();
+};
+// FR-009/FR-010: cartão "IR do mês" (aba Extrato) e aviso de DARF (topo de Meus Ativos). opts: { extrato, mes, hoje } para teste.
+window.renderIrMes = function (opts) {
+  const o = opts || {};
+  const el = document.getElementById('ir-mes-body');
+  const pill = document.getElementById('ir-summary-pill');
+  const hojeD = new Date();
+  const hoje = o.hoje || (hojeD.getFullYear() + '-' + String(hojeD.getMonth() + 1).padStart(2, '0') + '-' + String(hojeD.getDate()).padStart(2, '0'));
+  const mesAtual = o.mes || hoje.slice(0, 7);
+  let extrato = o.extrato;
+  if (!extrato) { try { extrato = JSON.parse(localStorage.getItem(TRANSACOES_KEY) || 'null'); } catch (e) { extrato = null; } }
+  const R = window.REGRAS_IR;
+  const f2 = v => 'R$ ' + Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const br = iso => String(iso || '').split('-').reverse().join('/');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let avisoEl = document.getElementById('ir-darf-aviso');
+  if (!avisoEl) {
+    const aba = document.querySelector('.tabpanel[data-tab="ativos"]');
+    if (aba) { avisoEl = document.createElement('div'); avisoEl.id = 'ir-darf-aviso'; avisoEl.style.display = 'none'; aba.insertBefore(avisoEl, aba.firstChild); }
+  }
+  if (!Array.isArray(extrato) || !extrato.length) {
+    if (el) el.innerHTML = '<div class="ir-vazio" style="font-size:13px;color:var(--muted);">Sem dados para apurar (Extrato vazio).</div>';
+    if (pill) pill.textContent = 'sem dados';
+    if (avisoEl) { avisoEl.style.display = 'none'; avisoEl.innerHTML = ''; }
+    return null;
+  }
+  const apur = window.fehmirApurarIR(extrato, { prejuizoInicial: o.prejuizoInicial || _irLerJSON(R.chavePrejuizoInicial, { acoes: 0, fii: 0 }) });
+  const pagos = o.pagos || _irLerJSON(R.chaveDarfPago, {});
+  const mAtual = apur.meses.find(m => m.mes === mesAtual) || null;
+  const anteriores = apur.meses.filter(m => m.mes <= mesAtual);
+  const prejNoMes = anteriores.length ? anteriores[anteriores.length - 1].prejuizoFinal : { acoes: apur.prejuizo.acoes, fii: apur.prejuizo.fii };
+  const pendentes = apur.meses.filter(m => m.darf > 0 && !pagos[m.mes] && m.mes < mesAtual).map(m => Object.assign({}, m, { vencido: hoje > m.vencimento }));
+  const vendasMesTxt = mAtual
+    ? `vendas brutas ${f2(mAtual.porCategoria.acoes.vendasBrutas + mAtual.porCategoria.fii.vendasBrutas)} (ações ${f2(mAtual.porCategoria.acoes.vendasBrutas)} bruto${mAtual.porCategoria.acoes.isento ? ', isento até R$ 20 mil' : ', acima de R$ 20 mil'} · FIIs ${f2(mAtual.porCategoria.fii.vendasLiquidas)} líquido)`
+    : 'nenhuma venda';
+  const darfTxt = mAtual ? `DARF previsto ${f2(mAtual.darf)} (vence ${br(mAtual.vencimento)})${mAtual.abaixoMinimo ? ` · abaixo de R$ 10: acumula para o próximo DARF (${f2(mAtual.acumulaProximo)})` : ''}` : `DARF previsto ${f2(0)}`;
+  const avisoHtml = pendentes.map(m => `<div class="ir-aviso-darf" data-mes="${m.mes}" style="padding:9px 12px;margin:0 0 8px;border-radius:8px;border:1px solid ${m.vencido ? '#b91c1c' : '#d97706'};background:color-mix(in srgb, ${m.vencido ? '#b91c1c' : '#d97706'} 10%, transparent);font-size:13px;">
+      ${m.vencido ? '⛔ <b>DARF vencido</b>' : '⚠️ <b>DARF a pagar</b>'}: DARF de <b>${f2(m.darf)}</b>, código ${esc(m.codigo)}, vence ${br(m.vencimento)} (apuração de ${br(m.mes)}).
+      <button onclick="fehmirIrMarcarPago('${m.mes}', true)" style="margin-left:8px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px;cursor:pointer;">paguei</button></div>`).join('');
+  if (avisoEl) { avisoEl.style.display = avisoHtml ? 'block' : 'none'; avisoEl.innerHTML = avisoHtml; }
+  if (pill) pill.textContent = pendentes.length ? `DARF ${f2(pendentes[0].darf)} a pagar` : `prejuízo FII ${f2(prejNoMes.fii)}`;
+  if (!el) return apur;
+  const NOMECAT = { acoes: 'Ações', etf_bdr: 'ETF/BDR', fii: 'FII' };
+  const linhasVendas = (mAtual ? mAtual.vendas : []).map(v => `<tr><td>${br(v.data)}</td><td><b>${esc(v.ticker)}</b></td><td>${NOMECAT[v.categoria]}</td><td>${v.quant} × ${f2(v.precoVenda)}</td><td>${f2(v.taxas)}</td><td>${v.pm != null ? f2(v.pm) : '—'}</td>
+    <td style="color:${v.resultado == null ? 'var(--muted)' : v.resultado >= 0 ? '#047857' : '#b91c1c'};font-weight:700;">${v.resultado == null ? 'sem PM' : f2(v.resultado)}</td></tr>`).join('');
+  const linhasMeses = apur.meses.slice().reverse().map(m => `<tr data-mes="${m.mes}"><td>${br(m.mes)}</td><td>${f2(m.porCategoria.acoes.vendasIsencao)}${m.porCategoria.acoes.isento ? ' (isento)' : ''}</td><td>${f2(m.porCategoria.acoes.lucro)}</td><td>${f2(m.porCategoria.fii.lucro)}</td><td>${f2(m.ir)}</td><td>${f2(m.darf)}${m.abaixoMinimo ? ' (acumula)' : ''}${m.darf > 0 ? (pagos[m.mes] ? ' ✔ pago' : '') : ''}</td><td>${f2(m.prejuizoFinal.acoes)} / ${f2(m.prejuizoFinal.fii)}</td></tr>`).join('');
+  const avisosPm = apur.avisos.map(a => `${esc(a.ticker)}: ${a.avisos.map(esc).join('; ')}`).join(' · ');
+  const ini = _irLerJSON(R.chavePrejuizoInicial, { acoes: 0, fii: 0 });
+  el.innerHTML = `${avisoHtml}
+    <div class="ir-mes-resumo" style="font-size:14px;line-height:1.6;margin-bottom:8px;"><b>Mês atual (${br(mesAtual)}):</b> ${vendasMesTxt}; ${darfTxt}.</div>
+    <div class="ir-prejuizo" style="font-size:13px;margin-bottom:10px;">Prejuízo disponível a compensar: <b>Ações ${f2(prejNoMes.acoes)}</b> · <b>FII ${f2(prejNoMes.fii)}</b> <span style="color:var(--muted);">(cada categoria só compensa a própria; sem prazo)</span></div>
+    <div style="overflow-x:auto;"><table class="ir-vendas" style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:10px;"><thead><tr style="text-align:left;"><th>Data (IR)</th><th>Ativo</th><th>Categoria</th><th>Venda</th><th>Taxas</th><th>PM (só IR)</th><th>Resultado</th></tr></thead>
+      <tbody>${linhasVendas || '<tr><td colspan="7" style="color:var(--muted);">Nenhuma venda de ações ou FIIs neste mês.</td></tr>'}</tbody></table></div>
+    <details style="font-size:12.5px;margin-bottom:8px;"><summary>Histórico mensal (vendas de ações para a isenção, resultado, IR, DARF e prejuízo acumulado ações / FII)</summary>
+      <div style="overflow-x:auto;"><table class="ir-meses" style="width:100%;border-collapse:collapse;"><thead><tr style="text-align:left;"><th>Mês</th><th>Vendas ações</th><th>Resultado ações</th><th>Resultado FII</th><th>IR</th><th>DARF</th><th>Prejuízo ações / FII</th></tr></thead><tbody>${linhasMeses}</tbody></table></div></details>
+    ${apur.fase2.length ? `<div class="ir-fase2" style="font-size:12.5px;margin-bottom:8px;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;"><b>Exterior e cripto (fase 2):</b> regra diferente, entra na fase 2. Só registro: ${apur.fase2.map(v => `${br(v.data)} ${esc(v.ticker)} ${f2(v.valorBruto)}`).join(' · ')}</div>` : ''}
+    ${avisosPm ? `<div class="ir-avisos" style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Avisos (sem inventar valor): ${avisosPm}</div>` : ''}
+    <div style="font-size:12px;color:var(--muted);">Prejuízo anterior a out/2026: ações <input id="ir-prej-ini-acoes" value="${Number(ini.acoes || 0).toFixed(2)}" style="width:80px;"> FII <input id="ir-prej-ini-fii" value="${Number(ini.fii || 0).toFixed(2)}" style="width:80px;">
+      <button onclick="fehmirIrSalvarPrejuizoInicial()" style="padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px;cursor:pointer;">salvar</button>
+      · DARF código ${esc(R.darf.codigo)}, vence no último dia útil do mês seguinte; abaixo de R$ ${String(R.darf.minimo.toFixed(2)).replace('.', ',')} acumula. Regras vigentes desde ${br(R.vigencia)}.</div>`;
+  return apur;
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(() => { try { window.renderIrMes(); } catch (e) { console.warn('IR:', e); } }, 0));
+else setTimeout(() => { try { window.renderIrMes(); } catch (e) { console.warn('IR:', e); } }, 0);
+
 /* ================= 4. LIVRO DE TRANSAÇÕES & HISTÓRICO (TRADE LOG) ================= */
 const TRANSACOES_KEY = "barsi-transacoes-v2";
 
@@ -16166,7 +16644,7 @@ function carregarExtrato() {
 
 /* ================= SINCRONIZAÇÃO PAINEL -> ARQUIVO (Rodada 19 Parte B) ================= */
 function fehmirSerializarLancPainel(lista) {
-  const camposPermitidos = ['id', 'data', 'tipo', 'ticker', 'cat', 'quant', 'preco', 'taxa', 'total', 'moeda', 'cambio', 'destino', 'pagoCom', 'nota'];
+  const camposPermitidos = ['id', 'data', 'data_ir', 'tipo', 'ticker', 'cat', 'quant', 'preco', 'taxa', 'total', 'moeda', 'cambio', 'destino', 'pagoCom', 'nota'];
   const filtrados = (lista || [])
     .filter(it => it && it.origem !== 'assistente')
     .map(it => {
@@ -16425,6 +16903,7 @@ function onExtratoBuscaInput(val) {
 window.onExtratoBuscaInput = onExtratoBuscaInput;
 
 function renderExtrato() {
+  setTimeout(() => { try { if (typeof window.renderIrMes === 'function') window.renderIrMes(); } catch (e) { console.warn('IR:', e); } }, 0);   // Spec 016
   const tbody = document.getElementById('tbody-extrato-transacoes');
   if (!tbody) return;
   const lista = carregarExtrato();
@@ -21220,9 +21699,10 @@ initCollapsibleBlocks();
     const bruto = n * r.preco;
     let ir = 0, irTxt;
     if (r.classe === "fii") {
-      ir = Math.max(0, (r.preco - (r.pm || r.preco)) * n) * 0.20;
-      irTxt = ir > 0 ? "IR FII 20% ≈ " + fR(ir) + " (DARF até o último dia útil do mês seguinte)" : "Sem IR (sem ganho sobre o PM)";
-    } else irTxt = "Ações: isento se o total vendido no mês ficar ≤ R$ 20 mil";
+      const RIR = window.REGRAS_IR || { fii: { aliquota: 0.20 }, acoes: { isencaoVendasMes: 20000 }, darf: { codigo: "6015" } };   // Spec 016 (FR-011)
+      ir = Math.max(0, (r.preco - (r.pm || r.preco)) * n) * RIR.fii.aliquota;
+      irTxt = ir > 0 ? "IR FII " + Math.round(RIR.fii.aliquota * 100) + "% ≈ " + fR(ir) + " antes de compensar prejuízo de FII (DARF " + RIR.darf.codigo + " até o último dia útil do mês seguinte; veja IR do mês no Extrato)" : "Sem IR (sem ganho sobre o PM)";
+    } else irTxt = "Ações: isento se o total vendido no mês ficar ≤ R$ " + ((window.REGRAS_IR && window.REGRAS_IR.acoes.isencaoVendasMes) || 20000).toLocaleString("pt-BR");
     const linhas = ["<b>" + t1 + "</b> a mercado agora (~" + fR(r.preco) + ")"];
     if (t2 > 0) linhas.push("<b>" + t2 + "</b> com ordem limitada em <b>" + fR(r.preco * 1.05) + "</b> (+5%, se o rali continuar) e stop em <b>" + fR(r.preco * 0.93) + "</b> (−7%, se virar)");
     return { html: "Vender <b>" + n + "</b> de " + r.q + ": " + linhas.join("; ") + ".<br>Bruto ≈ <b>" + fR(bruto) + "</b> · " + irTxt + ". O PM só entra no cálculo do IR, nunca na decisão.", bruto, ir };
@@ -23032,13 +23512,13 @@ body.nav-collapsed .side-nav .sn-foot{width:48px}
 
 /* ===== Sub-abas da carteira (11/10/2026): a página mostra só a sub-aba escolhida ===== */
 var CARTEIRA_VIEWS = {
-  geral: ["panel-alertas-analista", "panel-saude-carteira", "panel-visao-geral", "panel-meus-ativos", "mc-alerta-reserva", "mc-stat-grid", "panel-eventos"],
+  geral: ["panel-alertas-analista", "panel-saude-carteira", "panel-placar", "panel-visao-geral", "panel-meus-ativos", "mc-alerta-reserva", "mc-stat-grid", "panel-eventos"],
   rentabilidade: ["panel-rentabilidade"],
   acoes: ["panel-base", "panel-fora"],
   fiis: ["panel-fiis"],
   proventos: ["panel-proventos-ward", "panel-proventos-eventos", "panel-calendario-dividendos"],
   rebal: ["panel-rebalanceamento", "mc-callout-aporte"],
-  extrato: ["sec-carteira-extrato"],
+  extrato: ["panel-ir-mes", "sec-carteira-extrato"],
   intl: ["panel-intl"],
   cripto: ["panel-cripto"],
   caixa: ["panel-caixa-rf"]
@@ -28218,12 +28698,14 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     const ev = document.getElementById('panel-eventos');
     if (ma && al) ma.after(al);
     if (al && sa) al.after(sa);
-    if (sa && ev) sa.after(ev);
+    const pl = document.getElementById('panel-placar');   // Spec 015: Placar logo depois da Saúde, também recolhido
+    if (sa && pl) sa.after(pl);
+    if ((pl || sa) && ev) (pl || sa).after(ev);
     ['mc-stat-grid', 'mc-alerta-reserva'].forEach(id => {
       const el = document.getElementById(id); if (el) el.style.display = 'none';
       if (typeof CARTEIRA_VIEWS !== 'undefined') CARTEIRA_VIEWS.geral = CARTEIRA_VIEWS.geral.filter(x => x !== id);
     });
-    [sa, ev].forEach(el => { if (el && !el.classList.contains('is-collapsed') && typeof toggleBlockCollapse === 'function') toggleBlockCollapse(el.id); });
+    [sa, pl, ev].forEach(el => { if (el && !el.classList.contains('is-collapsed') && typeof toggleBlockCollapse === 'function') toggleBlockCollapse(el.id); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(reorganizar, 0)); else setTimeout(reorganizar, 0);
 })();
@@ -28251,8 +28733,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     concentracaoMax: 7,
     realizarFator: 1.10,
     trocaGanhoMinPP: 1.5,
-    isencaoMes: 20000,
-    irFii: 0.20,
+    isencaoMes: (window.REGRAS_IR && window.REGRAS_IR.acoes.isencaoVendasMes) || 20000,   // Spec 016 (FR-011): fonte única REGRAS_IR
+    irFii: (window.REGRAS_IR && window.REGRAS_IR.fii.aliquota) || 0.20,
     nucleoRe: /^(Bancos|Seguradora|El[ée]tric|Transmiss|[ÁA]gua\s*(?:&|\/|e)?\s*Saneamento|Saneamento)/i
   };
   window.COMPOUNDER_PARAMS = COMPOUNDER_PARAMS;
@@ -28526,6 +29008,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   function vendasAcoesMes(mesISO) {
     let ex = [];
     try { ex = typeof carregarExtrato === "function" ? carregarExtrato() : []; } catch (e) { ex = []; }
+    // Spec 016 (FR-011): mesma conta da apuração de IR — valor bruto (quant × preço) de ações e units, sem ETF/BDR, na data do IR
+    if (typeof window.fehmirVendasIsencaoMes === "function") return window.fehmirVendasIsencaoMes(ex, mesISO);
     return ex.filter(x => x && /^venda$/i.test(String(x.tipo || "")) && String(x.cat || "").toUpperCase().startsWith("A") && String(x.data || "").slice(0, 7) === mesISO)
       .reduce((s, x) => s + (Number(x.total) || (Number(x.quant) || 0) * (Number(x.preco) || 0)), 0);
   }

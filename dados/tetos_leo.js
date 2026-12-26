@@ -1,7 +1,16 @@
 /* Tetos e faixas de entrada do Léo (Geração Dividendos) extraídos de transcrições, notas A–T e dossiês.
-   Uso exclusivamente comparativo para ações fora de Commodities e FIIs (Rodada 33, Parte A2). */
+   Uso exclusivamente comparativo para ações fora de Commodities e FIIs (Rodada 33, Parte A2).
+   Campos opcionais (spec 014):
+     compra       preço máximo de compra dito pelo Léo (R$)
+     margem       margem de segurança que ele usou para chegar à compra (%)
+     data_compra  data (AAAA-MM-DD) em que ele falou a compra, quando diferente de `data`
+     conferido    true = valor conferido contra transcrição/dossiê; false = proposta automática "a conferir"
+                  (nunca entra em alerta; o painel só mostra na Ficha)
+     anteriores   histórico [{teto|compra, data, video, timestamp}] dos valores substituídos
+   window.FEHMIR_TETOS_LEO_PROPOSTAS: propostas do robô (tools/transcricao/tetos_leo.py propor), todas
+   conferido:false até `tetos_leo.py aprovar <id>`. Só título do vídeo, data e timestamp (sem trecho). */
 window.FEHMIR_TETOS_LEO_META = {
-  gerado: "2026-11-25",
+  gerado: "2026-12-26",
   fonte: "Transcrições Geração Dividendos (66 arquivos), notas A–T, MANUAL-ANALISE.md e dossiês",
   regra: "Fora de Commodities, valores exibidos apenas como referência/comparação na Ficha; divergência > 20% gera aviso."
 };
@@ -17,7 +26,8 @@ window.FEHMIR_TETOS_LEO = {
     faixa_entrada: "Compra óbvia R$ 50–55 (margem 20% = R$ 48,00; em 23/11 citou R$ 57 interessante)",
     data: "2026-10-30",
     video: "Vale voltou a ficar barata? Vale a pena comprar agora?",
-    timestamp: "[27:52–32:37]"
+    timestamp: "[27:52–32:37]",
+    conferido: true
   },
   "PETR4": {
     t: "PETR4", classe: "acao",
@@ -29,7 +39,8 @@ window.FEHMIR_TETOS_LEO = {
     faixa_entrada: "Não aporta a R$ 43,50 exigindo 10% DY",
     data: "2026-11-11",
     video: "Por que a Petrobras de hoje paga muito menos dividendos que antes?",
-    timestamp: "[35:12–44:00]"
+    timestamp: "[35:12–44:00]",
+    conferido: true
   },
   "ITSA4": {
     t: "ITSA4", classe: "acao",
@@ -46,14 +57,15 @@ window.FEHMIR_TETOS_LEO = {
   "ITUB4": {
     t: "ITUB4", classe: "acao",
     teto: 44.85,
-    metodo: "DCF clássico (atualizado 10/12; Bazin projetivo 8% R$ 35–40)",
+    metodo: "DCF (Ward)",
     taxa_ou_k: "Prêmio 2% sobre cupom (g=6% 4a, perp. 3%)",
     dpa_ou_lucro: "LL R$ 49,0 bi; ~16% margem de segurança a R$ 38,45",
     g: "6% a.a. (4 anos) + 3% perp.",
     faixa_entrada: "Margem de segurança ~16% a R$ 38,45 (teto R$ 44,85 em 10/12)",
     data: "2026-12-10",
     video: "BRADESCO OU ITAÚ: QUAL A MELHOR OPORTUNIDADE PARA INVESTIR HOJE?",
-    timestamp: "[18:27–20:02]"
+    timestamp: "[18:27–20:02]",
+    conferido: true
   },
   "BBSE3": {
     t: "BBSE3", classe: "acao",
@@ -110,10 +122,19 @@ window.FEHMIR_TETOS_LEO = {
     taxa_ou_k: "k=20%",
     dpa_ou_lucro: "LL 2026 R$ 10 bi (+5% 2027 → R$ 14 bi em 2030)",
     g: "gradual até 2030",
-    faixa_entrada: "Compra ≤ R$ 13,69 (\"não compro acima de R$ 14\")",
+    faixa_entrada: "Compra ≤ R$ 12,88 (margem 20% sobre o teto de R$ 16,11)",
     data: "2026-11-12",
     video: "A real situação de BBAS3: o pior ainda está por vir",
-    timestamp: "[28:57–31:23]"
+    timestamp: "[28:57–31:23]",
+    compra: 12.88,
+    margem: 20,
+    data_compra: "2026-12-18",
+    video_compra: "Louise Barsi mudou de ideia sobre Banco do Brasil? | REACT",
+    timestamp_compra: "[37:35–39:12]",
+    conferido: true,
+    anteriores: [
+      { compra: 13.69, data: "2026-11-12", video: "A real situação de BBAS3: o pior ainda está por vir", timestamp: "[28:57–31:23]", nota: "Compra ≤ R$ 13,69 (\"não compro acima de R$ 14\")" }
+    ]
   },
   "ABCB4": {
     t: "ABCB4", classe: "acao",
@@ -249,27 +270,38 @@ window.FEHMIR_TETOS_LEO = {
   },
   "KLBN11": {
     t: "KLBN11", classe: "acao",
-    teto: 16.50,
-    metodo: "FCD citado em dossiê (faixa R$ 16–17)",
+    teto: 16.48,
+    metodo: "Projetivo (FCD)",
     taxa_ou_k: "—",
     dpa_ou_lucro: "EBITDA ajustado / alavancagem Puma II",
     g: "—",
-    faixa_entrada: "Faixa histórica equivalente a KLBN4 R$ 2,50–3,30",
-    data: "2025-10-18",
-    video: "Dossiê KLBN4.md (Membros #6 18/10/25)",
-    timestamp: "[37:32]"
+    faixa_entrada: "Só aumenta com margem de 25% (≈ R$ 12,36; KLBN4 ≈ R$ 2,10–2,20)",
+    data: "2026-12-14",
+    video: "Klabin abaixo de R$ 3! É momento de investir?",
+    timestamp: "[31:54–32:43]",
+    compra: 12.36,
+    margem: 25,
+    conferido: true,
+    anteriores: [
+      { teto: 16.50, data: "2025-10-18", video: "Dossiê KLBN4.md (Membros #6 18/10/25)", timestamp: "[37:32]", metodo: "FCD citado em dossiê (faixa R$ 16–17)" }
+    ]
   },
   "KLBN4": {
     t: "KLBN4", classe: "acao",
     teto: 3.30,
-    metodo: "Referência de faixa unitária Léo (1/5 da KLBN11 R$ 16,50)",
+    metodo: "Projetivo (FCD) da KLBN11 ÷ 5 (16,48 ÷ 5)",
     taxa_ou_k: "—",
     dpa_ou_lucro: "—",
     g: "—",
-    faixa_entrada: "\"R$ 3,50 é barato para Klabin\" (Membros #6)",
-    data: "2025-10-18",
-    video: "Membros #6: Na minha opinião essa carteira tem muitos ativos",
-    timestamp: "[37:32]"
+    faixa_entrada: "Compra ≈ R$ 2,47 (12,36 ÷ 5); no vídeo: \"R$ 2,10, R$ 2,20 na preferencial\"",
+    data: "2026-12-14",
+    video: "Klabin abaixo de R$ 3! É momento de investir?",
+    timestamp: "[31:54–32:43]",
+    compra: 2.47,
+    margem: 25,
+    anteriores: [
+      { teto: 3.30, data: "2025-10-18", video: "Membros #6: Na minha opinião essa carteira tem muitos ativos", timestamp: "[37:32]", metodo: "Referência de faixa unitária Léo (1/5 da KLBN11 R$ 16,50)" }
+    ]
   },
   "CXSE3": {
     t: "CXSE3", classe: "acao",
@@ -394,3 +426,6 @@ window.FEHMIR_TETOS_LEO = {
     timestamp: "[41:30–43:06]"
   }
 };
+
+window.FEHMIR_TETOS_LEO_PROPOSTAS = [
+];

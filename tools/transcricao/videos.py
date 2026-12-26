@@ -234,6 +234,13 @@ def transcrever(vid, motivo="pedido manual", dica_canal=None):
         log(f"  ✔ {arq.relative_to(RAIZ)} ({fonte}) · ficha: {fp.name}")
     except Exception as ex:
         log(f"  ✔ {arq.relative_to(RAIZ)} ({fonte}) · aviso ficha: {str(ex)[:100]}")
+    # spec 014: vídeo do Léo ⇒ propostas de teto/compra "a conferir" (nunca quebra o radar)
+    try:
+        if "geracao dividendos" in _norm_txt(info.get("channel") or ""):
+            import tetos_leo
+            tetos_leo.propor([arq])
+    except Exception as ex:  # noqa: BLE001
+        log(f"  aviso tetos do Léo: {str(ex)[:100]}")
     return arq
 
 
