@@ -1,7 +1,7 @@
 // Regras manuais de alerta do Painel Barsi (Rodada 32-B)
 // CMIG4, VALE3 e PMLL11 foram omitidos conforme revisão 32: o robô cobre automaticamente via preço <= compra do dados/tetos.js.
 window.FEHMIR_ALERTAS_REGRAS = {
-  atualizado: "2026-11-29",
+  atualizado: "2026-12-25",
   // Regra de oportunidade em Renda Fixa longo prazo (Rodada 41 — fonte única para painel e alertas.py).
   rendaFixa: {
     ipcaEsperado: 5.2,        // Focus/IPCA corrente; o Claude atualiza (30/11/26: Focus IPCA 2027 5,19%, 7ª alta; era 4,6)
@@ -27,9 +27,36 @@ window.FEHMIR_ALERTAS_REGRAS = {
       ticker: "VISC11",
       tipo: "compra",
       condicao: "<=",
-      valor: 91.65,
-      texto: "até 2 cotas (reposição de shopping)",
-      fonte: "dossiê VISC11 / Rodada 31"
+      valor: 98.50,
+      texto: "1–2 cotas (shopping; recorrente pós-venda R$ 0,73 ⇒ teto ~R$ 98,5). Se o RG de dez/26 mostrar recorrente ≥ R$ 0,80 sem ganho de venda, o gatilho sobe para R$ 103,50",
+      fonte: "dossiê VISC11 25/12/2026 (RG nov/26)"
+    },
+    {
+      id: "manual:VALE3:compra1",
+      ticker: "VALE3",
+      tipo: "compra",
+      condicao: "<=",
+      valor: 50.00,
+      texto: "escada de giro, 1ª ação (aporte óbvio do Léo; ~15% de margem com minério ~US$ 90). Máx. 3% da carteira na VALE3",
+      fonte: "aprovado pelo Felipe 25/12/2026 · dossiê VALE3"
+    },
+    {
+      id: "manual:VALE3:compra2",
+      ticker: "VALE3",
+      tipo: "compra",
+      condicao: "<=",
+      valor: 46.80,
+      texto: "escada de giro, 2ª ação (20% de margem com minério ~US$ 90)",
+      fonte: "aprovado pelo Felipe 25/12/2026 · dossiê VALE3"
+    },
+    {
+      id: "manual:VALE3:compra3",
+      ticker: "VALE3",
+      tipo: "compra",
+      condicao: "<=",
+      valor: 41.00,
+      texto: "escada de giro, 3ª ação (minério em estresse)",
+      fonte: "aprovado pelo Felipe 25/12/2026 · dossiê VALE3"
     },
     {
       id: "manual:TAEE11:compra",

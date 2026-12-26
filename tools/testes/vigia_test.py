@@ -167,7 +167,12 @@ def test_todas_checagens_v1_a_v6_e_estado() -> None:
         assert len(enviadas) == 1, f"Esperava exatamente 1 envio (nao repetir na 2a rodada), obteve {len(enviadas)}"
 
         msg = enviadas[0]
-        assert msg.startswith("🔎 Vigia 21/12:"), f"Cabecalho inesperado: {msg}"
+        linhas_msg = msg.split("\n")
+        assert linhas_msg[0] == vigia.CABECALHO_VIGIA, f"1a linha inesperada: {msg}"
+        assert linhas_msg[1].startswith("🔎 Vigia 21/12:"), f"Cabecalho inesperado: {msg}"
+        # Rodada 56 A.1: SUZB3 (fora da carteira, sem compra) e KLBN11/KLBN4 (fora da carteira) ficam fora do Telegram
+        assert "SUZB3" not in msg and "KLBN11" not in msg, f"Ativo fora da carteira foi ao Telegram: {msg}"
+        assert "CMIG4" in msg and "BBSE3" in msg and "mercado.js" in msg, f"Faltou item da carteira/robo: {msg}"
 
         dados_vigia = alertas.ler_js_json(d / "vigia.js", "FEHMIR_VIGIA")
         itens = dados_vigia["itens"]
@@ -237,9 +242,92 @@ def test_foto_do_estado_pega_rodada_publicada() -> None:
         assert foto.get("tetos", {}).get("SUZB3", {}).get("teto") == 89.46, "foto nao foi atualizada"
 
 
+def _rodar(d: Path, antes: Path, depois: Path, hoje: str) -> list[str]:
+    enviadas: list[str] = []
+    with mock.patch.object(alertas, "enviar_telegram", side_effect=lambda _t, _c, msg: enviadas.append(msg)):
+        with mock.patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "fake", "TELEGRAM_CHAT_ID": "123"}):
+            rc = vigia.main([
+                "--antes", str(antes), "--depois", str(depois), "--dados-dir", str(d),
+                "--saida-js", str(d / "vigia.js"), "--estado", str(d / "vigia_estado.json"), "--hoje", hoje,
+            ])
+    assert rc == 0
+    return enviadas
+
+
+def test_r56_foto_23_24_dez_sem_jall3_pine4() -> None:
+    """Rodada 56 A.4: valores reais de JALL3/PINE4 nos tetos.js de 23/12 (acade6d) e 24/12 (de60b0e)."""
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        _gravar_metas_robos(d, mercado="2026-12-23 22:45", historico="2026-12-24 01:35", cvm="2026-12-19 16:05", fii="2026-12-20 15:30")
+        antes, depois = d / "antes.js", d / "depois.js"
+        carteira = {"ITSA4": 11, "TAEE11": 4}
+        comum = {
+            "ITSA4": {"teto": 14.46, "compra": 13.01, "preco": 12.70, "data": "2026-12-22", "metodo": "Bazin"},
+            "TAEE11": {"teto": 33.10, "compra": 31.45, "preco": 34.00, "data": "2026-12-22", "metodo": "Bazin projetivo"},
+        }
+        tetos_ant = dict(comum, **{
+            "JALL3": {"teto": 0.07, "compra": 0.06, "preco": 2.01, "data": "2026-12-22", "metodo": "Graham"},
+            "PINE4": {"teto": 2.80, "compra": 2.24, "preco": 11.17, "data": "2026-12-22", "metodo": "Bazin projetivo"},
+        })
+        tetos_dep = dict(comum, **{
+            "JALL3": {"teto": 1.41, "compra": 1.13, "preco": 2.13, "data": "2026-12-23", "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)"},
+            "PINE4": {"teto": 4.39, "compra": 3.95, "preco": 11.50, "data": "2026-12-23", "metodo": "Bazin projetivo"},
+        })
+        _gravar_tetos(antes, gerado="2026-12-23 03:28", carteira=carteira, tetos=tetos_ant)
+        _gravar_tetos(depois, gerado="2026-12-24 03:33", carteira=carteira, tetos=tetos_dep)
+        enviadas = _rodar(d, antes, depois, "2026-12-24")
+        assert enviadas == [], f"JALL3/PINE4 nao podem ir ao Telegram: {enviadas}"
+        itens = alertas.ler_js_json(d / "vigia.js", "FEHMIR_VIGIA")["itens"]
+        v1 = sorted(x["ticker"] for x in itens if x["cod"] == "V1")
+        assert v1 == ["JALL3", "PINE4"], f"V1 continua no vigia.js: {itens}"
+        assert all(x["telegram"] is False for x in itens if x["ticker"] in ("JALL3", "PINE4")), itens
+
+
+def test_r56_egie3_virou_compra_gera_v7() -> None:
+    """Rodada 56 A.3/A.4: EGIE3 20,13 -> 29,00 com o preco <= compra gera V7 e vai ao Telegram (fora da carteira)."""
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        _gravar_metas_robos(d, mercado="2026-12-23 22:45", historico="2026-12-24 01:35", cvm="2026-12-19 16:05", fii="2026-12-20 15:30")
+        antes, depois = d / "antes.js", d / "depois.js"
+        carteira = {"ITSA4": 11}
+        base = {"ITSA4": {"teto": 14.46, "compra": 13.01, "preco": 12.70, "data": "2026-12-23", "metodo": "Bazin"}}
+        # Preco 25,99 (o de 22/12): abaixo da compra 26,10
+        _gravar_tetos(antes, gerado="2026-12-23 03:28", carteira=carteira, tetos=dict(base, EGIE3={
+            "teto": 20.13, "compra": 18.12, "preco": 25.99, "data": "2026-12-22", "metodo": "Bazin projetivo"}))
+        _gravar_tetos(depois, gerado="2026-12-24 03:33", carteira=carteira, tetos=dict(base, EGIE3={
+            "teto": 29.00, "compra": 26.10, "preco": 25.99, "data": "2026-12-23", "metodo": "Bazin projetivo"}))
+        enviadas = _rodar(d, antes, depois, "2026-12-24")
+        assert len(enviadas) == 1, enviadas
+        assert enviadas[0].split("\n")[0] == vigia.CABECALHO_VIGIA, enviadas[0]
+        assert "V7 EGIE3 teto subiu 44% e virou compra — conferir premissa" in enviadas[0], enviadas[0]
+        assert "V1 EGIE3" in enviadas[0], "o V1 do mesmo ativo vai junto (ativo virou compra)"
+
+        # Mesmo salto com o preco de 23/12 (26,19 > compra 26,10): nao virou compra, nada vai ao Telegram
+        d2 = d / "b"; d2.mkdir()
+        _gravar_metas_robos(d2, mercado="2026-12-23 22:45", historico="2026-12-24 01:35", cvm="2026-12-19 16:05", fii="2026-12-20 15:30")
+        _gravar_tetos(depois, gerado="2026-12-24 03:33", carteira=carteira, tetos=dict(base, EGIE3={
+            "teto": 29.00, "compra": 26.10, "preco": 26.19, "data": "2026-12-23", "metodo": "Bazin projetivo"}))
+        enviadas2 = _rodar(d2, antes, depois, "2026-12-24")
+        assert enviadas2 == [], enviadas2
+        itens2 = alertas.ler_js_json(d2 / "vigia.js", "FEHMIR_VIGIA")["itens"]
+        assert not any(x["cod"] == "V7" for x in itens2) and any(x["cod"] == "V1" for x in itens2), itens2
+
+        # Alta de 22% (abaixo do limiar do V1) que vira compra: so o V7
+        d3 = d / "c"; d3.mkdir()
+        _gravar_metas_robos(d3, mercado="2026-12-23 22:45", historico="2026-12-24 01:35", cvm="2026-12-19 16:05", fii="2026-12-20 15:30")
+        _gravar_tetos(antes, gerado="2026-12-23 03:28", carteira=carteira, tetos=dict(base, XPTO3={
+            "teto": 10.00, "compra": 9.00, "preco": 9.50, "data": "2026-12-22", "metodo": "Bazin"}))
+        _gravar_tetos(depois, gerado="2026-12-24 03:33", carteira=carteira, tetos=dict(base, XPTO3={
+            "teto": 12.20, "compra": 10.98, "preco": 9.50, "data": "2026-12-23", "metodo": "Bazin"}))
+        enviadas3 = _rodar(d3, antes, depois, "2026-12-24")
+        assert len(enviadas3) == 1 and "V7 XPTO3 teto subiu 22%" in enviadas3[0] and "V1 XPTO3" not in enviadas3[0], enviadas3
+
+
 if __name__ == "__main__":
     test_caso_limpo_nao_dispara()
     test_todas_checagens_v1_a_v6_e_estado()
     test_notificacao_falha_testes()
     test_foto_do_estado_pega_rodada_publicada()
+    test_r56_foto_23_24_dez_sem_jall3_pine4()
+    test_r56_egie3_virou_compra_gera_v7()
     print("[OK] vigia_test.py: todos os testes (limpo, V1-V6, estado 2x, foto do estado e falha de testes) passaram.")

@@ -39,6 +39,9 @@ const EXPR = `(() => {
       preco: preco != null ? +(+preco).toFixed(2) : null, data: (pa && pa.data) ? pa.data : (h && h.d ? h.d[h.d.length - 1] : null),
       base_dpa: av.base_dpa || 'historico_5a',
       provisorio: !!av.provisorio, provisorioMotivo: av.provisorioMotivo || null };
+    // Rodada 56 C.3/C.4: selo de FII sem recorrente conferido (sem alerta de compra) e aviso de venda de imóveis
+    if (av.semAlertaCompra) { tetos[t].semAlertaCompra = true; tetos[t].selo = av.seloRecorrente || 'recorrente não conferido'; }
+    if (av.avisoVendaImoveis) tetos[t].avisoVendaImoveis = av.avisoVendaImoveis;
 
   }
   const pos = calcularPosicoesExtrato(carregarExtrato()), carteira = {};

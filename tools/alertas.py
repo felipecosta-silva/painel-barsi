@@ -531,7 +531,10 @@ def avaliar_alertas(dados: dict, hoje: dt.date | None = None) -> dict:
             continue
         if t_up in silenciar or f"{t_up}:COMPRA" in silenciar:
             continue
-        eh_fii = str(tt.get("setor") or "").upper().startswith("FII")
+        # Rodada 56 C.4: FII com recorrente nao conferido ha 2 meses ou mais nao gera alerta de compra
+        if tt.get("semAlertaCompra"):
+            continue
+        eh_fii =str(tt.get("setor") or "").upper().startswith("FII")
         candidatas.append({
             "id": f"auto:{t_up}:compra",
             "ticker": t_up,

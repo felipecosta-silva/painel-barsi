@@ -4699,6 +4699,8 @@ function fehmirVeredito(r) {
   const base = `preço ${fmt(preco)} · teto ${fmt(tv.teto)} (${tv.metodo || "régua"}) · margem ${margem.toFixed(1).replace(".", ",")}% (mínima ${tv.margemMin}%)`;
   if (preco <= compra && tv.diverg != null && tv.diverg > 35)
     return { label: "Conferir teto", status: "warning", motivo: `${base}. A margem só existe no modelo otimista: os modelos divergem ${Math.round(tv.diverg)}% (${tv.diverg_par || "projetivo × histórico"}). Não aportar até o dividendo confirmar o teto.` };
+  if (preco <= compra && tv.semAlertaCompra)
+    return { label: "Conferir teto", status: "warning", motivo: `${base}. ${tv.seloRecorrente || "recorrente não conferido"}: o último relatório gerencial conferido tem 2 meses ou mais. O teto segue pelo pago, mas não vira compra até conferir o recorrente.` };
   if (preco <= compra) {
     const pc = _pesoClasses();
     const pesoCls = ehFii ? pc.fiis : pc.acoes;
@@ -8743,6 +8745,22 @@ function detalharScoreAtivo(r) {
     }
   }
 
+  // Rodada 56 D2: a nota segue o teto e a governança. Compra bloqueada (selo "recorrente não conferido",
+  // decisão registrada em "silenciar" ou modelos divergentes) não pode aparecer como "Compra Forte".
+  const LIMIAR_COMPRA_FORTE = 80;
+  const bloqueiosGov = [];
+  if (av && av.semAlertaCompra) bloqueiosGov.push(av.seloRecorrente || "recorrente não conferido");
+  const silGov = (window.FEHMIR_ALERTAS_REGRAS && window.FEHMIR_ALERTAS_REGRAS.silenciar) || {};
+  const tkGov = String(r.t || "").toUpperCase();
+  const chaveSil = Object.keys(silGov).find(k => k.toUpperCase() === tkGov + ":COMPRA" || k.toUpperCase() === tkGov);
+  if (chaveSil) bloqueiosGov.push("compra silenciada: " + silGov[chaveSil]);
+  if (teto && preco > 0 && av && av.diverg != null && av.diverg > 35) bloqueiosGov.push("modelos divergem " + Math.round(av.diverg) + "%");
+  let govLimit = false;
+  if (bloqueiosGov.length && total >= LIMIAR_COMPRA_FORTE) {
+    total = LIMIAR_COMPRA_FORTE - 1;
+    govLimit = true;
+  }
+
   // Veredito e cores
   let veredito = "Excelente (Ouro)";
   let vereditoCor = "#059669";
@@ -8764,6 +8782,11 @@ function detalharScoreAtivo(r) {
     vereditoCor = "#dc2626";
     vereditoBg = "rgba(239, 68, 68, 0.15)";
   }
+  if (govLimit) {
+    veredito = "Compra bloqueada (governança)";
+    vereditoCor = "#d97706";
+    vereditoBg = "rgba(245, 158, 11, 0.15)";
+  }
 
   const tooltipText = `Nota ${total}/100 [${veredito}]\n` +
     `• Margem vs Teto: ${ptsMargem.toFixed(1)}/35 pts (${descMargem})\n` +
@@ -8771,10 +8794,13 @@ function detalharScoreAtivo(r) {
     `• Sustentabilidade: ${ptsSust.toFixed(1)}/15 pts (${descSust})\n` +
     `• Crescimento: ${ptsCresc.toFixed(1)}/15 pts (${descCresc})\n` +
     `• Momento de Preço: ${ptsMomento.toFixed(1)}/10 pts (${descMomento})` +
-    (trapLimit ? `\n⚠️ Trava de Risco: ${trapMsg}` : '');
+    (trapLimit ? `\n⚠️ Trava de Risco: ${trapMsg}` : '') +
+    (govLimit ? `\n⚠️ Trava de governança (nota limitada a ${LIMIAR_COMPRA_FORTE - 1}): ${bloqueiosGov.join("; ")}` : '');
 
   return {
     score: total,
+    govLimit,
+    bloqueiosGov,
     veredito,
     vereditoCor,
     vereditoBg,
@@ -10355,7 +10381,23 @@ function drawCotacaoChart(item, period) {
   const nPorPeriodo = { '1M': 22, '3M': 63, '6M': 126, '1A': 252, '5A': 1e9 };
   const dates = [], fullDates = [], diasSemana = [], prices = [];
   if (!Hs || !Array.isArray(Hs.c) || !Array.isArray(Hs.d) || Hs.c.length < 2) {
-    svg.innerHTML = '<text x="300" y="110" text-anchor="middle" fill="var(--muted)" font-size="13">Sem histórico de cotação no robô para ' + item.t + '.</text>';
+    // Rodada 56 D3: sem série diária não quer dizer sem histórico; o robô mensal pode ter a série (conta de 60 meses da Ficha).
+    if (!window.FEHMIR_HIST_MENSAL && typeof fehmirCarregarMensal === 'function' && !item._mensalTentado) {
+      // O histórico mensal carrega sob demanda: espera e redesenha o mesmo ativo
+      svg.innerHTML = '<text x="300" y="110" text-anchor="middle" fill="var(--muted)" font-size="12">Sem cotação diária no robô para ' + item.t + ' · consultando o histórico mensal…</text>';
+      fehmirCarregarMensal(() => {
+        const curTk = document.getElementById('m-ticker');
+        if (curTk && curTk.textContent && curTk.textContent !== item.t) return;   // o usuário já abriu outro ativo
+        drawCotacaoChart(Object.assign({}, item, { _mensalTentado: true }), period);
+      });
+      return;
+    }
+    const Hm = window.FEHMIR_HIST_MENSAL && window.FEHMIR_HIST_MENSAL[item.t];
+    const nMes = (Hm && Array.isArray(Hm.c)) ? Hm.c.filter(v => v != null).length : 0;
+    const msgSemDiario = nMes > 0
+      ? 'Sem cotação diária no robô para ' + item.t + ' · histórico mensal: ' + nMes + ' meses'
+      : 'Sem histórico de cotação no robô para ' + item.t + '.';
+    svg.innerHTML = '<text x="300" y="110" text-anchor="middle" fill="var(--muted)" font-size="12">' + msgSemDiario + '</text>';
     return;
   }
   const nPts = Math.min(nPorPeriodo[period] || 22, Hs.c.length);
@@ -19708,7 +19750,7 @@ initCollapsibleBlocks();
 
   // Janela do payout realista (Spec 002 / US1): 3 anos fechados (ult-3 a ult-1).
   // Se houver 2 ou mais eventos de extras recorrentes na janela recente (>= ult-2), usa dpaAno cheio.
-  function fehmirCalcularPayoutProprio(t, HY, S, payEmp) {
+  function fehmirCalcularPayoutProprio(t, HY, S, payEmp, lpa12, opts) {
     let payout_proprio = null;
     let payoutProprioAnos = 0;
     let comExtras = false;
@@ -19779,12 +19821,43 @@ initCollapsibleBlocks();
     }
 
     const payBase = (payEmp != null && !isNaN(payEmp)) ? Math.min(payEmp, S.payout) : S.payout;
-    const pay = payout_proprio != null ? Math.min(payout_proprio, 90) : Math.min(payBase, 90);
+    let pay = payout_proprio != null ? Math.min(payout_proprio, 90) : Math.min(payBase, 90);
+
+    // Rodada 56 B: payout realista longe do pago. Se DPA 12m ÷ LPA 12m ficar mais de 25 p.p. abaixo do
+    // payout realista, o projetivo usa o payout de 12 meses (a empresa reteve para investir).
+    // Só setores não cíclicos (armadilha 51: cíclica no fundo do ciclo segue a régua de meio de ciclo).
+    let payout12m = null;
+    let payout12mAplicado = false;
+    let payoutAnoFechado = null;
+    if (payout_proprio != null && !(S && S.ciclico) && lpa12 != null && lpa12 > 0 && HY && HY.dpa12 != null) {
+      const anoAtualP = new Date().getFullYear();
+      const lacunasP = Array.isArray(HY.lacunas) ? HY.lacunas.map(Number) : [];
+      if (!lacunasP.includes(anoAtualP)) {
+        // DPA 12m pago, como na especificação (sem tirar extras: tirar só reduziria o pago e ampliaria a regra)
+        const dpa12 = Number(HY.dpa12) || 0;
+        payout12m = Math.round(Math.min(1.0, dpa12 / lpa12) * 100);
+        // Confirmação no último ano fechado (mesmo par do payout realista: DPA pago no ano ÷ LPA do ano anterior).
+        // A janela de 12m de 25/12 perde o pagamento de dezembro do ano passado antes de o deste ano entrar
+        // (ITSA4 e ENGI11 caíam −66% a −68% só por isso); retenção de verdade aparece também no ano fechado.
+        const ultP = anoAtualP - 1;
+        const CVM_P = (typeof window !== "undefined" && window.FEHMIR_FUND_CVM) ? window.FEHMIR_FUND_CVM[t] : null;
+        const lpaAntP = (CVM_P && CVM_P.lpaAnual && CVM_P.lpaAnual[String(ultP - 1)] != null) ? Number(CVM_P.lpaAnual[String(ultP - 1)]) : null;
+        const dpaUltP = (HY.dpaAno && HY.dpaAno[String(ultP)] != null) ? Number(HY.dpaAno[String(ultP)]) : null;
+        payoutAnoFechado = (lpaAntP > 0 && dpaUltP != null && !lacunasP.includes(ultP)) ? Math.round(Math.min(1.0, dpaUltP / lpaAntP) * 100) : null;
+        // Só o teto projetivo (Bazin projetivo) troca o payout; Gordon/DDM e os demais métodos seguem a régua (spec B.1)
+        if (pay - payout12m > 25 && payoutAnoFechado != null && pay - payoutAnoFechado > 25 && opts && opts.aplicar12m) payout12mAplicado = true;
+      }
+    }
 
     let payLabel = "";
     if (payout_proprio != null) {
       const extrasTxt = comExtras ? "com extras recorrentes" : "sem extras";
-      payLabel = `payout realista ${pay}% (${payoutProprioAnos}A, ${extrasTxt})`;
+      if (payout12mAplicado) {
+        payLabel = `payout realista ${pay}% → ${payout12m}% (pago 12m; empresa reteve para investir)`;
+        pay = payout12m;
+      } else {
+        payLabel = `payout realista ${pay}% (${payoutProprioAnos}A, ${extrasTxt})`;
+      }
       const atipicos = excluidos.filter(e => e.motivo === "atipico");
       for (const at of atipicos) {
         payLabel += `; ano atípico ${at.ano} excluído`;
@@ -19793,7 +19866,7 @@ initCollapsibleBlocks();
       payLabel = ((payBase < S.payout ? "payout da empresa " : "payout do setor ") + fmtN(pay, 0) + "%");
     }
 
-    return { payout_proprio, payoutProprioAnos, pay, payLabel, comExtras, excluidos };
+    return { payout_proprio, payoutProprioAnos, pay, payLabel, comExtras, excluidos, payout12m, payout12mAplicado, payoutAnoFechado };
   }
   window.fehmirCalcularPayoutProprio = fehmirCalcularPayoutProprio;
 
@@ -20119,7 +20192,7 @@ initCollapsibleBlocks();
     const rec = fehmirChecarRecuperacao(a.t, S);
 
     // Rodada 18 Parte A / Spec 002 — Payout próprio do ativo
-    const payInfo = fehmirCalcularPayoutProprio(a.t, HY, S, payEmp);
+    const payInfo = fehmirCalcularPayoutProprio(a.t, HY, S, payEmp, lpa, { aplicar12m: /^Bazin projetivo$/.test(em.metodo || "") });
     const payout_proprio = payInfo.payout_proprio;
     const pay = payInfo.pay;
     const payLabel = payInfo.payLabel;
@@ -20809,6 +20882,9 @@ initCollapsibleBlocks();
       lpa,
       pay,
       payout_proprio,
+      payout12m: payInfo.payout12m,
+      payout12mAplicado: !!payInfo.payout12mAplicado,
+      payoutAnoFechado: payInfo.payoutAnoFechado != null ? payInfo.payoutAnoFechado : null,
       cvLucro: cvLucroVal,
       taxa: req,
       taxaExplicada: em.taxaExplicada,
@@ -21832,18 +21908,24 @@ initCollapsibleBlocks();
 
     if (!validos.length) return null;
 
-    const recMes = validos.reduce((s, m) => s + Number(m.recorrente), 0) / validos.length;
-    const pagoMes = validos.reduce((s, m) => s + Number(m.pago), 0) / validos.length;
+    // Rodada 56 C.2: com recorrente conferido na janela de 6 meses, a base é a média dos últimos 3 meses
+    // conferidos (a média do ano mistura os meses anteriores à venda de imóveis). Sem conferido, todos os válidos.
+    const conferidosJan = validos.filter(m => m.conferido === true);
+    const base3Conferidos = conferidosJan.length > 0;
+    const sel = base3Conferidos ? conferidosJan.slice(-3) : validos;
+
+    const recMes = sel.reduce((s, m) => s + Number(m.recorrente), 0) / sel.length;
+    const pagoMes = sel.reduce((s, m) => s + Number(m.pago), 0) / sel.length;
     if (recMes >= pagoMes) return null;
 
     const rendaRec = Math.min(dpa12, recMes * 12);
     const teto = rendaRec / (req / 100);
     const tetoPago = dpa12 / (req / 100);
     const inflado = pagoMes - recMes;
-    const meses = validos.map(m => m.mes);
-    const ult = validos[validos.length - 1];
+    const meses = sel.map(m => m.mes);
+    const ult = sel[sel.length - 1];
     const origem = ult.origem || ((ult.tipo === "papel" || ult.tipo === "fof") ? "ganho não recorrente" : "venda de imóveis");
-    const conferido = validos.every(m => m.conferido !== false);
+    const conferido = sel.every(m => m.conferido !== false);
     const dyPago = preco > 0 ? (dpa12 / preco) * 100 : null;
     const dyRec = preco > 0 ? (rendaRec / preco) * 100 : null;
     const fonte = ult.fonte || "";
@@ -21860,10 +21942,54 @@ initCollapsibleBlocks();
       conferido,
       dyPago,
       dyRec,
-      fonte
+      fonte,
+      base3Conferidos
     };
   }
   window.fehmirRecorrenteFii = fehmirRecorrenteFii;
+
+  // Rodada 56 C.3/C.4: situação do recorrente conferido e venda de imóveis nos últimos 12 meses.
+  // vendaImoveis ("AAAA-MM") é campo opcional preenchido à mão num registro conferido do fii_resultado.js
+  // (o robô nunca sobrescreve registro conferido). Não recorrente > 0 só conta como venda em FII de tijolo.
+  function fehmirStatusRecorrenteFii(t, hoje) {
+    const tk = String(t || "").trim().toUpperCase();
+    const mapa = (typeof window !== "undefined" && window.FEHMIR_FII_RESULTADO) ? window.FEHMIR_FII_RESULTADO : {};
+    const reg = mapa[tk];
+    const lista = Array.isArray(reg) ? reg : (reg && Array.isArray(reg.meses) ? reg.meses : null);
+    if (!lista || !lista.length) return null;
+    const [anoH, mesH] = _parseHojeAnoMes019(hoje);
+    const idxH = anoH * 12 + mesH;
+    const idxMes = s => { const mt = String(s || "").match(/^(\d{4})-(\d{2})/); return mt ? parseInt(mt[1], 10) * 12 + parseInt(mt[2], 10) : null; };
+    const ordenada = lista.filter(m => m && idxMes(m.mes) != null).sort((a, b) => a.mes.localeCompare(b.mes));
+    const conferidos = ordenada.filter(m => m.conferido === true && m.recorrente != null && isFinite(m.recorrente));
+    const ultConf = conferidos.length ? conferidos[conferidos.length - 1] : null;
+    const mesesDesdeConferido = ultConf ? idxH - idxMes(ultConf.mes) : null;
+    // C.4: tem recorrente conferido, mas o último tem 2 meses ou mais ⇒ selo e sem alerta de compra
+    const recorrenteNaoConferido = mesesDesdeConferido != null && mesesDesdeConferido >= 2;
+    const tipoUlt = (reg && !Array.isArray(reg) && reg.tipo) || (ordenada.length ? ordenada[ordenada.length - 1].tipo : null);
+    const ehTijolo = tipoUlt !== "papel" && tipoUlt !== "fof";
+    let vendaMes = null;
+    for (const m of ordenada) {
+      if (m.vendaImoveis && idxMes(m.vendaImoveis) != null) {
+        const d = idxH - idxMes(m.vendaImoveis);
+        if (d >= 0 && d <= 12 && (!vendaMes || m.vendaImoveis > vendaMes)) vendaMes = String(m.vendaImoveis).slice(0, 7);
+      }
+    }
+    const mesesNaoRec = ehTijolo ? ordenada.filter(m => { const d = idxH - idxMes(m.mes); return d >= 0 && d <= 12 && Number(m.naoRecorrente) > 0; }).map(m => m.mes) : [];
+    const vendeuImoveis12m = !!vendaMes || mesesNaoRec.length > 0;
+    return {
+      ticker: tk,
+      ultimoConferido: ultConf ? ultConf.mes : null,
+      mesesDesdeConferido,
+      recorrenteNaoConferido,
+      vendeuImoveis12m,
+      vendaMes,
+      mesesNaoRec,
+      avisoVenda: vendeuImoveis12m ? "vendeu imóveis nos últimos 12 meses: recorrente pós-venda não comprovado" : null,
+      selo: recorrenteNaoConferido ? "recorrente não conferido" : null
+    };
+  }
+  window.fehmirStatusRecorrenteFii = fehmirStatusRecorrenteFii;
 
   function _parseHojeAnoMes019(hoje) {
     if (typeof hoje === "string" && /^\d{4}-\d{2}/.test(hoje)) {
@@ -22215,6 +22341,15 @@ initCollapsibleBlocks();
       if (polFii && polFiiExpirada) {
         srcFii += " · ⚠️ Revisão da premissa vencida em " + polFii.rever_em.split("-").reverse().join("/") + " — confirme no RI";
       }
+      // Rodada 56 C.3/C.4: aviso de venda de imóveis e selo "recorrente não conferido" (sem alerta de compra)
+      const stRecFii = (typeof fehmirStatusRecorrenteFii === "function") ? fehmirStatusRecorrenteFii(a.t) : null;
+      const seloRecFii = stRecFii && stRecFii.selo ? stRecFii.selo : null;
+      const avisoVendaFii = stRecFii && stRecFii.avisoVenda ? stRecFii.avisoVenda : null;
+      // Avisos no início do src: o tetos.js corta o src em 500 caracteres
+      const avisosRecFii = [];
+      if (seloRecFii) avisosRecFii.push("⚠️ " + seloRecFii + " (último relatório conferido: " + stRecFii.ultimoConferido.split("-").reverse().join("/") + "; sem alerta de compra até conferir)");
+      if (avisoVendaFii) avisosRecFii.push("⚠️ " + avisoVendaFii + (stRecFii.vendaMes ? " (venda em " + stRecFii.vendaMes.split("-").reverse().join("/") + ")" : ""));
+      if (avisosRecFii.length) srcFii = avisosRecFii.join(" · ") + " · " + srcFii;
       const motivosProvFii = [];
       if (polFiiExpirada) motivosProvFii.push("revisão da política vencida");
       if (polFii && polFii.provisorio) motivosProvFii.push(polFii.provisorio_motivo || "premissa provisória");
@@ -22249,7 +22384,11 @@ initCollapsibleBlocks();
         tetoSemVolta: null,
         fase1Encerrada: false,
         provisorio: provisorioFii,
-        provisorioMotivo: provisorioMotivoFii
+        provisorioMotivo: provisorioMotivoFii,
+        seloRecorrente: seloRecFii,
+        semAlertaCompra: !!seloRecFii,
+        avisoVendaImoveis: avisoVendaFii,
+        statusRecorrente: stRecFii
       };
     }
     const tv = tetoAcao(a, m);
@@ -22271,6 +22410,9 @@ initCollapsibleBlocks();
       base_dpa: tv.base_dpa || "historico_5a",
       payoutUsado: tv.payoutUsado,
       payout_proprio: tv.payout_proprio,
+      payout12m: tv.payout12m != null ? tv.payout12m : null,
+      payout12mAplicado: !!tv.payout12mAplicado,
+      payoutAnoFechado: tv.payoutAnoFechado != null ? tv.payoutAnoFechado : null,
       cvLucro: tv.cvLucro,
       diverg: tv.diverg,
       diverg_par: tv.diverg_par,
@@ -24456,7 +24598,7 @@ window.fehmirUsarGSetorCalc = function(t) {
           payEmp = Math.min(payoutImplicito, 100);
         }
       }
-      const payInfo = (typeof fehmirCalcularPayoutProprio === "function") ? fehmirCalcularPayoutProprio(t, HY, S, payEmp) : null;
+      const payInfo = (typeof fehmirCalcularPayoutProprio === "function") ? fehmirCalcularPayoutProprio(t, HY, S, payEmp, lpa, { aplicar12m: (typeof window.fehmirEscolherMetodo === "function" && /^Bazin projetivo$/.test((window.fehmirEscolherMetodo(a, (typeof loadMacro === "function" ? loadMacro() : {})) || {}).metodo || "")) }) : null;
       const pay = payInfo ? payInfo.pay : Math.min(payEmp, S.payout);
 
       // DPA0 = DPA projetado que tetoAcao usa (LPA × payout); sem LPA, dpa5 do robô
@@ -27566,7 +27708,27 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     const aporte = typeof fehmirAporteDoMes === 'function' ? fehmirAporteDoMes(k) : 300;
     const sep = _calcularComprasMesSeparadas(k, hoje);
     const ordRes = typeof fehmirOrdensResumo === 'function' ? fehmirOrdensResumo() : { porOrigem: { aporte: 0 } };
-    const reservadoOrdens = +((ordRes.porOrigem && ordRes.porOrigem.aporte) || 0).toFixed(2);
+    const reservadoPainel = +((ordRes.porOrigem && ordRes.porOrigem.aporte) || 0).toFixed(2);
+    // Rodada 56 D1: soma também as ordens do dia (dados/alertas_regras.js → ordensDia) ainda válidas, quant × limite.
+    // Ticker que já tem ordem aberta no painel não entra de novo (a mesma ordem não conta duas vezes).
+    const hojeOd = _normalizarDataISO(hoje || new Date());
+    const tickersPainel = new Set();
+    try {
+      (typeof fehmirOrdens === 'function' ? fehmirOrdens() : []).forEach(o => {
+        if (o && (o.situacao === 'aberta' || o.situacao === 'parcial') && !o.vencida) tickersPainel.add(String(o.t || o.ticker || '').toUpperCase());
+      });
+    } catch (e) {}
+    const regrasOd = (typeof window !== 'undefined' && window.FEHMIR_ALERTAS_REGRAS && Array.isArray(window.FEHMIR_ALERTAS_REGRAS.ordensDia)) ? window.FEHMIR_ALERTAS_REGRAS.ordensDia : [];
+    const ordensDiaRes = [];
+    regrasOd.forEach(o => {
+      const tk = String((o && o.ticker) || '').toUpperCase();
+      const q = Number(o && o.quant), lim = Number(o && o.limite);
+      if (!tk || !(q > 0) || !(lim > 0) || tickersPainel.has(tk)) return;
+      if (o.ate && hojeOd && String(o.ate) < hojeOd) return;
+      ordensDiaRes.push({ t: tk, quant: q, limite: lim, valor: +(q * lim).toFixed(2), ate: o.ate || null });
+    });
+    const reservadoOrdensDia = +ordensDiaRes.reduce((s, o) => s + o.valor, 0).toFixed(2);
+    const reservadoOrdens = +(reservadoPainel + reservadoOrdensDia).toFixed(2);
     const sobra = +(aporte - sep.usado).toFixed(2);
     const livre = +(sobra - reservadoOrdens).toFixed(2);
 
@@ -27592,6 +27754,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       remessas: sep.remessas,
       comprasUSD: sep.comprasUSD,
       reservadoOrdens,
+      reservadoPainel,
+      reservadoOrdensDia,
+      ordensDia: ordensDiaRes,
       sobra,
       livre,
       sobraMesAnterior
@@ -27670,7 +27835,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
           <button type="button" class="mc-btn" onclick="abrirEditarAporteMes('${r.mes}')" style="padding:4px 10px; font-size:11.5px;">editar aporte</button>
         </div>
         <div style="font-size:12.5px; color:var(--ink-2); margin-top:4px;">
-          reservado em ordens <b>${fmtR(r.reservadoOrdens)}</b> · livre ${livreHtml}${extras.length ? ' · ' + extras.join(' · ') : ''}
+          reservado em ordens <b>${fmtR(r.reservadoOrdens)}</b>${(r.ordensDia && r.ordensDia.length) ? ` <span style="font-size:11.5px;">(ordens do dia: ${r.ordensDia.map(o => o.t + ' ' + o.quant + ' × ' + fmtR(o.limite)).join(', ')}${r.reservadoPainel > 0 ? ' + painel ' + fmtR(r.reservadoPainel) : ''})</span>` : ''} · livre ${livreHtml}${extras.length ? ' · ' + extras.join(' · ') : ''}
         </div>
         ${avisoMesAntHtml}
         ${comprasListaHtml}

@@ -24,7 +24,8 @@ const TESTES = [
   { arq: 'robo_recorrente_fii.js', nome: 'Robô CVM de FIIs e fallback recorrente null (Rodada 34)', ok: v => v && v.falhas === 0 },
   { arq: 'premissa_dpa.js', nome: 'Premissas de DPA e regra de lucro atual (Rodada 44)', ok: v => v && v.falhas === 0 },
   { arq: 'varredura_r47.js', nome: 'Varredura Rodada 47 e Rodada 50 (A–H, BBAS3, WEGE3, ITUB4)', ok: v => v && v.falhas === 0 },
-  { arq: 'csll_e_ciclicas_r52_r53.js', nome: 'CSLL de bancos (R52) e cíclicas / Papel & Embalagens Klabin (R53)', ok: v => v && v.falhas === 0 }
+  { arq: 'csll_e_ciclicas_r52_r53.js', nome: 'CSLL de bancos (R52) e cíclicas / Papel & Embalagens Klabin (R53)', ok: v => v && v.falhas === 0 },
+  { arq: 'rodada56.js', nome: 'Rodada 56: payout pago 12m, FII pelo recorrente conferido, selo e itens D1–D3', ok: v => v && v.falhas === 0 }
 ];
 
 (async () => {

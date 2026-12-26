@@ -156,6 +156,9 @@ def gerar_bot_resumo(dados_dir: Path = alertas.DADOS, hoje: dt.date | None = Non
             "metodo": d.get("metodo"),
             "setor": d.get("setor"),
         }
+        # Rodada 56 C.4: selo de FII sem recorrente conferido (sem alerta de compra)
+        if d.get("semAlertaCompra"):
+            tetos_out[str(tk).upper()]["selo"] = d.get("selo") or "recorrente não conferido"
 
     # 3. Carteira (somente renda variavel; BTC/ETH/SOL usam robo ou null)
     hist = alertas.ler_js_json(dados_dir / "historico.js", "FEHMIR_HIST", {}) or {}
@@ -212,6 +215,8 @@ def gerar_bot_resumo(dados_dir: Path = alertas.DADOS, hoje: dt.date | None = Non
             "teto": t_info.get("teto"),
             "compra": t_info.get("compra"),
         }
+        if t_info.get("selo"):
+            ativos_cart[tk]["selo"] = t_info["selo"]
 
     carteira_out = {
         "total": round(total_cart, 2),

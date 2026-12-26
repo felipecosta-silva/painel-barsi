@@ -242,8 +242,10 @@ return (async () => {
       `usado ${rc.usado}→${rd.usado} daReserva ${rc.daReserva}→${rd.daReserva}`);
     fehmirOrdemSalvar({ t: 'TAEE11', quant: 1, limite: 48.82, origem: 'aporte' });
     const re2 = fehmirResumoAporteMes(mesAtual);
-    check('T027(e) ordem de aporte R$ 48,82 ⇒ livre = sobra − 48,82',
-      perto(re2.livre, re2.sobra - 48.82, 0.001), `sobra=${re2.sobra} livre=${re2.livre}`);
+    // Rodada 56 D1: o reservado também soma as ordens do dia do alertas_regras.js (reservadoOrdensDia)
+    check('T027(e) ordem de aporte R$ 48,82 ⇒ livre = sobra − 48,82 − ordens do dia',
+      perto(re2.livre, re2.sobra - 48.82 - (re2.reservadoOrdensDia || 0), 0.001) && perto(re2.reservadoPainel, 48.82, 0.001),
+      `sobra=${re2.sobra} livre=${re2.livre} painel=${re2.reservadoPainel} ordensDia=${re2.reservadoOrdensDia}`);
     const cx = calcularResumoCaixa();
     info.aportesPrevistos = cx.aportesPrevistos;
     check('T027(f) caixa continua contando 300 em outubro', typeof cx.aportesPrevistos === 'number' && fehmirAporteDoMes('2026-10') === 300,

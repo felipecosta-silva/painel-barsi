@@ -161,7 +161,8 @@ function cmdCarteira(bot, selo) {
       varTxt = `${sinal}${fmtBR(a.varDiaPct, 1)}% hoje`;
     }
     let status = "—";
-    if (a.compra != null && Number(a.preco) <= Number(a.compra)) status = "📉 com margem";
+    if (a.selo && a.compra != null && Number(a.preco) <= Number(a.compra)) status = `🔎 ${a.selo}`; // Rodada 56 C.4
+    else if (a.compra != null && Number(a.preco) <= Number(a.compra)) status = "📉 com margem";
     else if (a.teto != null && Number(a.preco) > Number(a.teto)) status = "⚠️ acima do teto";
     return `${tk} · ${fmtQtd(a.quant)} · ${valTxt} · ${varTxt} · ${status}`;
   });

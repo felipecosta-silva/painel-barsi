@@ -20,10 +20,11 @@ return (async () => {
     const avBtlg = window.tetoOficial('BTLG11');
     const avVisc = window.tetoOficial('VISC11');
     check(
-      '1. TRXF11, BTLG11 e VISC11 usam resultado recorrente conferido (inflado TRXF11=0,30)',
+      '1. TRXF11, BTLG11 e VISC11 usam resultado recorrente conferido (inflado TRXF11=0,30; VISC11 out–nov/26)',
       avTrxf && Math.abs(avTrxf.teto - tetoEspTrxf) <= 0.02 && recTrxf && Math.abs(recTrxf.inflado - 0.30) <= 0.006 &&
       avBtlg && avBtlg.recorrente && Math.abs(avBtlg.recorrente.recMes - 0.78) <= 0.001 &&
-      avVisc && avVisc.recorrente && Math.abs(avVisc.recorrente.recMes - 0.82) <= 0.001,
+      // Rodada 56 C.2: VISC11 usa a média dos 3 últimos conferidos (set 0,62, out 0,84 e nov 0,71 = 0,7233; dados corrigidos pelo Claude em 25/12)
+      avVisc && avVisc.recorrente && Math.abs(avVisc.recorrente.recMes - 0.7233) <= 0.001,
       `TRXF teto=${avTrxf?.teto?.toFixed(2)} (esp=${tetoEspTrxf.toFixed(2)}), inflado=${recTrxf?.inflado?.toFixed(2)}, BTLG=${avBtlg?.recorrente?.recMes}, VISC=${avVisc?.recorrente?.recMes}`
     );
 

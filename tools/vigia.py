@@ -55,6 +55,9 @@ LIMITE_MARGEM_BOM_DEMAIS = 0.40   # V2: margem (teto - preco) / teto > 40%
 TOLERANCIA_CLASSES = 0.10         # V3: desvio > 10% frente a proporcao esperada da Unit
 LIMITE_QUEDA_TOTAL_TETOS = 0.05   # V4: queda > 5% na quantidade total de ativos com teto
 LIMITE_PRECO_VELHO_UTEIS = 3      # V5: ativo da carteira com data > 3 dias uteis atras
+LIMITE_ALTA_VIROU_COMPRA = 0.20   # V7 (Rodada 56 A.3): teto subiu >= 20% e o preco ficou <= compra
+CABECALHO_VIGIA = "Conferência do robô — não é ordem de compra/venda."  # Rodada 56 A.2
+COD_SISTEMA = ("V6",)             # robos parados: nao sao ativo, sempre vao ao Telegram
 
 ROBOS_ESPERADOS: list[tuple[str, str, str, int]] = [
     ("mercado.js", "FEHMIR_MERCADO_META", "diario", 2),
@@ -141,6 +144,20 @@ def avaliar_vigia(
     dt_ref_v6 = dt_tetos if v6_ref_por_tetos else hoje
 
     itens: list[dict[str, str]] = []
+
+    # Rodada 56 A.1/A.3: ativo cujo teto subiu >= 20% e ficou com preco <= compra ("virou compra")
+    virou_compra: dict[str, float] = {}
+    for tk in sorted(set(tetos_antes) & set(tetos_depois)):
+        ent_dep = tetos_depois.get(tk) or {}
+        t_ant = _num((tetos_antes.get(tk) or {}).get("teto"), positive=True)
+        t_dep = _num(ent_dep.get("teto"), positive=True)
+        preco = _num(ent_dep.get("preco"), positive=True)
+        compra = _num(ent_dep.get("compra"), positive=True)
+        if t_ant is None or t_dep is None or preco is None or compra is None:
+            continue
+        var = (t_dep - t_ant) / t_ant
+        if var >= LIMITE_ALTA_VIROU_COMPRA and preco <= compra:
+            virou_compra[tk] = var
 
     # V1: salto > +-25% no teto entre ontem e hoje
     for tk in sorted(set(tetos_antes) & set(tetos_depois)):
@@ -232,6 +249,14 @@ def avaliar_vigia(
                 "texto": f"V5 {tk} preço de {dt_p.strftime('%d/%m')} ({uteis} dias úteis atrás)",
             })
 
+    # V7 (Rodada 56 A.3): alta de teto >= 20% que deixou o preco <= compra (inclusive abaixo do limiar do V1)
+    for tk, var in sorted(virou_compra.items()):
+        ent_dep = tetos_depois.get(tk) or {}
+        texto = (f"V7 {tk} teto subiu {round(var * 100)}% e virou compra — conferir premissa"
+                 f" (teto {alertas.br(_num((tetos_antes.get(tk) or {}).get('teto')))} → {alertas.br(_num(ent_dep.get('teto')))},"
+                 f" preço {alertas.br(_num(ent_dep.get('preco')))} ≤ compra {alertas.br(_num(ent_dep.get('compra')))})")
+        itens.append({"cod": "V7", "ticker": tk, "texto": texto})
+
     # V6: robos de mercado, historico, CVM e FII mais velhos que o esperado
     for arq, var, tipo, limite in ROBOS_ESPERADOS:
         meta = alertas.ler_js_json(dados_dir / arq, var, {}) or {}
@@ -265,12 +290,28 @@ def avaliar_vigia(
         except (json.JSONDecodeError, OSError):
             estado_ant = {"atualizado": None, "avisados": {}}
 
+    # Rodada 56 A.1: Telegram so recebe ativo da carteira ou ativo cujo salto de teto o deixou com preco <= compra.
+    # Robos parados (V6) e a queda do total de tetos (V4 TOTAL) nao sao ativo: continuam indo.
+    cart_set = {str(t).upper() for t in (carteira_depois or {})}
+
+    def _vai_ao_telegram(x: dict) -> bool:
+        if x["cod"] in COD_SISTEMA or x["ticker"] == "TOTAL":
+            return True
+        tks = {x["ticker"]}
+        if x["cod"] == "V3":
+            tks |= {sub for (unit, sub) in PROPORCOES_UNITS if unit == x["ticker"]}
+        return any(t in cart_set or t in virou_compra for t in tks)
+
+    for x in itens:
+        x["telegram"] = _vai_ao_telegram(x)
+
     avisados_ant = estado_ant.get("avisados") if isinstance(estado_ant.get("avisados"), dict) else {}
     chaves_atuais = {f"{x['cod']}|{x['ticker']}|{x['texto']}": x for x in itens}
-    novos = [x for ch, x in chaves_atuais.items() if ch not in avisados_ant]
+    novos = [x for ch, x in chaves_atuais.items() if ch not in avisados_ant and x["telegram"]]
 
     agora_str = dt_hoje.strftime("%Y-%m-%d 00:00") if dt_hoje else _agora_brt().strftime("%Y-%m-%d %H:%M")
-    avisados_novo = {ch: avisados_ant.get(ch, hoje.isoformat()) for ch in chaves_atuais}
+    # So guarda como avisado o que foi (ou iria) ao Telegram: se o ativo entrar na carteira depois, o aviso sai.
+    avisados_novo = {ch: avisados_ant.get(ch, hoje.isoformat()) for ch, x in chaves_atuais.items() if x["telegram"]}
     # Revisao 21/12: guarda a foto do que o vigia viu, para comparar amanha com ela (e nao com o HEAD,
     # que ja inclui os tetos novos quando uma rodada e publicada a mao).
     foto = {
@@ -288,7 +329,7 @@ def avaliar_vigia(
         dd_mm = hoje.strftime("%d/%m")
         qtd = len(novos)
         cab = f"🔎 Vigia {dd_mm}: {'1 ponto' if qtd == 1 else f'{qtd} pontos'} para conferir"
-        mensagem = cab + "\n" + "\n".join(x["texto"] for x in novos)
+        mensagem = CABECALHO_VIGIA + "\n" + cab + "\n" + "\n".join(x["texto"] for x in novos)
 
     return {
         "gerado": agora_str,
@@ -368,7 +409,8 @@ def main(argv: list[str] | None = None) -> int:
         if res["mensagem"]:
             print(res["mensagem"])
         elif res["itens"]:
-            print(f"Vigia: {len(res['itens'])} item(ns) ja avisado(s); nada novo hoje.")
+            fora = sum(1 for x in res["itens"] if not x.get("telegram"))
+            print(f"Vigia: {len(res['itens'])} item(ns) no vigia.js ({fora} fora do Telegram por não serem da carteira nem virarem compra); nada novo para o Telegram hoje.")
         else:
             print("🔎 Vigia: tudo coerente (0 pontos para conferir).")
         return 0
