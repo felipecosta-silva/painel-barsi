@@ -120,7 +120,7 @@ async function executarSimular(opts, cfg, mapa, estado) {
   let itensPendentes = classif.pendentes.map(p => ({ ...p, situacaoSite: null }));
 
   if (opts.conferirSite) {
-    const faltantes = site.mapaLeituraFaltantes(mapa);
+    const faltantes = site.mapaLeituraFaltantes(mapa, cfg);
     if (faltantes.length) {
       throw Object.assign(
         new Error(`Mapa incompleto para --conferir-site: ${faltantes.join(', ')}. Rode --inspecionar com o usuário antes.`),
@@ -174,7 +174,7 @@ async function executarSimular(opts, cfg, mapa, estado) {
 
   const agora = locais.dataHoraLocal();
   const qtdFaltantes = opts.conferirSite
-    ? itensPendentes.filter(i => i.situacaoSite !== 'ja_existia').length
+    ? itensPendentes.filter(i => i.situacaoSite === 'pendente').length
     : itensPendentes.length;
   const qtdJaExistiam = opts.conferirSite
     ? itensPendentes.filter(i => i.situacaoSite === 'ja_existia').length
@@ -415,7 +415,7 @@ async function executarConfirmar(opts, cfg, mapa, estado) {
     return executarSimular(opts, cfg, mapa, estado);
   }
 
-  const faltLeitura = site.mapaLeituraFaltantes(mapa);
+  const faltLeitura = site.mapaLeituraFaltantes(mapa, cfg);
   if (faltLeitura.length) {
     console.log(`Mapa incompleto (${faltLeitura.join(', ')}). Preencha mapa_tela.json com --inspecionar antes de confirmar.`);
     locais.log(`CONFIRMAR bloqueado: mapa_incompleto:${faltLeitura.join(',')}`);
@@ -480,7 +480,7 @@ async function executarConfirmar(opts, cfg, mapa, estado) {
 
     for (let idx = 0; idx < alvo.length; idx++) {
       const item = alvo[idx];
-      const faltItem = site.mapaCompleto(mapa, item.cat);
+      const faltItem = site.mapaCompleto(mapa, item.cat, cfg);
       if (faltItem.length) {
         const mot = `mapa_incompleto:${faltItem.join(',')}`;
         qtdNaoSuportado++;
@@ -502,6 +502,13 @@ async function executarConfirmar(opts, cfg, mapa, estado) {
         qtdJaExistia++;
         itensResumo.push({ ...item, situacaoFinal: 'ja_existia', motivoFinal: 'conferido_no_site' });
         locais.log(`JA_EXISTIA ${item.id}`);
+        continue;
+      }
+
+      if (statusSite && statusSite.situacaoSite === 'preco_diferente') {
+        itensResumo.push({ ...item, situacaoFinal: 'preco_diferente', motivoFinal: `site tem R$ ${statusSite.precoSite} — conferir na nota` });
+        locais.log(`PRECO_DIFERENTE ${item.id} painel=${item.preco} site=${statusSite.precoSite} (não lançado)`);
+        console.log(`⚠️  ${item.id}: o site já tem esta operação com preço R$ ${statusSite.precoSite} (painel R$ ${item.preco}). Não lancei; confira na nota e corrija um dos lados.`);
         continue;
       }
 

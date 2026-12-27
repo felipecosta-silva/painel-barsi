@@ -50,6 +50,12 @@ function fnResolverElemento() {
       lista.sort((a, b) => String(a.innerText || '').length - String(b.innerText || '').length);
       return lista[0];
     }
+    // "nth:<n>:<css>" = o n-ésimo (1, 2, …) elemento VISÍVEL que casa com o CSS (campos sem id estável).
+    const mNth = sel.match(/^nth:(\d+):([\s\S]+)$/);
+    if (mNth) {
+      const vis = Array.from(document.querySelectorAll(mNth[2])).filter(visivel);
+      return vis[Number(mNth[1]) - 1] || null;
+    }
     const achados = Array.from(document.querySelectorAll(sel));
     return achados.find(visivel) || achados[0] || null;
   };
@@ -284,6 +290,33 @@ async function abrir(opts = {}) {
     return true;
   }
 
+  // Teclas reais (campos de máscara/numéricos, ex. PrimeVue InputNumber, não aceitam valor colado pelo setter).
+  async function tecla(key, code, vk, modifiers = 0, text) {
+    const extra = text ? { text, unmodifiedText: text } : {};
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key, code, windowsVirtualKeyCode: vk, modifiers, ...extra });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: vk, modifiers });
+  }
+
+  async function teclar(seletor, valor, timeoutMs = esperaSeletorMs) {
+    if (!(await clicar(seletor, timeoutMs))) return false;
+    await sleep(120);
+    await tecla('a', 'KeyA', 65, 2); // Ctrl+A
+    await tecla('Backspace', 'Backspace', 8);
+    await sleep(80);
+    for (const ch of String(valor ?? '')) {
+      if (/\d/.test(ch)) await tecla(ch, 'Digit' + ch, 48 + Number(ch), 0, ch);
+      else if (ch === ',') await tecla(',', 'Comma', 188, 0, ',');
+      else if (ch === '.') await tecla('.', 'Period', 190, 0, '.');
+      else if (ch === '/') await tecla('/', 'Slash', 191, 0, '/');
+      else if (ch === '-') await tecla('-', 'Minus', 189, 0, '-');
+      else await send('Input.insertText', { text: ch });
+      await sleep(25);
+    }
+    await tecla('Tab', 'Tab', 9);
+    await sleep(150);
+    return true;
+  }
+
   async function selecionar(seletor, valorOuTexto, timeoutMs = esperaSeletorMs) {
     const achou = await esperar(seletor, timeoutMs);
     if (!achou) return false;
@@ -370,6 +403,8 @@ async function abrir(opts = {}) {
     esperar,
     clicar,
     digitar,
+    teclar,
+    tecla,
     selecionar,
     valorDe,
     captura,

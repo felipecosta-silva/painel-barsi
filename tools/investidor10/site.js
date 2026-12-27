@@ -11,9 +11,9 @@ function pegarCaminho(obj, dotted) {
 }
 
 // Campos marcados explicitamente como `false` significam "não aplicável nesta tela"; `null` ou `undefined` = não mapeado.
-function mapaLeituraFaltantes(mapa) {
+function mapaLeituraFaltantes(mapa, cfg) {
   const obrigatorios = [
-    'urls.carteira',
+    ...((cfg && cfg.carteiraUrl) ? [] : ['urls.carteira']),
     'sessao.seletorLogado',
     'lista.linha',
     'lista.colunas.ativo',
@@ -28,10 +28,10 @@ function mapaLeituraFaltantes(mapa) {
   });
 }
 
-function mapaCompleto(mapa, cat) {
+function mapaCompleto(mapa, cat, cfg) {
   const catUpper = String(cat || '').trim().toUpperCase();
   const base = [
-    ...mapaLeituraFaltantes(mapa),
+    ...mapaLeituraFaltantes(mapa, cfg),
     'novoLancamento.abrir',
     'novoLancamento.buscaAtivo',
     'novoLancamento.sugestaoAtivo',
@@ -43,7 +43,10 @@ function mapaCompleto(mapa, cat) {
     'novoLancamento.salvar',
   ];
   if (catUpper) {
-    base.push(`novoLancamento.abaPorCategoria.${catUpper}`);
+    // Tipo de ativo por menu de busca (tipoAtivo) ou por aba (abaPorCategoria)
+    const ta = mapa.novoLancamento && mapa.novoLancamento.tipoAtivo;
+    if (ta && ta.controle) base.push(`novoLancamento.tipoAtivo.textoPorCategoria.${catUpper}`);
+    else base.push(`novoLancamento.abaPorCategoria.${catUpper}`);
   }
   return base.filter(k => {
     const v = pegarCaminho(mapa, k);
@@ -102,7 +105,7 @@ function parseTipoSite(txt, formatos = {}) {
 }
 
 async function verificarSessao(nav, mapa, cfg) {
-  const faltantes = mapaLeituraFaltantes(mapa);
+  const faltantes = mapaLeituraFaltantes(mapa, cfg);
   if (faltantes.length) {
     const err = new Error(`Mapa incompleto para verificar sessão: ${faltantes.join(', ')}`);
     err.codigo = 5;
@@ -133,7 +136,7 @@ async function verificarSessao(nav, mapa, cfg) {
 }
 
 async function lerLancamentos(nav, mapa, cfg, opts = {}) {
-  const faltantes = mapaLeituraFaltantes(mapa);
+  const faltantes = mapaLeituraFaltantes(mapa, cfg);
   if (faltantes.length) {
     const err = new Error(`Mapa incompleto para leitura da lista: ${faltantes.join(', ')}`);
     err.codigo = 5;
@@ -145,6 +148,11 @@ async function lerLancamentos(nav, mapa, cfg, opts = {}) {
   const tempo = (mapa.tempos && mapa.tempos.esperaSeletorMs) || 12000;
   const tickerFiltro = opts.ticker ? String(opts.ticker).trim().toUpperCase() : null;
 
+  if (mapa.lista.recarregar) {
+    const urlLista = (cfg && cfg.carteiraUrl) || mapa.urls.carteira;
+    await nav.ir(urlLista);
+    await nav.pausa(pausaAcao);
+  }
   if (mapa.lista.abrir && mapa.lista.abrir !== false) {
     await nav.clicar(mapa.lista.abrir, tempo);
     await nav.pausa(pausaAcao);
@@ -232,7 +240,7 @@ async function aindaLogado(nav, mapa) {
 }
 
 async function lancar(nav, mapa, cfg, item) {
-  const faltantes = mapaCompleto(mapa, item.cat);
+  const faltantes = mapaCompleto(mapa, item.cat, cfg);
   if (faltantes.length) {
     return {
       ok: false,
@@ -263,33 +271,75 @@ async function lancar(nav, mapa, cfg, item) {
     };
   }
 
-  // 1. Abrir formulário e aba da categoria
+  const preencherCampo = (sel, txt) => (nl.digitarTeclas ? nav.teclar(sel, txt, tempo) : nav.digitar(sel, txt, tempo));
+
+  // 1. Abrir formulário
   if (!(await nav.clicar(nl.abrir, tempo))) return falharSeletor('abrir');
   await nav.pausa(pausaAcao);
-
-  const catUpper = String(item.cat || '').trim().toUpperCase();
-  const selAba = nl.abaPorCategoria && nl.abaPorCategoria[catUpper];
-  if (selAba && selAba !== false) {
-    if (!(await nav.clicar(selAba, tempo))) return falharSeletor(`aba_${catUpper}`);
+  // O clique pode se perder enquanto a página ainda reage (ex.: logo depois de paginar a lista): conferir e tentar 1 vez mais.
+  if (!(await nav.esperar(nl.tipoCompra, 5000))) {
+    await nav.pausa(pausaAcao);
+    if (!(await nav.clicar(nl.abrir, tempo))) return falharSeletor('abrir');
     await nav.pausa(pausaAcao);
   }
 
-  // 2. Buscar ativo e escolher sugestão exata do ticker
-  if (!(await nav.digitar(nl.buscaAtivo, item.ticker, tempo))) return falharSeletor('buscaAtivo');
-  await nav.pausa(pausaAcao);
+  // 2. Compra ou venda (antes do ativo: no Investidor10 o tipo não depende do ativo)
+  const isVenda = String(item.tipo || '').trim().toLowerCase() === 'venda';
+  const selTipo = isVenda ? nl.tipoVenda : nl.tipoCompra;
+  if (!(await nav.clicar(selTipo, tempo))) return falharSeletor(isVenda ? 'tipoVenda' : 'tipoCompra');
+  await nav.pausa([400, 900]);
 
-  const achouListaSugestao = await nav.esperar(nl.sugestaoAtivo, Math.min(tempo, 6000));
-  let escolheuSugestao = false;
-  if (achouListaSugestao) {
-    escolheuSugestao = await nav.avaliar(`(() => {
-      const alvo = ${JSON.stringify(item.ticker.toUpperCase())};
-      const itens = Array.from(document.querySelectorAll(${JSON.stringify(nl.sugestaoAtivo)}));
-      const re = new RegExp('(^|[^A-Z0-9])' + alvo.replace(/[.*+?^$()|[\\]\\\\{}]/g, '\\\\$&') + '([^A-Z0-9]|$)');
-      const hit = itens.find(el => re.test(String(el.innerText || el.textContent || '').toUpperCase()));
+  // 3. Tipo de ativo: menu de busca (tipoAtivo) ou aba (abaPorCategoria)
+  const catUpper = String(item.cat || '').trim().toUpperCase();
+  const ta = nl.tipoAtivo;
+  if (ta && ta.controle) {
+    const textoCat = ta.textoPorCategoria && ta.textoPorCategoria[catUpper];
+    if (!textoCat) return falharSeletor(`tipoAtivo_${catUpper}`);
+    if (!(await nav.clicar(ta.controle, tempo))) return falharSeletor('tipoAtivo');
+    await nav.pausa([500, 900]);
+    const marcou = await nav.avaliar(`(() => {
+      const alvo = ${JSON.stringify(String(textoCat).trim().toLowerCase())};
+      const itens = Array.from(document.querySelectorAll(${JSON.stringify(ta.opcao)}));
+      const hit = itens.find(el => String(el.innerText || '').trim().toLowerCase() === alvo);
+      document.querySelectorAll('[data-robo-alvo]').forEach(e => e.removeAttribute('data-robo-alvo'));
       if (!hit) return false;
-      hit.click();
+      hit.setAttribute('data-robo-alvo', '1');
       return true;
     })()`);
+    if (!marcou || !(await nav.clicar('[data-robo-alvo="1"]', 3000))) return falharSeletor(`tipoAtivo_opcao_${catUpper}`);
+    await nav.pausa([500, 900]);
+  } else {
+    const selAba = nl.abaPorCategoria && nl.abaPorCategoria[catUpper];
+    if (selAba && selAba !== false) {
+      if (!(await nav.clicar(selAba, tempo))) return falharSeletor(`aba_${catUpper}`);
+      await nav.pausa(pausaAcao);
+    }
+  }
+
+  // 4. Buscar ativo e escolher a sugestão exata do ticker (clique real: menus React ignoram el.click())
+  if (nl.buscaAtivoClicar) {
+    if (!(await nav.clicar(nl.buscaAtivo, tempo))) return falharSeletor('buscaAtivo');
+    await nav.pausa([300, 600]);
+    await nav.send('Input.insertText', { text: item.ticker });
+  } else if (!(await nav.digitar(nl.buscaAtivo, item.ticker, tempo))) {
+    return falharSeletor('buscaAtivo');
+  }
+  await nav.pausa(pausaAcao);
+
+  const achouListaSugestao = await nav.esperar(nl.sugestaoAtivo, Math.min(tempo, 8000));
+  let escolheuSugestao = false;
+  if (achouListaSugestao) {
+    const marcou = await nav.avaliar(`(() => {
+      const alvo = ${JSON.stringify(item.ticker.toUpperCase())};
+      const itens = Array.from(document.querySelectorAll(${JSON.stringify(nl.sugestaoAtivo)}));
+      const re = new RegExp('^\\s*' + alvo.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&') + '([^A-Z0-9]|$)');
+      document.querySelectorAll('[data-robo-alvo]').forEach(e => e.removeAttribute('data-robo-alvo'));
+      const hit = itens.find(el => re.test(String(el.innerText || el.textContent || '').toUpperCase()));
+      if (!hit) return false;
+      hit.setAttribute('data-robo-alvo', '1');
+      return true;
+    })()`);
+    if (marcou) escolheuSugestao = await nav.clicar('[data-robo-alvo="1"]', 3000);
   }
   if (!escolheuSugestao) {
     const captura = await nav.captura(`${item.ticker}_ticker_nao_encontrado`).catch(() => null);
@@ -305,29 +355,27 @@ async function lancar(nav, mapa, cfg, item) {
   }
   await nav.pausa(pausaAcao);
 
-  // 3. Escolher compra ou venda
-  const isVenda = String(item.tipo || '').trim().toLowerCase() === 'venda';
-  const selTipo = isVenda ? nl.tipoVenda : nl.tipoCompra;
-  if (!(await nav.clicar(selTipo, tempo))) return falharSeletor(isVenda ? 'tipoVenda' : 'tipoCompra');
-  await nav.pausa(pausaAcao);
-
-  // 4. Preencher data, quant, preco e taxa (opcional/false se não existir)
+  // 5. Data primeiro (o site sugere o preço do dia e sobrescreve o campo), depois quant, preço e taxa
   const fmtData = nl.formatoData || 'dd/mm/yyyy';
   const virgulaDec = nl.decimalTaxa !== false;
   const dataTxt = formatarDataParaSite(item.data, fmtData);
   const quantTxt = formatarNumeroParaSite(item.quant, virgulaDec);
-  const precoTxt = formatarNumeroParaSite(item.preco, virgulaDec);
-  const taxaTxt = formatarNumeroParaSite(item.taxa || 0, virgulaDec);
+  // Campo de moeda com casas fixas (Investidor10): "42" vira 0,42; sempre digitar "42,00".
+  const casas = Number.isInteger(nl.casasDecimais) ? nl.casasDecimais : null;
+  const fmtMoeda = v => (casas != null ? (virgulaDec ? Number(v).toFixed(casas).replace('.', ',') : Number(v).toFixed(casas)) : formatarNumeroParaSite(v, virgulaDec));
+  const precoTxt = fmtMoeda(item.preco);
+  const taxaTxt = fmtMoeda(item.taxa || 0);
 
-  if (!(await nav.digitar(nl.data, dataTxt, tempo))) return falharSeletor('data');
-  if (!(await nav.digitar(nl.quant, quantTxt, tempo))) return falharSeletor('quant');
-  if (!(await nav.digitar(nl.preco, precoTxt, tempo))) return falharSeletor('preco');
+  if (!(await preencherCampo(nl.data, dataTxt))) return falharSeletor('data');
+  await new Promise(r => setTimeout(r, Number(nl.esperaAposDataMs) || 0));
+  if (!(await preencherCampo(nl.quant, quantTxt))) return falharSeletor('quant');
+  if (!(await preencherCampo(nl.preco, precoTxt))) return falharSeletor('preco');
   if (nl.taxa && nl.taxa !== false) {
-    if (!(await nav.digitar(nl.taxa, taxaTxt, tempo))) return falharSeletor('taxa');
+    if (!(await preencherCampo(nl.taxa, taxaTxt))) return falharSeletor('taxa');
   }
-  await nav.pausa([300, 700]);
+  await nav.pausa([1500, 2500]);
 
-  // 5. Ler de volta cada campo (FR-018)
+  // 6. Ler de volta cada campo (FR-018)
   const lidoData = parseDataSite(await nav.valorDe(nl.data), fmtData);
   if (lidoData !== item.data) {
     const captura = await nav.captura(`${item.ticker}_divergente_data`).catch(() => null);
@@ -356,7 +404,7 @@ async function lancar(nav, mapa, cfg, item) {
     }
   }
 
-  // 6. Clicar em salvar e aguardar sucesso ou erro
+  // 7. Clicar em salvar e aguardar sucesso ou erro
   if (!(await nav.clicar(nl.salvar, tempo))) return falharSeletor('salvar');
 
   const tempoEspera = Math.min(tempo, 10000);

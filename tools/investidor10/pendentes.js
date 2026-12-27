@@ -263,7 +263,16 @@ function faltamNoSite(pendentes, todosSincronizaveisDepoisDoCorte, listaSite) {
       usadosComoJaExistia.add(p.id);
       resultado.push({ ...p, situacaoSite: 'ja_existia', faltamNoGrupo: faltam });
     } else {
-      resultado.push({ ...p, situacaoSite: 'pendente', faltamNoGrupo: faltam });
+      // Mesmo ativo, tipo, data e quantidade no site, mas com outro preço: nunca lançar (seria duplicado).
+      // Vai para conferência humana: um dos dois lados tem o preço errado.
+      const parecidosSite = site.filter(x => mesmaOperacaoSite(x, p, Infinity)).length;
+      const parecidosPainel = painel.filter(x => mesmaOperacaoSite(x, p, Infinity)).length;
+      if (faltam > 0 && parecidosSite >= parecidosPainel) {
+        const doSite = site.find(x => mesmaOperacaoSite(x, p, Infinity) && !mesmaOperacaoSite(x, p, 0.01));
+        resultado.push({ ...p, situacaoSite: 'preco_diferente', faltamNoGrupo: faltam, precoSite: doSite ? doSite.preco : null });
+      } else {
+        resultado.push({ ...p, situacaoSite: 'pendente', faltamNoGrupo: faltam });
+      }
     }
   }
   return resultado;
