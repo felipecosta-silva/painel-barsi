@@ -19691,16 +19691,16 @@ initCollapsibleBlocks();
     // Logística / Renda Urbana (tijolo)
     TRXF11: "logistica", GARE11: "logistica", VILG11: "logistica", GGRC11: "logistica", XPLG11: "logistica",
     HGLG11: "logistica", BTLG11: "logistica", BRCO11: "logistica", LVBI11: "logistica", RBVA11: "logistica",
-    HGRU11: "logistica",
+    HGRU11: "logistica", // renda urbana (varejo alimentar 52%, educação 26%): este grupo é "Logística/Renda urbana" (26/12/2026)
     // Shoppings (tijolo)
     XPML11: "shopping", VISC11: "shopping", HSML11: "shopping", PMLL11: "shopping", HGBS11: "shopping",
     CPSH11: "shopping", BPML11: "shopping", PQDP11: "shopping",
     // Lajes Corporativas (tijolo)
     HGRE11: "lajes", PVBI11: "lajes", TEPP11: "lajes", JSRE11: "lajes", BRCR11: "lajes", RCRB11: "lajes",
-    FATN11: "lajes",
+    FATN11: "lajes", KORE11: "lajes", // KORE11: lajes corporativas, não híbrido (26/12/2026)
     // Híbrido / Renda Mista
     ALZR11: "hibrido", KNRI11: "hibrido",
-    MANA11: "hibrido", KNUQ11: "hibrido", KORE11: "hibrido",
+    MANA11: "hibrido", KNUQ11: "hibrido",
     // Papel / Recebíveis Imobiliários / FI-Infra
     RECR11: "papel", MXRF11: "papel", KNIP11: "papel", RBRR11: "papel", PCIP11: "papel", KNCR11: "papel_hg",
     CPTS11: "papel", KNSC11: "papel_hg", VGIR11: "papel", BTCI11: "papel", MCCI11: "papel", KNHY11: "papel",
@@ -19842,6 +19842,8 @@ initCollapsibleBlocks();
     SAPR11: { pp: 1.0, motivo: "estatal/capex > valor de mercado" },
     SAPR4: { pp: 1.0, motivo: "estatal/capex > valor de mercado" },
     BBAS3: { pp: 1.0, motivo: "estatal/capex > valor de mercado" },
+    // risco de renovação do contrato de distribuição com o BB (+1.0 p.p. até a renovação; aprovado 26/12/2026, dossiê BBSE3)
+    BBSE3: { pp: 1.0, motivo: "renovação do contrato com o BB" },
     // banco em recuperação (+3.0 p.p.)
     BBDC4: { pp: 3.0, motivo: "banco em recuperação" },
     BBDC3: { pp: 3.0, motivo: "banco em recuperação" }
@@ -20644,7 +20646,9 @@ initCollapsibleBlocks();
             base_dpa = "estrutural_permanente";
             polEstruturalSrc = "Dividendo projetado estrutural (" + (aplicaCsllPol ? (fR(dpaOrigPol) + " → " + fR(dpaEst) + " [" + csllSrcTxt + "]") : fR(dpaEst)) +
               " ÷ " + fmtN(req, 1) + "% = " + fR(polEstruturalTeto) + ")" +
-              (pol.herdadoDeUnit ? (" [herdado de " + pol.herdadoDeUnit + " ÷ " + pol.divisorUnit + "]") : "");
+              (pol.herdadoDeUnit ? (" [herdado de " + pol.herdadoDeUnit + " ÷ " + pol.divisorUnit + "]") : "") +
+              // 26/12/2026: `src_nota` (opcional) explica de onde vem o DPA e a taxa (BBSE3, TIMS3)
+              (pol.src_nota ? " · " + String(pol.src_nota) : "");
           }
         }
       } else if (pol.tipo === "dcf_leo") {
@@ -22919,6 +22923,32 @@ initCollapsibleBlocks();
   }
   window.fehmirRendaOrdinariaFii = fehmirRendaOrdinariaFii;
 
+  // 26/12/2026 (aprovado pelo Felipe): FII de papel CDI de primeira linha (papel_hg: KNCR11, KNSC11) tem o rendimento
+  // colado na Selic; depois de cortes, o de 12 meses fica inflado. Média dos 3 últimos rendimentos pagos × 12.
+  // Fonte: proventos do robô (FEHMIR_HIST[t].ev = [data, valor]); sem robô, CVM informe mensal (FEHMIR_FII_RESULTADO:
+  // pago, senão rendDistribuirCvm). Quem chama só usa se for MENOR que o de 12 meses (nunca sobe a renda).
+  function fehmirRendaRecenteFii(t, hF) {
+    let meses = null, fonte = "";
+    if (hF && Array.isArray(hF.ev)) {
+      const evs = hF.ev.filter(e => Array.isArray(e) && e[0] && Number(e[1]) > 0).slice().sort((x, y) => String(x[0]).localeCompare(String(y[0])));
+      if (evs.length >= 3) { meses = evs.slice(-3).map(e => [String(e[0]), Number(e[1])]); fonte = "robô"; }
+    }
+    if (!meses) {
+      const mapa = (typeof window !== "undefined" && window.FEHMIR_FII_RESULTADO) ? window.FEHMIR_FII_RESULTADO : null;
+      const reg = mapa && mapa[t];
+      const lst = Array.isArray(reg) ? reg : (reg && Array.isArray(reg.meses) ? reg.meses : null);
+      if (lst) {
+        const vals = lst.filter(r => r && r.mes).map(r => [String(r.mes) + "-01", Number(r.pago > 0 ? r.pago : r.rendDistribuirCvm)])
+          .filter(e => e[1] > 0).sort((x, y) => x[0].localeCompare(y[0]));
+        if (vals.length >= 3) { meses = vals.slice(-3); fonte = "CVM informe mensal"; }
+      }
+    }
+    if (!meses) return null;
+    const media = meses.reduce((acc, e) => acc + e[1], 0) / meses.length;
+    return { anual: media * 12, media, meses, fonte };
+  }
+  window.fehmirRendaRecenteFii = fehmirRendaRecenteFii;
+
   // Régua setorial única para o painel inteiro (usada também pelo "Onde Aportar Hoje")
   window.fehmirAvaliar = function (a) {
     const m = loadMacro();
@@ -22931,14 +22961,23 @@ initCollapsibleBlocks();
       const hF = typeof fehmirObterHist === "function" ? fehmirObterHist(a.t) : (window.FEHMIR_HIST && window.FEHMIR_HIST[a.t]);
       const doRobo = hF && hF.dpa12 > 0;
       const rendaOrdFii = doRobo ? fehmirRendaOrdinariaFii(hF) : null;
-      const renda = doRobo ? (rendaOrdFii ? rendaOrdFii.rendaOrd : hF.dpa12) : (a.rend ? a.rend * 12 : a.dpa);
+      let renda = doRobo ? (rendaOrdFii ? rendaOrdFii.rendaOrd : hF.dpa12) : (a.rend ? a.rend * 12 : a.dpa);
+      // 26/12/2026: papel CDI de primeira linha usa o rendimento recente anualizado quando ele é menor que o de 12 meses
+      const rendaRecFii = (sub && sub.id === "papel_hg") ? fehmirRendaRecenteFii(a.t, hF) : null;
+      const usaRecFii = !!(rendaRecFii && renda > 0 && rendaRecFii.anual < renda);
+      const rendaAntesRecFii = renda;
+      if (usaRecFii) renda = rendaRecFii.anual;
       const irAtivoFii = fiiAjusteIrAtivo(sub);
       const reqStrFii = req ? fmtN(req, irAtivoFii ? 2 : 1) : "—";
       const taxaFormulaFii = (!sub.papel && em.taxaExplicada) ? " · " + em.taxaExplicada : "";
       const histFii = renda && req ? renda / (req / 100) : null;
       let teto = histFii;
       let srcFii = histFii != null
-        ? (rendaOrdFii
+        ? (usaRecFii
+          ? "Rendimento recente: média dos 3 últimos pagos (" + rendaRecFii.meses.map(e => e[0].slice(5, 7) + "/" + e[0].slice(2, 4) + " R$ " + fmtN(e[1], 3)).join(", ") +
+            ") = R$ " + fmtN(rendaRecFii.media, 3) + " × 12 = " + fR(renda) + " (" + rendaRecFii.fonte + "), menor que o de 12 meses " + fR(rendaAntesRecFii) +
+            (doRobo ? " (robô)" : " (cadastro)") + " porque o dividendo de papel CDI cai com a Selic · " + fR(renda) + " ÷ " + reqStrFii + "% = " + fR(histFii) + taxaFormulaFii
+          : rendaOrdFii
           ? "Dividendo 12m " + fR(rendaOrdFii.dpa12) + " (robô) inclui " + rendaOrdFii.extras.length + " rendimento(s) semestral/anual (" +
             rendaOrdFii.extras.map(e => e[0].slice(5, 7) + "/" + e[0].slice(2, 4) + " " + fR(Number(e[1]))).join(", ") + "): recorrente pelo mensal ordinário R$ " +
             fmtN(rendaOrdFii.mediaOrd, 3) + " × 12 = " + fR(renda) + " ÷ " + reqStrFii + "% = " + fR(histFii) + taxaFormulaFii

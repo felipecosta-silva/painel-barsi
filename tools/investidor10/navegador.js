@@ -58,15 +58,18 @@ function fnResolverElemento() {
 async function esperarJson(porta, childExitedRef) {
   for (let i = 0; i < 40; i++) {
     if (childExitedRef.saiu) return null;
-    try {
-      const r = await fetch(`http://127.0.0.1:${porta}/json`);
-      if (r.ok) {
-        const lista = await r.json();
-        const pagina = (lista || []).find(t => t.type === 'page' && t.webSocketDebuggerUrl);
-        if (pagina) return pagina;
+    // O Chrome visível às vezes escuta só em IPv6 ([::1]); o headless, em 127.0.0.1. Tentar os dois.
+    for (const host of ['127.0.0.1', '[::1]']) {
+      try {
+        const r = await fetch(`http://${host}:${porta}/json`);
+        if (r.ok) {
+          const lista = await r.json();
+          const pagina = (lista || []).find(t => t.type === 'page' && t.webSocketDebuggerUrl);
+          if (pagina) return pagina;
+        }
+      } catch {
+        // Chrome ainda inicializando (ou não escuta neste endereço)
       }
-    } catch {
-      // Chrome ainda inicializando
     }
     await sleep(400);
   }
@@ -83,7 +86,7 @@ async function abrir(opts = {}) {
 
   const porta = 9800 + Math.floor(Math.random() * 150);
   const args = [
-    `--user-data-dir=${p.perfil}`,
+    `--user-data-dir=${p.chromePerfil}`,
     `--remote-debugging-port=${porta}`,
     '--no-first-run',
     '--no-default-browser-check',

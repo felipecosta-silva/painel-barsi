@@ -1,22 +1,28 @@
 {
   "versao": 2,
-  "conferidoEm": null,
+  "conferidoEm": "2026-12-26 (lista; formulário ainda não)",
   "urls": {
     "entrada": "https://investidor10.com.br/login/",
     "carteira": null,
-    "lancamentos": null
+    "lancamentos": null,
+    "_observacao": "A URL da carteira (…/wallet/my-wallet/free/<id>/entries) fica só em carteiraUrl do config.json local."
   },
   "sessao": {
     "seletorLogado": null,
     "seletorNomeCarteira": null
   },
   "suporta": {
-    "categorias": ["AÇÕES", "FIIS"],
-    "moedas": ["BRL"],
+    "categorias": [
+      "AÇÕES",
+      "FIIS"
+    ],
+    "moedas": [
+      "BRL"
+    ],
     "fracao": false
   },
   "novoLancamento": {
-    "abrir": null,
+    "abrir": "texto:Adicionar Lançamento",
     "abaPorCategoria": {
       "AÇÕES": null,
       "FIIS": null
@@ -32,22 +38,23 @@
     "formatoData": "dd/mm/yyyy",
     "decimalTaxa": true,
     "salvar": null,
-    "cancelar": null,
+    "cancelar": ".modal-component--content button[type=button]:not([role])",
     "sucesso": null,
-    "erro": null
+    "erro": null,
+    "_observacao": "Formulário (26/12): Compra/Venda são botões role=radio; Tipo de ativo e Ativo são react-select (form-entry-select__input, lazy-select__input) e a busca do ativo não disparou com digitação via CDP; Quantidade/Preço/Outros custos são PrimeVue InputNumber (p-inputnumber-input, ordem 3/4/5 dos inputs do modal); Data placeholder dd/mm/aaaa. Ids são dinâmicos (_r_9a_): não usar."
   },
   "lista": {
-    "abrir": null,
+    "abrir": false,
     "filtroAtivo": null,
-    "linha": null,
+    "linha": "div.grid.grid-cols-1.gap-4 > div:nth-child(1) table tbody tr",
     "colunas": {
-      "ativo": null,
-      "tipo": null,
-      "data": null,
-      "quant": null,
-      "preco": null
+      "ativo": "td:nth-child(1)",
+      "tipo": "td:nth-child(3)",
+      "data": "td:nth-child(8)",
+      "quant": "td:nth-child(4)",
+      "preco": "td:nth-child(5)"
     },
-    "proximaPagina": null,
+    "proximaPagina": "div.grid.grid-cols-1.gap-4 > div:nth-child(1) .p-paginator-next",
     "formatos": {
       "data": "dd/mm/yyyy",
       "virgulaDecimal": true,

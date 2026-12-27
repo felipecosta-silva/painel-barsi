@@ -245,7 +245,7 @@ def main() -> int:
         if isinstance(v, str):
             assert f"/{v}/i" in bloco, f"nucleoRe divergente no painel: esperado /{v}/i"
         else:
-            mk = _re.search(rf"\b{k}\s*:\s*([0-9.]+)\b", bloco)
+            mk = _re.search(rf"\b{k}\s*:[^,\n]*?([0-9][0-9.]*)\s*[,}}\n]", bloco)
             assert mk and abs(float(mk.group(1)) - float(v)) < 1e-9, f"Chave {k}={v} divergente em painel-barsi.html"
 
     # 10. Spec 019 (T019): Regra de realizar (fora do núcleo >= 1,10x, não provisório, sem FII, isenção)

@@ -14,7 +14,7 @@ window.FEHMIR_ALERTAS_REGRAS = {
   vigiar: ["CMIG4", "VALE3", "PMLL11"],
   // Decisões que bloqueiam o alerta automático (revisar quando o motivo cair).
   silenciar: {
-    "TIMS3:venda": "proteção manual:TIMS3:protecao vale (26/12). Teto 16,03 (R59) supõe payout de 90% do LPA depois de 2026, projeção de canal e não do RI; o dossiê (teto pelo piso do guidance ~R$ 23,7) manda manter as 7. Rever quando a TIM anunciar a remuneração de 2027 (até abr/27)",
+    "TIMS3:venda": "proteção manual:TIMS3:protecao vale (26/12). Teto 19,60 (aprovado 26/12) = DPA em dinheiro R$ 1,80 (dividendos + JCP; recompra NÃO conta) ÷ 9,2%. Manter as 7 até a data-com do complemento de 2026; vender as 7 se a remuneração em caixa de 2027 vier < R$ 1,80/ação. Rever com o plano 2027 da TIM (fev/27; remuneração até abr/27)",
     "TRXF11:compra": "acima de 5% da carteira e recorrente R$ 0,63 contra R$ 0,93 pago; esperar o relatório de nov/26",
     "RZAG11:compra": "sem folga; esperar o relatório de out/26 (Uniggel em RJ)"
   },
@@ -23,7 +23,7 @@ window.FEHMIR_ALERTAS_REGRAS = {
     { ticker: "ITSA4", quant: 15, limite: 12.70, desde: "2027-01-04", ate: "2027-01-29", texto: "aporte de janeiro (aprovado 26/12): consenso máximo dos canais; teto 14,46" },
     { ticker: "BBSE3", quant: 1, limite: 35.00, desde: "2027-01-04", ate: "2027-01-29", texto: "aporte de janeiro (aprovado 26/12): completa a 5ª ação; sem tolerância (risco de renovação com o BB)" },
     { ticker: "PSSA3", quant: 1, limite: 40.50, limiteRegra: 43.17, desde: "2027-01-04", ate: "2027-01-29", texto: "aporte de janeiro (aprovado 26/12): régua de compounder R59, entrada 43,17" },
-    { ticker: "GGRC11", tipo: "venda", quant: 17, limite: 8.20, desde: "2027-01-04", ate: "2027-01-08", texto: "VENDA de metade (aprovada 26/12): recorrente out 0,0835 / nov 0,0739 < 0,09 (gatilho cumprido) e Renault −14,5% em 2027. As outras 18 só pelo RG de dez/26 (fim de jan): vender se recorrente < 0,09 ou sem guidance 2027" }
+    { ticker: "GGRC11", tipo: "venda", quant: 35, limite: 8.20, desde: "2027-01-04", ate: "2027-01-08", texto: "VENDA TOTAL (aprovada 26/12, 2ª decisão): recorrente out 0,0835 / nov 0,0739 < 0,09 (gatilho cumprido), Renault −14,5% em 2027 e 36% do patrimônio já em cotas de outros FIIs (cotas cruzadas com fundos ligados à gestora)" }
   ],
   regras: [
     {
@@ -142,6 +142,32 @@ window.FEHMIR_ALERTAS_REGRAS = {
       valor: 7.50,
       texto: "aporte R$ 40–50 até a meta de 5%",
       fonte: "Rodada 32 / Tesouro IPCA+"
-    }
+    },
+    // --- COMPRAR SE CHEGAR (triagem 26/12/2026, aprovada pelo Felipe em 26/12) ---
+    { id: "manual:CPFE3:compra2", ticker: "CPFE3", tipo: "compra", condicao: "<=", valor: 38.00,
+      texto: "2º degrau (1 ação). Data-com só em abr/27: comprar antes. Invalida: payout < 60% ou capex acima do plano",
+      fonte: "triagem de entrada 26/12/2026 · dossiê CPFE3" },
+    { id: "manual:ABCB4:compra", ticker: "ABCB4", tipo: "compra", condicao: "<=", valor: 21.00,
+      texto: "lote inicial de 5 (banco de atacado, inadimplência 0,6%, ROE 15%). Conferir o ROE do 4T26 (fev/27) ≥ 14% e o CET1 ≥ 10,5%. Pesa nas financeiras (BBSE3/PSSA3/BBDC4/ITSA4)",
+      fonte: "triagem de entrada 26/12/2026 · dossiê ABCB4" },
+    { id: "manual:KORE11:compra", ticker: "KORE11", tipo: "compra", condicao: "<=", valor: 61.75,
+      texto: "1 cota (lajes Kinea, P/VP 0,61). Só se o resultado do mês ≥ R$ 0,58 e a AGE de 12/01/27 aprovar a recompra. Régua de lajes 9,91% e margem 15%",
+      fonte: "triagem de entrada 26/12/2026 · RG KORE11 nov/26" },
+    { id: "manual:PMLL11:compra", ticker: "PMLL11", tipo: "compra", condicao: "<=", valor: 92.00,
+      texto: "1 cota (shopping, slot vazio). Só com o recorrente de nov–dez ≥ R$ 0,77 e guidance de 2027 ≥ 0,85. Esperar o anúncio do corte de jan/27",
+      fonte: "triagem de entrada 26/12/2026 · dossiê PMLL11" },
+    { id: "manual:KNSC11:compra", ticker: "KNSC11", tipo: "compra", condicao: "<=", valor: 7.50,
+      texto: "papel CDI high grade (margem 5%) pelo resultado atual ~0,087/mês. Papel já é ~41% dos FIIs: no máximo 10 cotas",
+      fonte: "triagem de entrada 26/12/2026 · Kinea out/nov 2026" },
+    // --- SÓ OBSERVAR (chega com 👁, não é ordem de compra) ---
+    { id: "manual:HGRU11:observar", ticker: "HGRU11", tipo: "observar", condicao: "<=", valor: 105.00,
+      texto: "renda urbana âncora, mas paga 0,95 com recorrente de 0,80 (out/26). Comprar só se 2 relatórios mostrarem recorrente ≥ pago (efeito Atacadão)",
+      fonte: "triagem de entrada 26/12/2026 · RG HGRU11 out/26" },
+    { id: "manual:RBVA11:observar", ticker: "RBVA11", tipo: "observar", condicao: "<=", valor: 7.00,
+      texto: "pago 0,09 contra recorrente 0,075 e vacância de 6,5% → 9,7%. Só reavaliar se a vacância parar de subir por 2 relatórios",
+      fonte: "triagem de entrada 26/12/2026 · dossiê RBVA11" },
+    { id: "manual:BRCO11:troca", ticker: "BRCO11", tipo: "observar", condicao: "<=", valor: 105.00,
+      texto: "TROCA, não entrada nova: possível destino do dinheiro do GGRC11 dentro do galpão (sem aumentar o peso de galpão). Galpão AAA, vacância 1,6%, lucro acumulado de R$ 36 mi",
+      fonte: "triagem de entrada 26/12/2026 · dossiê BRCO11" }
   ]
 };

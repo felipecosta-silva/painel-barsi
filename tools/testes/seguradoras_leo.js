@@ -20,8 +20,20 @@ return (async () => {
   let fichaBbseTxt = '';
   try {
     // 1. BBSE3 com LPA 4,73 e payout 87% => taxa 9% e teto 45,7 ± 0,3
+    // 26/12/2026: a BBSE3 real tem premissa estrutural (DPA 2027 R$ 3,78) e +1 p.p. de risco do contrato com o BB.
+    // Este caso testa só a régua do setor: tira as duas coisas durante a conta e devolve em seguida.
     const bbseFix = Object.assign({}, u.BBSE3 || {}, { t: 'BBSE3', setor: 'Seguradoras', lpa: 4.73, payout: 87, preco: 38.16 });
-    const avBbse = window.fehmirAvaliar(bbseFix);
+    const polBbseReal = (window.FEHMIR_POLITICA_DIV || {}).BBSE3;
+    const premBbseReal = (window.PREMIO_EMPRESA || {}).BBSE3;
+    let avBbse = null;
+    try {
+      if (window.FEHMIR_POLITICA_DIV) delete window.FEHMIR_POLITICA_DIV.BBSE3;
+      if (window.PREMIO_EMPRESA) delete window.PREMIO_EMPRESA.BBSE3;
+      avBbse = window.fehmirAvaliar(bbseFix);
+    } finally {
+      if (polBbseReal !== undefined) window.FEHMIR_POLITICA_DIV.BBSE3 = polBbseReal;
+      if (premBbseReal !== undefined) window.PREMIO_EMPRESA.BBSE3 = premBbseReal;
+    }
     check(
       '1. BBSE3 (LPA 4,73, payout 87%) => taxa 9%, teto 45,7 ± 0,3 e src com "9% (régua do Léo)"',
       avBbse && avBbse.taxa === 9 && Math.abs(avBbse.teto - 45.7) <= 0.3 && String(avBbse.src || '').includes('9% (régua do Léo)'),

@@ -1,19 +1,19 @@
 /* Gerado e mantido conforme §21.9.5 (Spec 012) — Mudança de política de dividendos com documento oficial CVM/RI. */
 window.FEHMIR_POLITICA_DIV = {
   "TIMS3": {
-    "tipo": "politica",
-    "desde": "2026-02-25",
+    "tipo": "estrutural",
+    "subtipo": "permanente",
+    "desde": "2026-12-26",
+    "dpa_projetado": 1.80,
+    "permitir_acima_hist": true,
+    "src_nota": "DPA em dinheiro R$ 1,80 (dividendos + JCP; recompra de ações NÃO conta) pelo caixa de 2027 implícito no plano 2025–27 (R$ 1,65–1,94/ação com recompra) · aprovado 26/12/2026 (dossiê TIMS3) · reavaliar com o plano 2027 da TIM em fev/27",
     "documento": "https://ri.tim.com.br/ (Fato Relevante CVM/RI - Atualização do Plano Estratégico 2026-2028 de 25/02/2026)",
     "guidance": { "ano": 2026, "valor_min": 5.3e9, "valor_max": 5.5e9 },
-    "pos_guidance": {
-      "payout": 0.90,
-      "fonte": "dossiê TIMS3 22/12/2026 (projeção do canal: payout de 110% em 2027 e de 90% em 2028 por capex em fibra); Rodada 59 B.5: guidance de 2026 não é perpétuo"
-    },
     "payout_min": null,
-    "premissa": "Guidance oficial de remuneração aos acionistas para 2026 entre R$ 5,3 bi e R$ 5,5 bi sob a forma de dividendos e JCP.",
-    "nota": "Guidance oficial de remuneração aos acionistas para 2026 entre R$ 5,3 bi e R$ 5,5 bi sob a forma de dividendos e JCP.",
-    "data_cadastro": "2026-10-15",
-    "rever_em": "2027-03-31",
+    "premissa": "Teto pelo dividendo em DINHEIRO (dividendos + JCP) de R$ 1,80/ação; recompra não conta. O guidance de 2026 (R$ 5,3–5,5 bi) soma JCP, dividendos e recompra, por isso não serve de base (dossiê TIMS3 26/12/2026). Guidance e fcl12m ficam aqui só como referência (tipo estrutural não os usa).",
+    "nota": "Até 26/12/2026 o teto usava o guidance de 2026 e payout de 90% do LPA depois (R$ 16,03). Trocado por R$ 1,80 em dinheiro ÷ taxa do setor (aprovado pelo Felipe em 26/12/2026).",
+    "data_cadastro": "2026-12-26",
+    "rever_em": "2027-02-28",
     "acoes_cadastro": 2376774679,
     "aprovado_por": "Felipe",
     "fcl12m": {
@@ -26,6 +26,20 @@ window.FEHMIR_POLITICA_DIV = {
       "data": "2026-11-09",
       "nota": "FCOL 4T25 R$ 2.106 mi (Release 4T25 pág. 10) + FCOL 9M26 R$ 3.571 mi (Release 3T26 pág. 8) = R$ 5.677 mi após Capex, IR e Leases IFRS 16; descontando juros pagos s/ empréstimos na DFC (R$ 47 mi + R$ 102 mi = R$ 149 mi) = R$ 5.528 mi."
     }
+  },
+  "BBSE3": {
+    "tipo": "estrutural",
+    "subtipo": "permanente",
+    "desde": "2026-12-26",
+    "dpa_projetado": 3.78,
+    "permitir_acima_hist": true,
+    "src_nota": "DPA 2027 = LPA de consenso ~R$ 4,20 (lucro 2027 R$ 8,0–8,8 bi ÷ ~1,98 bi ações) × payout 90% = R$ 3,78; taxa 9% (régua do Léo) + 1 p.p. de risco de renovação do contrato com o BB até a renovação = 10% · aprovado 26/12/2026 (dossiê BBSE3)",
+    "documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1602636&numSequencia=1127342&numVersao=1",
+    "premissa": "Troca o LPA de 12 meses (R$ 4,73, ano de lucro alto) pelo LPA de 2027 de consenso (~R$ 4,20) × payout 90% = DPA R$ 3,78. A taxa de 10% vem do setor (9%) + 1 p.p. em PREMIO_EMPRESA (contrato da BB Corretora vence em 2033, negociação em 2027–28). Documento: FR de 18/12/2026 (100% do lucro de 2026).",
+    "data_cadastro": "2026-12-26",
+    "rever_em": "2027-03-31",
+    "acoes_cadastro": 1941248544,
+    "aprovado_por": "Felipe"
   },
   "TAEE11": {
     "tipo": "estrutural",

@@ -385,6 +385,12 @@ def _formatar_linha(regra: dict, atual: float, dados: dict) -> str:
             info_019 = f"realizar parte: preço {br(acima, 1)}% acima do teto · isenção restante no mês: R$ {br(isencao, 0)}"
             return f"🔴 {ticker} R$ {br(atual)} (≥ R$ {br(alvo)}){extra_teto} · {info_019}"
         return f"🔴 {ticker} R$ {br(atual)} (≥ R$ {br(alvo)}){extra_teto}" + (f" · {nota}" if nota else "")
+    if tipo == "observar":
+        # Radar "só observar" (26/12/2026): chegou no preço, mas não é ordem de compra.
+        partes = [f"👁 {ticker} R$ {br(atual)} (observar ≤ {br(alvo)})"]
+        if nota:
+            partes.append(nota)
+        return " · ".join(partes)
 
     teto = tt.get("teto")
     margem = ((1.0 - atual / float(teto)) * 100.0) if teto else None

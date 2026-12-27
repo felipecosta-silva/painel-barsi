@@ -9,6 +9,14 @@ ok(R19 && R19.isencaoMes === 20000 && R19.irFii === 0.20 && R19.nucleoRe instanc
 ok(R19 && R19.nucleoRe.test('Bancos') && R19.nucleoRe.test('Seguradoras') && R19.nucleoRe.test('Elétricas') && R19.nucleoRe.test('Água & Saneamento') && R19.nucleoRe.test('Saneamento'), 'nucleoRe regex divergente');
 
 // US5 (T027): TIMS3 com e sem fcl12m; ALOS3 estrutural provisorio
+// 26/12/2026: a TIMS3 real virou estrutural (R$ 1,80 em dinheiro). A regra do guidance + pos_guidance (Rodada 59 B.5)
+// continua testada com a entrada antiga como fixture, restaurada no fim.
+const polTimReal = window.FEHMIR_POLITICA_DIV['TIMS3'];
+window.FEHMIR_POLITICA_DIV['TIMS3'] = { tipo: 'politica', desde: '2026-02-25', documento: polTimReal.documento,
+  guidance: { ano: 2026, valor_min: 5.3e9, valor_max: 5.5e9 },
+  pos_guidance: { payout: 0.90, fonte: 'fixture (entrada antiga da TIMS3)' },
+  rever_em: '2027-03-31', acoes_cadastro: polTimReal.acoes_cadastro, fcl12m: JSON.parse(JSON.stringify(polTimReal.fcl12m)) };
+if (typeof window.limparCacheTetoOficial === 'function') window.limparCacheTetoOficial();
 const tTim = typeof window.tetoOficial === 'function' ? window.tetoOficial('TIMS3') : null;
 const reqTim = tTim && (tTim.req || tTim.taxa);
 // Rodada 59 (B.5): o guidance de 2026 nao e perpetuo; depois dele vale o payout sustentavel (pos_guidance), entao o teto fica abaixo de 2,23 / taxa.
@@ -25,13 +33,16 @@ try {
   ok(tTimSem && tTimSem.provisorio === true && /caixa livre/i.test(String(tTimSem.provisorioMotivo || '')),
     'TIMS3 sem fcl12m deveria voltar a provisorio=true: ' + JSON.stringify(tTimSem && { teto: tTimSem.teto, prov: tTimSem.provisorio, m: tTimSem.provisorioMotivo }));
 } finally {
-  window.FEHMIR_POLITICA_DIV['TIMS3'] = origPolTim;
+  window.FEHMIR_POLITICA_DIV['TIMS3'] = polTimReal; // volta a entrada real (estrutural), não a fixture
   if (window.FEHMIR_FUND) {
     if (origFundTim === undefined) delete window.FEHMIR_FUND['TIMS3'];
     else window.FEHMIR_FUND['TIMS3'] = origFundTim;
   }
   if (typeof window.limparCacheTetoOficial === 'function') window.limparCacheTetoOficial();
 }
+const tTimReal = window.tetoOficial('TIMS3');
+ok(tTimReal && tTimReal.provisorio === false && /recompra de ações NÃO conta/.test(tTimReal.src || ''),
+  'TIMS3 real (estrutural R$ 1,80) falhou: ' + JSON.stringify(tTimReal && { teto: tTimReal.teto, prov: tTimReal.provisorio, m: tTimReal.provisorioMotivo }));
 
 const tAlos = typeof window.tetoOficial === 'function' ? window.tetoOficial('ALOS3') : null;
 const reqAlos = tAlos && (tAlos.req || tAlos.taxa);

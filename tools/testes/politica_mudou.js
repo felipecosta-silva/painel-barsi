@@ -79,8 +79,20 @@ const avSbsp = window.fehmirAvaliar(getAtivo('SBSP3'));
 assert(avSbsp && avSbsp.pay === 50, `SBSP3 payout esperado 50%, veio ${avSbsp && avSbsp.pay}`);
 
 // 7. TIMS3 retrocompatibilidade
+// 26/12/2026: TIMS3 passou a estrutural (R$ 1,80 em dinheiro, recompra não conta). A regra do guidance continua
+// testada com a entrada antiga (tipo "politica") como fixture.
 const avTim = window.fehmirAvaliar(getAtivo('TIMS3'));
-assert(avTim && avTim.polVigente && avTim.base_dpa === 'guidance_piso' && avTim.teto > 0, `TIMS3 quebrou: ${JSON.stringify({ base: avTim && avTim.base_dpa, teto: avTim && avTim.teto })}`);
+assert(avTim && avTim.polVigente && avTim.base_dpa === 'estrutural_permanente' && avTim.taxa > 0 && Math.abs(avTim.teto - 1.80 / (avTim.taxa / 100)) < 0.05 && /recompra de ações NÃO conta/.test(avTim.src || ''),
+  `TIMS3 estrutural quebrou: ${JSON.stringify({ base: avTim && avTim.base_dpa, teto: avTim && avTim.teto, taxa: avTim && avTim.taxa })}`);
+const origPolTimG = window.FEHMIR_POLITICA_DIV.TIMS3;
+try {
+  window.FEHMIR_POLITICA_DIV.TIMS3 = { tipo: 'politica', desde: '2026-02-25', documento: origPolTimG.documento,
+    guidance: { ano: 2026, valor_min: 5.3e9, valor_max: 5.5e9 }, acoes_cadastro: origPolTimG.acoes_cadastro, fcl12m: origPolTimG.fcl12m, rever_em: '2027-03-31' };
+  const avTimG = window.fehmirAvaliar(getAtivo('TIMS3'));
+  assert(avTimG && avTimG.polVigente && avTimG.base_dpa === 'guidance_piso' && avTimG.teto > 0, `TIMS3 (fixture guidance) quebrou: ${JSON.stringify({ base: avTimG && avTimG.base_dpa, teto: avTimG && avTimG.teto })}`);
+} finally {
+  window.FEHMIR_POLITICA_DIV.TIMS3 = origPolTimG;
+}
 
 // 8. Edge cases com restauração garantida
 const origTaee = JSON.parse(JSON.stringify(window.FEHMIR_POLITICA_DIV.TAEE11));
@@ -104,12 +116,19 @@ try {
   assert(avExp.polAcoesMudou === true, 'polAcoesMudou devia ser true');
 
   // (d) entrada sem URL primária é ignorada
+  // (26/12/2026: BBSE3 tem premissa estrutural real; o teste compara sem ela e restaura no fim)
   const bbse = getAtivo('BBSE3');
-  const avBbseAntes = window.fehmirAvaliar(bbse);
-  window.FEHMIR_POLITICA_DIV.BBSE3 = { tipo: 'estrutural', dpa_projetado: 1.0, documento: 'sem-url' };
-  const avBbseDepois = window.fehmirAvaliar(bbse);
-  assert(!avBbseDepois.polVigente && Math.abs(avBbseDepois.teto - avBbseAntes.teto) < 0.01, 'Entrada sem URL primária não foi ignorada');
-  delete window.FEHMIR_POLITICA_DIV.BBSE3;
+  const origPolBbse = window.FEHMIR_POLITICA_DIV.BBSE3;
+  try {
+    delete window.FEHMIR_POLITICA_DIV.BBSE3;
+    const avBbseAntes = window.fehmirAvaliar(bbse);
+    window.FEHMIR_POLITICA_DIV.BBSE3 = { tipo: 'estrutural', dpa_projetado: 1.0, documento: 'sem-url' };
+    const avBbseDepois = window.fehmirAvaliar(bbse);
+    assert(!avBbseDepois.polVigente && Math.abs(avBbseDepois.teto - avBbseAntes.teto) < 0.01, 'Entrada sem URL primária não foi ignorada');
+  } finally {
+    if (origPolBbse === undefined) delete window.FEHMIR_POLITICA_DIV.BBSE3;
+    else window.FEHMIR_POLITICA_DIV.BBSE3 = origPolBbse;
+  }
 
   // (e) FII lê FEHMIR_POLITICA_DIV apenas para premissa estrutural com URL primária (Rodada 46); demais tipos seguem ignorados
   const hglg = getAtivo('HGLG11');

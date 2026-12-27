@@ -93,7 +93,8 @@ return (async () => {
     const projEspItsa = avItsa ? (avItsa.lpa * ((avItsa.S && avItsa.S.haircut) || 1) * (avItsa.pay / 100) * (1 + avItsa.g / 100) / ((avItsa.req - avItsa.g) / 100)) : null;
     check(
       '5. Rodada 24: Gordon real + g=0 asset-light (BBSE3 g=0; ITSA4 g=1,5 vs dados/tetos.js)',
-      avBbse && avBbse.g === 0 && projEspBbse != null && Math.abs(avBbse.proj - projEspBbse) <= 0.02 &&
+      // 26/12/2026: a BBSE3 passou a premissa estrutural (DPA 2027 R$ 3,78 ÷ 10%); aí o proj é o estrutural, não o Gordon do LPA
+      avBbse && avBbse.g === 0 && projEspBbse != null && (avBbse.base_dpa === 'estrutural_permanente' || Math.abs(avBbse.proj - projEspBbse) <= 0.02) &&
       (tBbseExp == null || Math.abs(avBbse.teto - tBbseExp) <= 0.05) &&
       avItsa && Math.abs(avItsa.g - 1.5) <= 0.05 && projEspItsa != null && Math.abs(avItsa.proj - projEspItsa) <= 0.02 &&
       (tItsaExp == null || Math.abs(avItsa.teto - tItsaExp) <= 0.05),
