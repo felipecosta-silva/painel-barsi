@@ -1,5 +1,5 @@
 {
-  "gerado": "2026-12-26T00:13:54-03:00",
+  "gerado": "2026-12-28T19:49:08-03:00",
   "ordens": [],
   "textoOrdens": null,
   "tetos": {
@@ -185,12 +185,12 @@
       "setor": "FII · Fundo de fundos"
     },
     "BBSE3": {
-      "teto": 45.72,
-      "compra": 41.15,
+      "teto": 37.8,
+      "compra": 34.02,
       "preco": 36.26,
       "data": "2026-12-23",
-      "margemPct": 20.7,
-      "metodo": "Bazin projetivo",
+      "margemPct": 4.1,
+      "metodo": "Bazin projetivo (estrutural)",
       "setor": "Seguradoras"
     },
     "BDIF11": {
@@ -727,8 +727,7 @@
       "data": "2026-12-23",
       "margemPct": 28.4,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Logística/Renda urbana",
-      "selo": "recorrente não conferido"
+      "setor": "FII Tijolo · Logística/Renda urbana"
     },
     "GGBR4": {
       "teto": 8.21,
@@ -1121,13 +1120,13 @@
       "selo": "sem recorrente — não é sinal de compra"
     },
     "KNCR11": {
-      "teto": 102.13,
-      "compra": 91.92,
+      "teto": 97.2,
+      "compra": 92.34,
       "preco": 104.1,
       "data": "2026-12-23",
-      "margemPct": -1.9,
+      "margemPct": -7.1,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
+      "setor": "FII Papel · CRI High Grade (CDI)"
     },
     "KNHF11": {
       "teto": 87.02,
@@ -1166,13 +1165,13 @@
       "setor": "FII Tijolo · Híbrido"
     },
     "KNSC11": {
-      "teto": 8.34,
-      "compra": 7.51,
+      "teto": 7.18,
+      "compra": 6.83,
       "preco": 8.43,
       "data": "2026-12-23",
-      "margemPct": -1.1,
+      "margemPct": -17.4,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
+      "setor": "FII Papel · CRI High Grade (CDI)"
     },
     "KNUQ11": {
       "teto": 124.28,
@@ -1184,13 +1183,13 @@
       "setor": "FII Tijolo · Híbrido"
     },
     "KORE11": {
-      "teto": 83.41,
-      "compra": 75.07,
+      "teto": 79.2,
+      "compra": 67.32,
       "preco": 65.39,
       "data": "2026-12-23",
-      "margemPct": 21.6,
+      "margemPct": 17.4,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Lajes corporativas"
     },
     "LAVV3": {
       "teto": 9.86,
@@ -1957,12 +1956,12 @@
       "setor": "Industrial & Bens de capital"
     },
     "TIMS3": {
-      "teto": 16.03,
-      "compra": 13.63,
+      "teto": 19.59,
+      "compra": 16.65,
       "preco": 21.83,
       "data": "2026-12-23",
-      "margemPct": -36.2,
-      "metodo": "Bazin projetivo",
+      "margemPct": -11.4,
+      "metodo": "Bazin projetivo (estrutural)",
       "setor": "Telecom"
     },
     "TOPP11": {
@@ -2150,8 +2149,7 @@
       "data": "2026-12-23",
       "margemPct": 16.1,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI",
-      "selo": "desconto grande — ler RG antes"
+      "setor": "FII Papel · CRI"
     },
     "VGIR11": {
       "teto": 9.93,
@@ -2349,8 +2347,8 @@
         "data": "2026-12-23",
         "valor": 145.04,
         "varDiaPct": 1.2,
-        "teto": 45.72,
-        "compra": 41.15
+        "teto": 37.8,
+        "compra": 34.02
       },
       "PETR4": {
         "quant": 7.0,
@@ -2368,8 +2366,7 @@
         "valor": 408.0,
         "varDiaPct": 0.3,
         "teto": 11.18,
-        "compra": 10.62,
-        "selo": "recorrente não conferido"
+        "compra": 10.62
       },
       "MXRF11": {
         "quant": 50.0,
@@ -2433,8 +2430,8 @@
         "data": "2026-12-23",
         "valor": 152.81,
         "varDiaPct": 0.7,
-        "teto": 16.03,
-        "compra": 13.63
+        "teto": 19.59,
+        "compra": 16.65
       },
       "SCHD": {
         "quant": 1.81669824,
@@ -2494,6 +2491,15 @@
     }
   },
   "alertas": [
+    {
+      "ticker": "TIMS3",
+      "tipo": "venda",
+      "condicao": "<=",
+      "valor": 19.6,
+      "texto": "PROTEÇÃO (aprovada 26/12): vender as 7 se cair a R$ 19,60 (−10% de 21,83) sem o Ibovespa cair junto. Vender também se a TIM anunciar remuneração de 2027 < R$ 1,80/ação. Quando a spec 017 entrar, a queda relativa ao índice substitui este preço fixo",
+      "ultimo": 21.83,
+      "disparada": false
+    },
     {
       "ticker": "VISC11",
       "tipo": "compra",
@@ -2600,6 +2606,96 @@
       "valor": 7.5,
       "texto": "aporte R$ 40–50 até a meta de 5%",
       "ultimo": 7.39,
+      "disparada": false
+    },
+    {
+      "ticker": "CPFE3",
+      "tipo": "compra",
+      "condicao": "<=",
+      "valor": 38.0,
+      "texto": "2º degrau (1 ação). Data-com só em abr/27: comprar antes. Invalida: payout < 60% ou capex acima do plano",
+      "ultimo": 42.28,
+      "disparada": false
+    },
+    {
+      "ticker": "ABCB4",
+      "tipo": "compra",
+      "condicao": "<=",
+      "valor": 21.0,
+      "texto": "lote inicial de 5 (banco de atacado, inadimplência 0,6%, ROE 15%). Conferir o ROE do 4T26 (fev/27) ≥ 14% e o CET1 ≥ 10,5%. Pesa nas financeiras (BBSE3/PSSA3/BBDC4/ITSA4)",
+      "ultimo": 23.61,
+      "disparada": false
+    },
+    {
+      "ticker": "KORE11",
+      "tipo": "compra",
+      "condicao": "<=",
+      "valor": 61.75,
+      "texto": "1 cota (lajes Kinea, P/VP 0,61). Só se o resultado do mês ≥ R$ 0,58 e a AGE de 12/01/27 aprovar a recompra. Régua de lajes 9,91% e margem 15%",
+      "ultimo": 65.39,
+      "disparada": false
+    },
+    {
+      "ticker": "PMLL11",
+      "tipo": "compra",
+      "condicao": "<=",
+      "valor": 92.0,
+      "texto": "1 cota (shopping, slot vazio). Só com o recorrente de nov–dez ≥ R$ 0,77 e guidance de 2027 ≥ 0,85. Esperar o anúncio do corte de jan/27",
+      "ultimo": 98.6,
+      "disparada": false
+    },
+    {
+      "ticker": "KNSC11",
+      "tipo": "compra",
+      "condicao": "<=",
+      "valor": 7.5,
+      "texto": "papel CDI high grade (margem 5%) pelo resultado atual ~0,087/mês. Papel já é ~41% dos FIIs: no máximo 10 cotas",
+      "ultimo": 8.43,
+      "disparada": false
+    },
+    {
+      "ticker": "SAPR11",
+      "tipo": "compra",
+      "condicao": "<=",
+      "valor": 26.66,
+      "texto": "segmento novo (saneamento). Preço de compra da régua (teto 29,62). Lote inicial pequeno; conferir dossiê antes",
+      "ultimo": 34.05,
+      "disparada": false
+    },
+    {
+      "ticker": "KLBN11",
+      "tipo": "compra",
+      "condicao": "<=",
+      "valor": 11.69,
+      "texto": "segmento novo (papel & embalagens, régua 9%). Preço de compra da régua (teto 14,62). Lote inicial pequeno; conferir dossiê antes",
+      "ultimo": 14.06,
+      "disparada": false
+    },
+    {
+      "ticker": "HGRU11",
+      "tipo": "observar",
+      "condicao": "<=",
+      "valor": 105.0,
+      "texto": "renda urbana âncora, mas paga 0,95 com recorrente de 0,80 (out/26). Comprar só se 2 relatórios mostrarem recorrente ≥ pago (efeito Atacadão)",
+      "ultimo": 118.19,
+      "disparada": false
+    },
+    {
+      "ticker": "RBVA11",
+      "tipo": "observar",
+      "condicao": "<=",
+      "valor": 7.0,
+      "texto": "pago 0,09 contra recorrente 0,075 e vacância de 6,5% → 9,7%. Só reavaliar se a vacância parar de subir por 2 relatórios",
+      "ultimo": 7.77,
+      "disparada": false
+    },
+    {
+      "ticker": "BRCO11",
+      "tipo": "observar",
+      "condicao": "<=",
+      "valor": 105.0,
+      "texto": "TROCA, não entrada nova: possível destino do dinheiro do GGRC11 dentro do galpão (sem aumentar o peso de galpão). Galpão AAA, vacância 1,6%, lucro acumulado de R$ 36 mi",
+      "ultimo": 105.77,
       "disparada": false
     }
   ],
