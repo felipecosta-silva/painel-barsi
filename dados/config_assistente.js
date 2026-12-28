@@ -71,5 +71,12 @@ window.FEHMIR_CONFIG_ASSIST = [
     macro: { caixa: 814.14, pctCDI: 115 },
     caixaCfg: { reserva: 508.84 },
     nota: "Realocação de 08/12/2026 (print do Investidor10): CDB Nubank 'Mente tranquila' 115% CDI R$ 508,84 = reserva de emergência; CDB Nubank 'Oportunidade' 115% CDI R$ 305,30 = reserva de oportunidade. Fora do caixa do painel até o Felipe dizer o destino: RDB Nubank 'Seguro PJ' 100% CDI R$ 864,96 e Tesouro Selic 2031 0,04 (R$ 813,88). Sem aporte novo no dia além do Tesouro IPCA+ 2032 (R$ 31,58)"
+  },
+  {
+    id: "2026-12-28-caixa-1",
+    data: "2026-12-28",
+    macro: { caixa: 1032.44, pctCDI: 115 },
+    caixaCfg: { reserva: 508.84 },
+    nota: "Extrato de custódia Nubank 28/12/2026 16h17: os 2 CDBs de 08/12 não aparecem mais; caixinha 'Turbo' (RDB, resgate imediato) R$ 1.032,44 = R$ 508,84 de reserva de emergência + R$ 523,60 de oportunidade. Fora do caixa do painel: caixinha 'Tranquilidade PJ' R$ 11,07 (dinheiro da empresa) e Tesouro Selic 2031 0,04 (R$ 820,20) até o Felipe dizer o destino. % do CDI da Turbo a confirmar. Os R$ 920 das vendas de 23/12 caem em 29/12 e vão para a caixinha como reserva de oportunidade"
   }
 ];

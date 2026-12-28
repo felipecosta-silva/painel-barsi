@@ -159,6 +159,12 @@ window.FEHMIR_ALERTAS_REGRAS = {
     { id: "manual:KNSC11:compra", ticker: "KNSC11", tipo: "compra", condicao: "<=", valor: 7.50,
       texto: "papel CDI high grade (margem 5%) pelo resultado atual ~0,087/mês. Papel já é ~41% dos FIIs: no máximo 10 cotas",
       fonte: "triagem de entrada 26/12/2026 · Kinea out/nov 2026" },
+    { id: "manual:SAPR11:compra", ticker: "SAPR11", tipo: "compra", condicao: "<=", valor: 26.66,
+      texto: "segmento novo (saneamento). Preço de compra da régua (teto 29,62). Lote inicial pequeno; conferir dossiê antes",
+      fonte: "aprovado 28/12/2026 · plano dos R$ 920" },
+    { id: "manual:KLBN11:compra", ticker: "KLBN11", tipo: "compra", condicao: "<=", valor: 11.69,
+      texto: "segmento novo (papel & embalagens, régua 9%). Preço de compra da régua (teto 14,62). Lote inicial pequeno; conferir dossiê antes",
+      fonte: "aprovado 28/12/2026 · plano dos R$ 920" },
     // --- SÓ OBSERVAR (chega com 👁, não é ordem de compra) ---
     { id: "manual:HGRU11:observar", ticker: "HGRU11", tipo: "observar", condicao: "<=", valor: 105.00,
       texto: "renda urbana âncora, mas paga 0,95 com recorrente de 0,80 (out/26). Comprar só se 2 relatórios mostrarem recorrente ≥ pago (efeito Atacadão)",
