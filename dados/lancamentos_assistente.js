@@ -804,5 +804,31 @@ window.FEHMIR_LANC_ASSIST = [
     total: 19.66,
     moeda: "BRL",
     nota: "Venda lançada pelo Felipe no painel em 23/11 (dossiê LOGG3, 23/11): 1 × R$ 19,67 = R$ 19,67 − R$ 0,01. Posição zerada. Gravada aqui para os robôs (bot.json, analista, tetos.js) pararem de contar a LOGG3; o painel não duplica o lançamento manual igual (Rodada 59 D)"
+  },
+  {
+    id: "2026-12-28-ITSA4-C-1",
+    data: "2026-12-28",
+    tipo: "Compra",
+    ticker: "ITSA4",
+    cat: "AÇÕES",
+    quant: 1,
+    preco: 12.70,
+    taxa: 0.01,
+    total: 12.71,
+    moeda: "BRL",
+    nota: "Nubank 28/12: 1 × R$ 12,70 + R$ 0,01 (antecipa parte da ordem de janeiro, limite 12,70; teto 14,46)"
+  },
+  {
+    id: "2026-12-28-ITSA4-C-2",
+    data: "2026-12-28",
+    tipo: "Compra",
+    ticker: "ITSA4",
+    cat: "AÇÕES",
+    quant: 9,
+    preco: 12.67,
+    taxa: 0.04,
+    total: 114.07,
+    moeda: "BRL",
+    nota: "Nubank 28/12: 9 × R$ 12,67 = R$ 114,03 + R$ 0,04 (antecipa parte da ordem de janeiro; restam 5 para 04/01)"
   }
 ];
