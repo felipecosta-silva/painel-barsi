@@ -210,7 +210,27 @@ async function lerLancamentos(nav, mapa, cfg, opts = {}) {
       return true;
     })()`);
     if (!temProx) break;
-    await nav.clicar(prox, tempo);
+    // Só lê a próxima página quando as linhas mudarem de verdade (senão a mesma página entra 2 vezes: bug de 28/12).
+    const assinatura = () => nav.avaliar(`(() => Array.from(document.querySelectorAll(${JSON.stringify(mapa.lista.linha)})).map(tr => tr.innerText).join('\\n'))()`);
+    const antes = await assinatura();
+    // Clique por código: o clique de mouse cai no botão flutuante do site que cobre o "próxima" (28/12).
+    await nav.avaliar(`(() => {
+      const resolver = ${nav.fnResolverElemento}();
+      const el = resolver(${JSON.stringify(prox)});
+      if (el) el.click();
+    })()`);
+    let mudou = false;
+    for (let ms = 0; ms < 10000; ms += 250) {
+      await new Promise(r => setTimeout(r, 250));
+      const agora = await assinatura().catch(() => antes);
+      if (agora && agora !== antes) { mudou = true; break; }
+    }
+    if (!mudou) {
+      const err = new Error('A lista do site não mudou de página depois de clicar em "próxima"');
+      err.codigo = 4;
+      err.motivo = 'paginacao_travada';
+      throw err;
+    }
     await nav.pausa(pausaAcao);
   }
 
