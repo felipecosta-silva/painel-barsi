@@ -34,8 +34,9 @@ return (async () => {
       fehmirLiquidacaoB3('2026-12-23', 2) === '2026-12-29', `obtido ${fehmirLiquidacaoB3('2026-12-23', 2)}`);
     const dez25 = fehmirResumoAporteMes('2026-12', '2026-12-25');
     info.r58_dez25 = { aporte: dez25.aporte, usado: dez25.usado, sobra: dez25.sobra, vendasLiquidadas: dez25.vendasLiquidadas, vendasALiquidar: dez25.vendasALiquidar, aLiquidar: dez25.aLiquidar };
-    check('R58 dezembro: compras R$ 420,05 (inclui cripto e Tesouro) ⇒ sobra −R$ 20,05',
-      perto(dez25.usado, 420.05, 0.001) && perto(dez25.sobra, -20.05, 0.001) && dez25.aporte === 400,
+    // 28/12: + 10 ITSA4 (R$ 126,78, pagas com a venda do TRXF11 de 09/12) ⇒ usado 546,83 (era 420,05).
+    check('R58 dezembro: compras R$ 546,83 (inclui cripto, Tesouro e as ITSA4 de 28/12) ⇒ sobra −R$ 146,83',
+      perto(dez25.usado, 546.83, 0.001) && perto(dez25.sobra, -146.83, 0.001) && dez25.aporte === 400,
       `usado=${dez25.usado} sobra=${dez25.sobra} aporte=${dez25.aporte}`);
     check('R58 em 25/12: vendas de 23/12 (R$ 920,42) a liquidar; a de 09/12 (R$ 255,41) já liquidada',
       perto(dez25.vendasALiquidar, 920.42, 0.001) && perto(dez25.vendasLiquidadas, 255.41, 0.001) && dez25.aLiquidar.length === 3 && dez25.aLiquidar.every(x => x.liquida === '2026-12-29'),

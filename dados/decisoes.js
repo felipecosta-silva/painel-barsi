@@ -489,10 +489,38 @@ window.FEHMIR_DECISOES = [
   "dossie": "estudos/dossies/TRXF11.md",
   "fonte": "lancamento:2026-12-23-TRXF11-V-1",
   "grupo": "2026-12-23-TRXF11-vender"
+ },
+ {
+  "id": "dec-2026-12-28-ITSA4-C-1",
+  "data": "2026-12-28",
+  "ticker": "ITSA4",
+  "classe": "acao",
+  "decisao": "comprar",
+  "preco": 12.7,
+  "teto": null,
+  "compra": null,
+  "motivo": "Nubank 28/12: 1 × R$ 12,70 + R$ 0,01 (antecipa parte da ordem de janeiro, limite 12,70; teto 14,46)",
+  "dossie": "estudos/dossies/ITSA4.md",
+  "fonte": "lancamento:2026-12-28-ITSA4-C-1",
+  "grupo": "2026-12-28-ITSA4-comprar"
+ },
+ {
+  "id": "dec-2026-12-28-ITSA4-C-2",
+  "data": "2026-12-28",
+  "ticker": "ITSA4",
+  "classe": "acao",
+  "decisao": "comprar",
+  "preco": 12.67,
+  "teto": null,
+  "compra": null,
+  "motivo": "Nubank 28/12: 9 × R$ 12,67 = R$ 114,03 + R$ 0,04 (antecipa parte da ordem de janeiro; restam 5 para 04/01)",
+  "dossie": "estudos/dossies/ITSA4.md",
+  "fonte": "lancamento:2026-12-28-ITSA4-C-2",
+  "grupo": "2026-12-28-ITSA4-comprar"
  }
 ];
 window.FEHMIR_DECISOES_META = {
- "gerado": "2026-12-26 01:20",
- "total": 35,
+ "gerado": "2026-12-28 14:45",
+ "total": 37,
  "sem_preco": []
 };
