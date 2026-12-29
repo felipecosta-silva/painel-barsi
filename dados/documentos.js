@@ -1,6 +1,16 @@
 // Gerado por tools/documentos.py (spec 013). Só metadados públicos: id, data de entrega, tipo, título curto,
 // link da fonte oficial (Fundos.NET/CVM) e `analisado` (espelho da fila privada). Nada de conteúdo de terceiros.
 window.FEHMIR_DOCUMENTOS = {
+ "ABCB4": [
+  {
+   "id": "cvm_020958IPE221220260132958812-59",
+   "data": "2026-12-22",
+   "tipo": "aviso_acionistas",
+   "titulo": "Aumento de capital por subscrição privada deliberado em RCA",
+   "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1604003&numSequencia=1128709&numVersao=1",
+   "analisado": false
+  }
+ ],
  "BBDC4": [
   {
    "id": "cvm_000906IPE181220260150067929-62",
@@ -149,6 +159,24 @@ window.FEHMIR_DOCUMENTOS = {
    "analisado": false
   }
  ],
+ "BRCO11": [
+  {
+   "id": "fnet_1418401",
+   "data": "2026-12-22",
+   "tipo": "relatorio_gerencial",
+   "titulo": "Relatório Gerencial (ref. 30/11/2026)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1418401",
+   "analisado": false
+  },
+  {
+   "id": "fnet_1417981",
+   "data": "2026-12-21",
+   "tipo": "fato_relevante",
+   "titulo": "Fato Relevante (ref. 21/12/2026)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1417981",
+   "analisado": false
+  }
+ ],
  "BTLG11": [
   {
    "id": "fnet_1413148",
@@ -232,6 +260,14 @@ window.FEHMIR_DOCUMENTOS = {
   }
  ],
  "CMIG4": [
+  {
+   "id": "cvm_002453IPE211220260125716717-98",
+   "data": "2026-12-21",
+   "tipo": "fato_relevante",
+   "titulo": "Prorrogação das concessões das Usinas Hidrelétricas Emborcação e Nova Ponte",
+   "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1603546&numSequencia=1128252&numVersao=1",
+   "analisado": false
+  },
   {
    "id": "cvm_002453IPE171220260148030194-70",
    "data": "2026-12-17",
@@ -356,6 +392,14 @@ window.FEHMIR_DOCUMENTOS = {
   }
  ],
  "GARE11": [
+  {
+   "id": "fnet_1422045",
+   "data": "2026-12-28",
+   "tipo": "fato_relevante",
+   "titulo": "Fato Relevante (ref. 28/12/2026)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1422045",
+   "analisado": false
+  },
   {
    "id": "fnet_1419034",
    "data": "2026-12-22",
@@ -649,6 +693,24 @@ window.FEHMIR_DOCUMENTOS = {
    "analisado": false
   }
  ],
+ "HGRU11": [
+  {
+   "id": "fnet_1420579",
+   "data": "2026-12-23",
+   "tipo": "fato_relevante",
+   "titulo": "Fato Relevante (ref. 23/12/2026)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1420579",
+   "analisado": false
+  },
+  {
+   "id": "fnet_1418395",
+   "data": "2026-12-22",
+   "tipo": "fato_relevante",
+   "titulo": "Fato Relevante (ref. 22/12/2026)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1418395",
+   "analisado": false
+  }
+ ],
  "ISAE4": [
   {
    "id": "cvm_018376IPE071220260101411576-80",
@@ -860,6 +922,14 @@ window.FEHMIR_DOCUMENTOS = {
   }
  ],
  "PETR4": [
+  {
+   "id": "cvm_009512IPE221220260135778521-43",
+   "data": "2026-12-22",
+   "tipo": "fato_relevante",
+   "titulo": "Petrobras aprova extensão temporária do período de apuração da Estratégia Comercial para Diesel e Gasolina",
+   "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1604024&numSequencia=1128730&numVersao=1",
+   "analisado": false
+  },
   {
    "id": "cvm_009512IPE101220260192515534-44",
    "data": "2026-12-10",
@@ -1086,6 +1156,16 @@ window.FEHMIR_DOCUMENTOS = {
    "tipo": "fato_relevante",
    "titulo": "Pedido de Cancelamento de registro de Companhia Aberta - Porto Serviço",
    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1573987&numSequencia=1098693&numVersao=1",
+   "analisado": false
+  }
+ ],
+ "RBVA11": [
+  {
+   "id": "fnet_1416818",
+   "data": "2026-12-21",
+   "tipo": "comunicado",
+   "titulo": "Outros Comunicados Não Considerados Fatos Relevantes (ref. 21/12/2026)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1416818",
    "analisado": false
   }
  ],
@@ -1399,19 +1479,16 @@ window.FEHMIR_DOCUMENTOS = {
  ]
 };
 window.FEHMIR_DOCUMENTOS_META = {
- "gerado": "2026-12-26 01:07",
- "hoje_ref": "2026-12-26",
- "janela_dias": 90,
- "ativos_varridos": 22,
- "novos": 169,
+ "gerado": "2026-12-29 01:27",
+ "hoje_ref": "2026-12-29",
+ "janela_dias": 10,
+ "ativos_varridos": 29,
+ "novos": 9,
  "novos_por_tipo": {
-  "aviso_rendimento": 18,
-  "fato_relevante": 58,
-  "relatorio_gerencial": 25,
-  "comunicado": 11,
-  "aviso_acionistas": 22,
-  "release": 19,
-  "itr": 16
+  "comunicado": 1,
+  "relatorio_gerencial": 1,
+  "fato_relevante": 6,
+  "aviso_acionistas": 1
  },
  "sem_cnpj": [],
  "falhas": [],
@@ -1421,7 +1498,12 @@ window.FEHMIR_DOCUMENTOS_META = {
   "consenso: arquivo privado ausente nesta máquina"
  ],
  "cnpjs_cvm": {
+  "BRCO11": "20.748.515/0001-81",
   "BTLG11": "11.839.593/0001-09",
+  "HGRU11": "29.641.226/0001-53",
+  "KNSC11": "35.864.448/0001-38",
+  "KORE11": "52.219.978/0001-42",
+  "RBVA11": "15.576.907/0001-70",
   "VISC11": "17.554.274/0001-25"
  }
 };

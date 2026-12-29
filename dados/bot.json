@@ -1,7 +1,18 @@
 {
-  "gerado": "2026-12-28T19:49:08-03:00",
-  "ordens": [],
-  "textoOrdens": null,
+  "gerado": "2026-12-29T01:27:43-03:00",
+  "ordens": [
+    {
+      "ticker": "GGRC11",
+      "quant": 35,
+      "limite": 8.2,
+      "limiteRegra": null,
+      "ate": "2027-01-08",
+      "ultimo": 8.29,
+      "dataUltimo": "2026-12-28",
+      "noPreco": true
+    }
+  ],
+  "textoOrdens": "📋 Ordens do dia 29/12 (Nubank: valem só hoje)\n• VENDER GGRC11 · 35 × R$ 8,20 (preço mínimo) · último R$ 8,29 · ✅ já no preço\nVendas: entram ~R$ 287,00 (liquida em D+2)",
   "tetos": {
     "ABCB4": {
       "teto": 23.35,
@@ -2301,190 +2312,190 @@
     }
   },
   "carteira": {
-    "total": 3796.41,
-    "dataPrecos": "2026-12-26",
+    "total": 3802.52,
+    "dataPrecos": "2026-12-29",
     "notaRendaFixa": "(só renda variável)",
     "ativos": {
       "ETH": {
         "quant": 0.01255857,
-        "preco": 8979.49,
-        "data": "2026-12-26",
-        "valor": 112.77,
-        "varDiaPct": 1.9,
+        "preco": 8970.37,
+        "data": "2026-12-29",
+        "valor": 112.66,
+        "varDiaPct": 0.1,
         "teto": null,
         "compra": null
       },
       "BTC": {
         "quant": 0.00080171,
-        "preco": 282847.14,
-        "data": "2026-12-26",
-        "valor": 226.76,
-        "varDiaPct": 1.8,
+        "preco": 279137.24,
+        "data": "2026-12-29",
+        "valor": 223.79,
+        "varDiaPct": -0.2,
         "teto": null,
         "compra": null
       },
       "CMIG4": {
         "quant": 10.0,
-        "preco": 10.87,
-        "data": "2026-12-23",
-        "valor": 108.7,
-        "varDiaPct": -1.5,
+        "preco": 10.8,
+        "data": "2026-12-28",
+        "valor": 108.0,
+        "varDiaPct": -0.6,
         "teto": 9.64,
         "compra": 8.68
       },
       "TAEE11": {
         "quant": 4.0,
-        "preco": 38.96,
-        "data": "2026-12-23",
-        "valor": 155.84,
-        "varDiaPct": 0.2,
+        "preco": 38.54,
+        "data": "2026-12-28",
+        "valor": 154.16,
+        "varDiaPct": -1.1,
         "teto": 29.35,
         "compra": 27.88
       },
       "BBSE3": {
         "quant": 4.0,
-        "preco": 36.26,
-        "data": "2026-12-23",
-        "valor": 145.04,
-        "varDiaPct": 1.2,
+        "preco": 36.85,
+        "data": "2026-12-28",
+        "valor": 147.4,
+        "varDiaPct": 1.6,
         "teto": 37.8,
         "compra": 34.02
       },
       "PETR4": {
         "quant": 7.0,
-        "preco": 41.04,
-        "data": "2026-12-23",
-        "valor": 287.28,
-        "varDiaPct": 0.6,
+        "preco": 41.63,
+        "data": "2026-12-28",
+        "valor": 291.41,
+        "varDiaPct": 1.4,
         "teto": 38.1,
         "compra": 30.48
       },
       "GARE11": {
         "quant": 51.0,
-        "preco": 8.0,
-        "data": "2026-12-23",
-        "valor": 408.0,
-        "varDiaPct": 0.3,
+        "preco": 8.01,
+        "data": "2026-12-28",
+        "valor": 408.51,
+        "varDiaPct": 0.1,
         "teto": 11.18,
         "compra": 10.62
       },
       "MXRF11": {
         "quant": 50.0,
-        "preco": 8.8,
-        "data": "2026-12-23",
-        "valor": 440.0,
-        "varDiaPct": 2.1,
+        "preco": 8.83,
+        "data": "2026-12-28",
+        "valor": 441.5,
+        "varDiaPct": 0.3,
         "teto": 8.58,
         "compra": 7.72,
         "selo": "recorrente não conferido"
       },
       "GGRC11": {
         "quant": 35.0,
-        "preco": 8.3,
-        "data": "2026-12-23",
-        "valor": 290.5,
-        "varDiaPct": 0.6,
+        "preco": 8.29,
+        "data": "2026-12-28",
+        "valor": 290.15,
+        "varDiaPct": -0.1,
         "teto": 8.63,
         "compra": 8.2
       },
       "KNCA11": {
         "quant": 2.0,
-        "preco": 85.3,
-        "data": "2026-12-23",
-        "valor": 170.6,
-        "varDiaPct": 1.0,
+        "preco": 85.89,
+        "data": "2026-12-28",
+        "valor": 171.78,
+        "varDiaPct": 0.7,
         "teto": 79.85,
         "compra": 67.87,
         "selo": "sem recorrente — não é sinal de compra"
       },
       "HGRE11": {
         "quant": 1.0,
-        "preco": 110.89,
-        "data": "2026-12-23",
-        "valor": 110.89,
-        "varDiaPct": 5.4,
+        "preco": 112.2,
+        "data": "2026-12-28",
+        "valor": 112.2,
+        "varDiaPct": 1.2,
         "teto": 102.91,
         "compra": 87.47
       },
       "VTI": {
         "quant": 0.05209268,
-        "preco": 2060.67,
-        "data": "2026-12-24",
-        "valor": 107.35,
-        "varDiaPct": 0.7,
+        "preco": 2067.46,
+        "data": "2026-12-28",
+        "valor": 107.7,
+        "varDiaPct": -0.2,
         "teto": null,
         "compra": null
       },
       "SOL": {
         "quant": 0.26817682,
-        "preco": 345.78,
-        "data": "2026-12-26",
-        "valor": 92.73,
-        "varDiaPct": -0.1,
+        "preco": 341.25,
+        "data": "2026-12-29",
+        "valor": 91.52,
+        "varDiaPct": 0.6,
         "teto": null,
         "compra": null
       },
       "TIMS3": {
         "quant": 7.0,
         "preco": 21.83,
-        "data": "2026-12-23",
+        "data": "2026-12-28",
         "valor": 152.81,
-        "varDiaPct": 0.7,
+        "varDiaPct": 0.0,
         "teto": 19.59,
         "compra": 16.65
       },
       "SCHD": {
         "quant": 1.81669824,
-        "preco": 196.73,
-        "data": "2026-12-24",
-        "valor": 357.4,
-        "varDiaPct": 0.9,
+        "preco": 198.4,
+        "data": "2026-12-28",
+        "valor": 360.43,
+        "varDiaPct": 0.3,
         "teto": null,
         "compra": null
       },
       "ISAE4": {
         "quant": 7.0,
-        "preco": 25.9,
-        "data": "2026-12-23",
-        "valor": 181.3,
-        "varDiaPct": -0.2,
+        "preco": 25.65,
+        "data": "2026-12-28",
+        "valor": 179.55,
+        "varDiaPct": -1.0,
         "teto": 19.55,
         "compra": 18.57
       },
       "BBDC4": {
         "quant": 5.0,
-        "preco": 14.22,
-        "data": "2026-12-23",
-        "valor": 71.1,
-        "varDiaPct": 1.1,
+        "preco": 14.34,
+        "data": "2026-12-28",
+        "valor": 71.7,
+        "varDiaPct": 0.8,
         "teto": 12.09,
         "compra": 10.88
       },
       "BTLG11": {
         "quant": 2.0,
-        "preco": 98.0,
-        "data": "2026-12-23",
-        "valor": 196.0,
-        "varDiaPct": 1.6,
+        "preco": 97.64,
+        "data": "2026-12-28",
+        "valor": 195.28,
+        "varDiaPct": -0.4,
         "teto": 105.03,
         "compra": 99.78,
         "selo": "recorrente não conferido"
       },
       "ITSA4": {
         "quant": 11.0,
-        "preco": 12.82,
-        "data": "2026-12-23",
-        "valor": 141.02,
-        "varDiaPct": 0.9,
+        "preco": 12.86,
+        "data": "2026-12-28",
+        "valor": 141.46,
+        "varDiaPct": 0.3,
         "teto": 14.24,
         "compra": 12.81
       },
       "PSSA3": {
         "quant": 1.0,
-        "preco": 40.32,
-        "data": "2026-12-23",
-        "valor": 40.32,
-        "varDiaPct": 0.6,
+        "preco": 40.51,
+        "data": "2026-12-28",
+        "valor": 40.51,
+        "varDiaPct": 0.5,
         "teto": 43.17,
         "compra": 43.17
       }
@@ -2506,7 +2517,7 @@
       "condicao": "<=",
       "valor": 98.5,
       "texto": "1–2 cotas (shopping; recorrente pós-venda R$ 0,73 ⇒ teto ~R$ 98,5). Se o RG de dez/26 mostrar recorrente ≥ R$ 0,80 sem ganho de venda, o gatilho sobe para R$ 103,50",
-      "ultimo": 104.59,
+      "ultimo": 104.05,
       "disparada": false
     },
     {
@@ -2515,7 +2526,7 @@
       "condicao": "<=",
       "valor": 50.0,
       "texto": "escada de giro, 1ª ação (aporte óbvio do Léo; ~15% de margem com minério ~US$ 90). Máx. 3% da carteira na VALE3",
-      "ultimo": 55.1,
+      "ultimo": 55.22,
       "disparada": false
     },
     {
@@ -2524,7 +2535,7 @@
       "condicao": "<=",
       "valor": 46.8,
       "texto": "escada de giro, 2ª ação (20% de margem com minério ~US$ 90)",
-      "ultimo": 55.1,
+      "ultimo": 55.22,
       "disparada": false
     },
     {
@@ -2533,7 +2544,7 @@
       "condicao": "<=",
       "valor": 41.0,
       "texto": "escada de giro, 3ª ação (minério em estresse)",
-      "ultimo": 55.1,
+      "ultimo": 55.22,
       "disparada": false
     },
     {
@@ -2542,7 +2553,7 @@
       "condicao": "<=",
       "valor": 31.0,
       "texto": "gatilho com desconto após revisão da alavancagem",
-      "ultimo": 38.96,
+      "ultimo": 38.54,
       "disparada": false
     },
     {
@@ -2551,7 +2562,7 @@
       "condicao": "<=",
       "valor": 35.0,
       "texto": "ordem oportunística (limite 35,00 desde 17/12; após a 5ª ação, só depois do 4T26)",
-      "ultimo": 36.26,
+      "ultimo": 36.85,
       "disparada": false
     },
     {
@@ -2560,7 +2571,7 @@
       "condicao": "<=",
       "valor": 12.7,
       "texto": "CSLL de bancos 25% aprovada no Congresso (11/12): reforço só a ≤ 12,70",
-      "ultimo": 12.82,
+      "ultimo": 12.86,
       "disparada": false
     },
     {
@@ -2569,7 +2580,7 @@
       "condicao": "<=",
       "valor": 18.15,
       "texto": "ordem aberta",
-      "ultimo": 25.9,
+      "ultimo": 25.65,
       "disparada": false
     },
     {
@@ -2578,7 +2589,7 @@
       "condicao": "<=",
       "valor": 3.4,
       "texto": "saneamento (segmento que falta): teto conferido R$ 3,1–3,4 (lucro deprimido, dividendo baixo até ~2030); o 5,98 do painel é otimista",
-      "ultimo": 6.56,
+      "ultimo": 6.51,
       "disparada": false
     },
     {
@@ -2587,7 +2598,7 @@
       "condicao": "<=",
       "valor": 40.0,
       "texto": "1 ação (geração/distribuição; lucro estável, ROE 25%, DY ~8,7%); teto conferido R$ 42–44,7",
-      "ultimo": 42.28,
+      "ultimo": 42.06,
       "disparada": false
     },
     {
@@ -2596,7 +2607,7 @@
       "condicao": "<=",
       "valor": 42.0,
       "texto": "compounder com margem",
-      "ultimo": 47.09,
+      "ultimo": 47.14,
       "disparada": false
     },
     {
@@ -2614,7 +2625,7 @@
       "condicao": "<=",
       "valor": 38.0,
       "texto": "2º degrau (1 ação). Data-com só em abr/27: comprar antes. Invalida: payout < 60% ou capex acima do plano",
-      "ultimo": 42.28,
+      "ultimo": 42.06,
       "disparada": false
     },
     {
@@ -2623,7 +2634,7 @@
       "condicao": "<=",
       "valor": 21.0,
       "texto": "lote inicial de 5 (banco de atacado, inadimplência 0,6%, ROE 15%). Conferir o ROE do 4T26 (fev/27) ≥ 14% e o CET1 ≥ 10,5%. Pesa nas financeiras (BBSE3/PSSA3/BBDC4/ITSA4)",
-      "ultimo": 23.61,
+      "ultimo": 23.58,
       "disparada": false
     },
     {
@@ -2632,7 +2643,7 @@
       "condicao": "<=",
       "valor": 61.75,
       "texto": "1 cota (lajes Kinea, P/VP 0,61). Só se o resultado do mês ≥ R$ 0,58 e a AGE de 12/01/27 aprovar a recompra. Régua de lajes 9,91% e margem 15%",
-      "ultimo": 65.39,
+      "ultimo": 64.1,
       "disparada": false
     },
     {
@@ -2641,7 +2652,7 @@
       "condicao": "<=",
       "valor": 92.0,
       "texto": "1 cota (shopping, slot vazio). Só com o recorrente de nov–dez ≥ R$ 0,77 e guidance de 2027 ≥ 0,85. Esperar o anúncio do corte de jan/27",
-      "ultimo": 98.6,
+      "ultimo": 99.63,
       "disparada": false
     },
     {
@@ -2650,7 +2661,7 @@
       "condicao": "<=",
       "valor": 7.5,
       "texto": "papel CDI high grade (margem 5%) pelo resultado atual ~0,087/mês. Papel já é ~41% dos FIIs: no máximo 10 cotas",
-      "ultimo": 8.43,
+      "ultimo": 8.47,
       "disparada": false
     },
     {
@@ -2659,7 +2670,7 @@
       "condicao": "<=",
       "valor": 26.66,
       "texto": "segmento novo (saneamento). Preço de compra da régua (teto 29,62). Lote inicial pequeno; conferir dossiê antes",
-      "ultimo": 34.05,
+      "ultimo": 33.65,
       "disparada": false
     },
     {
@@ -2668,7 +2679,7 @@
       "condicao": "<=",
       "valor": 11.69,
       "texto": "segmento novo (papel & embalagens, régua 9%). Preço de compra da régua (teto 14,62). Lote inicial pequeno; conferir dossiê antes",
-      "ultimo": 14.06,
+      "ultimo": 13.9,
       "disparada": false
     },
     {
@@ -2677,7 +2688,7 @@
       "condicao": "<=",
       "valor": 105.0,
       "texto": "renda urbana âncora, mas paga 0,95 com recorrente de 0,80 (out/26). Comprar só se 2 relatórios mostrarem recorrente ≥ pago (efeito Atacadão)",
-      "ultimo": 118.19,
+      "ultimo": 119.3,
       "disparada": false
     },
     {
@@ -2686,7 +2697,7 @@
       "condicao": "<=",
       "valor": 7.0,
       "texto": "pago 0,09 contra recorrente 0,075 e vacância de 6,5% → 9,7%. Só reavaliar se a vacância parar de subir por 2 relatórios",
-      "ultimo": 7.77,
+      "ultimo": 7.64,
       "disparada": false
     },
     {
@@ -2695,7 +2706,7 @@
       "condicao": "<=",
       "valor": 105.0,
       "texto": "TROCA, não entrada nova: possível destino do dinheiro do GGRC11 dentro do galpão (sem aumentar o peso de galpão). Galpão AAA, vacância 1,6%, lucro acumulado de R$ 36 mi",
-      "ultimo": 105.77,
+      "ultimo": 105.56,
       "disparada": false
     }
   ],
