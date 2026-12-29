@@ -153,6 +153,11 @@
       "valor": 40.51,
       "desde": "2026-12-26",
       "ultimoEnvio": "2026-12-26"
+    },
+    "analista:CMIG4:provento": {
+      "ativo": true,
+      "desde": "2026-12-29",
+      "ultimoEnvio": "2026-12-29"
     }
   }
 }
