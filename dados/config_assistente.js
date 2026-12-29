@@ -78,5 +78,12 @@ window.FEHMIR_CONFIG_ASSIST = [
     macro: { caixa: 1032.44, pctCDI: 115 },
     caixaCfg: { reserva: 508.84 },
     nota: "Extrato de custódia Nubank 28/12/2026 16h17: os 2 CDBs de 08/12 não aparecem mais; caixinha 'Turbo' (RDB, resgate imediato) R$ 1.032,44 = R$ 508,84 de reserva de emergência + R$ 523,60 de oportunidade. Fora do caixa do painel: caixinha 'Tranquilidade PJ' R$ 11,07 (dinheiro da empresa) e Tesouro Selic 2031 0,04 (R$ 820,20) até o Felipe dizer o destino. % do CDI da Turbo a confirmar. Os R$ 920 das vendas de 23/12 caem em 29/12 e vão para a caixinha como reserva de oportunidade"
+  },
+  {
+    id: "2026-12-29-caixa-1",
+    data: "2026-12-29",
+    macro: { caixa: 1953.10, pctCDI: 115 },
+    caixaCfg: { reserva: 508.84 },
+    nota: "29/12 (contado no chat): entraram R$ 920,46 das vendas de 23/12 (painel tinha 920,42) + R$ 0,20 de provento da MELK3 ⇒ vão para a caixinha como reserva de oportunidade (Felipe 28/12). Caixa = Turbo R$ 1.032,44 + R$ 920,66 = R$ 1.953,10 (reserva de emergência 508,84; oportunidade 1.444,26). Fora daqui até confirmar: R$ 126,78 de 'sobras de provisão de compras' (mesmo valor das ITSA4 de 28/12, que liquidam em 30/12) e os R$ 290,05 da venda do GGRC11 (liquida em 30/12)"
   }
 ];

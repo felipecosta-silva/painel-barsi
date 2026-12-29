@@ -38,12 +38,14 @@ return (async () => {
     check('R58 dezembro: compras R$ 546,83 (inclui cripto, Tesouro e as ITSA4 de 28/12) ⇒ sobra −R$ 146,83',
       perto(dez25.usado, 546.83, 0.001) && perto(dez25.sobra, -146.83, 0.001) && dez25.aporte === 400,
       `usado=${dez25.usado} sobra=${dez25.sobra} aporte=${dez25.aporte}`);
-    check('R58 em 25/12: vendas de 23/12 (R$ 920,42) a liquidar; a de 09/12 (R$ 255,41) já liquidada',
-      perto(dez25.vendasALiquidar, 920.42, 0.001) && perto(dez25.vendasLiquidadas, 255.41, 0.001) && dez25.aLiquidar.length === 3 && dez25.aLiquidar.every(x => x.liquida === '2026-12-29'),
+    // 28/12: + venda do GGRC11 (R$ 290,05, liquida 30/12). O resumo conta toda venda do mês, mesmo depois da data de referência.
+    const de23 = dez25.aLiquidar.filter(x => x.data === '2026-12-23');
+    check('R58 em 25/12: vendas de 23/12 (R$ 920,42) + GGRC11 de 28/12 (R$ 290,05) a liquidar; a de 09/12 (R$ 255,41) já liquidada',
+      perto(dez25.vendasALiquidar, 1210.47, 0.001) && perto(dez25.vendasLiquidadas, 255.41, 0.001) && de23.length === 3 && de23.every(x => x.liquida === '2026-12-29') && dez25.aLiquidar.some(x => x.t === 'GGRC11' && x.liquida === '2026-12-30'),
       `aLiquidar=${dez25.vendasALiquidar} liquidadas=${dez25.vendasLiquidadas} n=${dez25.aLiquidar.length}`);
     const dez29 = fehmirResumoAporteMes('2026-12', '2026-12-29');
     check('R58 em 29/12: as vendas de 23/12 já contam como liquidadas; a sobra do aporte não muda',
-      perto(dez29.vendasALiquidar, 0, 0.001) && perto(dez29.vendasLiquidadas, 1175.83, 0.001) && perto(dez29.sobra, dez25.sobra, 0.001),
+      perto(dez29.vendasALiquidar, 290.05, 0.001) && perto(dez29.vendasLiquidadas, 1175.83, 0.001) && perto(dez29.sobra, dez25.sobra, 0.001),
       `aLiquidar=${dez29.vendasALiquidar} liquidadas=${dez29.vendasLiquidadas} sobra=${dez29.sobra}`);
     check('R58 sobra de novembro não soma a venda do XPML11: 400 − 408,72 = −8,72 (sem aviso de "sobraram")',
       perto(dez25.sobraMesAnterior, -8.72, 0.001), `sobraMesAnterior=${dez25.sobraMesAnterior}`);

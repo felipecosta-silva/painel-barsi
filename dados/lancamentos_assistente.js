@@ -830,5 +830,46 @@ window.FEHMIR_LANC_ASSIST = [
     total: 114.07,
     moeda: "BRL",
     nota: "Nubank 28/12: 9 × R$ 12,67 = R$ 114,03 + R$ 0,04 (antecipa parte da ordem de janeiro; restam 5 para 04/01)"
+  },
+  {
+    id: "2026-12-28-GGRC11-V-1",
+    data: "2026-12-28",
+    tipo: "Venda",
+    ticker: "GGRC11",
+    cat: "FIIS",
+    quant: 35,
+    preco: 8.29,
+    taxa: 0.10,
+    total: 290.05,
+    moeda: "BRL",
+    nota: "Venda total antecipada (aprovada 28/12; dossiê GGRC11: recorrente out 0,0835 / nov 0,0739 < 0,09, Renault −14,5% em 2027, 36% do PL em cotas de FIIs). 35 × R$ 8,29 = R$ 290,15 − R$ 0,10. Posição zerada; abaixo do PM ⇒ prejuízo de FII a compensar. Liquida em 30/12"
+  },
+  {
+    id: "2026-12-29-MELK3-P-1",
+    data: "2026-12-29",
+    tipo: "Provento",
+    ticker: "MELK3",
+    cat: "AÇÕES",
+    quant: 2,
+    preco: 0.10,
+    taxa: 0.00,
+    total: 0.20,
+    moeda: "BRL",
+    nota: "Provento de R$ 0,20 creditado em 29/12 (contado no chat), das 2 ações vendidas em 08/10 (data-com anterior à venda)"
+  },
+  {
+    id: "2026-12-08-TESOURO-SELIC-2031-C-1",
+    data: "2026-12-08",
+    tipo: "Compra",
+    ticker: "TESOURO-SELIC-2031",
+    cat: "RENDA FIXA",
+    quant: 0.04,
+    preco: 20366.00,
+    taxa: 0.00,
+    total: 814.64,
+    moeda: "BRL",
+    vencimento: "2031-03-01",
+    pagoCom: "reserva",
+    nota: "Renda fixa (não é reserva, Felipe 29/12). Pago com dinheiro que já existia fora do painel (não sai do aporte de dezembro). Extrato de custódia Nubank 28/12: 0,04 título, valor aplicado R$ 814,64, saldo bruto R$ 820,20; compra de 08/12 (print do Investidor10). PU deduzido do valor aplicado"
   }
 ];

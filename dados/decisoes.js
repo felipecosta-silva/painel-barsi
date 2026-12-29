@@ -491,6 +491,20 @@ window.FEHMIR_DECISOES = [
   "grupo": "2026-12-23-TRXF11-vender"
  },
  {
+  "id": "dec-2026-12-28-GGRC11-V-1",
+  "data": "2026-12-28",
+  "ticker": "GGRC11",
+  "classe": "fii",
+  "decisao": "vender",
+  "preco": 8.29,
+  "teto": null,
+  "compra": null,
+  "motivo": "Venda total antecipada (aprovada 28/12; dossiê GGRC11: recorrente out 0,0835 / nov 0,0739 < 0,09, Renault −14,5% em 2027, 36% do PL em cotas de FIIs). 35 × R$…",
+  "dossie": "estudos/dossies/GGRC11.md",
+  "fonte": "lancamento:2026-12-28-GGRC11-V-1",
+  "grupo": "2026-12-28-GGRC11-vender"
+ },
+ {
   "id": "dec-2026-12-28-ITSA4-C-1",
   "data": "2026-12-28",
   "ticker": "ITSA4",
@@ -520,7 +534,7 @@ window.FEHMIR_DECISOES = [
  }
 ];
 window.FEHMIR_DECISOES_META = {
- "gerado": "2026-12-28 14:45",
- "total": 37,
+ "gerado": "2026-12-29 13:54",
+ "total": 38,
  "sem_preco": []
 };
