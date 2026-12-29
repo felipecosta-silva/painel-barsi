@@ -23,9 +23,9 @@ return (async () => {
     const by = {}; ap.meses.forEach(m => { by[m.mes] = m; });
     const tr = ap.vendas.find(v => v.ticker === 'TRXF11' && v.data === '2026-12-23');
     check('2. TRXF11 23/12/2026: 6 × 47,45 − 0,09 − 6 × 87,58 = −240,87', tr && quase(tr.resultado, -240.87) && quase(tr.pm, 87.58), tr);
-    check('3. FII out/26 −38,36; nov/26 −59,21; dez/26 −681,78', by['2026-10'] && quase(by['2026-10'].porCategoria.fii.lucro, -38.36) && quase(by['2026-11'].porCategoria.fii.lucro, -59.21)
-      && quase(by['2026-12'].porCategoria.fii.lucro, -681.78), ['2026-10', '2026-11', '2026-12'].map(k => by[k] && by[k].porCategoria.fii.lucro));
-    check('4. Saldo de prejuízo de FII em dez/26 = 779,35 e DARF R$ 0 em out, nov e dez', quase(by['2026-12'].prejuizoFinal.fii, 779.35)
+    check('3. FII out/26 −38,36; nov/26 −59,21; dez/26 −719,48 (com GGRC11 de 28/12: −37,70)', by['2026-10'] && quase(by['2026-10'].porCategoria.fii.lucro, -38.36) && quase(by['2026-11'].porCategoria.fii.lucro, -59.21)
+      && quase(by['2026-12'].porCategoria.fii.lucro, -719.48), ['2026-10', '2026-11', '2026-12'].map(k => by[k] && by[k].porCategoria.fii.lucro));
+    check('4. Saldo de prejuízo de FII em dez/26 = 817,05 e DARF R$ 0 em out, nov e dez', quase(by['2026-12'].prejuizoFinal.fii, 817.05)
       && ['2026-10', '2026-11', '2026-12'].every(k => by[k].darf === 0), by['2026-12'].prejuizoFinal);
     const xp = ap.vendas.find(v => v.ticker === 'XPML11');
     check('5. XPML11 16/11 com −59,21 no saldo de FIIs', xp && quase(xp.resultado, -59.21) && quase(by['2026-11'].prejuizoFinal.fii, 97.57), xp);
@@ -58,9 +58,9 @@ return (async () => {
     window.renderIrMes({ extrato, mes: '2026-12', hoje: '2026-12-26', prejuizoInicial: { acoes: 0, fii: 0 } });
     const body = document.getElementById('ir-mes-body');
     const txt = body.textContent.replace(/\s+/g, ' ');
-    check('11. Cartão dez/26: "Mês atual", FIIs R$ 1.175,83 líquido, DARF previsto R$ 0,00 (vence 29/01/2027)',
-      /Mês atual \(12\/2026\)/.test(txt) && /FIIs R\$\s?1\.175,83 líquido/.test(txt) && /DARF previsto R\$\s?0,00 \(vence 29\/01\/2027\)/.test(txt), txt.slice(0, 400));
-    check('12. Cartão: prejuízo a compensar FII R$ 779,35 e as 4 vendas de dez com resultado', /FII R\$\s?779,35/.test(txt) && body.querySelectorAll('table.ir-vendas tbody tr').length === 4 && /−?-?R\$\s?240,87|R\$\s?-240,87/.test(txt),
+    check('11. Cartão dez/26: "Mês atual", FIIs R$ 1.465,88 líquido, DARF previsto R$ 0,00 (vence 29/01/2027)',
+      /Mês atual \(12\/2026\)/.test(txt) && /FIIs R\$\s?1\.465,88 líquido/.test(txt) && /DARF previsto R\$\s?0,00 \(vence 29\/01\/2027\)/.test(txt), txt.slice(0, 400));
+    check('12. Cartão: prejuízo a compensar FII R$ 817,05 e as 5 vendas de dez (GGRC11 em 28/12) com resultado', /FII R\$\s?817,05/.test(txt) && body.querySelectorAll('table.ir-vendas tbody tr').length === 5 && /−?-?R\$\s?240,87|R\$\s?-240,87/.test(txt),
       txt.slice(0, 600));
     check('13. Sem DARF ⇒ sem aviso', !body.querySelector('.ir-aviso-darf') && document.getElementById('ir-darf-aviso').style.display === 'none', 'havia aviso');
     // Mês sintético tributável (mar/26) ⇒ aviso em abr/26 com valor, código e vencimento calculado

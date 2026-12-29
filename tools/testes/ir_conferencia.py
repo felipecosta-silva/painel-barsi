@@ -149,14 +149,14 @@ def main() -> int:
     check("TRXF11 23/12/2026 = −240,87", tr and abs(tr[0]["resultado"] + 240.87) < 0.01, tr)
     check("FII out/26 = −38,36 (RZTR11 −31,49 + VILG11 −6,87)", abs(by["2026-10"]["res_fii"] + 38.36) < 0.01, by["2026-10"]["res_fii"])
     check("FII nov/26 = −59,21 (XPML11)", abs(by["2026-11"]["res_fii"] + 59.21) < 0.01, by["2026-11"]["res_fii"])
-    check("FII dez/26 = −681,78", abs(by["2026-12"]["res_fii"] + 681.78) < 0.01, by["2026-12"]["res_fii"])
-    check("Saldo de prejuízo de FII em 31/12/2026 = −779,35", abs(by["2026-12"]["prej_fii"] - 779.35) < 0.01, by["2026-12"]["prej_fii"])
+    check("FII dez/26 = −719,48 (com GGRC11 de 28/12)", abs(by["2026-12"]["res_fii"] + 719.48) < 0.01, by["2026-12"]["res_fii"])
+    check("Saldo de prejuízo de FII em 31/12/2026 = −817,05", abs(by["2026-12"]["prej_fii"] - 817.05) < 0.01, by["2026-12"]["prej_fii"])
     check("DARF R$ 0 em out, nov e dez/26", all(by[k]["darf"] == 0 for k in ("2026-10", "2026-11", "2026-12")), [by[k]["darf"] for k in ("2026-10", "2026-11", "2026-12")])
     lg = [v for v in vendas if v["ticker"] == "LOGG3"]
     check("LOGG3 23/11 pelo PM 19,51: 19,67 − 0,01 − 19,51 = +0,15, nov isento", lg and abs(lg[0]["resultado"] - 0.15) < 0.01 and by["2026-11"]["isento"], lg)
     cp = [v for v in vendas if v["ticker"] == "CPLE3"]
     check("CPLE3 apurada na data real (data_ir 12/11/2025)", cp and cp[0]["data"] == "2025-11-12", cp)
-    check("Vendas de FII de dez/26 (líquido) = R$ 1.175,83", abs(by["2026-12"]["vendas_fii_liq"] - 1175.83) < 0.01, by["2026-12"]["vendas_fii_liq"])
+    check("Vendas de FII de dez/26 (líquido) = R$ 1.465,88 (com GGRC11 de 28/12)", abs(by["2026-12"]["vendas_fii_liq"] - 1465.88) < 0.01, by["2026-12"]["vendas_fii_liq"])
     check("Vencimento do DARF de dez/2026 = 29/01/2027", by["2026-12"]["venc"] == "2027-01-29", by["2026-12"]["venc"])
     print("PMs usados (conferir com o extrato da corretora): " + ", ".join(f"{v['ticker']} {v['pm']:.2f}" for v in vendas if v["ticker"] in ("RECR11", "RZAG11", "TRXF11")))
 

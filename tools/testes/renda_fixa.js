@@ -40,6 +40,9 @@ return (async () => {
     // Visão geral: alocação + Meus Ativos
     const alloc = obterDadosAlocacaoClasses();
     const vgRf = alloc.saldoRf;
+    // 29/12: a Visão geral soma toda a renda fixa (IPCA+ 2032 + Selic 2031); compara com a soma das posições de RF.
+    const posRf = FEHMIR.posicoes();
+    const rfTotal = Object.keys(posRf).filter(t => /^(TESOURO-|LCI-|LCA-|CDB-)/.test(t)).reduce((s, t) => s + posRf[t].quant * obterPrecoAtivo(t).preco, 0);
     localStorage.setItem('barsi-ma-abertos', JSON.stringify({ 'RENDA FIXA': true }));
     switchMainTab('ativos');
     setCarteiraView('geral');
@@ -62,9 +65,9 @@ return (async () => {
     const extMerc = fehmirPos ? Number((fehmirPos.quant * obterPrecoAtivo('TESOURO-IPCA-2032').preco).toFixed(2)) : null;
 
     check('3. TESOURO-IPCA-2032 presente nas 3 telas com mesmo valor de mercado',
-      qRf > 0 && Math.abs(vgRf - espSaldo) <= 0.02 && maSaldo != null && Math.abs(maSaldo - espSaldo) <= 0.02 &&
+      qRf > 0 && Math.abs(vgRf - rfTotal) <= 0.05 && maSaldo != null && Math.abs(maSaldo - espSaldo) <= 0.02 &&
       rebSaldo != null && Math.abs(rebSaldo - espSaldo) <= 0.02 && !!extRow && Math.abs(extMerc - espSaldo) <= 0.02,
-      `q=${qRf}, esp=${espSaldo}, vg=${vgRf}, ma=${maSaldo}, reb=${rebSaldo}, extMerc=${extMerc}, extRow=${!!extRow}`);
+      `q=${qRf}, esp=${espSaldo}, vg=${vgRf}, rfTotal=${rfTotal.toFixed(2)}, ma=${maSaldo}, reb=${rebSaldo}, extMerc=${extMerc}, extRow=${!!extRow}`);
 
     // 4. Fallback sem dados/tesouro.js -> marca "estimado"
     window.FEHMIR_TESOURO = undefined;

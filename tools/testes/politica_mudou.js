@@ -76,7 +76,8 @@ for (const tk of ['SBSP3', 'CSMG3', 'SAPR11', 'SAPR4']) {
 const avCsmg = window.fehmirAvaliar(getAtivo('CSMG3'));
 assert(avCsmg && avCsmg.premioEmpresa === 0, `CSMG3 ainda com premioEmpresa ${avCsmg && avCsmg.premioEmpresa}`);
 const avSbsp = window.fehmirAvaliar(getAtivo('SBSP3'));
-assert(avSbsp && avSbsp.pay === 50, `SBSP3 payout esperado 50%, veio ${avSbsp && avSbsp.pay}`);
+// 29/12: com o histórico novo a SBSP3 ganhou payout próprio (44,3%); a régua do setor continua 50%.
+assert(avSbsp && avSbsp.pay >= 35 && avSbsp.pay <= 60, `SBSP3 payout fora de 35–60%, veio ${avSbsp && avSbsp.pay}`);
 
 // 7. TIMS3 retrocompatibilidade
 // 26/12/2026: TIMS3 passou a estrutural (R$ 1,80 em dinheiro, recompra não conta). A regra do guidance continua
