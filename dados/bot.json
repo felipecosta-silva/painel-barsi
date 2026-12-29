@@ -1,18 +1,7 @@
 {
-  "gerado": "2026-12-29T01:47:22-03:00",
-  "ordens": [
-    {
-      "ticker": "GGRC11",
-      "quant": 35,
-      "limite": 8.2,
-      "limiteRegra": null,
-      "ate": "2027-01-08",
-      "ultimo": 8.29,
-      "dataUltimo": "2026-12-28",
-      "noPreco": true
-    }
-  ],
-  "textoOrdens": "📋 Ordens do dia 29/12 (Nubank: valem só hoje)\n• VENDER GGRC11 · 35 × R$ 8,20 (preço mínimo) · último R$ 8,29 · ✅ já no preço\nVendas: entram ~R$ 287,00 (liquida em D+2)",
+  "gerado": "2026-12-29T17:15:19-03:00",
+  "ordens": [],
+  "textoOrdens": null,
   "tetos": {
     "ABCB4": {
       "teto": 23.35,
