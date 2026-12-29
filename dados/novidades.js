@@ -158,6 +158,77 @@ window.FEHMIR_NOVIDADES = {
       "resumido_ia": true
     }
   ],
+  "BBDC4": [
+    {
+      "id": "cvm_000906IPE181220260150067929-62",
+      "data": "2026-12-18",
+      "tipo": "Fato Relevante",
+      "titulo": "ALTERAÇÕES NA COMPOSIÇÃO DO CONSELHO DE ADMINISTRAÇÃO DO BRADESCO",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1602626&numSequencia=1127332&numVersao=1",
+      "resumo": [
+        "Fato Relevante publicado em 2026-12-18."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
+      "id": "cvm_000906IPE161220260161749776-49",
+      "data": "2026-12-16",
+      "tipo": "Fato Relevante",
+      "titulo": "Pagamento de juros sobre o capital próprio complementares",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601458&numSequencia=1126164&numVersao=1",
+      "resumo": [
+        "Fato Relevante publicado em 2026-12-16."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
+      "id": "cvm_000906IPE261120260156782138-41",
+      "data": "2026-11-26",
+      "tipo": "Fato Relevante",
+      "titulo": "INDICAÇÃO PARA O CARGO DE MINISTRO DE ESTADO DA FAZENDA",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1594285&numSequencia=1118991&numVersao=1",
+      "resumo": [
+        "Fato Relevante publicado em 2026-11-26."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    }
+  ],
   "BBSE3": [
     {
       "id": "cvm_023159IPE181220260170015212-60",
@@ -283,7 +354,78 @@ window.FEHMIR_NOVIDADES = {
       "resumido_ia": true
     }
   ],
+  "BTLG11": [
+    {
+      "id": "fnet_1403975",
+      "data": "2026-12-08",
+      "tipo": "Fato Relevante",
+      "titulo": "Fato Relevante",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403975",
+      "resumo": [
+        "Fato Relevante publicado em 2026-12-08."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
+      "id": "fnet_1399923",
+      "data": "2026-12-02",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1399923",
+      "resumo": [
+        "Relatório Gerencial publicado em 2026-12-02."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    }
+  ],
   "CMIG4": [
+    {
+      "id": "cvm_002453IPE211220260125716717-98",
+      "data": "2026-12-21",
+      "tipo": "Fato Relevante",
+      "titulo": "Prorrogação das concessões das Usinas Hidrelétricas Emborcação e Nova Ponte",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1603546&numSequencia=1128252&numVersao=1",
+      "resumo": [
+        "Fato Relevante publicado em 2026-12-21."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
     {
       "id": "cvm_002453IPE171220260148030194-70",
       "data": "2026-12-17",
@@ -537,6 +679,39 @@ window.FEHMIR_NOVIDADES = {
   ],
   "GARE11": [
     {
+      "id": "fnet_1422045",
+      "data": "2026-12-28",
+      "tipo": "Fato Relevante",
+      "titulo": "Fato Relevante",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1422045",
+      "resumo": [
+        "Conclusão da aquisição de 3 edifícios corporativos em Brasília/DF (ABL total de 31.842,09 m²) por meio do veículo DJ6 FII.",
+        "Preço total de aquisição de R$ 307,05 milhões, com R$ 25,0 milhões pagos como sinal e R$ 282,1 milhões até 27/01/2027.",
+        "Imóveis 100% locados para BB Tecnologia e Serviços, CASSI e Governo do Distrito Federal, com 78% da receita sob contratos atípicos.",
+        "Rentabilidade corrente (running yield) média estimada em aproximadamente 11,2% a.a. nos primeiros 5 anos e 11,5% a.a. a partir do sexto ano.",
+        "Retenção de R$ 200 milhões em conta vinculada para assegurar a quitação pela vendedora de CRIs existentes (saldo devedor de R$ 124,5 milhões)."
+      ],
+      "mudancas": [
+        "Alocação de R$ 307,05 milhões do caixa do fundo (que superava R$ 900 milhões após a alienação das lojas locadas ao GPA).",
+        "Expansão e diversificação de portfólio com a entrada em edifícios corporativos em Brasília/DF e adição de 31.842,09 m² de ABL."
+      ],
+      "alertas": [
+        "Gravame de alienação fiduciária sobre dois dos imóveis (Espaço 508 e Espaço SIG) em garantia a CRIs da Opea Securitizadora; a obrigação de quitação em até 12 meses cabe à vendedora.",
+        "Risco de renovação e renegociação contratual referente ao Espaço 515 (locado ao Governo do Distrito Federal), cujo contrato típico vence em junho de 2028."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": -7.0,
+        "provento_por_cota": 0.083,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.088,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
+      },
+      "gravidade": "atencao",
+      "resumido_ia": true
+    },
+    {
       "id": "fnet_1419034",
       "data": "2026-12-22",
       "tipo": "Fato Relevante",
@@ -699,41 +874,6 @@ window.FEHMIR_NOVIDADES = {
         "Alta concentração temporária na contraparte Carrefour (42% da receita total do fundo) até a liquidação da fase 2 da venda ao FII Riza Master prevista para janeiro de 2027.",
         "Exposição relevante ao GPA (Grupo Pão de Açúcar), que responde por 12% a 14% da receita contratada e possui rating de crédito frágil classificado como CCC pela Fitch.",
         "Obrigação financeira de R$ 171 milhões a desembolsar no curto/médio prazo referente à segunda parcela do Carrefour Itapevi e à parcela única do Nova Santa Rita (apesar de haver caixa provisionado)."
-      ],
-      "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": -6.0,
-        "provento_por_cota": 0.083,
-        "reserva_por_cota": 0.0,
-        "resultado_por_cota": 0.083,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
-      },
-      "gravidade": "atencao",
-      "resumido_ia": true
-    },
-    {
-      "id": "fnet_1397719",
-      "data": "2026-11-30",
-      "tipo": "Fato Relevante",
-      "titulo": "Fato Relevante",
-      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397719",
-      "resumo": [
-        "Consumado o primeiro fechamento da venda de 4 imóveis ao FII Riza Master pelo valor total de R$ 392,0 milhões.",
-        "Os imóveis alienados foram três unidades Mix Mateus (Itabuna/BA, Maceió/AL Tabuleiro e Maceió/AL Antares) e o imóvel Almanara (Jandira/SP).",
-        "A operação gera um lucro bruto superior a R$ 92 milhões para o GARE11.",
-        "Houve quitação integral de R$ 166,3 milhões em CRIs atrelados aos ativos, além de saldo de R$ 11,8 milhões em caixa a ser recebido.",
-        "A segunda fase da transação, envolvendo imóveis locados ao Carrefour/Atacadão, está prevista para liquidação a partir de janeiro de 2027."
-      ],
-      "mudancas": [
-        "Alienação efetivada de 4 ativos operacionais do portfólio.",
-        "Desalavancagem com amortização/quitação integral de R$ 166,3 milhões em dívidas de CRI.",
-        "Reconhecimento de lucro extraordinário de mais de R$ 92 milhões decorrente da venda."
-      ],
-      "alertas": [
-        "Risco de reinvestimento: necessidade de alocação eficiente dos recursos para recompor a renda recorrente gerada pelos imóveis vendidos.",
-        "Perda de receita de locação dos 4 imóveis alienados antes da alocação do caixa excedente.",
-        "Condições de conclusão pendentes para a segunda fase da venda (ativos Carrefour/Atacadão)."
       ],
       "metricas": {
         "inadimplencia": 0.0,
@@ -1174,6 +1314,32 @@ window.FEHMIR_NOVIDADES = {
       "resumido_ia": true
     }
   ],
+  "ISAE4": [
+    {
+      "id": "cvm_018376IPE211220260143598506-07",
+      "data": "2026-12-21",
+      "tipo": "Comunicado ao Mercado",
+      "titulo": "Aquisição/Alienação de Participação Acionária (art. 12 da Instr. CVM nº 358)",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1603272&numSequencia=1127978&numVersao=1",
+      "resumo": [
+        "Comunicado ao Mercado publicado em 2026-12-21."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    }
+  ],
+  "ITSA4": [],
   "KNCA11": [
     {
       "id": "fnet_1405118",
@@ -1632,6 +1798,60 @@ window.FEHMIR_NOVIDADES = {
   ],
   "PETR4": [
     {
+      "id": "cvm_009512IPE231220260135665207-96",
+      "data": "2026-12-23",
+      "tipo": "Comunicado ao Mercado",
+      "titulo": "Petrobras conclui aquisição do campo de Tartaruga Verde e do Módulo III do campo de Espadarte",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1604225&numSequencia=1128931&numVersao=1",
+      "resumo": [
+        "A Petrobras concluiu a aquisição da participação de 50% nos campos de Tartaruga Verde e Espadarte – Módulo III, na Bacia de Campos.",
+        "Com o fechamento da operação, a companhia volta a deter 100% de participação em ambos os ativos, mantendo-se como operadora.",
+        "A transação cumpriu todas as condições precedentes e foi aprovada pelos órgãos reguladores, incluindo a ANP.",
+        "Os campos produzem atualmente cerca de 55 mil barris de óleo equivalente por dia através do FPSO Cidade de Campos dos Goytacazes."
+      ],
+      "mudancas": [
+        "A participação da Petrobras nos campos de Tartaruga Verde e Espadarte - Módulo III subiu de 50% para 100%.",
+        "Ausência de novos dados sobre proventos por ação neste comunicado em relação ao documento anterior."
+      ],
+      "alertas": [
+        "Desembolso financeiro referente à aquisição (valor final não foi divulgado no comunicado, constando apenas que refletiu ajustes usuais de preço)."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.0,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
+      },
+      "gravidade": "info",
+      "resumido_ia": true
+    },
+    {
+      "id": "cvm_009512IPE221220260135778521-43",
+      "data": "2026-12-22",
+      "tipo": "Fato Relevante",
+      "titulo": "Petrobras aprova extensão temporária do período de apuração da Estratégia Comercial para Diesel e Gasolina",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1604024&numSequencia=1128730&numVersao=1",
+      "resumo": [
+        "Fato Relevante publicado em 2026-12-22."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
       "id": "cvm_009512IPE101220260192515534-44",
       "data": "2026-12-10",
       "tipo": "Fato Relevante",
@@ -1767,75 +1987,77 @@ window.FEHMIR_NOVIDADES = {
       },
       "gravidade": "atencao",
       "resumido_ia": true
-    },
+    }
+  ],
+  "PSSA3": [
     {
-      "id": "cvm_009512IPE101120260183459808-97",
-      "data": "2026-11-10",
+      "id": "cvm_016659IPE161220260104894794-18",
+      "data": "2026-12-16",
       "tipo": "Fato Relevante",
-      "titulo": "Petrobras informa sobre remuneração aos acionistas",
-      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1587545&numSequencia=1112251&numVersao=1",
+      "titulo": "Investimento IFC - Porto Saúde",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601462&numSequencia=1126168&numVersao=1",
       "resumo": [
-        "Aprovação de pagamento de remuneração aos acionistas no montante total de R$ 15,3 bilhões, correspondente a R$ 1,18732774 por ação ordinária e preferencial.",
-        "Proventos declarados como antecipação da remuneração do exercício de 2026, com base no balanço de 30 de setembro de 2026, aplicando 45% do fluxo de caixa livre.",
-        "Data de corte (data com) na B3 em 21 de dezembro de 2026, passando as ações a negociar 'ex-direitos' a partir de 22 de dezembro de 2026.",
-        "Pagamento dividido em duas parcelas iguais de R$ 0,59366387 por ação, com vencimentos em 22 de fevereiro de 2027 e 22 de março de 2027.",
-        "Parcelas serão corrigidas pela taxa Selic de 31 de dezembro de 2026 até a data de efetivo pagamento; definição entre dividendos e/ou JCP ocorrerá até 10 de dezembro de 2026."
+        "Fato Relevante publicado em 2026-12-16."
       ],
-      "mudancas": [
-        "Declaração de novo provento de R$ 1,18732774 por ação, comparado ao valor de 0,0 do documento anterior."
-      ],
-      "alertas": [
-        "Possível incidência de Imposto de Renda a depender da definição de parcelas sob a forma de Juros sobre Capital Próprio (JCP).",
-        "Prazo alongado para desembolso do fluxo de caixa, com liquidação apenas no primeiro trimestre de 2027."
-      ],
+      "mudancas": [],
+      "alertas": [],
       "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 0.0,
-        "provento_por_cota": 1.18732774,
-        "reserva_por_cota": 0.0,
-        "resultado_por_cota": 0.0,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
       },
       "gravidade": "info",
-      "resumido_ia": true
+      "resumido_ia": false
     },
     {
-      "id": "cvm_009512IPE101120260123667596-54",
-      "data": "2026-11-10",
+      "id": "cvm_016659IPE301120260193808052-25",
+      "data": "2026-11-30",
       "tipo": "Fato Relevante",
-      "titulo": "Petrobras atualiza projeções operacionais e financeiras para 2026",
-      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1587552&numSequencia=1112258&numVersao=1",
+      "titulo": "Investimento na Porto Saúde",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1594638&numSequencia=1119344&numVersao=1",
       "resumo": [
-        "A Petrobras revisou para cima suas projeções de produção total de óleo e gás em 2026 para a faixa de 3,3 a 3,4 milhões de boed (anteriormente 3,1 milhões de boed).",
-        "A estimativa de geração de caixa operacional para 2026 aumentou de US$ 35 bilhões para uma faixa entre US$ 45 bilhões e US$ 50 bilhões, impulsionada pelo preço do Brent e maior volume.",
-        "O Capex total projetado para 2026 (Carteira em Implantação) foi elevado de US$ 19,4 bilhões para a faixa de US$ 24 bilhões a US$ 25,5 bilhões.",
-        "O Investimento Caixa da Carteira em Implantação foi revisado de US$ 16,9 bilhões para US$ 21 bilhões a US$ 22 bilhões, refletindo avanço de FPSOs, antecipação da P-79 e bônus de leilões da ANP.",
-        "A projeção de Gastos Operacionais Gerenciáveis (GOG) subiu de US$ 20,2 bilhões para US$ 24,2 - 25,5 bilhões, afetada por câmbio e custos de frete internacional elevados."
+        "Fato Relevante publicado em 2026-11-30."
       ],
-      "mudancas": [
-        "Produção total de óleo e gás para 2026 elevada de 3,1 milhões de boed para 3,3 - 3,4 milhões de boed.",
-        "Investimento caixa (implantação) ampliado em até US$ 5,1 bilhões (de US$ 16,9 bilhões para US$ 21 - 22 bilhões).",
-        "Capex Total (Implantação + Avaliação) revisado de US$ 20,5 bilhões para US$ 24 - 25,5 bilhões.",
-        "Geração de caixa operacional elevada de US$ 35 bilhões para US$ 45 - 50 bilhões.",
-        "GOG ampliado de US$ 20,2 bilhões para US$ 24,2 - 25,5 bilhões e arrendamentos aumentados de US$ 10 bilhões para US$ 11 - 11,5 bilhões."
-      ],
-      "alertas": [
-        "Aumento expressivo do desembolso de Investimento Caixa e arrendamentos pode pressionar o Fluxo de Caixa Livre, variável-chave para a distribuição de dividendos ordinários e extraordinários.",
-        "Pressão inflacionária de custos operacionais (GOG) decorrente do efeito cambial e do mercado de fretes marítimos em níveis excepcionalmente altos.",
-        "Dependência do patamar de preços internacionais do petróleo Brent para a sustentação das metas revisadas de geração de caixa."
-      ],
+      "mudancas": [],
+      "alertas": [],
       "metricas": {
-        "inadimplencia": 0.0,
-        "ltv": 0.0,
-        "provento_por_cota": 0.0,
-        "reserva_por_cota": 0.0,
-        "resultado_por_cota": 0.0,
-        "vacancia_financeira": 0.0,
-        "vacancia_fisica": 0.0
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
       },
-      "gravidade": "atencao",
-      "resumido_ia": true
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
+      "id": "cvm_016659IPE171120260106137186-90",
+      "data": "2026-11-17",
+      "tipo": "Fato Relevante",
+      "titulo": "Deferimento de pedido de cancelamento voluntário do registro da controlada Porto Serviço S.A.",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1590733&numSequencia=1115439&numVersao=1",
+      "resumo": [
+        "Fato Relevante publicado em 2026-11-17."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
     }
   ],
   "RECR11": [
@@ -2663,6 +2885,54 @@ window.FEHMIR_NOVIDADES = {
       },
       "gravidade": "info",
       "resumido_ia": true
+    }
+  ],
+  "TIMS3": [
+    {
+      "id": "cvm_024929IPE301120260102421702-24",
+      "data": "2026-11-30",
+      "tipo": "Fato Relevante",
+      "titulo": "Incorporacao ISystems",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1595056&numSequencia=1119762&numVersao=1",
+      "resumo": [
+        "Fato Relevante publicado em 2026-11-30."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
+    },
+    {
+      "id": "cvm_024929IPE301120260121970986-23",
+      "data": "2026-11-30",
+      "tipo": "Fato Relevante",
+      "titulo": "ISystems Incorporation",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1595085&numSequencia=1119791&numVersao=1",
+      "resumo": [
+        "Fato Relevante publicado em 2026-11-30."
+      ],
+      "mudancas": [],
+      "alertas": [],
+      "metricas": {
+        "vacancia_fisica": null,
+        "vacancia_financeira": null,
+        "inadimplencia": null,
+        "provento_por_cota": null,
+        "resultado_por_cota": null,
+        "reserva_por_cota": null,
+        "ltv": null
+      },
+      "gravidade": "info",
+      "resumido_ia": false
     }
   ],
   "TRXF11": [
