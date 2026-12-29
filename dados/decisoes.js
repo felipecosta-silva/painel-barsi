@@ -243,6 +243,20 @@ window.FEHMIR_DECISOES = [
   "grupo": "2026-10-29-VILG11-vender"
  },
  {
+  "id": "dec-2026-10-30-MXRF11-C-1",
+  "data": "2026-10-30",
+  "ticker": "MXRF11",
+  "classe": "fii",
+  "decisao": "comprar",
+  "preco": 8.87,
+  "teto": null,
+  "compra": null,
+  "motivo": "Compra que faltava (achada em 29/12 pelo extrato de custódia: 55 cotas × 50 no painel; data e preço do histórico do Nubank contados pelo Felipe): 5 × R$ 8,87 =…",
+  "dossie": "estudos/dossies/MXRF11.md",
+  "fonte": "lancamento:2026-10-30-MXRF11-C-1",
+  "grupo": "2026-10-30-MXRF11-comprar"
+ },
+ {
   "id": "dec-2026-11-03-GGRC11-C-1",
   "data": "2026-11-03",
   "ticker": "GGRC11",
@@ -258,7 +272,7 @@ window.FEHMIR_DECISOES = [
  },
  {
   "id": "dec-2026-11-05-MXRF11-C-1",
-  "data": "2026-11-05",
+  "data": "2026-11-04",
   "ticker": "MXRF11",
   "classe": "fii",
   "decisao": "comprar",
@@ -534,7 +548,7 @@ window.FEHMIR_DECISOES = [
  }
 ];
 window.FEHMIR_DECISOES_META = {
- "gerado": "2026-12-29 13:54",
- "total": 38,
+ "gerado": "2026-12-29 14:45",
+ "total": 39,
  "sem_preco": []
 };

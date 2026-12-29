@@ -578,7 +578,7 @@ window.FEHMIR_LANC_ASSIST = [
   },
   {
     id: "2026-11-05-MXRF11-C-1",
-    data: "2026-11-05",
+    data: "2026-11-04",
     tipo: "Compra",
     ticker: "MXRF11",
     cat: "FIIS",
@@ -587,7 +587,7 @@ window.FEHMIR_LANC_ASSIST = [
     taxa: 0.02,
     total: 33.46,
     moeda: "BRL",
-    nota: "Ordem limitada executada (contada no chat de 05/11/2026): 4 × R$ 8,36 + R$ 0,02 de taxa"
+    nota: "Ordem limitada executada: 4 × R$ 8,36 + R$ 0,02 de taxa (contada no chat de 05/11/2026; data corrigida para 04/11 pelo histórico do Nubank em 29/12)"
   },
   {
     id: "2026-11-16-XPML11-V-1",
@@ -871,5 +871,18 @@ window.FEHMIR_LANC_ASSIST = [
     vencimento: "2031-03-01",
     pagoCom: "reserva",
     nota: "Renda fixa (não é reserva, Felipe 29/12). Pago com dinheiro que já existia fora do painel (não sai do aporte de dezembro). Extrato de custódia Nubank 28/12: 0,04 título, valor aplicado R$ 814,64, saldo bruto R$ 820,20; compra de 08/12 (print do Investidor10). PU deduzido do valor aplicado"
+  },
+  {
+    id: "2026-10-30-MXRF11-C-1",
+    data: "2026-10-30",
+    tipo: "Compra",
+    ticker: "MXRF11",
+    cat: "FIIS",
+    quant: 5,
+    preco: 8.87,
+    taxa: 0.02,
+    total: 44.37,
+    moeda: "BRL",
+    nota: "Compra que faltava (achada em 29/12 pelo extrato de custódia: 55 cotas × 50 no painel; data e preço do histórico do Nubank contados pelo Felipe): 5 × R$ 8,87 = R$ 44,35 + R$ 0,02"
   }
 ];
