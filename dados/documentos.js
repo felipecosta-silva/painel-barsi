@@ -161,6 +161,14 @@ window.FEHMIR_DOCUMENTOS = {
  ],
  "BRCO11": [
   {
+   "id": "fnet_1423029",
+   "data": "2026-12-29",
+   "tipo": "fato_relevante",
+   "titulo": "Fato Relevante (ref. 29/12/2026)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423029",
+   "analisado": false
+  },
+  {
    "id": "fnet_1418401",
    "data": "2026-12-22",
    "tipo": "relatorio_gerencial",
@@ -1161,6 +1169,14 @@ window.FEHMIR_DOCUMENTOS = {
  ],
  "RBVA11": [
   {
+   "id": "fnet_1423049",
+   "data": "2026-12-29",
+   "tipo": "fato_relevante",
+   "titulo": "Fato Relevante (ref. 29/12/2026)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423049",
+   "analisado": false
+  },
+  {
    "id": "fnet_1416818",
    "data": "2026-12-21",
    "tipo": "comunicado",
@@ -1371,6 +1387,22 @@ window.FEHMIR_DOCUMENTOS = {
  ],
  "VISC11": [
   {
+   "id": "fnet_1423115",
+   "data": "2026-12-29",
+   "tipo": "comunicado",
+   "titulo": "Outros Comunicados Não Considerados Fatos Relevantes (ref. 29/12/2026) (reapresentação)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423115",
+   "analisado": false
+  },
+  {
+   "id": "fnet_1423106",
+   "data": "2026-12-29",
+   "tipo": "comunicado",
+   "titulo": "Outros Comunicados Não Considerados Fatos Relevantes (ref. 29/12/2026)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423106",
+   "analisado": false
+  },
+  {
    "id": "fnet_1403623",
    "data": "2026-12-07",
    "tipo": "relatorio_gerencial",
@@ -1479,16 +1511,14 @@ window.FEHMIR_DOCUMENTOS = {
  ]
 };
 window.FEHMIR_DOCUMENTOS_META = {
- "gerado": "2026-12-29 01:27",
- "hoje_ref": "2026-12-29",
+ "gerado": "2026-12-30 00:03",
+ "hoje_ref": "2026-12-30",
  "janela_dias": 10,
  "ativos_varridos": 29,
- "novos": 9,
+ "novos": 4,
  "novos_por_tipo": {
-  "comunicado": 1,
-  "relatorio_gerencial": 1,
-  "fato_relevante": 6,
-  "aviso_acionistas": 1
+  "fato_relevante": 2,
+  "comunicado": 2
  },
  "sem_cnpj": [],
  "falhas": [],
