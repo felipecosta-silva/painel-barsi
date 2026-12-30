@@ -124,10 +124,9 @@
       "saiu": "2026-12-16"
     },
     "analista:PSSA3:provento": {
-      "ativo": false,
-      "desde": "2026-12-18",
-      "ultimoEnvio": "2026-12-18",
-      "saiu": "2026-12-19"
+      "ativo": true,
+      "desde": "2026-12-30",
+      "ultimoEnvio": "2026-12-30"
     },
     "analista:LOGG3:provento": {
       "ativo": false,
@@ -154,9 +153,15 @@
       "ultimoEnvio": "2026-12-26"
     },
     "analista:CMIG4:provento": {
-      "ativo": true,
+      "ativo": false,
       "desde": "2026-12-29",
-      "ultimoEnvio": "2026-12-29"
+      "ultimoEnvio": "2026-12-29",
+      "saiu": "2026-12-30"
+    },
+    "analista:BBDC4:provento": {
+      "ativo": true,
+      "desde": "2026-12-30",
+      "ultimoEnvio": "2026-12-30"
     }
   }
 }
