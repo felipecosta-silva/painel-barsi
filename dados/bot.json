@@ -1,5 +1,5 @@
 {
-  "gerado": "2026-12-30T00:36:33-03:00",
+  "gerado": "2026-12-30T16:46:55-03:00",
   "ordens": [],
   "textoOrdens": null,
   "tetos": {
@@ -2567,8 +2567,8 @@
       "ticker": "BBSE3",
       "tipo": "compra",
       "condicao": "<=",
-      "valor": 35.0,
-      "texto": "ordem oportunística (limite 35,00 desde 17/12; após a 5ª ação, só depois do 4T26)",
+      "valor": 34.0,
+      "texto": "ordem oportunística (limite 34,00 desde 30/12, era 35,00; após a 5ª ação, só depois do 4T26)",
       "ultimo": 37.52,
       "disparada": false
     },
