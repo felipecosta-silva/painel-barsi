@@ -21,7 +21,7 @@ window.FEHMIR_ALERTAS_REGRAS = {
   // Ordens para remontar todo dia no Nubank (ordem limitada vale só até o fechamento). Rodada 48 lê este bloco.
   ordensDia: [
     { ticker: "ITSA4", quant: 5, limite: 12.70, desde: "2027-01-04", ate: "2027-01-29", texto: "aporte de janeiro (aprovado 26/12): restam 5 de 15 (10 compradas em 28/12 a 12,67–12,70); consenso máximo dos canais; teto 14,46" },
-    { ticker: "BBSE3", quant: 1, limite: 35.00, desde: "2027-01-04", ate: "2027-01-29", texto: "aporte de janeiro (aprovado 26/12): completa a 5ª ação; sem tolerância (risco de renovação com o BB)" },
+    { ticker: "BBSE3", quant: 1, limite: 34.00, desde: "2027-01-04", ate: "2027-01-29", texto: "aporte de janeiro (aprovado 26/12): completa a 5ª ação; sem tolerância (risco de renovação com o BB); limite baixado de 35,00 para 34,00 em 30/12 (vídeos: guidance Brasilseg −11% a −15%, preço justo 33,86)" },
     { ticker: "PSSA3", quant: 1, limite: 40.50, limiteRegra: 43.17, desde: "2027-01-04", ate: "2027-01-29", texto: "aporte de janeiro (aprovado 26/12): régua de compounder R59, entrada 43,17" },
   ],
   regras: [
@@ -84,8 +84,8 @@ window.FEHMIR_ALERTAS_REGRAS = {
       ticker: "BBSE3",
       tipo: "compra",
       condicao: "<=",
-      valor: 35.00,
-      texto: "ordem oportunística (limite 35,00 desde 17/12; após a 5ª ação, só depois do 4T26)",
+      valor: 34.00,
+      texto: "ordem oportunística (limite 34,00 desde 30/12, era 35,00; após a 5ª ação, só depois do 4T26)",
       fonte: "dossiê BBSE3 / Rodada 31 / vídeos 17/12"
     },
     {
