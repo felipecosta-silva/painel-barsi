@@ -166,21 +166,32 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "ALTERAÇÕES NA COMPOSIÇÃO DO CONSELHO DE ADMINISTRAÇÃO DO BRADESCO",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1602626&numSequencia=1127332&numVersao=1",
       "resumo": [
-        "Fato Relevante publicado em 2026-12-18."
+        "Renúncia de Luiz Carlos Trabuco Cappi ao cargo de Presidente do Conselho de Administração do Bradesco e de suas funções em controladoras e comitês.",
+        "A renúncia decorre de sua escolha para o cargo de Ministro de Estado da Fazenda a partir de 2027.",
+        "Alexandre da Silva Glüher, então Vice-Presidente do Conselho, assume a Presidência do Conselho de Administração.",
+        "O conselheiro Maurício Machado de Minas foi nomeado para o cargo de Vice-Presidente do Conselho de Administração.",
+        "A administração destaca a continuidade da governança corporativa e das prioridades estratégicas com a nova liderança."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Saída de Luiz Carlos Trabuco Cappi da Presidência do Conselho de Administração do Bradesco.",
+        "Assunção de Alexandre da Silva Glüher como novo Presidente do Conselho de Administração.",
+        "Nomeação de Maurício Machado de Minas como novo Vice-Presidente do Conselho de Administração."
+      ],
+      "alertas": [
+        "Risco de transição de governança e liderança estratégica máxima da instituição financeira.",
+        "Possível sensibilidade de mercado atrelada à ida do ex-Presidente do Conselho para o cargo de Ministro da Fazenda."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.0,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "cvm_000906IPE161220260161749776-49",
@@ -189,21 +200,29 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Pagamento de juros sobre o capital próprio complementares",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601458&numSequencia=1126164&numVersao=1",
       "resumo": [
-        "Fato Relevante publicado em 2026-12-16."
+        "Aprovação de pagamento de juros sobre o capital próprio (JCP) complementares no valor total bruto de R$ 3.900.000.000,00.",
+        "Para ações preferenciais (BBDC4), o valor bruto por ação é de R$ 0,365953982 (líquido de R$ 0,301912035 após IR de 17,5%).",
+        "Para ações ordinárias (BBDC3), o valor bruto por ação é de R$ 0,332685438 (líquido de R$ 0,274465486).",
+        "Data-base com direito aos proventos (data com) definida para 28.12.2026, com negociação ex-juros a partir de 29.12.2026.",
+        "O pagamento será realizado até 30.07.2027 e totaliza R$ 1,594129738 por ação preferencial acumulado no exercício de 2026."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Aprovação de novo montante de JCP complementar elevando o provento por ação BBDC4 de R$ 0,00 anterior para R$ 0,365953982 bruto."
+      ],
+      "alertas": [
+        "Prazo dilatado para o crédito efetivo em conta, com previsão de pagamento até 30.07.2027."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.365953982,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
       "gravidade": "info",
-      "resumido_ia": false
+      "resumido_ia": true
     },
     {
       "id": "cvm_000906IPE261120260156782138-41",
@@ -362,21 +381,31 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Fato Relevante",
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403975",
       "resumo": [
-        "Fato Relevante publicado em 2026-12-08."
+        "Fechamento da alienação de 49% de participação no ativo BTLG Embu.",
+        "Recebimento da primeira parcela no montante de R$ 35.931.641,15.",
+        "Geração de lucro de R$ 9.999.075,63 com o recebimento da parcela, equivalente a R$ 0,12 por cota.",
+        "Saldo remanescente de R$ 20.211.548,15 a ser recebido em até 24 meses, corrigido por IPCA.",
+        "Existe previsão de potencial ganho adicional futuro via mecanismo de earn-out."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Conclusão da venda parcial (49%) do BTLG Embu e entrada de caixa da 1ª parcela.",
+        "Reconhecimento de resultado extraordinário de R$ 0,12 por cota referente ao lucro da transação."
+      ],
+      "alertas": [
+        "Risco de crédito/inadimplência sobre a parcela a prazo de R$ 20,21 milhões a ser recebida em até 24 meses.",
+        "Incerteza sobre a efetivação e valor final do mecanismo de earn-out."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.0,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.12,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
       "gravidade": "info",
-      "resumido_ia": false
+      "resumido_ia": true
     },
     {
       "id": "fnet_1399923",
@@ -410,21 +439,31 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Prorrogação das concessões das Usinas Hidrelétricas Emborcação e Nova Ponte",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1603546&numSequencia=1128252&numVersao=1",
       "resumo": [
-        "Fato Relevante publicado em 2026-12-21."
+        "Ministério de Minas e Energia (MME) decidiu pela prorrogação das concessões das Usinas Hidrelétricas Emborcação e Nova Ponte.",
+        "As prorrogações foram concedidas pelo prazo de 30 anos, nos termos do art. 1º da Lei Federal nº 12.783/2013.",
+        "A concessão de Nova Ponte (510 MW) tem prazo contado a partir de 15 de agosto de 2027.",
+        "A concessão de Emborcação (1.192 MW) tem prazo contado a partir de 28 de maio de 2027.",
+        "Haverá alteração do regime das usinas a partir da assinatura do Sétimo Termo Aditivo ao Contrato de Concessão nº 007/97 ou das datas de início de vigência de cada usina, o que ocorrer por último."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Garantia formal de extensão por mais 30 anos das concessões de duas importantes usinas hidrelétricas da Cemig GT (total de 1.702 MW de potência instalada), afastando a perda das concessões em 2027.",
+        "Previsão de alteração de regime de concessão mediante assinatura do Sétimo Termo Aditivo ao Contrato nº 007/97."
+      ],
+      "alertas": [
+        "Eventuais custos de outorga, indenizações ou novas condições tarifárias/operacionais decorrentes da Lei 12.783/2013 e da assinatura do Termo Aditivo não foram detalhados no documento.",
+        "Necessidade de acompanhar as condições finais do Sétimo Termo Aditivo que regerá a alteração de regime e a rentabilidade dos ativos."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0,
+        "ltv": 0,
+        "provento_por_cota": 0,
+        "reserva_por_cota": 0,
+        "resultado_por_cota": 0,
+        "vacancia_financeira": 0,
+        "vacancia_fisica": 0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "cvm_002453IPE171220260148030194-70",
@@ -1322,21 +1361,26 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Aquisição/Alienação de Participação Acionária (art. 12 da Instr. CVM nº 358)",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1603272&numSequencia=1127978&numVersao=1",
       "resumo": [
-        "Comunicado ao Mercado publicado em 2026-12-21."
+        "A ISA Energia Brasil comunicou o recebimento de correspondência do Itaú Asset Management informando aumento de participação acionária.",
+        "Em 18/12/2026, os fundos sob gestão do Itaú Asset atingiram 27.858.295 ações preferenciais (ISAE4).",
+        "A posição equivale a aproximadamente 5,99% do total de ações preferenciais de emissão da Companhia.",
+        "O Itaú Asset declarou que as aquisições não têm o objetivo de alterar a composição do controle ou a estrutura administrativa da Companhia."
       ],
-      "mudancas": [],
+      "mudancas": [
+        "Participação dos fundos geridos pelo Itaú Asset Management em ações preferenciais (ISAE4) ultrapassou o patamar de 5%, atingindo 5,99%."
+      ],
       "alertas": [],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0,
+        "ltv": 0,
+        "provento_por_cota": 0,
+        "reserva_por_cota": 0,
+        "resultado_por_cota": 0,
+        "vacancia_financeira": 0,
+        "vacancia_fisica": 0
       },
       "gravidade": "info",
-      "resumido_ia": false
+      "resumido_ia": true
     }
   ],
   "ITSA4": [],
@@ -1997,21 +2041,29 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Investimento IFC - Porto Saúde",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601462&numSequencia=1126168&numVersao=1",
       "resumo": [
-        "Fato Relevante publicado em 2026-12-16."
+        "Cumprimento de todas as condições precedentes do acordo de subscrição firmado em 27 de novembro de 2026 com a IFC.",
+        "Conclusão do investimento pela IFC no valor de USD 80 milhões (convertidos em R$ 462.944.000,00) na Porto Saúde Participações S.A.",
+        "IFC passou a deter 59.724.228 ações ordinárias, representativas de 3,656% do capital social da Porto Saúde.",
+        "Operação estabeleceu um valuation post-money de R$ 12,66 bilhões para a Porto Saúde.",
+        "Aumento de capital formalizado em AGE realizada em 15 de dezembro de 2026 e totalmente integralizado em 16 de dezembro de 2026."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Conclusão e liquidação efetiva da operação anunciada anteriormente em 30 de novembro de 2026, com entrada de caixa de R$ 462,94 milhões na Porto Saúde e emissão de 3,656% de participação para a IFC."
+      ],
+      "alertas": [
+        "Diluição minoritária de 3,656% da participação da Porto Seguro S.A. na controlada direta Porto Saúde Participações S.A."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.0,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
       "gravidade": "info",
-      "resumido_ia": false
+      "resumido_ia": true
     },
     {
       "id": "cvm_016659IPE301120260193808052-25",
@@ -2020,21 +2072,31 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Investimento na Porto Saúde",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1594638&numSequencia=1119344&numVersao=1",
       "resumo": [
-        "Fato Relevante publicado em 2026-11-30."
+        "A Porto Seguro assinou acordo de subscrição com a IFC (World Bank Group) para investimento de USD 80 milhões na Porto Saúde.",
+        "A IFC se tornará a primeira acionista minoritária da Porto Saúde mediante subscrição de ações ordinárias em aumento de capital.",
+        "A operação foi precificada com base em um valuation pre-money de R$ 12,2 bilhões para a Porto Saúde.",
+        "Os recursos captados serão destinados à expansão e desenvolvimento das atividades da vertical de saúde, focando em PMEs.",
+        "Foi celebrado acordo de acionistas conferindo à IFC o direito de indicar um membro para o Conselho de Administração da Porto Saúde."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Entrada da IFC como primeira investidora minoritária na Porto Saúde.",
+        "Definição de valuation de referência pre-money de R$ 12,2 bilhões para a subsidiária Porto Saúde.",
+        "Alteração na estrutura de governança da Porto Saúde, com assento garantido no Conselho de Administração para a IFC."
+      ],
+      "alertas": [
+        "A conclusão efetiva da transação e a eficácia do acordo de acionistas ainda dependem do cumprimento de condições precedentes."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.0,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "cvm_016659IPE171120260106137186-90",
