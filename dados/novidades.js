@@ -231,21 +231,27 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "INDICAÇÃO PARA O CARGO DE MINISTRO DE ESTADO DA FAZENDA",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1594285&numSequencia=1118991&numVersao=1",
       "resumo": [
-        "Fato Relevante publicado em 2026-11-26."
+        "Luiz Carlos Trabuco Cappi, Presidente do Conselho de Administracao do Bradesco, aceitou convite da Presidencia da Republica para assumir o Ministerio da Fazenda a partir de 2027.",
+        "O comunicado baseia-se em nota divulgada pela Secretaria de Comunicacao Social (SECOM).",
+        "O Bradesco informou que mantera os acionistas e o mercado informados sobre quaisquer desdobramentos relevantes."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Previsao de saida de Luiz Carlos Trabuco Cappi da presidencia do Conselho de Administracao para assumir cargo ministerial a partir de 2027."
+      ],
+      "alertas": [
+        "Transicao de lideranca na alta administracao do banco, demandando definicao de sucessao para a presidencia do Conselho de Administracao."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.0,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     }
   ],
   "BBSE3": [
@@ -414,21 +420,36 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Relatório Gerencial",
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1399923",
       "resumo": [
-        "Relatório Gerencial publicado em 2026-12-02."
+        "Distribuição de rendimentos mantida em R$ 0,81 por cota, com resultado gerado de R$ 0,82 por cota no mês e dividend yield anualizado de 10,4%.",
+        "Conclusão da 17ª emissão de cotas, com captação bruta de aproximadamente R$ 807,9 milhões a valor patrimonial.",
+        "Aquisição de portfólio logístico AAA (três ativos locados a Amazon e Mercado Livre) por R$ 964,7 milhões, sendo R$ 280,2 milhões a prazo em 12 meses.",
+        "Convocação de AGE para elevar o capital autorizado de R$ 8 bilhões para R$ 30 bilhões e aprovar nova aquisição de portfólio AAA por R$ 798,5 milhões.",
+        "Alienação de 49% do BTLG Embu por R$ 56,1 milhões, gerando lucro projetado entre R$ 0,22 e R$ 0,27 por cota."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Conclusão da 17ª emissão de cotas adicionando 7.572.089 novas cotas ao fundo.",
+        "Assunção de obrigações a prazo na compra de ativos (R$ 280,2 milhões corrigidos por IPCA + 6% a.a.).",
+        "Aumento potencial da concentração da receita de locação no locatário Mercado Livre para 19% (ante 12% atual).",
+        "Proposta em AGE para expansão do capital autorizado de R$ 8 bilhões para até R$ 30 bilhões.",
+        "Vacância física e financeira reduzidas para o patamar de 1,1%."
+      ],
+      "alertas": [
+        "Risco de obras e desenvolvimento nos ativos BTS de Jacareí e São José dos Pinhais, com entrega prevista para o 1S27.",
+        "Aumento de compromissos futuros com parcelas diferidas atreladas à inflação (IPCA) nas aquisições.",
+        "Elevação expressiva da concentração em um único inquilino (Mercado Livre chegando a 19% da receita).",
+        "Risco de diluição e potencial para novas ofertas com o aumento do capital autorizado para R$ 30 bilhões."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 1.8,
+        "provento_por_cota": 0.81,
+        "reserva_por_cota": 0.01,
+        "resultado_por_cota": 0.82,
+        "vacancia_financeira": 1.1,
+        "vacancia_fisica": 1.1
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     }
   ],
   "CMIG4": [
@@ -1692,6 +1713,43 @@ window.FEHMIR_NOVIDADES = {
   ],
   "MXRF11": [
     {
+      "id": "fnet_1424938",
+      "data": "2026-12-30",
+      "tipo": "Relatório Gerencial",
+      "titulo": "Relatório Gerencial",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1424938",
+      "resumo": [
+        "Distribuição de rendimentos mantida em R$ 0,095 por cota em novembro de 2026, representando 128,68% do CDI líquido com gross-up.",
+        "O resultado caixa mensal atingiu R$ 0,097 por cota (R$ 55,02 milhões), superior aos R$ 53,88 milhões distribuídos.",
+        "A reserva acumulada de correção monetária encerrou o mês em R$ 10,61 milhões (R$ 0,0187 por cota).",
+        "No book de CRIs, foram realizadas alienações de R$ 12,35 milhões (ganho de capital de R$ 1,49 milhão), resgates antecipados dos CRIs Almanara, Mateus III e Mateus Antares, e aporte de R$ 30 milhões no CRI Mitre Michigan.",
+        "A carteira encerrou alocada em 71,8% em CRIs, 13,1% em FIIs, 5,7% em Permutas Financeiras e 9,4% em Caixa, com LTV médio de 60%."
+      ],
+      "mudancas": [
+        "Resultado por cota recuou ligeiramente de R$ 0,098 para R$ 0,097 por cota.",
+        "Reserva de correção monetária aumentou de R$ 0,0183 por cota para R$ 0,0187 por cota (R$ 10,61 milhões totais).",
+        "Distribuição mantida estável em R$ 0,095 por cota.",
+        "LTV médio do book de CRIs permaneceu em 60%."
+      ],
+      "alertas": [
+        "CRI Arquiplan I e III continuam inadimplentes; com garantias executadas, unidades consolidadas no patrimônio separado estão em processo de alienação para recuperação do crédito.",
+        "CRI Pesa/AIZ e AIZ II permanecem em situação crítica/inadimplente, com diligência em andamento para venda do imóvel em garantia.",
+        "CRI Cogna Educação teve entrega de chaves do campus em Bauru/SP no 2T, com procedimentos jurídicos abertos via AGT para cobrança de indenização integral e recompra compulsória.",
+        "Acompanhamento dos impactos da recuperação extrajudicial do GPA e da recuperação judicial da Casas Bahia, cujas operações de CRI seguem atualmente com pagamentos em dia."
+      ],
+      "metricas": {
+        "inadimplencia": 0.0,
+        "ltv": 0.6,
+        "provento_por_cota": 0.095,
+        "reserva_por_cota": 0.0187,
+        "resultado_por_cota": 0.097,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
+      },
+      "gravidade": "atencao",
+      "resumido_ia": true
+    },
+    {
       "id": "fnet_1399950",
       "data": "2026-12-02",
       "tipo": "Relatório Gerencial",
@@ -1879,21 +1937,31 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Petrobras aprova extensão temporária do período de apuração da Estratégia Comercial para Diesel e Gasolina",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1604024&numSequencia=1128730&numVersao=1",
       "resumo": [
-        "Fato Relevante publicado em 2026-12-22."
+        "Diretoria Executiva aprovou, em caráter excepcional e temporário, a extensão do período de apuração da Estratégia Comercial para Diesel e Gasolina.",
+        "O período de apuração de 2026 foi estendido por até seis meses, tendo como limite 30 de junho de 2027.",
+        "A apuração considerará valores acumulados desde 1º de janeiro de 2026, com verificações mensais e possibilidade de encerramento antecipado caso atingido o parâmetro.",
+        "A decisão foi justificada por choque extraordinário de preços internacionais em 2026, riscos geopolíticos e robustez financeira da companhia.",
+        "Permanecem inalterados os fundamentos da política comercial (CAC e VM) e a apuração regular do ano-calendário de 2027."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Extensão do prazo de apuração da execução da estratégia comercial de combustíveis de 2026 por até 6 meses adicionais (até junho/2027), diferindo do ciclo regular anual.",
+        "Adoção de acompanhamento do resultado acumulado do biênio 2026-2027 em conjunto com as verificações mensais."
+      ],
+      "alertas": [
+        "Risco de desfasagem ou postergação de repasses de preços internacionais de derivados, podendo pressionar margens de refino e geração de caixa operacional.",
+        "Exposição contínua à volatilidade internacional e riscos geopolíticos no mercado de petróleo e derivados."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.0,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
-      "gravidade": "info",
-      "resumido_ia": false
+      "gravidade": "atencao",
+      "resumido_ia": true
     },
     {
       "id": "cvm_009512IPE101220260192515534-44",
@@ -2105,21 +2173,25 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Deferimento de pedido de cancelamento voluntário do registro da controlada Porto Serviço S.A.",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1590733&numSequencia=1115439&numVersao=1",
       "resumo": [
-        "Fato Relevante publicado em 2026-11-17."
+        "A CVM deferiu o pedido de cancelamento voluntário do registro da controlada Porto Serviço S.A. como emissora de valores mobiliários na categoria A.",
+        "O deferimento foi formalizado pelo Ofício nº 317/2026/CVM/SEP/GEA-1, no âmbito do processo CVM nº 19957.016108/2026-91.",
+        "A medida dá continuidade ao processo informado no Fato Relevante de 02 de outubro de 2026."
       ],
-      "mudancas": [],
+      "mudancas": [
+        "Cancelamento formal do registro de emissora de valores mobiliários da controlada Porto Serviço S.A. perante a CVM."
+      ],
       "alertas": [],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.0,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
       "gravidade": "info",
-      "resumido_ia": false
+      "resumido_ia": true
     }
   ],
   "RECR11": [
@@ -2957,21 +3029,29 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "Incorporacao ISystems",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1595056&numSequencia=1119762&numVersao=1",
       "resumo": [
-        "Fato Relevante publicado em 2026-11-30."
+        "Aprovação, em Assembleia Geral Extraordinária de 30 de novembro de 2026, da incorporação da I-Systems Soluções de Infraestrutura S.A. pela TIM S.A.",
+        "A incorporação decorreu da verificação e cumprimento de condição suspensiva prevista no Protocolo e Justificação da Incorporação.",
+        "A operação produzirá efeitos a partir de 1º de dezembro de 2026 (Data de Eficácia), quando a I-Systems será extinta.",
+        "A TIM S.A. sucederá a I-Systems universalmente em todos os seus bens, direitos e obrigações.",
+        "A incorporação não resultou em aumento de capital, emissão de novas ações, alteração na participação dos acionistas, relação de substituição ou direito de recesso."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Extinção formal da I-Systems Soluções de Infraestrutura S.A. e consolidação integral de suas operações, bens e passivos diretamente na TIM S.A. a partir de 01/12/2026."
+      ],
+      "alertas": [
+        "Sucessão universal de obrigações e contingências: a Companhia assume diretamente todos os passivos, litígios e obrigações da empresa incorporada."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.0,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
       "gravidade": "info",
-      "resumido_ia": false
+      "resumido_ia": true
     },
     {
       "id": "cvm_024929IPE301120260121970986-23",
@@ -2980,21 +3060,29 @@ window.FEHMIR_NOVIDADES = {
       "titulo": "ISystems Incorporation",
       "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1595085&numSequencia=1119791&numVersao=1",
       "resumo": [
-        "Fato Relevante publicado em 2026-11-30."
+        "Aprovação da incorporação da I-Systems Soluções de Infraestrutura S.A. pela TIM S.A. em AGE realizada em 30 de novembro de 2026.",
+        "A incorporação entrará em vigor em 1º de dezembro de 2026, data em que a I-Systems será dissolvida.",
+        "A TIM S.A. sucederá a I-Systems em todos os seus bens, direitos e obrigações.",
+        "A operação não resulta em aumento do capital social da companhia nem na emissão de novas ações.",
+        "Não há alteração na participação dos acionistas, inexistindo relação de substituição de ações ou direito de recesso."
       ],
-      "mudancas": [],
-      "alertas": [],
+      "mudancas": [
+        "Conclusão e aprovação formal em AGE da incorporação da I-Systems pela TIM S.A., com eficácia a partir de 01/12/2026, sucedendo o Fato Relevante de 30/10/2026."
+      ],
+      "alertas": [
+        "A TIM assumirá integralmente todos os direitos e obrigações da I-Systems a partir de 01/12/2026."
+      ],
       "metricas": {
-        "vacancia_fisica": null,
-        "vacancia_financeira": null,
-        "inadimplencia": null,
-        "provento_por_cota": null,
-        "resultado_por_cota": null,
-        "reserva_por_cota": null,
-        "ltv": null
+        "inadimplencia": 0.0,
+        "ltv": 0.0,
+        "provento_por_cota": 0.0,
+        "reserva_por_cota": 0.0,
+        "resultado_por_cota": 0.0,
+        "vacancia_financeira": 0.0,
+        "vacancia_fisica": 0.0
       },
       "gravidade": "info",
-      "resumido_ia": false
+      "resumido_ia": true
     }
   ],
   "TRXF11": [
