@@ -1,8 +1,8 @@
 // Gerado por tools/tesouro.py — fonte: Tesouro Transparente (CSV oficial)
 window.FEHMIR_TESOURO = {
-  "atualizado": "2026-12-28",
+  "atualizado": "2026-12-29",
   "fonte": "Tesouro Transparente (CSV oficial)",
-  "ntnbMediana": 7.23,
+  "ntnbMediana": 7.31,
   "ntnbTitulos": [
     "2035-05-15",
     "2040-08-15",
@@ -14,316 +14,316 @@ window.FEHMIR_TESOURO = {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2030",
       "vencimento": "2030-12-15",
-      "taxaCompra": 6.75,
-      "taxaVenda": 6.87,
-      "puCompra": 3385.59,
-      "puVenda": 3376.69
+      "taxaCompra": 6.79,
+      "taxaVenda": 6.91,
+      "puCompra": 3384.84,
+      "puVenda": 3375.95
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2031",
       "vencimento": "2031-12-15",
-      "taxaCompra": 6.9,
-      "taxaVenda": 7.02,
-      "puCompra": 4089.92,
-      "puVenda": 4077.12
+      "taxaCompra": 6.95,
+      "taxaVenda": 7.07,
+      "puCompra": 4087.47,
+      "puVenda": 4074.7
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2032",
       "vencimento": "2032-12-15",
-      "taxaCompra": 7.11,
-      "taxaVenda": 7.23,
-      "puCompra": 3802.39,
-      "puVenda": 3786.28
+      "taxaCompra": 7.16,
+      "taxaVenda": 7.28,
+      "puCompra": 3798.39,
+      "puVenda": 3782.32
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2033",
       "vencimento": "2033-12-15",
-      "taxaCompra": 7.22,
-      "taxaVenda": 7.34,
-      "puCompra": 3535.69,
-      "puVenda": 3516.81
+      "taxaCompra": 7.28,
+      "taxaVenda": 7.4,
+      "puCompra": 3528.94,
+      "puVenda": 3510.12
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2034",
       "vencimento": "2034-12-15",
-      "taxaCompra": 7.29,
-      "taxaVenda": 7.41,
-      "puCompra": 3286.96,
-      "puVenda": 3265.78
+      "taxaCompra": 7.35,
+      "taxaVenda": 7.47,
+      "puCompra": 3278.87,
+      "puVenda": 3257.76
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2035",
       "vencimento": "2035-12-15",
-      "taxaCompra": 7.34,
-      "taxaVenda": 7.46,
-      "puCompra": 3055.52,
-      "puVenda": 3032.45
+      "taxaCompra": 7.4,
+      "taxaVenda": 7.52,
+      "puCompra": 3046.31,
+      "puVenda": 3023.34
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2036",
       "vencimento": "2036-12-15",
-      "taxaCompra": 7.37,
-      "taxaVenda": 7.49,
-      "puCompra": 2841.81,
-      "puVenda": 2817.23
+      "taxaCompra": 7.43,
+      "taxaVenda": 7.55,
+      "puCompra": 2831.68,
+      "puVenda": 2807.21
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2037",
       "vencimento": "2037-12-15",
-      "taxaCompra": 7.38,
-      "taxaVenda": 7.5,
-      "puCompra": 2645.86,
-      "puVenda": 2620.06
+      "taxaCompra": 7.44,
+      "taxaVenda": 7.56,
+      "puCompra": 2634.97,
+      "puVenda": 2609.3
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2038",
       "vencimento": "2038-12-15",
-      "taxaCompra": 7.37,
-      "taxaVenda": 7.49,
-      "puCompra": 2467.66,
-      "puVenda": 2440.9
+      "taxaCompra": 7.43,
+      "taxaVenda": 7.55,
+      "puCompra": 2456.14,
+      "puVenda": 2429.52
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2039",
       "vencimento": "2039-12-15",
-      "taxaCompra": 7.35,
-      "taxaVenda": 7.47,
-      "puCompra": 2304.05,
-      "puVenda": 2276.53
+      "taxaCompra": 7.42,
+      "taxaVenda": 7.54,
+      "puCompra": 2289.83,
+      "puVenda": 2262.5
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2040",
       "vencimento": "2040-12-15",
-      "taxaCompra": 7.33,
-      "taxaVenda": 7.45,
-      "puCompra": 2151.6,
-      "puVenda": 2123.54
+      "taxaCompra": 7.41,
+      "taxaVenda": 7.53,
+      "puCompra": 2134.69,
+      "puVenda": 2106.87
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2041",
       "vencimento": "2041-12-15",
-      "taxaCompra": 7.3,
-      "taxaVenda": 7.42,
-      "puCompra": 2012.22,
-      "puVenda": 1983.75
+      "taxaCompra": 7.39,
+      "taxaVenda": 7.51,
+      "puCompra": 1992.62,
+      "puVenda": 1964.47
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2042",
       "vencimento": "2042-12-15",
-      "taxaCompra": 7.28,
-      "taxaVenda": 7.4,
-      "puCompra": 1880.6,
-      "puVenda": 1851.94
+      "taxaCompra": 7.36,
+      "taxaVenda": 7.48,
+      "puCompra": 1863.03,
+      "puVenda": 1834.66
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2043",
       "vencimento": "2043-12-15",
-      "taxaCompra": 7.25,
-      "taxaVenda": 7.37,
-      "puCompra": 1760.43,
-      "puVenda": 1731.66
+      "taxaCompra": 7.34,
+      "taxaVenda": 7.46,
+      "puCompra": 1740.37,
+      "puVenda": 1711.96
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2044",
       "vencimento": "2044-12-15",
-      "taxaCompra": 7.24,
-      "taxaVenda": 7.36,
-      "puCompra": 1644.3,
-      "puVenda": 1615.63
+      "taxaCompra": 7.32,
+      "taxaVenda": 7.44,
+      "puCompra": 1626.51,
+      "puVenda": 1598.17
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2045",
       "vencimento": "2045-12-15",
-      "taxaCompra": 7.23,
-      "taxaVenda": 7.35,
-      "puCompra": 1536.23,
-      "puVenda": 1507.76
+      "taxaCompra": 7.3,
+      "taxaVenda": 7.42,
+      "puCompra": 1520.78,
+      "puVenda": 1492.63
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2046",
       "vencimento": "2046-12-15",
-      "taxaCompra": 7.22,
-      "taxaVenda": 7.34,
-      "puCompra": 1435.62,
-      "puVenda": 1407.45
+      "taxaCompra": 7.28,
+      "taxaVenda": 7.4,
+      "puCompra": 1422.55,
+      "puVenda": 1394.66
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2047",
       "vencimento": "2047-12-15",
-      "taxaCompra": 7.22,
-      "taxaVenda": 7.34,
-      "puCompra": 1339.68,
-      "puVenda": 1311.93
+      "taxaCompra": 7.27,
+      "taxaVenda": 7.39,
+      "puCompra": 1329.01,
+      "puVenda": 1301.5
     },
     {
       "nome": "Tesouro Educa+",
       "ticker": "TESOURO-EDUCA-2048",
       "vencimento": "2048-12-15",
-      "taxaCompra": 7.21,
-      "taxaVenda": 7.33,
-      "puCompra": 1252.4,
-      "puVenda": 1225.1
+      "taxaCompra": 7.26,
+      "taxaVenda": 7.38,
+      "puCompra": 1241.84,
+      "puVenda": 1214.79
     },
     {
       "nome": "Tesouro IGPM+ com Juros Semestrais",
       "ticker": "TESOURO-IGPM-JS-2031",
       "vencimento": "2031-01-01",
-      "taxaCompra": 7.59,
-      "taxaVenda": 7.71,
-      "puCompra": 8272.99,
-      "puVenda": 8240.27
+      "taxaCompra": 7.6,
+      "taxaVenda": 7.72,
+      "puCompra": 8277.81,
+      "puVenda": 8244.98
     },
     {
       "nome": "Tesouro IPCA+",
       "ticker": "TESOURO-IPCA-2029",
       "vencimento": "2029-05-15",
-      "taxaCompra": 6.89,
-      "taxaVenda": 7.01,
-      "puCompra": 4108.32,
-      "puVenda": 4095.44
+      "taxaCompra": 6.94,
+      "taxaVenda": 7.06,
+      "puCompra": 4105.85,
+      "puVenda": 4092.99
     },
     {
       "nome": "Tesouro IPCA+",
       "ticker": "TESOURO-IPCA-2032",
       "vencimento": "2032-08-15",
-      "taxaCompra": 7.36,
-      "taxaVenda": 7.48,
-      "puCompra": 3228.98,
-      "puVenda": 3207.18
+      "taxaCompra": 7.42,
+      "taxaVenda": 7.54,
+      "puCompra": 3220.55,
+      "puVenda": 3198.83
     },
     {
       "nome": "Tesouro IPCA+",
       "ticker": "TESOURO-IPCA-2035",
       "vencimento": "2035-05-15",
-      "taxaCompra": 7.38,
-      "taxaVenda": 7.5,
-      "puCompra": 2657.24,
-      "puVenda": 2631.3
+      "taxaCompra": 7.44,
+      "taxaVenda": 7.56,
+      "puCompra": 2646.29,
+      "puVenda": 2620.46
     },
     {
       "nome": "Tesouro IPCA+",
       "ticker": "TESOURO-IPCA-2040",
       "vencimento": "2040-08-15",
-      "taxaCompra": 7.26,
-      "taxaVenda": 7.38,
-      "puCompra": 1858.47,
-      "puVenda": 1829.57
+      "taxaCompra": 7.36,
+      "taxaVenda": 7.48,
+      "puCompra": 1836.09,
+      "puVenda": 1807.57
     },
     {
       "nome": "Tesouro IPCA+",
       "ticker": "TESOURO-IPCA-2045",
       "vencimento": "2045-05-15",
-      "taxaCompra": 7.21,
-      "taxaVenda": 7.33,
-      "puCompra": 1347.36,
-      "puVenda": 1319.43
+      "taxaCompra": 7.27,
+      "taxaVenda": 7.39,
+      "puCompra": 1334.34,
+      "puVenda": 1306.7
     },
     {
       "nome": "Tesouro IPCA+",
       "ticker": "TESOURO-IPCA-2050",
       "vencimento": "2050-08-15",
-      "taxaCompra": 7.21,
-      "taxaVenda": 7.33,
-      "puCompra": 936.93,
-      "puVenda": 912.17
+      "taxaCompra": 7.25,
+      "taxaVenda": 7.37,
+      "puCompra": 929.23,
+      "puVenda": 904.68
     },
     {
       "nome": "Tesouro IPCA+ com Juros Semestrais",
       "ticker": "TESOURO-IPCA-JS-2030",
       "vencimento": "2030-08-15",
-      "taxaCompra": 7.05,
-      "taxaVenda": 7.17,
-      "puCompra": 4764.57,
-      "puVenda": 4745.04
+      "taxaCompra": 7.1,
+      "taxaVenda": 7.22,
+      "puCompra": 4759.82,
+      "puVenda": 4740.33
     },
     {
       "nome": "Tesouro IPCA+ com Juros Semestrais",
       "ticker": "TESOURO-IPCA-JS-2032",
       "vencimento": "2032-08-15",
-      "taxaCompra": 7.3,
-      "taxaVenda": 7.42,
-      "puCompra": 4642.94,
-      "puVenda": 4616.19
+      "taxaCompra": 7.36,
+      "taxaVenda": 7.48,
+      "puCompra": 4633.11,
+      "puVenda": 4606.45
     },
     {
       "nome": "Tesouro IPCA+ com Juros Semestrais",
       "ticker": "TESOURO-IPCA-JS-2035",
       "vencimento": "2035-05-15",
-      "taxaCompra": 7.33,
-      "taxaVenda": 7.45,
-      "puCompra": 4469.42,
-      "puVenda": 4434.54
+      "taxaCompra": 7.39,
+      "taxaVenda": 7.51,
+      "puCompra": 4455.38,
+      "puVenda": 4420.66
     },
     {
       "nome": "Tesouro IPCA+ com Juros Semestrais",
       "ticker": "TESOURO-IPCA-JS-2037",
       "vencimento": "2037-05-15",
-      "taxaCompra": 7.34,
-      "taxaVenda": 7.46,
-      "puCompra": 4405.32,
-      "puVenda": 4365.59
+      "taxaCompra": 7.4,
+      "taxaVenda": 7.52,
+      "puCompra": 4388.79,
+      "puVenda": 4349.27
     },
     {
       "nome": "Tesouro IPCA+ com Juros Semestrais",
       "ticker": "TESOURO-IPCA-JS-2040",
       "vencimento": "2040-08-15",
-      "taxaCompra": 7.26,
-      "taxaVenda": 7.38,
-      "puCompra": 4420.35,
-      "puVenda": 4373.82
+      "taxaCompra": 7.35,
+      "taxaVenda": 7.47,
+      "puCompra": 4389.33,
+      "puVenda": 4343.27
     },
     {
       "nome": "Tesouro IPCA+ com Juros Semestrais",
       "ticker": "TESOURO-IPCA-JS-2045",
       "vencimento": "2045-05-15",
-      "taxaCompra": 7.23,
-      "taxaVenda": 7.35,
-      "puCompra": 4277.13,
-      "puVenda": 4223.64
+      "taxaCompra": 7.29,
+      "taxaVenda": 7.41,
+      "puCompra": 4253.53,
+      "puVenda": 4200.49
     },
     {
       "nome": "Tesouro IPCA+ com Juros Semestrais",
       "ticker": "TESOURO-IPCA-JS-2050",
       "vencimento": "2050-08-15",
-      "taxaCompra": 7.23,
-      "taxaVenda": 7.35,
-      "puCompra": 4280.74,
-      "puVenda": 4222.27
+      "taxaCompra": 7.28,
+      "taxaVenda": 7.4,
+      "puCompra": 4259.31,
+      "puVenda": 4201.32
     },
     {
       "nome": "Tesouro IPCA+ com Juros Semestrais",
       "ticker": "TESOURO-IPCA-JS-2055",
       "vencimento": "2055-05-15",
-      "taxaCompra": 7.2,
-      "taxaVenda": 7.32,
-      "puCompra": 4183.1,
-      "puVenda": 4121.41
+      "taxaCompra": 7.24,
+      "taxaVenda": 7.36,
+      "puCompra": 4165.2,
+      "puVenda": 4103.96
     },
     {
       "nome": "Tesouro IPCA+ com Juros Semestrais",
       "ticker": "TESOURO-IPCA-JS-2060",
       "vencimento": "2060-08-15",
-      "taxaCompra": 7.22,
-      "taxaVenda": 7.34,
-      "puCompra": 4209.83,
-      "puVenda": 4146.25
+      "taxaCompra": 7.26,
+      "taxaVenda": 7.38,
+      "puCompra": 4191.31,
+      "puVenda": 4128.24
     },
     {
       "nome": "Tesouro Prefixado",
@@ -331,170 +331,170 @@ window.FEHMIR_TESOURO = {
       "vencimento": "2027-01-01",
       "taxaCompra": 13.48,
       "taxaVenda": 13.6,
-      "puCompra": 998.49,
-      "puVenda": 997.97
+      "puCompra": 998.99,
+      "puVenda": 998.48
     },
     {
       "nome": "Tesouro Prefixado",
       "ticker": "TESOURO-PRE-2028",
       "vencimento": "2028-01-01",
-      "taxaCompra": 13.48,
-      "taxaVenda": 13.6,
-      "puCompra": 880.32,
-      "puVenda": 878.94
+      "taxaCompra": 13.5,
+      "taxaVenda": 13.62,
+      "puCompra": 880.61,
+      "puVenda": 879.23
     },
     {
       "nome": "Tesouro Prefixado",
       "ticker": "TESOURO-PRE-2029",
       "vencimento": "2029-01-01",
-      "taxaCompra": 13.43,
-      "taxaVenda": 13.55,
-      "puCompra": 777.99,
-      "puVenda": 775.96
+      "taxaCompra": 13.49,
+      "taxaVenda": 13.61,
+      "puCompra": 777.56,
+      "puVenda": 775.54
     },
     {
       "nome": "Tesouro Prefixado",
       "ticker": "TESOURO-PRE-2031",
       "vencimento": "2031-01-01",
-      "taxaCompra": 13.72,
-      "taxaVenda": 13.84,
-      "puCompra": 599.46,
-      "puVenda": 596.64
+      "taxaCompra": 13.8,
+      "taxaVenda": 13.92,
+      "puCompra": 598.09,
+      "puVenda": 595.28
     },
     {
       "nome": "Tesouro Prefixado",
       "ticker": "TESOURO-PRE-2032",
       "vencimento": "2032-01-01",
-      "taxaCompra": 13.85,
-      "taxaVenda": 13.97,
-      "puCompra": 524.14,
-      "puVenda": 521.13
+      "taxaCompra": 13.92,
+      "taxaVenda": 14.04,
+      "puCompra": 522.81,
+      "puVenda": 519.81
     },
     {
       "nome": "Tesouro Prefixado com Juros Semestrais",
       "ticker": "TESOURO-PRE-JS-2027",
       "vencimento": "2027-01-01",
-      "taxaCompra": 13.67,
-      "taxaVenda": 13.79,
-      "puCompra": 1047.21,
-      "puVenda": 1046.66
+      "taxaCompra": 13.69,
+      "taxaVenda": 13.81,
+      "puCompra": 1047.74,
+      "puVenda": 1047.19
     },
     {
       "nome": "Tesouro Prefixado com Juros Semestrais",
       "ticker": "TESOURO-PRE-JS-2029",
       "vencimento": "2029-01-01",
-      "taxaCompra": 13.32,
-      "taxaVenda": 13.44,
-      "puCompra": 995.62,
-      "puVenda": 993.27
+      "taxaCompra": 13.38,
+      "taxaVenda": 13.5,
+      "puCompra": 995.19,
+      "puVenda": 992.84
     },
     {
       "nome": "Tesouro Prefixado com Juros Semestrais",
       "ticker": "TESOURO-PRE-JS-2031",
       "vencimento": "2031-01-01",
-      "taxaCompra": 13.67,
-      "taxaVenda": 13.79,
-      "puCompra": 945.43,
-      "puVenda": 941.78
+      "taxaCompra": 13.75,
+      "taxaVenda": 13.87,
+      "puCompra": 943.8,
+      "puVenda": 940.17
     },
     {
       "nome": "Tesouro Prefixado com Juros Semestrais",
       "ticker": "TESOURO-PRE-JS-2033",
       "vencimento": "2033-01-01",
-      "taxaCompra": 13.91,
-      "taxaVenda": 14.03,
-      "puCompra": 901.7,
-      "puVenda": 897.17
+      "taxaCompra": 13.98,
+      "taxaVenda": 14.1,
+      "puCompra": 899.79,
+      "puVenda": 895.28
     },
     {
       "nome": "Tesouro Prefixado com Juros Semestrais",
       "ticker": "TESOURO-PRE-JS-2035",
       "vencimento": "2035-01-01",
-      "taxaCompra": 13.98,
-      "taxaVenda": 14.1,
-      "puCompra": 871.06,
-      "puVenda": 865.91
+      "taxaCompra": 14.05,
+      "taxaVenda": 14.17,
+      "puCompra": 868.77,
+      "puVenda": 863.65
     },
     {
       "nome": "Tesouro Prefixado com Juros Semestrais",
       "ticker": "TESOURO-PRE-JS-2037",
       "vencimento": "2037-01-01",
-      "taxaCompra": 13.99,
-      "taxaVenda": 14.11,
-      "puCompra": 848.41,
-      "puVenda": 842.83
+      "taxaCompra": 14.04,
+      "taxaVenda": 14.16,
+      "puCompra": 846.7,
+      "puVenda": 841.14
     },
     {
       "nome": "Tesouro Renda+ Aposentadoria Extra",
       "ticker": "TESOURO-RENDA-2049",
       "vencimento": "2049-12-15",
-      "taxaCompra": 7.27,
-      "taxaVenda": 7.39,
-      "puCompra": 2101.25,
-      "puVenda": 2075.27
+      "taxaCompra": 7.34,
+      "taxaVenda": 7.46,
+      "puCompra": 2087.74,
+      "puVenda": 2061.99
     },
     {
       "nome": "Tesouro Renda+ Aposentadoria Extra",
       "ticker": "TESOURO-RENDA-2054",
       "vencimento": "2054-12-15",
-      "taxaCompra": 7.25,
-      "taxaVenda": 7.37,
-      "puCompra": 1486.87,
-      "puVenda": 1460.34
+      "taxaCompra": 7.31,
+      "taxaVenda": 7.43,
+      "puCompra": 1474.67,
+      "puVenda": 1448.39
     },
     {
       "nome": "Tesouro Renda+ Aposentadoria Extra",
       "ticker": "TESOURO-RENDA-2059",
       "vencimento": "2059-12-15",
-      "taxaCompra": 7.21,
-      "taxaVenda": 7.33,
-      "puCompra": 1058.1,
-      "puVenda": 1033.43
+      "taxaCompra": 7.25,
+      "taxaVenda": 7.37,
+      "puCompra": 1050.52,
+      "puVenda": 1026.05
     },
     {
       "nome": "Tesouro Renda+ Aposentadoria Extra",
       "ticker": "TESOURO-RENDA-2064",
       "vencimento": "2064-12-15",
-      "taxaCompra": 7.2,
-      "taxaVenda": 7.32,
-      "puCompra": 750.53,
-      "puVenda": 728.97
+      "taxaCompra": 7.22,
+      "taxaVenda": 7.34,
+      "puCompra": 747.33,
+      "puVenda": 725.87
     },
     {
       "nome": "Tesouro Renda+ Aposentadoria Extra",
       "ticker": "TESOURO-RENDA-2069",
       "vencimento": "2069-12-15",
-      "taxaCompra": 7.19,
-      "taxaVenda": 7.31,
-      "puCompra": 532.78,
-      "puVenda": 514.6
+      "taxaCompra": 7.21,
+      "taxaVenda": 7.33,
+      "puCompra": 530.02,
+      "puVenda": 511.94
     },
     {
       "nome": "Tesouro Renda+ Aposentadoria Extra",
       "ticker": "TESOURO-RENDA-2074",
       "vencimento": "2074-12-15",
-      "taxaCompra": 7.2,
-      "taxaVenda": 7.32,
-      "puCompra": 376.04,
-      "puVenda": 361.2
+      "taxaCompra": 7.21,
+      "taxaVenda": 7.33,
+      "puCompra": 374.99,
+      "puVenda": 360.19
     },
     {
       "nome": "Tesouro Renda+ Aposentadoria Extra",
       "ticker": "TESOURO-RENDA-2079",
       "vencimento": "2079-12-15",
-      "taxaCompra": 7.21,
-      "taxaVenda": 7.33,
-      "puCompra": 265.15,
-      "puVenda": 253.27
+      "taxaCompra": 7.22,
+      "taxaVenda": 7.34,
+      "puCompra": 264.28,
+      "puVenda": 252.45
     },
     {
       "nome": "Tesouro Renda+ Aposentadoria Extra",
       "ticker": "TESOURO-RENDA-2084",
       "vencimento": "2084-12-15",
-      "taxaCompra": 7.21,
-      "taxaVenda": 7.33,
-      "puCompra": 187.6,
-      "puVenda": 178.2
+      "taxaCompra": 7.22,
+      "taxaVenda": 7.34,
+      "puCompra": 186.9,
+      "puVenda": 177.54
     },
     {
       "nome": "Tesouro Selic",
@@ -502,8 +502,8 @@ window.FEHMIR_TESOURO = {
       "vencimento": "2027-03-01",
       "taxaCompra": 0.07,
       "taxaVenda": 0.08,
-      "puCompra": 20602.8,
-      "puVenda": 20591.88
+      "puCompra": 20613.27,
+      "puVenda": 20602.34
     },
     {
       "nome": "Tesouro Selic",
@@ -511,8 +511,8 @@ window.FEHMIR_TESOURO = {
       "vencimento": "2028-03-01",
       "taxaCompra": 0.05,
       "taxaVenda": 0.06,
-      "puCompra": 20593.92,
-      "puVenda": 20580.95
+      "puCompra": 20604.34,
+      "puVenda": 20591.38
     },
     {
       "nome": "Tesouro Selic",
@@ -520,8 +520,8 @@ window.FEHMIR_TESOURO = {
       "vencimento": "2029-03-01",
       "taxaCompra": 0.06,
       "taxaVenda": 0.07,
-      "puCompra": 20579.85,
-      "puVenda": 20564.84
+      "puCompra": 20590.03,
+      "puVenda": 20575.04
     },
     {
       "nome": "Tesouro Selic",
@@ -529,8 +529,8 @@ window.FEHMIR_TESOURO = {
       "vencimento": "2031-03-01",
       "taxaCompra": 0.11,
       "taxaVenda": 0.12,
-      "puCompra": 20513.52,
-      "puVenda": 20494.47
+      "puCompra": 20524.21,
+      "puVenda": 20505.15
     }
   ]
 };
