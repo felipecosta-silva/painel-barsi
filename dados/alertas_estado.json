@@ -124,9 +124,10 @@
       "saiu": "2026-12-16"
     },
     "analista:PSSA3:provento": {
-      "ativo": true,
+      "ativo": false,
       "desde": "2026-12-30",
-      "ultimoEnvio": "2026-12-30"
+      "ultimoEnvio": "2026-12-30",
+      "saiu": "2026-12-31"
     },
     "analista:LOGG3:provento": {
       "ativo": false,
