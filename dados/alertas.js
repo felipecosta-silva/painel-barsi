@@ -1,9 +1,9 @@
 /* Gerado por tools/analista.py — não editar à mão. */
 window.FEHMIR_ALERTAS = {
  "meta": {
-  "gerado": "2026-12-31 03:47",
+  "gerado": "2027-01-01 03:54",
   "verificados": 107,
-  "ativos": 29,
+  "ativos": 18,
   "limiares": {
    "movimento_pp": 8,
    "janela": 5,
@@ -642,17 +642,377 @@ window.FEHMIR_ALERTAS = {
    }
   },
   "pareceres_pendentes": [
-   "BBDC4",
-   "GARE11",
-   "MXRF11",
-   "BBDC3",
-   "BPAC11",
-   "BRSR6",
-   "EQTL3",
-   "FIQE3"
+   "MXRF11"
   ]
  },
  "itens": [
+  {
+   "id": "MXRF11:documento",
+   "ticker": "MXRF11",
+   "tipo": "documento",
+   "prioridade": "media",
+   "texto": "MXRF11: Relatório Gerencial",
+   "numeros": {
+    "documentos": 1
+   },
+   "origem": {
+    "fonte": "CVM/Fundos.NET",
+    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1424938",
+    "data": "2026-12-30"
+   },
+   "carteira": true,
+   "desde": "2026-12-31",
+   "ultimo": "2027-01-01",
+   "estado": "ativo",
+   "parecer": true
+  },
+  {
+   "id": "TIMS3:zona_realizacao",
+   "ticker": "TIMS3",
+   "tipo": "zona_realizacao",
+   "prioridade": "media",
+   "texto": "TIMS3 na zona de realização (realizar parte: preço 12,6% acima do teto): R$ 21,88 ≥ teto × 1,10 (R$ 21,38). Isenção restante no mês: R$ 20.000 (vendas de ações até R$ 20.000/mês).",
+   "numeros": {
+    "preco": 21.88,
+    "teto": 19.44,
+    "acima_pct": 12.55,
+    "isencao_restante": 20000.0
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": true,
+   "desde": "2026-12-26",
+   "ultimo": "2027-01-01",
+   "estado": "ativo"
+  },
+  {
+   "id": "BTLG11:zona_compra",
+   "ticker": "BTLG11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "BTLG11 abaixo do preço de compra: R$ 98,00 ≤ R$ 99,12 (teto R$ 104,34, Bazin por rendimento) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 98.0,
+    "compra": 99.12,
+    "teto": 104.34
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": true,
+   "desde": "2026-12-18",
+   "ultimo": "2027-01-01",
+   "estado": "ativo"
+  },
+  {
+   "id": "GARE11:zona_compra",
+   "ticker": "GARE11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "GARE11 abaixo do preço de compra: R$ 8,08 ≤ R$ 10,55 (teto R$ 11,10, Bazin por rendimento) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 8.08,
+    "compra": 10.55,
+    "teto": 11.1
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": true,
+   "desde": "2026-10-24",
+   "ultimo": "2027-01-01",
+   "estado": "ativo",
+   "parecer": true
+  },
+  {
+   "id": "ABCB4:zona_compra",
+   "ticker": "ABCB4",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "ABCB4 abaixo do preço de compra: R$ 22,13 ≤ R$ 24,85 (teto R$ 27,62, Bazin projetivo) — mas a classe ações está em 38% (meta 35%): aportes pausados",
+   "numeros": {
+    "preco": 22.13,
+    "compra": 24.85,
+    "teto": 27.62
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": false,
+   "desde": "2027-01-01",
+   "ultimo": "2027-01-01",
+   "estado": "ativo"
+  },
+  {
+   "id": "BRSR6:zona_compra",
+   "ticker": "BRSR6",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "BRSR6 abaixo do preço de compra: R$ 11,63 ≤ R$ 12,91 (teto R$ 14,34, Bazin projetivo) — mas a classe ações está em 38% (meta 35%): aportes pausados",
+   "numeros": {
+    "preco": 11.63,
+    "compra": 12.91,
+    "teto": 14.34
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": false,
+   "desde": "2026-12-22",
+   "ultimo": "2027-01-01",
+   "estado": "ativo"
+  },
+  {
+   "id": "GGRC11:zona_compra",
+   "ticker": "GGRC11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "GGRC11 abaixo do preço de compra: R$ 8,33 ≤ R$ 9,98 (teto R$ 10,50, Bazin por rendimento) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 8.33,
+    "compra": 9.98,
+    "teto": 10.5
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": false,
+   "desde": "2027-01-01",
+   "ultimo": "2027-01-01",
+   "estado": "ativo",
+   "parecer": true
+  },
+  {
+   "id": "PCIP11:zona_compra",
+   "ticker": "PCIP11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "PCIP11 abaixo do preço de compra: R$ 68,74 ≤ R$ 69,99 (teto R$ 77,77, P/VP perto de 1 + spread) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 68.74,
+    "compra": 69.99,
+    "teto": 77.77
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": false,
+   "desde": "2026-12-22",
+   "ultimo": "2027-01-01",
+   "estado": "ativo"
+  },
+  {
+   "id": "PORD11:zona_compra",
+   "ticker": "PORD11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "PORD11 abaixo do preço de compra: R$ 7,63 ≤ R$ 7,92 (teto R$ 8,80, P/VP perto de 1 + spread) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 7.63,
+    "compra": 7.92,
+    "teto": 8.8
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": false,
+   "desde": "2026-12-22",
+   "ultimo": "2027-01-01",
+   "estado": "ativo"
+  },
+  {
+   "id": "RECR11:zona_compra",
+   "ticker": "RECR11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "RECR11 abaixo do preço de compra: R$ 54,43 ≤ R$ 72,78 (teto R$ 80,87, P/VP perto de 1 + spread) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 54.43,
+    "compra": 72.78,
+    "teto": 80.87
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": false,
+   "desde": "2026-12-11",
+   "ultimo": "2027-01-01",
+   "estado": "ativo",
+   "parecer": true
+  },
+  {
+   "id": "RZTR11:zona_compra",
+   "ticker": "RZTR11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "RZTR11 abaixo do preço de compra: R$ 68,08 ≤ R$ 73,05 (teto R$ 85,94, Bazin por rendimento) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 68.08,
+    "compra": 73.05,
+    "teto": 85.94
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": false,
+   "desde": "2026-11-03",
+   "ultimo": "2027-01-01",
+   "estado": "ativo",
+   "parecer": true
+  },
+  {
+   "id": "TRXF11:zona_compra",
+   "ticker": "TRXF11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "TRXF11 abaixo do preço de compra: R$ 44,97 ≤ R$ 65,46 (teto R$ 68,91, Bazin por rendimento) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 44.97,
+    "compra": 65.46,
+    "teto": 68.91
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": false,
+   "desde": "2026-10-24",
+   "ultimo": "2027-01-01",
+   "estado": "ativo",
+   "parecer": true
+  },
+  {
+   "id": "VGHF11:zona_compra",
+   "ticker": "VGHF11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "VGHF11 abaixo do preço de compra: R$ 4,09 ≤ R$ 4,29 (teto R$ 5,05, P/VP perto de 1 + spread) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 4.09,
+    "compra": 4.29,
+    "teto": 5.05
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": false,
+   "desde": "2026-11-12",
+   "ultimo": "2027-01-01",
+   "estado": "ativo"
+  },
+  {
+   "id": "VGIA11:zona_compra",
+   "ticker": "VGIA11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "VGIA11 abaixo do preço de compra: R$ 8,17 ≤ R$ 8,47 (teto R$ 9,96, P/VP perto de 1 + spread) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 8.17,
+    "compra": 8.47,
+    "teto": 9.96
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": false,
+   "desde": "2026-12-16",
+   "ultimo": "2027-01-01",
+   "estado": "ativo"
+  },
+  {
+   "id": "VILG11:zona_compra",
+   "ticker": "VILG11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "VILG11 abaixo do preço de compra: R$ 92,11 ≤ R$ 103,04 (teto R$ 108,46, Bazin por rendimento) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 92.11,
+    "compra": 103.04,
+    "teto": 108.46
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": false,
+   "desde": "2026-10-24",
+   "ultimo": "2027-01-01",
+   "estado": "ativo",
+   "parecer": true
+  },
+  {
+   "id": "VITT3:zona_compra",
+   "ticker": "VITT3",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "VITT3 abaixo do preço de compra: R$ 2,55 ≤ R$ 4,67 (teto R$ 5,84, Graham) — mas a classe ações está em 38% (meta 35%): aportes pausados",
+   "numeros": {
+    "preco": 2.55,
+    "compra": 4.67,
+    "teto": 5.84
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": false,
+   "desde": "2027-01-01",
+   "ultimo": "2027-01-01",
+   "estado": "ativo"
+  },
+  {
+   "id": "VULC3:zona_compra",
+   "ticker": "VULC3",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "VULC3 abaixo do preço de compra: R$ 8,53 ≤ R$ 9,40 (teto R$ 12,53, P/L normalizado) — mas a classe ações está em 38% (meta 35%): aportes pausados",
+   "numeros": {
+    "preco": 8.53,
+    "compra": 9.4,
+    "teto": 12.53
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": false,
+   "desde": "2026-12-11",
+   "ultimo": "2027-01-01",
+   "estado": "ativo"
+  },
+  {
+   "id": "XPLG11:zona_compra",
+   "ticker": "XPLG11",
+   "tipo": "zona_compra",
+   "prioridade": "info",
+   "texto": "XPLG11 abaixo do preço de compra: R$ 86,28 ≤ R$ 92,77 (teto R$ 97,65, Bazin por rendimento) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
+   "numeros": {
+    "preco": 86.28,
+    "compra": 92.77,
+    "teto": 97.65
+   },
+   "origem": {
+    "fonte": "robô de preços (Yahoo)",
+    "data": "2026-12-30"
+   },
+   "carteira": false,
+   "desde": "2026-10-24",
+   "ultimo": "2027-01-01",
+   "estado": "ativo"
+  },
   {
    "id": "BBDC4:provento",
    "ticker": "BBDC4",
@@ -670,575 +1030,8 @@ window.FEHMIR_ALERTAS = {
    "carteira": true,
    "desde": "2026-12-30",
    "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "GARE11:documento",
-   "ticker": "GARE11",
-   "tipo": "documento",
-   "prioridade": "media",
-   "texto": "GARE11: Fato Relevante",
-   "numeros": {
-    "documentos": 1
-   },
-   "origem": {
-    "fonte": "CVM/Fundos.NET",
-    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1422045",
-    "data": "2026-12-28"
-   },
-   "carteira": true,
-   "desde": "2026-12-30",
-   "ultimo": "2026-12-31",
-   "estado": "ativo",
-   "parecer": true
-  },
-  {
-   "id": "MXRF11:documento",
-   "ticker": "MXRF11",
-   "tipo": "documento",
-   "prioridade": "media",
-   "texto": "MXRF11: Relatório Gerencial",
-   "numeros": {
-    "documentos": 1
-   },
-   "origem": {
-    "fonte": "CVM/Fundos.NET",
-    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1424938",
-    "data": "2026-12-30"
-   },
-   "carteira": true,
-   "desde": "2026-12-31",
-   "ultimo": "2026-12-31",
-   "estado": "ativo",
-   "parecer": true
-  },
-  {
-   "id": "TIMS3:zona_realizacao",
-   "ticker": "TIMS3",
-   "tipo": "zona_realizacao",
-   "prioridade": "media",
-   "texto": "TIMS3 na zona de realização (realizar parte: preço 13,2% acima do teto): R$ 21,88 ≥ teto × 1,10 (R$ 21,26). Isenção restante no mês: R$ 20.000 (vendas de ações até R$ 20.000/mês).",
-   "numeros": {
-    "preco": 21.88,
-    "teto": 19.33,
-    "acima_pct": 13.19,
-    "isencao_restante": 20000.0
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-30"
-   },
-   "carteira": true,
-   "desde": "2026-12-26",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "BBDC4:politica_dividendos",
-   "ticker": "BBDC4",
-   "tipo": "politica_dividendos",
-   "prioridade": "info",
-   "texto": "BBDC4: possível mudança de política de dividendos — confirmar documento (payout 3A 84% vs 5A 63%, razão 1,33×, dif 21 p.p.)",
-   "numeros": {
-    "payout3a": 84.3,
-    "payout5a": 63.2,
-    "razao": 1.33,
-    "diff_pp": 21.1
-   },
-   "origem": {
-    "fonte": "histórico e CVM (payout)",
-    "data": "2021–2025"
-   },
-   "carteira": true,
-   "desde": "2026-10-27",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "BTLG11:zona_compra",
-   "ticker": "BTLG11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "BTLG11 abaixo do preço de compra: R$ 98,00 ≤ R$ 98,65 (teto R$ 103,84, Bazin por rendimento) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 98.0,
-    "compra": 98.65,
-    "teto": 103.84
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-30"
-   },
-   "carteira": true,
-   "desde": "2026-12-18",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "GARE11:zona_compra",
-   "ticker": "GARE11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "GARE11 abaixo do preço de compra: R$ 8,08 ≤ R$ 10,50 (teto R$ 11,05, Bazin por rendimento) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 8.08,
-    "compra": 10.5,
-    "teto": 11.05
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-30"
-   },
-   "carteira": true,
-   "desde": "2026-10-24",
-   "ultimo": "2026-12-31",
-   "estado": "ativo",
-   "parecer": true
-  },
-  {
-   "id": "PSSA3:zona_compra",
-   "ticker": "PSSA3",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "PSSA3 abaixo do preço de compra: R$ 40,78 ≤ R$ 43,44 (teto R$ 43,44, Compounder (TIR 10A)) — mas a classe ações está em 38% (meta 35%): aportes pausados",
-   "numeros": {
-    "preco": 40.78,
-    "compra": 43.44,
-    "teto": 43.44
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-30"
-   },
-   "carteira": true,
-   "desde": "2026-12-26",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "BBDC3:provento",
-   "ticker": "BBDC3",
-   "tipo": "provento",
-   "prioridade": "info",
-   "texto": "BBDC3: proventos de 12 meses caíram 19% (R$ 1,7985 → R$ 1,4479 por cota/ação)",
-   "numeros": {
-    "dpa12": 1.4479,
-    "dpa12_antes": 1.7985
-   },
-   "origem": {
-    "fonte": "robô de preços (proventos)",
-    "data": "2026-12-31"
-   },
-   "carteira": false,
-   "desde": "2026-12-30",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "BBDC3:politica_dividendos",
-   "ticker": "BBDC3",
-   "tipo": "politica_dividendos",
-   "prioridade": "info",
-   "texto": "BBDC3: possível mudança de política de dividendos — confirmar documento (payout 3A 77% vs 5A 57%, razão 1,33×, dif 19 p.p.)",
-   "numeros": {
-    "payout3a": 76.6,
-    "payout5a": 57.5,
-    "razao": 1.33,
-    "diff_pp": 19.2
-   },
-   "origem": {
-    "fonte": "histórico e CVM (payout)",
-    "data": "2021–2025"
-   },
-   "carteira": false,
-   "desde": "2026-10-27",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "BPAC11:provento",
-   "ticker": "BPAC11",
-   "tipo": "provento",
-   "prioridade": "info",
-   "texto": "BPAC11: proventos de 12 meses caíram 16% (R$ 0,9251 → R$ 0,7767 por cota/ação)",
-   "numeros": {
-    "dpa12": 0.7767,
-    "dpa12_antes": 0.9251
-   },
-   "origem": {
-    "fonte": "robô de preços (proventos)",
-    "data": "2026-12-31"
-   },
-   "carteira": false,
-   "desde": "2026-12-31",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "BRSR6:zona_compra",
-   "ticker": "BRSR6",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "BRSR6 abaixo do preço de compra: R$ 11,63 ≤ R$ 11,97 (teto R$ 13,30, Bazin projetivo) — mas a classe ações está em 38% (meta 35%): aportes pausados",
-   "numeros": {
-    "preco": 11.63,
-    "compra": 11.97,
-    "teto": 13.3
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-30"
-   },
-   "carteira": false,
-   "desde": "2026-12-22",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "BRSR6:provento",
-   "ticker": "BRSR6",
-   "tipo": "provento",
-   "prioridade": "info",
-   "texto": "BRSR6: proventos de 12 meses subiram 30% (R$ 0,9022 → R$ 1,1712 por cota/ação)",
-   "numeros": {
-    "dpa12": 1.1712,
-    "dpa12_antes": 0.9022
-   },
-   "origem": {
-    "fonte": "robô de preços (proventos)",
-    "data": "2026-12-31"
-   },
-   "carteira": false,
-   "desde": "2026-12-30",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "DIRR3:politica_dividendos",
-   "ticker": "DIRR3",
-   "tipo": "politica_dividendos",
-   "prioridade": "info",
-   "texto": "DIRR3: possível mudança de política de dividendos — confirmar documento (payout 3A 36% vs 5A 58%, razão 0,62×, dif 22 p.p.)",
-   "numeros": {
-    "payout3a": 36.1,
-    "payout5a": 57.8,
-    "razao": 0.62,
-    "diff_pp": 21.7
-   },
-   "origem": {
-    "fonte": "histórico e CVM (payout)",
-    "data": "2021–2025"
-   },
-   "carteira": false,
-   "desde": "2026-11-25",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "EQTL3:provento",
-   "ticker": "EQTL3",
-   "tipo": "provento",
-   "prioridade": "info",
-   "texto": "EQTL3: proventos de 12 meses caíram 37% (R$ 0,3633 → R$ 0,2300 por cota/ação)",
-   "numeros": {
-    "dpa12": 0.23,
-    "dpa12_antes": 0.3633
-   },
-   "origem": {
-    "fonte": "robô de preços (proventos)",
-    "data": "2026-12-31"
-   },
-   "carteira": false,
-   "desde": "2026-12-31",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "FIQE3:provento",
-   "ticker": "FIQE3",
-   "tipo": "provento",
-   "prioridade": "info",
-   "texto": "FIQE3: proventos de 12 meses caíram 88% (R$ 0,6434 → R$ 0,0770 por cota/ação)",
-   "numeros": {
-    "dpa12": 0.077,
-    "dpa12_antes": 0.6434
-   },
-   "origem": {
-    "fonte": "robô de preços (proventos)",
-    "data": "2026-12-31"
-   },
-   "carteira": false,
-   "desde": "2026-12-31",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "KLBN4:politica_dividendos",
-   "ticker": "KLBN4",
-   "tipo": "politica_dividendos",
-   "prioridade": "info",
-   "texto": "KLBN4: possível mudança de política de dividendos — confirmar documento (payout 3A 89% vs 5A 63%, razão 1,41×, dif 26 p.p.)",
-   "numeros": {
-    "payout3a": 88.6,
-    "payout5a": 62.9,
-    "razao": 1.41,
-    "diff_pp": 25.7
-   },
-   "origem": {
-    "fonte": "histórico e CVM (payout)",
-    "data": "2021–2025"
-   },
-   "carteira": false,
-   "desde": "2026-10-27",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "MTRE3:politica_dividendos",
-   "ticker": "MTRE3",
-   "tipo": "politica_dividendos",
-   "prioridade": "info",
-   "texto": "MTRE3: possível mudança de política de dividendos — confirmar documento (payout 3A 65% vs 5A 108%, razão 0,60×, dif 43 p.p.)",
-   "numeros": {
-    "payout3a": 64.6,
-    "payout5a": 107.8,
-    "razao": 0.6,
-    "diff_pp": 43.2
-   },
-   "origem": {
-    "fonte": "histórico e CVM (payout)",
-    "data": "2021–2025"
-   },
-   "carteira": false,
-   "desde": "2026-10-27",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "PCIP11:zona_compra",
-   "ticker": "PCIP11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "PCIP11 abaixo do preço de compra: R$ 68,74 ≤ R$ 69,73 (teto R$ 77,48, P/VP perto de 1 + spread) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 68.74,
-    "compra": 69.73,
-    "teto": 77.48
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-30"
-   },
-   "carteira": false,
-   "desde": "2026-12-22",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "PORD11:zona_compra",
-   "ticker": "PORD11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "PORD11 abaixo do preço de compra: R$ 7,63 ≤ R$ 7,89 (teto R$ 8,77, P/VP perto de 1 + spread) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 7.63,
-    "compra": 7.89,
-    "teto": 8.77
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-30"
-   },
-   "carteira": false,
-   "desde": "2026-12-22",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "RECR11:zona_compra",
-   "ticker": "RECR11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "RECR11 abaixo do preço de compra: R$ 54,43 ≤ R$ 65,21 (teto R$ 72,46, P/VP perto de 1 + spread) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 54.43,
-    "compra": 65.21,
-    "teto": 72.46
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-30"
-   },
-   "carteira": false,
-   "desde": "2026-12-11",
-   "ultimo": "2026-12-31",
-   "estado": "ativo",
-   "parecer": true
-  },
-  {
-   "id": "RECV3:politica_dividendos",
-   "ticker": "RECV3",
-   "tipo": "politica_dividendos",
-   "prioridade": "info",
-   "texto": "RECV3: possível mudança de política de dividendos — confirmar documento (payout 3A 89% vs 5A 57%, razão 1,55×, dif 32 p.p.)",
-   "numeros": {
-    "payout3a": 89.0,
-    "payout5a": 57.3,
-    "razao": 1.55,
-    "diff_pp": 31.6
-   },
-   "origem": {
-    "fonte": "histórico e CVM (payout)",
-    "data": "2021–2025"
-   },
-   "carteira": false,
-   "desde": "2026-10-27",
-   "ultimo": "2026-12-31",
-   "estado": "ativo",
-   "parecer": true
-  },
-  {
-   "id": "RZTR11:zona_compra",
-   "ticker": "RZTR11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "RZTR11 abaixo do preço de compra: R$ 68,08 ≤ R$ 72,77 (teto R$ 85,61, Bazin por rendimento) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 68.08,
-    "compra": 72.77,
-    "teto": 85.61
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-30"
-   },
-   "carteira": false,
-   "desde": "2026-11-03",
-   "ultimo": "2026-12-31",
-   "estado": "ativo",
-   "parecer": true
-  },
-  {
-   "id": "TRXF11:zona_compra",
-   "ticker": "TRXF11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "TRXF11 abaixo do preço de compra: R$ 44,97 ≤ R$ 65,21 (teto R$ 68,64, Bazin por rendimento) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 44.97,
-    "compra": 65.21,
-    "teto": 68.64
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-30"
-   },
-   "carteira": false,
-   "desde": "2026-10-24",
-   "ultimo": "2026-12-31",
-   "estado": "ativo",
-   "parecer": true
-  },
-  {
-   "id": "VGHF11:zona_compra",
-   "ticker": "VGHF11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "VGHF11 abaixo do preço de compra: R$ 4,09 ≤ R$ 4,27 (teto R$ 5,03, P/VP perto de 1 + spread) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 4.09,
-    "compra": 4.27,
-    "teto": 5.03
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-30"
-   },
-   "carteira": false,
-   "desde": "2026-11-12",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "VGIA11:zona_compra",
-   "ticker": "VGIA11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "VGIA11 abaixo do preço de compra: R$ 8,17 ≤ R$ 8,44 (teto R$ 9,93, P/VP perto de 1 + spread) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 8.17,
-    "compra": 8.44,
-    "teto": 9.93
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-30"
-   },
-   "carteira": false,
-   "desde": "2026-12-16",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "VILG11:zona_compra",
-   "ticker": "VILG11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "VILG11 abaixo do preço de compra: R$ 92,11 ≤ R$ 102,55 (teto R$ 107,95, Bazin por rendimento) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 92.11,
-    "compra": 102.55,
-    "teto": 107.95
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-30"
-   },
-   "carteira": false,
-   "desde": "2026-10-24",
-   "ultimo": "2026-12-31",
-   "estado": "ativo",
-   "parecer": true
-  },
-  {
-   "id": "VULC3:zona_compra",
-   "ticker": "VULC3",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "VULC3 abaixo do preço de compra: R$ 8,53 ≤ R$ 9,36 (teto R$ 12,48, P/L normalizado) — mas a classe ações está em 38% (meta 35%): aportes pausados",
-   "numeros": {
-    "preco": 8.53,
-    "compra": 9.36,
-    "teto": 12.48
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-30"
-   },
-   "carteira": false,
-   "desde": "2026-12-11",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
-  },
-  {
-   "id": "XPLG11:zona_compra",
-   "ticker": "XPLG11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "XPLG11 abaixo do preço de compra: R$ 86,28 ≤ R$ 92,33 (teto R$ 97,19, Bazin por rendimento) — mas a classe FIIs está em 37% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 86.28,
-    "compra": 92.33,
-    "teto": 97.19
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-30"
-   },
-   "carteira": false,
-   "desde": "2026-10-24",
-   "ultimo": "2026-12-31",
-   "estado": "ativo"
+   "estado": "resolvido",
+   "resolvido": "2027-01-01"
   },
   {
    "id": "BBSE3:zona_compra",
@@ -1304,6 +1097,27 @@ window.FEHMIR_ALERTAS = {
    "resolvido": "2026-12-31"
   },
   {
+   "id": "GARE11:documento",
+   "ticker": "GARE11",
+   "tipo": "documento",
+   "prioridade": "media",
+   "texto": "GARE11: Fato Relevante",
+   "numeros": {
+    "documentos": 1
+   },
+   "origem": {
+    "fonte": "CVM/Fundos.NET",
+    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1422045",
+    "data": "2026-12-28"
+   },
+   "carteira": true,
+   "desde": "2026-12-30",
+   "ultimo": "2026-12-31",
+   "estado": "resolvido",
+   "parecer": true,
+   "resolvido": "2027-01-01"
+  },
+  {
    "id": "PETR4:zona_realizacao",
    "ticker": "PETR4",
    "tipo": "zona_realizacao",
@@ -1327,26 +1141,47 @@ window.FEHMIR_ALERTAS = {
    "resolvido": "2026-12-31"
   },
   {
-   "id": "GGRC11:zona_compra",
-   "ticker": "GGRC11",
+   "id": "BBDC4:politica_dividendos",
+   "ticker": "BBDC4",
+   "tipo": "politica_dividendos",
+   "prioridade": "info",
+   "texto": "BBDC4: possível mudança de política de dividendos — confirmar documento (payout 3A 84% vs 5A 63%, razão 1,33×, dif 21 p.p.)",
+   "numeros": {
+    "payout3a": 84.3,
+    "payout5a": 63.2,
+    "razao": 1.33,
+    "diff_pp": 21.1
+   },
+   "origem": {
+    "fonte": "histórico e CVM (payout)",
+    "data": "2021–2025"
+   },
+   "carteira": true,
+   "desde": "2026-10-27",
+   "ultimo": "2026-12-31",
+   "estado": "resolvido",
+   "resolvido": "2027-01-01"
+  },
+  {
+   "id": "PSSA3:zona_compra",
+   "ticker": "PSSA3",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "GGRC11 abaixo do preço de compra: R$ 8,30 ≤ R$ 10,03 (teto R$ 10,56, Bazin por rendimento) — mas a classe FIIs está em 42% (meta 32%): aportes pausados",
+   "texto": "PSSA3 abaixo do preço de compra: R$ 40,78 ≤ R$ 43,44 (teto R$ 43,44, Compounder (TIR 10A)) — mas a classe ações está em 38% (meta 35%): aportes pausados",
    "numeros": {
-    "preco": 8.3,
-    "compra": 10.03,
-    "teto": 10.56
+    "preco": 40.78,
+    "compra": 43.44,
+    "teto": 43.44
    },
    "origem": {
     "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-23"
+    "data": "2026-12-30"
    },
    "carteira": true,
-   "desde": "2026-10-24",
-   "ultimo": "2026-12-25",
+   "desde": "2026-12-26",
+   "ultimo": "2026-12-31",
    "estado": "resolvido",
-   "parecer": true,
-   "resolvido": "2026-12-26"
+   "resolvido": "2027-01-01"
   },
   {
    "id": "ALUP11:provento",
@@ -1409,6 +1244,88 @@ window.FEHMIR_ALERTAS = {
    "resolvido": "2026-12-31"
   },
   {
+   "id": "BBDC3:provento",
+   "ticker": "BBDC3",
+   "tipo": "provento",
+   "prioridade": "info",
+   "texto": "BBDC3: proventos de 12 meses caíram 19% (R$ 1,7985 → R$ 1,4479 por cota/ação)",
+   "numeros": {
+    "dpa12": 1.4479,
+    "dpa12_antes": 1.7985
+   },
+   "origem": {
+    "fonte": "robô de preços (proventos)",
+    "data": "2026-12-31"
+   },
+   "carteira": false,
+   "desde": "2026-12-30",
+   "ultimo": "2026-12-31",
+   "estado": "resolvido",
+   "resolvido": "2027-01-01"
+  },
+  {
+   "id": "BBDC3:politica_dividendos",
+   "ticker": "BBDC3",
+   "tipo": "politica_dividendos",
+   "prioridade": "info",
+   "texto": "BBDC3: possível mudança de política de dividendos — confirmar documento (payout 3A 77% vs 5A 57%, razão 1,33×, dif 19 p.p.)",
+   "numeros": {
+    "payout3a": 76.6,
+    "payout5a": 57.5,
+    "razao": 1.33,
+    "diff_pp": 19.2
+   },
+   "origem": {
+    "fonte": "histórico e CVM (payout)",
+    "data": "2021–2025"
+   },
+   "carteira": false,
+   "desde": "2026-10-27",
+   "ultimo": "2026-12-31",
+   "estado": "resolvido",
+   "resolvido": "2027-01-01"
+  },
+  {
+   "id": "BPAC11:provento",
+   "ticker": "BPAC11",
+   "tipo": "provento",
+   "prioridade": "info",
+   "texto": "BPAC11: proventos de 12 meses caíram 16% (R$ 0,9251 → R$ 0,7767 por cota/ação)",
+   "numeros": {
+    "dpa12": 0.7767,
+    "dpa12_antes": 0.9251
+   },
+   "origem": {
+    "fonte": "robô de preços (proventos)",
+    "data": "2026-12-31"
+   },
+   "carteira": false,
+   "desde": "2026-12-31",
+   "ultimo": "2026-12-31",
+   "estado": "resolvido",
+   "resolvido": "2027-01-01"
+  },
+  {
+   "id": "BRSR6:provento",
+   "ticker": "BRSR6",
+   "tipo": "provento",
+   "prioridade": "info",
+   "texto": "BRSR6: proventos de 12 meses subiram 30% (R$ 0,9022 → R$ 1,1712 por cota/ação)",
+   "numeros": {
+    "dpa12": 1.1712,
+    "dpa12_antes": 0.9022
+   },
+   "origem": {
+    "fonte": "robô de preços (proventos)",
+    "data": "2026-12-31"
+   },
+   "carteira": false,
+   "desde": "2026-12-30",
+   "ultimo": "2026-12-31",
+   "estado": "resolvido",
+   "resolvido": "2027-01-01"
+  },
+  {
    "id": "CSMG3:movimento",
    "ticker": "CSMG3",
    "tipo": "movimento",
@@ -1451,6 +1368,68 @@ window.FEHMIR_ALERTAS = {
    "resolvido": "2026-12-31"
   },
   {
+   "id": "DIRR3:politica_dividendos",
+   "ticker": "DIRR3",
+   "tipo": "politica_dividendos",
+   "prioridade": "info",
+   "texto": "DIRR3: possível mudança de política de dividendos — confirmar documento (payout 3A 36% vs 5A 58%, razão 0,62×, dif 22 p.p.)",
+   "numeros": {
+    "payout3a": 36.1,
+    "payout5a": 57.8,
+    "razao": 0.62,
+    "diff_pp": 21.7
+   },
+   "origem": {
+    "fonte": "histórico e CVM (payout)",
+    "data": "2021–2025"
+   },
+   "carteira": false,
+   "desde": "2026-11-25",
+   "ultimo": "2026-12-31",
+   "estado": "resolvido",
+   "resolvido": "2027-01-01"
+  },
+  {
+   "id": "EQTL3:provento",
+   "ticker": "EQTL3",
+   "tipo": "provento",
+   "prioridade": "info",
+   "texto": "EQTL3: proventos de 12 meses caíram 37% (R$ 0,3633 → R$ 0,2300 por cota/ação)",
+   "numeros": {
+    "dpa12": 0.23,
+    "dpa12_antes": 0.3633
+   },
+   "origem": {
+    "fonte": "robô de preços (proventos)",
+    "data": "2026-12-31"
+   },
+   "carteira": false,
+   "desde": "2026-12-31",
+   "ultimo": "2026-12-31",
+   "estado": "resolvido",
+   "resolvido": "2027-01-01"
+  },
+  {
+   "id": "FIQE3:provento",
+   "ticker": "FIQE3",
+   "tipo": "provento",
+   "prioridade": "info",
+   "texto": "FIQE3: proventos de 12 meses caíram 88% (R$ 0,6434 → R$ 0,0770 por cota/ação)",
+   "numeros": {
+    "dpa12": 0.077,
+    "dpa12_antes": 0.6434
+   },
+   "origem": {
+    "fonte": "robô de preços (proventos)",
+    "data": "2026-12-31"
+   },
+   "carteira": false,
+   "desde": "2026-12-31",
+   "ultimo": "2026-12-31",
+   "estado": "resolvido",
+   "resolvido": "2027-01-01"
+  },
+  {
    "id": "IRBR3:movimento",
    "ticker": "IRBR3",
    "tipo": "movimento",
@@ -1470,6 +1449,28 @@ window.FEHMIR_ALERTAS = {
    "ultimo": "2026-12-30",
    "estado": "resolvido",
    "resolvido": "2026-12-31"
+  },
+  {
+   "id": "KLBN4:politica_dividendos",
+   "ticker": "KLBN4",
+   "tipo": "politica_dividendos",
+   "prioridade": "info",
+   "texto": "KLBN4: possível mudança de política de dividendos — confirmar documento (payout 3A 89% vs 5A 63%, razão 1,41×, dif 26 p.p.)",
+   "numeros": {
+    "payout3a": 88.6,
+    "payout5a": 62.9,
+    "razao": 1.41,
+    "diff_pp": 25.7
+   },
+   "origem": {
+    "fonte": "histórico e CVM (payout)",
+    "data": "2021–2025"
+   },
+   "carteira": false,
+   "desde": "2026-10-27",
+   "ultimo": "2026-12-31",
+   "estado": "resolvido",
+   "resolvido": "2027-01-01"
   },
   {
    "id": "MFII11:movimento",
@@ -1493,6 +1494,28 @@ window.FEHMIR_ALERTAS = {
    "resolvido": "2026-12-29"
   },
   {
+   "id": "MTRE3:politica_dividendos",
+   "ticker": "MTRE3",
+   "tipo": "politica_dividendos",
+   "prioridade": "info",
+   "texto": "MTRE3: possível mudança de política de dividendos — confirmar documento (payout 3A 65% vs 5A 108%, razão 0,60×, dif 43 p.p.)",
+   "numeros": {
+    "payout3a": 64.6,
+    "payout5a": 107.8,
+    "razao": 0.6,
+    "diff_pp": 43.2
+   },
+   "origem": {
+    "fonte": "histórico e CVM (payout)",
+    "data": "2021–2025"
+   },
+   "carteira": false,
+   "desde": "2026-10-27",
+   "ultimo": "2026-12-31",
+   "estado": "resolvido",
+   "resolvido": "2027-01-01"
+  },
+  {
    "id": "RBRR11:provento",
    "ticker": "RBRR11",
    "tipo": "provento",
@@ -1513,25 +1536,27 @@ window.FEHMIR_ALERTAS = {
    "resolvido": "2026-12-30"
   },
   {
-   "id": "RBRR11:zona_compra",
-   "ticker": "RBRR11",
-   "tipo": "zona_compra",
+   "id": "RECV3:politica_dividendos",
+   "ticker": "RECV3",
+   "tipo": "politica_dividendos",
    "prioridade": "info",
-   "texto": "RBRR11 abaixo do preço de compra: R$ 63,00 ≤ R$ 67,87 (teto R$ 75,41, P/VP perto de 1 + spread) — mas a classe FIIs está em 42% (meta 32%): aportes pausados",
+   "texto": "RECV3: possível mudança de política de dividendos — confirmar documento (payout 3A 89% vs 5A 57%, razão 1,55×, dif 32 p.p.)",
    "numeros": {
-    "preco": 63.0,
-    "compra": 67.87,
-    "teto": 75.41
+    "payout3a": 89.0,
+    "payout5a": 57.3,
+    "razao": 1.55,
+    "diff_pp": 31.6
    },
    "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-18"
+    "fonte": "histórico e CVM (payout)",
+    "data": "2021–2025"
    },
    "carteira": false,
-   "desde": "2026-11-17",
-   "ultimo": "2026-12-25",
+   "desde": "2026-10-27",
+   "ultimo": "2026-12-31",
    "estado": "resolvido",
-   "resolvido": "2026-12-26"
+   "parecer": true,
+   "resolvido": "2027-01-01"
   },
   {
    "id": "SBSP3:provento",
@@ -1593,27 +1618,6 @@ window.FEHMIR_ALERTAS = {
    "ultimo": "2026-12-29",
    "estado": "resolvido",
    "resolvido": "2026-12-30"
-  },
-  {
-   "id": "VISC11:zona_compra",
-   "ticker": "VISC11",
-   "tipo": "zona_compra",
-   "prioridade": "info",
-   "texto": "VISC11 abaixo do preço de compra: R$ 104,59 ≤ R$ 104,90 (teto R$ 110,42, Bazin por rendimento) — mas a classe FIIs está em 42% (meta 32%): aportes pausados",
-   "numeros": {
-    "preco": 104.59,
-    "compra": 104.9,
-    "teto": 110.42
-   },
-   "origem": {
-    "fonte": "robô de preços (Yahoo)",
-    "data": "2026-12-23"
-   },
-   "carteira": false,
-   "desde": "2026-11-26",
-   "ultimo": "2026-12-25",
-   "estado": "resolvido",
-   "resolvido": "2026-12-26"
   },
   {
    "id": "VITT3:provento",

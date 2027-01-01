@@ -1,153 +1,158 @@
 {
-  "gerado": "2027-01-01T00:10:46-03:00",
+  "gerado": "2027-01-01T00:54:24-03:00",
   "ordens": [],
   "textoOrdens": null,
   "tetos": {
     "ABCB4": {
-      "teto": 23.03,
-      "compra": 20.73,
+      "teto": 27.62,
+      "compra": 24.85,
       "preco": 22.13,
       "data": "2026-12-30",
-      "margemPct": 3.9,
+      "margemPct": 19.9,
       "metodo": "Bazin projetivo",
       "setor": "Bancos"
     },
     "ADSH11": {
-      "teto": 3.05,
-      "compra": 2.74,
+      "teto": 3.06,
+      "compra": 2.76,
       "preco": 10.79,
       "data": "2026-12-30",
-      "margemPct": -253.8,
+      "margemPct": -252.6,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "AFHI11": {
-      "teto": 89.16,
-      "compra": 80.25,
+      "teto": 89.5,
+      "compra": 80.55,
       "preco": 93.24,
       "data": "2026-12-30",
-      "margemPct": -4.6,
+      "margemPct": -4.2,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
+      "setor": "FII Papel · CRI",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "AGRO3": {
-      "teto": 16.33,
-      "compra": 13.06,
+      "teto": 13.55,
+      "compra": 10.84,
       "preco": 15.02,
       "data": "2026-12-30",
-      "margemPct": 8.0,
+      "margemPct": -10.8,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "AIEC11": {
-      "teto": 41.41,
-      "compra": 37.27,
+      "teto": 41.6,
+      "compra": 37.44,
       "preco": 75.0,
       "data": "2026-12-30",
-      "margemPct": -81.1,
+      "margemPct": -80.3,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "AJFI11": {
-      "teto": 7.38,
-      "compra": 7.01,
+      "teto": 7.41,
+      "compra": 7.04,
       "preco": 8.4,
       "data": "2026-12-30",
-      "margemPct": -13.8,
+      "margemPct": -13.4,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Shoppings",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "ALOS3": {
-      "teto": 19.27,
-      "compra": 15.42,
+      "teto": 19.36,
+      "compra": 15.49,
       "preco": 27.52,
       "data": "2026-12-30",
-      "margemPct": -42.8,
+      "margemPct": -42.1,
       "metodo": "Bazin projetivo (estrutural)",
       "setor": "Outros"
     },
     "ALUP11": {
-      "teto": 18.25,
-      "compra": 17.34,
+      "teto": 18.36,
+      "compra": 17.44,
       "preco": 32.8,
       "data": "2026-12-30",
-      "margemPct": -79.7,
+      "margemPct": -78.6,
       "metodo": "Bazin projetivo (estrutural)",
       "setor": "Elétricas · Transmissão"
     },
     "ALUP3": {
-      "teto": 6.11,
-      "compra": 5.8,
+      "teto": 6.15,
+      "compra": 5.84,
       "preco": 11.6,
       "data": "2026-12-30",
-      "margemPct": -89.9,
+      "margemPct": -88.6,
       "metodo": "Bazin projetivo (estrutural)",
       "setor": "Elétricas · Transmissão"
     },
     "ALUP4": {
-      "teto": 6.11,
-      "compra": 5.8,
+      "teto": 6.15,
+      "compra": 5.84,
       "preco": 10.61,
       "data": "2026-12-30",
-      "margemPct": -73.6,
+      "margemPct": -72.5,
       "metodo": "Bazin projetivo (estrutural)",
       "setor": "Elétricas · Transmissão"
     },
     "ALZR11": {
-      "teto": 10.6,
-      "compra": 9.54,
+      "teto": 10.65,
+      "compra": 9.58,
       "preco": 9.84,
       "data": "2026-12-30",
-      "margemPct": 7.2,
+      "margemPct": 7.6,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "ARML3": {
-      "teto": 2.56,
-      "compra": 2.05,
+      "teto": 2.59,
+      "compra": 2.07,
       "preco": 3.98,
       "data": "2026-12-30",
-      "margemPct": -55.5,
+      "margemPct": -53.7,
       "metodo": "Graham",
       "setor": "Industrial & Bens de capital"
     },
     "AURB11": {
-      "teto": 63.94,
-      "compra": 57.55,
+      "teto": 64.23,
+      "compra": 57.81,
       "preco": 88.1,
-      "data": "2026-12-29",
-      "margemPct": -37.8,
+      "data": "2026-12-30",
+      "margemPct": -37.2,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Híbrido",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "AURE3": {
-      "teto": 1.73,
-      "compra": 1.56,
+      "teto": 1.3,
+      "compra": 1.17,
       "preco": 11.93,
       "data": "2026-12-30",
-      "margemPct": -589.6,
+      "margemPct": -817.7,
       "metodo": "Bazin projetivo",
       "setor": "Elétricas · Geração/Distribuição"
     },
     "AXIA3": {
-      "teto": 13.22,
-      "compra": 11.9,
+      "teto": 15.53,
+      "compra": 13.98,
       "preco": 49.4,
       "data": "2026-12-30",
-      "margemPct": -273.7,
+      "margemPct": -218.1,
       "metodo": "Bazin projetivo",
       "setor": "Elétricas · Geração/Distribuição"
     },
     "AZPL11": {
-      "teto": 9.62,
-      "compra": 8.66,
+      "teto": 9.66,
+      "compra": 8.69,
       "preco": 7.7,
       "data": "2026-12-30",
-      "margemPct": 20.0,
+      "margemPct": 20.3,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "B3SA3": {
       "teto": 4.32,
@@ -159,40 +164,41 @@
       "setor": "Outros"
     },
     "BBAS3": {
-      "teto": 10.66,
-      "compra": 9.59,
+      "teto": 10.71,
+      "compra": 9.64,
       "preco": 14.82,
       "data": "2026-12-30",
-      "margemPct": -39.0,
+      "margemPct": -38.4,
       "metodo": "Bazin projetivo (estrutural)",
       "setor": "Bancos"
     },
     "BBDC3": {
-      "teto": 10.88,
-      "compra": 9.79,
+      "teto": 10.66,
+      "compra": 9.6,
       "preco": 12.96,
       "data": "2026-12-30",
-      "margemPct": -19.1,
+      "margemPct": -21.6,
       "metodo": "Bazin projetivo",
       "setor": "Bancos"
     },
     "BBDC4": {
-      "teto": 11.97,
-      "compra": 10.77,
+      "teto": 11.73,
+      "compra": 10.56,
       "preco": 14.01,
       "data": "2026-12-30",
-      "margemPct": -17.0,
+      "margemPct": -19.4,
       "metodo": "Bazin projetivo",
       "setor": "Bancos"
     },
     "BBIG11": {
-      "teto": 4.6,
-      "compra": 3.91,
+      "teto": 4.62,
+      "compra": 3.92,
       "preco": 4.97,
       "data": "2026-12-30",
-      "margemPct": -8.0,
+      "margemPct": -7.6,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII · Fundo de fundos"
+      "setor": "FII · Fundo de fundos",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "BBSE3": {
       "teto": 37.8,
@@ -204,86 +210,86 @@
       "setor": "Seguradoras"
     },
     "BDIF11": {
-      "teto": 75.69,
-      "compra": 68.12,
+      "teto": 75.97,
+      "compra": 68.38,
       "preco": 65.33,
       "data": "2026-12-30",
-      "margemPct": 13.7,
+      "margemPct": 14.0,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "BEEF3": {
-      "teto": 3.26,
-      "compra": 2.61,
+      "teto": 1.81,
+      "compra": 1.44,
       "preco": 3.79,
       "data": "2026-12-30",
-      "margemPct": -16.3,
+      "margemPct": -109.4,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "BINC11": {
-      "teto": 93.89,
-      "compra": 84.5,
+      "teto": 94.24,
+      "compra": 84.81,
       "preco": 89.6,
       "data": "2026-12-30",
-      "margemPct": 4.6,
+      "margemPct": 4.9,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "BMEB4": {
-      "teto": 14.58,
-      "compra": 13.12,
+      "teto": 21.85,
+      "compra": 19.66,
       "preco": 52.26,
       "data": "2026-12-30",
-      "margemPct": -258.4,
+      "margemPct": -139.2,
       "metodo": "Bazin projetivo",
       "setor": "Bancos"
     },
     "BMGB4": {
-      "teto": 4.83,
-      "compra": 4.34,
+      "teto": 4.59,
+      "compra": 4.13,
       "preco": 4.82,
       "data": "2026-12-30",
-      "margemPct": 0.2,
+      "margemPct": -5.0,
       "metodo": "Bazin projetivo",
       "setor": "Bancos"
     },
     "BMOB3": {
-      "teto": 7.22,
-      "compra": 5.77,
+      "teto": 7.35,
+      "compra": 5.88,
       "preco": 26.12,
       "data": "2026-12-30",
-      "margemPct": -261.8,
+      "margemPct": -255.4,
       "metodo": "Bazin projetivo",
       "setor": "Outros"
     },
     "BODB11": {
-      "teto": 7.76,
-      "compra": 6.98,
+      "teto": 7.78,
+      "compra": 7.01,
       "preco": 7.36,
       "data": "2026-12-30",
-      "margemPct": 5.2,
+      "margemPct": 5.4,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "BPAC11": {
-      "teto": 11.48,
-      "compra": 10.33,
+      "teto": 11.53,
+      "compra": 10.38,
       "preco": 54.8,
       "data": "2026-12-30",
-      "margemPct": -377.4,
+      "margemPct": -375.3,
       "metodo": "Bazin projetivo",
       "setor": "Bancos"
     },
     "BPML11": {
-      "teto": 78.45,
-      "compra": 74.53,
+      "teto": 78.75,
+      "compra": 74.82,
       "preco": 82.38,
       "data": "2026-12-30",
-      "margemPct": -5.0,
+      "margemPct": -4.6,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Shoppings",
       "selo": "recorrente não conferido"
@@ -307,159 +313,173 @@
       "setor": "Holding de mineração"
     },
     "BRBI11": {
-      "teto": 9.72,
-      "compra": 8.75,
+      "teto": 9.77,
+      "compra": 8.8,
       "preco": 9.68,
       "data": "2026-12-30",
-      "margemPct": 0.4,
+      "margemPct": 0.9,
       "metodo": "P/VP justo (banco forte)",
       "setor": "Bancos"
     },
     "BRCO11": {
-      "teto": 122.93,
-      "compra": 116.78,
+      "teto": 123.51,
+      "compra": 117.33,
       "preco": 107.09,
       "data": "2026-12-30",
-      "margemPct": 12.9,
+      "margemPct": 13.3,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Logística/Renda urbana"
+      "setor": "FII Tijolo · Logística/Renda urbana",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "BRCR11": {
-      "teto": 49.13,
-      "compra": 41.76,
+      "teto": 49.34,
+      "compra": 41.94,
       "preco": 39.9,
       "data": "2026-12-30",
-      "margemPct": 18.8,
+      "margemPct": 19.1,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Lajes corporativas"
+      "setor": "FII Tijolo · Lajes corporativas",
+      "selo": "sem recorrente — não é sinal de compra"
+    },
+    "BRKM5": {
+      "teto": 2.08,
+      "compra": 1.66,
+      "preco": 1.62,
+      "data": "2026-12-30",
+      "margemPct": 22.1,
+      "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
+      "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "BROF11": {
-      "teto": 76.31,
-      "compra": 68.68,
+      "teto": 76.66,
+      "compra": 68.99,
       "preco": 61.4,
       "data": "2026-12-30",
-      "margemPct": 19.5,
+      "margemPct": 19.9,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Híbrido",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "BRSR6": {
-      "teto": 13.3,
-      "compra": 11.97,
+      "teto": 14.34,
+      "compra": 12.91,
       "preco": 11.63,
       "data": "2026-12-30",
-      "margemPct": 12.6,
+      "margemPct": 18.9,
       "metodo": "Bazin projetivo",
       "setor": "Bancos"
     },
     "BRST3": {
-      "teto": 0.09,
-      "compra": 0.08,
+      "teto": 0.7,
+      "compra": 0.6,
       "preco": 2.45,
       "data": "2026-12-30",
-      "margemPct": -2622.2,
+      "margemPct": -250.0,
       "metodo": "Bazin projetivo",
       "setor": "Telecom"
     },
     "BTCI11": {
-      "teto": 8.61,
-      "compra": 7.75,
+      "teto": 8.65,
+      "compra": 7.78,
       "preco": 7.87,
       "data": "2026-12-30",
-      "margemPct": 8.6,
+      "margemPct": 9.0,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
+      "setor": "FII Papel · CRI",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "BTHF11": {
-      "teto": 8.75,
-      "compra": 7.44,
+      "teto": 8.78,
+      "compra": 7.46,
       "preco": 7.79,
       "data": "2026-12-30",
-      "margemPct": 11.0,
+      "margemPct": 11.3,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII · Fundo de fundos"
+      "setor": "FII · Fundo de fundos",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "BTLG11": {
-      "teto": 103.84,
-      "compra": 98.65,
+      "teto": 104.34,
+      "compra": 99.12,
       "preco": 98.0,
       "data": "2026-12-30",
-      "margemPct": 5.6,
+      "margemPct": 6.1,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Logística/Renda urbana",
       "selo": "recorrente não conferido"
     },
     "BTRU11": {
-      "teto": 8.93,
-      "compra": 8.04,
+      "teto": 8.97,
+      "compra": 8.08,
       "preco": 92.0,
       "data": "2026-12-30",
-      "margemPct": -930.2,
+      "margemPct": -925.6,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Híbrido",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "CBAV3": {
-      "teto": 2.1,
-      "compra": 1.68,
+      "teto": 1.19,
+      "compra": 0.95,
       "preco": 11.56,
       "data": "2026-12-30",
-      "margemPct": -450.5,
+      "margemPct": -871.4,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "CDII11": {
-      "teto": 101.34,
-      "compra": 91.21,
+      "teto": 101.72,
+      "compra": 91.55,
       "preco": 90.83,
       "data": "2026-12-30",
-      "margemPct": 10.4,
+      "margemPct": 10.7,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "CLIN11": {
-      "teto": 104.23,
-      "compra": 93.8,
+      "teto": 104.61,
+      "compra": 94.15,
       "preco": 81.3,
       "data": "2026-12-30",
-      "margemPct": 22.0,
+      "margemPct": 22.3,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "CLSC4": {
-      "teto": 74.29,
-      "compra": 66.86,
+      "teto": 88.73,
+      "compra": 79.86,
       "preco": 165.68,
       "data": "2026-12-30",
-      "margemPct": -123.0,
+      "margemPct": -86.7,
       "metodo": "Bazin projetivo",
       "setor": "Elétricas · Geração/Distribuição"
     },
     "CMIG3": {
-      "teto": 10.22,
-      "compra": 9.19,
+      "teto": 10.64,
+      "compra": 9.58,
       "preco": 17.17,
       "data": "2026-12-30",
-      "margemPct": -68.0,
+      "margemPct": -61.4,
       "metodo": "Bazin projetivo (estrutural)",
       "setor": "Elétricas · Geração/Distribuição"
     },
     "CMIG4": {
-      "teto": 9.52,
-      "compra": 8.57,
+      "teto": 9.78,
+      "compra": 8.8,
       "preco": 10.91,
       "data": "2026-12-30",
-      "margemPct": -14.6,
+      "margemPct": -11.6,
       "metodo": "Bazin projetivo (estrutural)",
       "setor": "Elétricas · Geração/Distribuição"
     },
     "CMIN3": {
-      "teto": 4.39,
-      "compra": 3.51,
+      "teto": 3.79,
+      "compra": 3.04,
       "preco": 4.91,
       "data": "2026-12-30",
-      "margemPct": -11.8,
+      "margemPct": -29.6,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
@@ -474,84 +494,87 @@
       "selo": "sem recorrente — não é sinal de compra"
     },
     "COCE5": {
-      "teto": 13.03,
-      "compra": 11.73,
+      "teto": 13.87,
+      "compra": 12.48,
       "preco": 35.75,
       "data": "2026-12-30",
-      "margemPct": -174.4,
+      "margemPct": -157.8,
       "metodo": "Bazin projetivo",
       "setor": "Elétricas · Geração/Distribuição"
     },
     "CPFE3": {
-      "teto": 43.45,
-      "compra": 39.11,
+      "teto": 43.03,
+      "compra": 38.73,
       "preco": 42.76,
       "data": "2026-12-30",
-      "margemPct": 1.6,
+      "margemPct": 0.6,
       "metodo": "Bazin projetivo",
       "setor": "Elétricas · Geração/Distribuição"
     },
     "CPLE3": {
-      "teto": 10.14,
-      "compra": 9.12,
+      "teto": 8.26,
+      "compra": 7.44,
       "preco": 15.26,
       "data": "2026-12-30",
-      "margemPct": -50.5,
+      "margemPct": -84.7,
       "metodo": "Bazin projetivo",
       "setor": "Elétricas · Geração/Distribuição"
     },
     "CPOF11": {
-      "teto": 89.34,
-      "compra": 80.41,
+      "teto": 89.74,
+      "compra": 80.77,
       "preco": 122.0,
-      "data": "2026-12-29",
-      "margemPct": -36.6,
+      "data": "2026-12-30",
+      "margemPct": -35.9,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "CPSH11": {
-      "teto": 11.99,
-      "compra": 11.39,
+      "teto": 12.03,
+      "compra": 11.43,
       "preco": 9.51,
       "data": "2026-12-30",
-      "margemPct": 20.7,
+      "margemPct": 20.9,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Shoppings"
+      "setor": "FII Tijolo · Shoppings",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "CPTI11": {
-      "teto": 83.89,
-      "compra": 75.5,
+      "teto": 84.21,
+      "compra": 75.79,
       "preco": 77.23,
       "data": "2026-12-30",
-      "margemPct": 7.9,
+      "margemPct": 8.3,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "CPTS11": {
-      "teto": 7.24,
-      "compra": 6.52,
+      "teto": 7.27,
+      "compra": 6.54,
       "preco": 6.7,
       "data": "2026-12-30",
-      "margemPct": 7.5,
+      "margemPct": 7.8,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
+      "setor": "FII Papel · CRI",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "CSAN3": {
-      "teto": 2.36,
-      "compra": 1.89,
+      "teto": 1.6,
+      "compra": 1.28,
       "preco": 3.24,
       "data": "2026-12-30",
-      "margemPct": -37.3,
+      "margemPct": -102.5,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "CSMG3": {
-      "teto": 32.42,
-      "compra": 29.18,
+      "teto": 17.54,
+      "compra": 15.78,
       "preco": 56.81,
       "data": "2026-12-30",
-      "margemPct": -75.2,
+      "margemPct": -223.9,
       "metodo": "Gordon / fluxo de dividendos",
       "setor": "Água & Saneamento"
     },
@@ -574,552 +597,567 @@
       "setor": "Seguradoras"
     },
     "CXTL11": {
-      "teto": 86.08,
-      "compra": 77.47,
+      "teto": 86.47,
+      "compra": 77.82,
       "preco": 320.89,
       "data": "2026-12-30",
-      "margemPct": -272.8,
+      "margemPct": -271.1,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "CYRE3": {
-      "teto": 25.11,
-      "compra": 18.83,
+      "teto": 25.22,
+      "compra": 18.91,
       "preco": 20.14,
       "data": "2026-12-30",
-      "margemPct": 19.8,
+      "margemPct": 20.1,
       "metodo": "Graham",
       "setor": "Construção & Incorporação"
     },
     "DESK3": {
-      "teto": 0.33,
-      "compra": 0.28,
+      "teto": 0.52,
+      "compra": 0.44,
       "preco": 20.67,
       "data": "2026-12-30",
-      "margemPct": -6163.6,
+      "margemPct": -3875.0,
       "metodo": "Bazin projetivo",
       "setor": "Telecom"
     },
     "DIRR3": {
-      "teto": 7.97,
-      "compra": 5.97,
+      "teto": 8.0,
+      "compra": 6.0,
       "preco": 8.89,
       "data": "2026-12-30",
-      "margemPct": -11.5,
+      "margemPct": -11.1,
       "metodo": "Graham",
       "setor": "Construção & Incorporação"
     },
     "DIVS11": {
-      "teto": 107.38,
-      "compra": 96.64,
+      "teto": 107.78,
+      "compra": 97.01,
       "preco": 91.45,
       "data": "2026-12-30",
-      "margemPct": 14.8,
+      "margemPct": 15.2,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "ECOR3": {
-      "teto": 0.84,
-      "compra": 0.67,
+      "teto": 1.59,
+      "compra": 1.27,
       "preco": 6.99,
       "data": "2026-12-30",
-      "margemPct": -732.1,
+      "margemPct": -339.6,
       "metodo": "P/VP com desconto + Bazin 5A",
       "setor": "Industrial & Bens de capital"
     },
     "EGAF11": {
-      "teto": 100.19,
-      "compra": 85.16,
+      "teto": 100.5,
+      "compra": 85.43,
       "preco": 67.5,
       "data": "2026-12-30",
-      "margemPct": 32.6,
+      "margemPct": 32.8,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "Fiagro · Crédito agro",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "EGIE3": {
-      "teto": 15.44,
-      "compra": 13.9,
+      "teto": 23.71,
+      "compra": 21.34,
       "preco": 26.34,
       "data": "2026-12-30",
-      "margemPct": -70.6,
+      "margemPct": -11.1,
       "metodo": "Bazin projetivo",
       "setor": "Elétricas · Geração/Distribuição"
     },
     "EMBJ3": {
-      "teto": 1.6,
-      "compra": 1.28,
+      "teto": 3.72,
+      "compra": 2.98,
       "preco": 114.98,
       "data": "2026-12-30",
-      "margemPct": -7086.2,
+      "margemPct": -2990.9,
       "metodo": "Bazin projetivo",
       "setor": "Outros"
     },
     "EMET11": {
-      "teto": 10.85,
-      "compra": 9.76,
+      "teto": 10.89,
+      "compra": 9.8,
       "preco": 9.3,
       "data": "2026-12-30",
-      "margemPct": 14.3,
+      "margemPct": 14.6,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Híbrido",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "ENGI11": {
-      "teto": 14.61,
-      "compra": 13.15,
+      "teto": 14.93,
+      "compra": 13.43,
       "preco": 49.44,
       "data": "2026-12-30",
-      "margemPct": -238.4,
+      "margemPct": -231.1,
       "metodo": "Bazin projetivo",
       "setor": "Elétricas · Geração/Distribuição"
     },
     "EQTL3": {
-      "teto": 3.71,
-      "compra": 3.34,
+      "teto": 3.88,
+      "compra": 3.49,
       "preco": 34.72,
       "data": "2026-12-30",
-      "margemPct": -835.8,
+      "margemPct": -794.8,
       "metodo": "Bazin projetivo",
       "setor": "Elétricas · Geração/Distribuição"
     },
     "EVEN3": {
-      "teto": 1.66,
-      "compra": 1.24,
+      "teto": 1.28,
+      "compra": 0.96,
       "preco": 2.61,
       "data": "2026-12-30",
-      "margemPct": -57.2,
+      "margemPct": -103.9,
       "metodo": "Graham",
       "setor": "Construção & Incorporação"
     },
     "EZTC3": {
-      "teto": 2.49,
-      "compra": 1.87,
+      "teto": 2.41,
+      "compra": 1.81,
       "preco": 9.55,
       "data": "2026-12-30",
-      "margemPct": -283.5,
+      "margemPct": -296.3,
       "metodo": "Graham",
       "setor": "Construção & Incorporação"
     },
     "FATN11": {
-      "teto": 89.88,
-      "compra": 76.4,
+      "teto": 90.26,
+      "compra": 76.72,
       "preco": 79.12,
       "data": "2026-12-30",
-      "margemPct": 12.0,
+      "margemPct": 12.3,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Lajes corporativas",
       "selo": "recorrente não conferido"
     },
     "FESA4": {
-      "teto": 4.28,
-      "compra": 3.42,
+      "teto": 4.04,
+      "compra": 3.23,
       "preco": 4.47,
       "data": "2026-12-30",
-      "margemPct": -4.4,
+      "margemPct": -10.6,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "FIQE3": {
-      "teto": 3.92,
-      "compra": 3.33,
+      "teto": 0.99,
+      "compra": 0.84,
       "preco": 7.09,
       "data": "2026-12-30",
-      "margemPct": -80.9,
+      "margemPct": -616.2,
       "metodo": "Bazin projetivo",
       "setor": "Telecom"
     },
     "FLCR11": {
-      "teto": 97.69,
-      "compra": 87.92,
+      "teto": 98.05,
+      "compra": 88.25,
       "preco": 90.5,
       "data": "2026-12-30",
-      "margemPct": 7.4,
+      "margemPct": 7.7,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "FRAS3": {
-      "teto": 4.57,
-      "compra": 3.66,
+      "teto": 5.03,
+      "compra": 4.02,
       "preco": 19.95,
       "data": "2026-12-30",
-      "margemPct": -336.5,
+      "margemPct": -296.6,
       "metodo": "Graham",
       "setor": "Industrial & Bens de capital"
     },
     "GARE11": {
-      "teto": 11.05,
-      "compra": 10.5,
+      "teto": 11.1,
+      "compra": 10.55,
       "preco": 8.08,
       "data": "2026-12-30",
-      "margemPct": 26.9,
+      "margemPct": 27.2,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Logística/Renda urbana"
+      "setor": "FII Tijolo · Logística/Renda urbana",
+      "selo": "recorrente não conferido"
     },
     "GGBR4": {
-      "teto": 8.13,
-      "compra": 6.5,
+      "teto": 5.2,
+      "compra": 4.16,
       "preco": 25.41,
       "data": "2026-12-30",
-      "margemPct": -212.5,
+      "margemPct": -388.7,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "GGRC11": {
-      "teto": 8.55,
-      "compra": 8.13,
+      "teto": 10.5,
+      "compra": 9.98,
       "preco": 8.33,
       "data": "2026-12-30",
-      "margemPct": 2.6,
+      "margemPct": 20.7,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Logística/Renda urbana"
+      "setor": "FII Tijolo · Logística/Renda urbana",
+      "selo": "recorrente não conferido"
     },
     "GMAT3": {
-      "teto": 2.78,
+      "teto": 2.79,
       "compra": 2.09,
       "preco": 4.28,
       "data": "2026-12-30",
-      "margemPct": -54.0,
+      "margemPct": -53.4,
       "metodo": "P/L normalizado",
       "setor": "Varejo & Consumo"
     },
     "GOAU4": {
-      "teto": 5.49,
-      "compra": 4.39,
+      "teto": 3.88,
+      "compra": 3.1,
       "preco": 11.5,
       "data": "2026-12-30",
-      "margemPct": -109.5,
+      "margemPct": -196.4,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "GRUL11": {
-      "teto": 10.09,
-      "compra": 9.08,
+      "teto": 10.14,
+      "compra": 9.12,
       "preco": 7.85,
       "data": "2026-12-30",
-      "margemPct": 22.2,
+      "margemPct": 22.6,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "GSFI11": {
-      "teto": 3.47,
-      "compra": 3.12,
+      "teto": 3.48,
+      "compra": 3.14,
       "preco": 11.4,
       "data": "2026-12-30",
-      "margemPct": -228.5,
+      "margemPct": -227.6,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "HABT11": {
-      "teto": 76.19,
-      "compra": 68.57,
+      "teto": 76.45,
+      "compra": 68.8,
       "preco": 62.45,
       "data": "2026-12-30",
-      "margemPct": 18.0,
+      "margemPct": 18.3,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
-      "selo": "desconto grande — ler RG antes"
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "HFOF11": {
-      "teto": 5.15,
-      "compra": 4.38,
+      "teto": 5.17,
+      "compra": 4.39,
       "preco": 5.6,
       "data": "2026-12-30",
-      "margemPct": -8.7,
+      "margemPct": -8.3,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII · Fundo de fundos"
+      "setor": "FII · Fundo de fundos",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "HGBS11": {
-      "teto": 16.38,
-      "compra": 15.56,
+      "teto": 16.45,
+      "compra": 15.63,
       "preco": 17.94,
       "data": "2026-12-30",
-      "margemPct": -9.5,
+      "margemPct": -9.1,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Shoppings",
       "selo": "recorrente não conferido"
     },
     "HGCR11": {
-      "teto": 87.25,
-      "compra": 78.52,
+      "teto": 87.57,
+      "compra": 78.82,
       "preco": 89.26,
       "data": "2026-12-30",
-      "margemPct": -2.3,
+      "margemPct": -1.9,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
+      "setor": "FII Papel · CRI",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "HGLG11": {
-      "teto": 150.33,
-      "compra": 142.81,
+      "teto": 151.04,
+      "compra": 143.49,
       "preco": 148.99,
       "data": "2026-12-30",
-      "margemPct": 0.9,
+      "margemPct": 1.4,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Logística/Renda urbana"
+      "setor": "FII Tijolo · Logística/Renda urbana",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "HGRE11": {
-      "teto": 101.86,
-      "compra": 86.58,
+      "teto": 102.3,
+      "compra": 86.95,
       "preco": 111.99,
       "data": "2026-12-30",
-      "margemPct": -9.9,
+      "margemPct": -9.5,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Lajes corporativas"
+      "setor": "FII Tijolo · Lajes corporativas",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "HGRU11": {
-      "teto": 131.98,
-      "compra": 125.38,
+      "teto": 132.6,
+      "compra": 125.97,
       "preco": 119.25,
       "data": "2026-12-30",
-      "margemPct": 9.6,
+      "margemPct": 10.1,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Logística/Renda urbana"
+      "setor": "FII Tijolo · Logística/Renda urbana",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "HSAF11": {
-      "teto": 77.93,
-      "compra": 70.13,
+      "teto": 78.22,
+      "compra": 70.4,
       "preco": 70.59,
       "data": "2026-12-30",
-      "margemPct": 9.4,
+      "margemPct": 9.8,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "HSLG11": {
-      "teto": 90.82,
-      "compra": 81.74,
+      "teto": 91.23,
+      "compra": 82.1,
       "preco": 77.75,
       "data": "2026-12-30",
-      "margemPct": 14.4,
+      "margemPct": 14.8,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "HSML11": {
-      "teto": 75.89,
-      "compra": 72.09,
+      "teto": 76.25,
+      "compra": 72.43,
       "preco": 82.3,
       "data": "2026-12-30",
-      "margemPct": -8.4,
+      "margemPct": -7.9,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Shoppings",
       "selo": "recorrente não conferido"
     },
     "IBBP11": {
-      "teto": 9.97,
-      "compra": 8.97,
+      "teto": 10.01,
+      "compra": 9.01,
       "preco": 7.79,
       "data": "2026-12-30",
-      "margemPct": 21.9,
+      "margemPct": 22.2,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Híbrido",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "ICRI11": {
-      "teto": 108.13,
-      "compra": 97.32,
+      "teto": 108.53,
+      "compra": 97.68,
       "preco": 87.17,
       "data": "2026-12-30",
-      "margemPct": 19.4,
+      "margemPct": 19.7,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "IFRA11": {
-      "teto": 69.72,
-      "compra": 62.75,
+      "teto": 69.99,
+      "compra": 62.99,
       "preco": 87.76,
       "data": "2026-12-30",
-      "margemPct": -25.9,
+      "margemPct": -25.4,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "IFRI11": {
-      "teto": 91.72,
-      "compra": 82.55,
+      "teto": 92.07,
+      "compra": 82.86,
       "preco": 84.74,
       "data": "2026-12-30",
-      "margemPct": 7.6,
+      "margemPct": 8.0,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "IGTI11": {
-      "teto": 5.05,
-      "compra": 4.04,
+      "teto": 5.31,
+      "compra": 4.24,
       "preco": 22.86,
       "data": "2026-12-30",
-      "margemPct": -352.7,
+      "margemPct": -330.5,
       "metodo": "P/VP com desconto + Bazin 5A",
       "setor": "Outros"
     },
     "INTB3": {
-      "teto": 4.58,
-      "compra": 3.66,
+      "teto": 4.29,
+      "compra": 3.43,
       "preco": 15.99,
       "data": "2026-12-30",
-      "margemPct": -249.1,
+      "margemPct": -272.7,
       "metodo": "Bazin projetivo",
       "setor": "Outros"
     },
     "IRBR3": {
-      "teto": 18.0,
-      "compra": 16.2,
+      "teto": 17.55,
+      "compra": 15.8,
       "preco": 58.95,
       "data": "2026-12-30",
-      "margemPct": -227.5,
+      "margemPct": -235.9,
       "metodo": "Bazin projetivo",
       "setor": "Seguradoras"
     },
     "IRIM11": {
-      "teto": 66.6,
-      "compra": 59.94,
+      "teto": 66.82,
+      "compra": 60.14,
       "preco": 55.39,
       "data": "2026-12-30",
-      "margemPct": 16.8,
+      "margemPct": 17.1,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
-      "selo": "desconto grande — ler RG antes"
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "ISAE4": {
-      "teto": 19.29,
-      "compra": 18.33,
+      "teto": 19.4,
+      "compra": 18.43,
       "preco": 26.1,
       "data": "2026-12-30",
-      "margemPct": -35.3,
+      "margemPct": -34.5,
       "metodo": "Bazin projetivo (estrutural)",
       "setor": "Elétricas · Transmissão"
     },
     "ITRI11": {
-      "teto": 59.09,
-      "compra": 50.23,
+      "teto": 59.31,
+      "compra": 50.41,
       "preco": 72.23,
       "data": "2026-12-30",
-      "margemPct": -22.2,
+      "margemPct": -21.8,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII · Fundo de fundos",
       "selo": "recorrente não conferido"
     },
     "ITSA3": {
-      "teto": 13.94,
-      "compra": 12.55,
+      "teto": 4.56,
+      "compra": 4.1,
       "preco": 13.29,
       "data": "2026-12-30",
-      "margemPct": 4.7,
+      "margemPct": -191.4,
       "metodo": "Bazin projetivo",
       "setor": "Bancos"
     },
     "ITSA4": {
-      "teto": 14.0,
-      "compra": 12.6,
+      "teto": 4.56,
+      "compra": 4.1,
       "preco": 12.94,
       "data": "2026-12-30",
-      "margemPct": 7.6,
+      "margemPct": -183.8,
       "metodo": "Bazin projetivo",
       "setor": "Bancos"
     },
     "ITUB3": {
-      "teto": 33.85,
-      "compra": 30.46,
+      "teto": 34.04,
+      "compra": 30.64,
       "preco": 44.0,
       "data": "2026-12-30",
-      "margemPct": -30.0,
+      "margemPct": -29.3,
       "metodo": "P/VP justo (banco forte)",
       "setor": "Bancos"
     },
     "ITUB4": {
-      "teto": 33.85,
-      "compra": 30.46,
+      "teto": 34.04,
+      "compra": 30.64,
       "preco": 39.47,
       "data": "2026-12-30",
-      "margemPct": -16.6,
+      "margemPct": -16.0,
       "metodo": "P/VP justo (banco forte)",
       "setor": "Bancos"
     },
     "JALL3": {
-      "teto": 1.39,
-      "compra": 1.12,
+      "teto": 1.06,
+      "compra": 0.85,
       "preco": 2.15,
       "data": "2026-12-30",
-      "margemPct": -54.7,
+      "margemPct": -102.8,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "JHSF3": {
-      "teto": 7.34,
-      "compra": 5.5,
+      "teto": 7.37,
+      "compra": 5.53,
       "preco": 9.74,
       "data": "2026-12-30",
-      "margemPct": -32.7,
+      "margemPct": -32.2,
       "metodo": "Bazin projetivo (estrutural)",
       "setor": "Construção & Incorporação"
     },
     "JMBI11": {
-      "teto": 57.2,
-      "compra": 51.48,
+      "teto": 57.41,
+      "compra": 51.67,
       "preco": 71.28,
       "data": "2026-12-30",
-      "margemPct": -24.6,
+      "margemPct": -24.2,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "JSAF11": {
-      "teto": 6.9,
-      "compra": 5.87,
+      "teto": 6.93,
+      "compra": 5.89,
       "preco": 6.49,
       "data": "2026-12-30",
-      "margemPct": 5.9,
+      "margemPct": 6.3,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII · Fundo de fundos"
+      "setor": "FII · Fundo de fundos",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "JSLG3": {
-      "teto": 2.62,
-      "compra": 2.1,
+      "teto": 2.76,
+      "compra": 2.21,
       "preco": 5.69,
       "data": "2026-12-30",
-      "margemPct": -117.2,
+      "margemPct": -106.2,
       "metodo": "P/VP com desconto + Bazin 5A",
       "setor": "Industrial & Bens de capital"
     },
     "JSRE11": {
-      "teto": 58.52,
-      "compra": 49.74,
+      "teto": 58.77,
+      "compra": 49.95,
       "preco": 60.0,
       "data": "2026-12-30",
-      "margemPct": -2.5,
+      "margemPct": -2.1,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Lajes corporativas"
+      "setor": "FII Tijolo · Lajes corporativas",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "JURO11": {
-      "teto": 63.39,
-      "compra": 57.05,
+      "teto": 63.62,
+      "compra": 57.26,
       "preco": 93.22,
       "data": "2026-12-30",
-      "margemPct": -47.1,
+      "margemPct": -46.5,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "KDIF11": {
-      "teto": 104.4,
-      "compra": 93.96,
+      "teto": 104.79,
+      "compra": 94.31,
       "preco": 112.46,
       "data": "2026-12-30",
-      "margemPct": -7.7,
+      "margemPct": -7.3,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "KFOF11": {
-      "teto": 69.02,
-      "compra": 58.66,
+      "teto": 69.26,
+      "compra": 58.87,
       "preco": 75.37,
       "data": "2026-12-30",
-      "margemPct": -9.2,
+      "margemPct": -8.8,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII · Fundo de fundos"
+      "setor": "FII · Fundo de fundos",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "KLBN11": {
       "teto": 14.62,
@@ -1149,93 +1187,101 @@
       "setor": "Papel & Embalagens"
     },
     "KNCA11": {
-      "teto": 79.18,
-      "compra": 67.3,
+      "teto": 79.46,
+      "compra": 67.54,
       "preco": 87.48,
       "data": "2026-12-30",
-      "margemPct": -10.5,
+      "margemPct": -10.1,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "Fiagro · Crédito agro",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "KNCR11": {
-      "teto": 96.33,
-      "compra": 91.51,
+      "teto": 96.69,
+      "compra": 91.85,
       "preco": 103.65,
       "data": "2026-12-30",
-      "margemPct": -7.6,
+      "margemPct": -7.2,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI High Grade (CDI)"
+      "setor": "FII Papel · CRI High Grade (CDI)",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "KNHF11": {
-      "teto": 86.27,
-      "compra": 73.33,
+      "teto": 86.58,
+      "compra": 73.59,
       "preco": 87.11,
       "data": "2026-12-30",
-      "margemPct": -1.0,
+      "margemPct": -0.6,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII · Fundo de fundos"
+      "setor": "FII · Fundo de fundos",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "KNHY11": {
-      "teto": 91.87,
-      "compra": 82.68,
+      "teto": 92.22,
+      "compra": 82.99,
       "preco": 93.0,
       "data": "2026-12-30",
-      "margemPct": -1.2,
+      "margemPct": -0.8,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
+      "setor": "FII Papel · CRI",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "KNIP11": {
-      "teto": 75.09,
-      "compra": 67.58,
+      "teto": 75.37,
+      "compra": 67.83,
       "preco": 89.71,
       "data": "2026-12-30",
-      "margemPct": -19.5,
+      "margemPct": -19.0,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
+      "setor": "FII Papel · CRI",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "KNRI11": {
-      "teto": 140.96,
-      "compra": 126.86,
+      "teto": 141.59,
+      "compra": 127.43,
       "preco": 155.1,
       "data": "2026-12-30",
-      "margemPct": -10.0,
+      "margemPct": -9.5,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "KNSC11": {
-      "teto": 7.12,
-      "compra": 6.76,
+      "teto": 7.15,
+      "compra": 6.79,
       "preco": 8.62,
       "data": "2026-12-30",
-      "margemPct": -21.1,
+      "margemPct": -20.6,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI High Grade (CDI)"
+      "setor": "FII Papel · CRI High Grade (CDI)",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "KNUQ11": {
-      "teto": 123.18,
-      "compra": 110.86,
+      "teto": 123.63,
+      "compra": 111.27,
       "preco": 97.41,
       "data": "2026-12-30",
-      "margemPct": 20.9,
+      "margemPct": 21.2,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "KORE11": {
-      "teto": 78.39,
-      "compra": 66.64,
+      "teto": 78.73,
+      "compra": 66.92,
       "preco": 64.01,
       "data": "2026-12-30",
-      "margemPct": 18.3,
+      "margemPct": 18.7,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Lajes corporativas"
+      "setor": "FII Tijolo · Lajes corporativas",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "LAVV3": {
-      "teto": 9.76,
-      "compra": 7.32,
+      "teto": 9.8,
+      "compra": 7.35,
       "preco": 8.45,
       "data": "2026-12-30",
-      "margemPct": 13.4,
+      "margemPct": 13.8,
       "metodo": "Graham",
       "setor": "Construção & Incorporação"
     },
@@ -1249,213 +1295,217 @@
       "setor": "Industrial & Bens de capital"
     },
     "LOGG3": {
-      "teto": 9.38,
-      "compra": 7.5,
+      "teto": 11.54,
+      "compra": 9.23,
       "preco": 19.28,
       "data": "2026-12-30",
-      "margemPct": -105.5,
+      "margemPct": -67.1,
       "metodo": "P/VP com desconto + Bazin 5A",
       "setor": "Outros"
     },
     "LWSA3": {
-      "teto": 0.52,
-      "compra": 0.41,
+      "teto": 0.49,
+      "compra": 0.39,
       "preco": 3.07,
       "data": "2026-12-30",
-      "margemPct": -490.4,
+      "margemPct": -526.5,
       "metodo": "Bazin projetivo",
       "setor": "Outros"
     },
     "MANA11": {
-      "teto": 11.94,
-      "compra": 10.75,
+      "teto": 11.99,
+      "compra": 10.79,
       "preco": 8.24,
       "data": "2026-12-30",
-      "margemPct": 31.0,
+      "margemPct": 31.3,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "MBRF3": {
-      "teto": 10.29,
-      "compra": 8.23,
+      "teto": 7.75,
+      "compra": 6.2,
       "preco": 20.01,
       "data": "2026-12-30",
-      "margemPct": -94.5,
+      "margemPct": -158.2,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "MCCI11": {
-      "teto": 89.49,
-      "compra": 80.54,
+      "teto": 89.82,
+      "compra": 80.84,
       "preco": 90.0,
       "data": "2026-12-30",
-      "margemPct": -0.6,
+      "margemPct": -0.2,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
+      "setor": "FII Papel · CRI",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "MCRE11": {
-      "teto": 4.83,
-      "compra": 4.35,
+      "teto": 4.85,
+      "compra": 4.36,
       "preco": 6.45,
       "data": "2026-12-30",
-      "margemPct": -33.5,
+      "margemPct": -33.0,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "recorrente não conferido"
     },
     "MDNE3": {
-      "teto": 8.52,
-      "compra": 6.39,
+      "teto": 4.28,
+      "compra": 3.21,
       "preco": 16.04,
       "data": "2026-12-30",
-      "margemPct": -88.3,
+      "margemPct": -274.8,
       "metodo": "Graham",
       "setor": "Construção & Incorporação"
     },
     "MELK3": {
-      "teto": 1.43,
+      "teto": 1.44,
       "compra": 1.08,
       "preco": 2.19,
       "data": "2026-12-30",
-      "margemPct": -53.1,
+      "margemPct": -52.1,
       "metodo": "Graham",
       "setor": "Construção & Incorporação"
     },
     "MIDW11": {
-      "teto": 5.29,
-      "compra": 4.5,
+      "teto": 5.31,
+      "compra": 4.51,
       "preco": 11.0,
-      "data": "2026-12-29",
-      "margemPct": -107.9,
+      "data": "2026-12-30",
+      "margemPct": -107.2,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII · Fundo de fundos"
+      "setor": "FII · Fundo de fundos",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "MILS3": {
-      "teto": 3.84,
-      "compra": 3.07,
+      "teto": 3.08,
+      "compra": 2.47,
       "preco": 16.75,
       "data": "2026-12-30",
-      "margemPct": -336.2,
+      "margemPct": -443.8,
       "metodo": "Graham",
       "setor": "Industrial & Bens de capital"
     },
     "MLAS3": {
-      "teto": 0.54,
-      "compra": 0.44,
+      "teto": 0.45,
+      "compra": 0.36,
       "preco": 2.18,
       "data": "2026-12-30",
-      "margemPct": -303.7,
+      "margemPct": -384.4,
       "metodo": "Bazin projetivo",
       "setor": "Outros"
     },
     "MOTV3": {
-      "teto": 2.62,
-      "compra": 2.1,
+      "teto": 2.69,
+      "compra": 2.16,
       "preco": 15.92,
       "data": "2026-12-30",
-      "margemPct": -507.6,
+      "margemPct": -491.8,
       "metodo": "P/VP com desconto + Bazin 5A",
       "setor": "Industrial & Bens de capital"
     },
     "MOVI3": {
-      "teto": 2.56,
-      "compra": 2.05,
+      "teto": 4.31,
+      "compra": 3.45,
       "preco": 5.57,
       "data": "2026-12-30",
-      "margemPct": -117.6,
+      "margemPct": -29.2,
       "metodo": "Graham",
       "setor": "Industrial & Bens de capital"
     },
     "MRVE3": {
-      "teto": 1.49,
-      "compra": 1.12,
+      "teto": 0.57,
+      "compra": 0.43,
       "preco": 4.69,
       "data": "2026-12-30",
-      "margemPct": -214.8,
+      "margemPct": -722.8,
       "metodo": "Graham",
       "setor": "Construção & Incorporação"
     },
     "MTRE3": {
-      "teto": 0.39,
+      "teto": 0.4,
       "compra": 0.3,
       "preco": 3.18,
       "data": "2026-12-30",
-      "margemPct": -715.4,
+      "margemPct": -695.0,
       "metodo": "Graham",
       "setor": "Construção & Incorporação"
     },
     "MULT3": {
-      "teto": 7.55,
-      "compra": 6.04,
+      "teto": 9.16,
+      "compra": 7.33,
       "preco": 27.9,
       "data": "2026-12-30",
-      "margemPct": -269.5,
+      "margemPct": -204.6,
       "metodo": "P/VP com desconto + Bazin 5A",
       "setor": "Outros"
     },
     "MXRF11": {
-      "teto": 8.5,
-      "compra": 7.65,
+      "teto": 8.53,
+      "compra": 7.68,
       "preco": 8.85,
       "data": "2026-12-30",
-      "margemPct": -4.1,
+      "margemPct": -3.8,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "recorrente não conferido"
     },
     "NEWL11": {
-      "teto": 126.98,
-      "compra": 114.28,
+      "teto": 127.55,
+      "compra": 114.79,
       "preco": 99.99,
       "data": "2026-12-30",
-      "margemPct": 21.3,
+      "margemPct": 21.6,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "OIAG11": {
-      "teto": 8.64,
-      "compra": 7.35,
+      "teto": 8.67,
+      "compra": 7.37,
       "preco": 6.85,
       "data": "2026-12-30",
-      "margemPct": 20.7,
+      "margemPct": 21.0,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "Fiagro · Crédito agro",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "OPCT3": {
-      "teto": 0.86,
-      "compra": 0.69,
+      "teto": 0.17,
+      "compra": 0.14,
       "preco": 8.42,
       "data": "2026-12-30",
-      "margemPct": -879.1,
+      "margemPct": -4852.9,
       "metodo": "Bazin projetivo",
       "setor": "Outros"
     },
     "PASS3": {
-      "teto": 4.24,
-      "compra": 3.39,
+      "teto": 4.26,
+      "compra": 3.41,
       "preco": 21.47,
       "data": "2026-12-30",
-      "margemPct": -406.4,
+      "margemPct": -404.0,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "PCIP11": {
-      "teto": 77.48,
-      "compra": 69.73,
+      "teto": 77.77,
+      "compra": 69.99,
       "preco": 68.74,
       "data": "2026-12-30",
-      "margemPct": 11.3,
+      "margemPct": 11.6,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "PETR3": {
-      "teto": 39.65,
-      "compra": 31.72,
+      "teto": 39.67,
+      "compra": 31.74,
       "preco": 47.13,
       "data": "2026-12-30",
-      "margemPct": -18.9,
+      "margemPct": -18.8,
       "metodo": "Bazin projetivo (estrutural)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
@@ -1469,500 +1519,513 @@
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "PINE4": {
-      "teto": 4.34,
-      "compra": 3.9,
+      "teto": 6.8,
+      "compra": 6.12,
       "preco": 11.25,
       "data": "2026-12-30",
-      "margemPct": -159.2,
+      "margemPct": -65.4,
       "metodo": "Bazin projetivo",
       "setor": "Bancos"
     },
     "PLAG11": {
-      "teto": 79.68,
-      "compra": 71.71,
+      "teto": 80.03,
+      "compra": 72.03,
       "preco": 61.99,
       "data": "2026-12-30",
-      "margemPct": 22.2,
+      "margemPct": 22.5,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Híbrido",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "PLPL3": {
-      "teto": 2.37,
-      "compra": 1.78,
+      "teto": 3.36,
+      "compra": 2.52,
       "preco": 4.31,
       "data": "2026-12-30",
-      "margemPct": -81.9,
+      "margemPct": -28.3,
       "metodo": "Graham",
       "setor": "Construção & Incorporação"
     },
     "PMLL11": {
-      "teto": 102.51,
-      "compra": 97.39,
+      "teto": 103.0,
+      "compra": 97.85,
       "preco": 99.29,
       "data": "2026-12-30",
-      "margemPct": 3.1,
+      "margemPct": 3.6,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Shoppings",
       "selo": "recorrente não conferido"
     },
     "POMO3": {
-      "teto": 2.51,
-      "compra": 2.01,
+      "teto": 2.52,
+      "compra": 2.02,
       "preco": 2.92,
       "data": "2026-12-30",
-      "margemPct": -16.3,
+      "margemPct": -15.9,
       "metodo": "Graham",
       "setor": "Industrial & Bens de capital"
     },
     "POMO4": {
-      "teto": 2.54,
-      "compra": 2.03,
+      "teto": 2.55,
+      "compra": 2.04,
       "preco": 3.1,
       "data": "2026-12-30",
-      "margemPct": -22.0,
+      "margemPct": -21.6,
       "metodo": "Graham",
       "setor": "Industrial & Bens de capital"
     },
     "PORD11": {
-      "teto": 8.77,
-      "compra": 7.89,
+      "teto": 8.8,
+      "compra": 7.92,
       "preco": 7.63,
       "data": "2026-12-30",
-      "margemPct": 13.0,
+      "margemPct": 13.3,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
+      "setor": "FII Papel · CRI",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "PQDP11": {
-      "teto": 2315.7,
-      "compra": 2199.92,
+      "teto": 2326.67,
+      "compra": 2210.34,
       "preco": 2300.0,
       "data": "2026-12-30",
-      "margemPct": 0.7,
+      "margemPct": 1.1,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Shoppings"
+      "setor": "FII Tijolo · Shoppings",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "PRIO3": {
-      "teto": 35.15,
-      "compra": 28.12,
+      "teto": 35.29,
+      "compra": 28.23,
       "preco": 59.91,
       "data": "2026-12-30",
-      "margemPct": -70.4,
+      "margemPct": -69.8,
       "metodo": "P/L normalizado",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "PSEC11": {
-      "teto": 39.52,
-      "compra": 35.57,
+      "teto": 39.67,
+      "compra": 35.7,
       "preco": 45.2,
       "data": "2026-12-30",
-      "margemPct": -14.4,
+      "margemPct": -13.9,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "PSSA3": {
-      "teto": 43.44,
-      "compra": 43.44,
+      "teto": 32.07,
+      "compra": 28.87,
       "preco": 40.78,
       "data": "2026-12-30",
-      "margemPct": 6.1,
-      "metodo": "Compounder (TIR 10A)",
+      "margemPct": -27.2,
+      "metodo": "Bazin projetivo",
       "setor": "Seguradoras"
     },
     "PVBI11": {
-      "teto": 48.23,
-      "compra": 41.0,
+      "teto": 48.44,
+      "compra": 41.17,
       "preco": 64.0,
       "data": "2026-12-30",
-      "margemPct": -32.7,
+      "margemPct": -32.1,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Lajes corporativas"
+      "setor": "FII Tijolo · Lajes corporativas",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "RAIL3": {
-      "teto": 0.47,
-      "compra": 0.37,
+      "teto": 0.59,
+      "compra": 0.47,
       "preco": 16.07,
       "data": "2026-12-30",
-      "margemPct": -3319.1,
+      "margemPct": -2623.7,
       "metodo": "P/VP com desconto + Bazin 5A",
       "setor": "Industrial & Bens de capital"
     },
     "RAIZ55": {
-      "teto": 0.28,
-      "compra": 0.23,
+      "teto": 0.23,
+      "compra": 0.18,
       "preco": 10.7,
       "data": "2026-12-30",
-      "margemPct": -3721.4,
+      "margemPct": -4552.2,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "RANI3": {
-      "teto": 3.9,
-      "compra": 3.12,
+      "teto": 3.91,
+      "compra": 3.13,
       "preco": 7.11,
       "data": "2026-12-30",
-      "margemPct": -82.3,
+      "margemPct": -81.8,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "RBRL11": {
-      "teto": 81.99,
-      "compra": 73.79,
+      "teto": 82.36,
+      "compra": 74.12,
       "preco": 63.69,
       "data": "2026-12-30",
-      "margemPct": 22.3,
-      "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
-    },
-    "RBRP11": {
-      "teto": 47.83,
-      "compra": 43.04,
-      "preco": 53.66,
-      "data": "2026-12-30",
-      "margemPct": -12.2,
-      "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
-    },
-    "RBRR11": {
-      "teto": 39.7,
-      "compra": 35.73,
-      "preco": 63.0,
-      "data": "2026-12-18",
-      "margemPct": -58.7,
-      "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
-    },
-    "RBRX11": {
-      "teto": 6.88,
-      "compra": 5.85,
-      "preco": 6.44,
-      "data": "2026-12-30",
-      "margemPct": 6.4,
-      "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII · Fundo de fundos",
-      "selo": "desconto grande — ler RG antes"
-    },
-    "RBRY11": {
-      "teto": 84.17,
-      "compra": 75.75,
-      "preco": 71.0,
-      "data": "2026-12-30",
-      "margemPct": 15.6,
-      "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
-    },
-    "RBVA11": {
-      "teto": 9.81,
-      "compra": 9.32,
-      "preco": 7.69,
-      "data": "2026-12-30",
-      "margemPct": 21.6,
-      "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Logística/Renda urbana"
-    },
-    "RCRB11": {
-      "teto": 138.61,
-      "compra": 117.82,
-      "preco": 131.46,
-      "data": "2026-12-30",
-      "margemPct": 5.2,
-      "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Lajes corporativas"
-    },
-    "RECM11": {
-      "teto": 10.23,
-      "compra": 9.2,
-      "preco": 5.33,
-      "data": "2026-12-30",
-      "margemPct": 47.9,
+      "margemPct": 22.7,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Híbrido",
-      "selo": "desconto grande — ler RG antes"
+      "selo": "sem recorrente — não é sinal de compra"
+    },
+    "RBRP11": {
+      "teto": 48.04,
+      "compra": 43.24,
+      "preco": 53.66,
+      "data": "2026-12-30",
+      "margemPct": -11.7,
+      "metodo": "Bazin por rendimento",
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
+    },
+    "RBRR11": {
+      "teto": 39.85,
+      "compra": 35.86,
+      "preco": 63.0,
+      "data": "2026-12-18",
+      "margemPct": -58.1,
+      "metodo": "P/VP perto de 1 + spread",
+      "setor": "FII Papel · CRI",
+      "selo": "sem recorrente — não é sinal de compra"
+    },
+    "RBRX11": {
+      "teto": 6.9,
+      "compra": 5.87,
+      "preco": 6.44,
+      "data": "2026-12-30",
+      "margemPct": 6.7,
+      "metodo": "P/VP perto de 1 + spread",
+      "setor": "FII · Fundo de fundos",
+      "selo": "sem recorrente — não é sinal de compra"
+    },
+    "RBRY11": {
+      "teto": 84.45,
+      "compra": 76.01,
+      "preco": 71.0,
+      "data": "2026-12-30",
+      "margemPct": 15.9,
+      "metodo": "P/VP perto de 1 + spread",
+      "setor": "FII Papel · CRI",
+      "selo": "sem recorrente — não é sinal de compra"
+    },
+    "RBVA11": {
+      "teto": 9.84,
+      "compra": 9.35,
+      "preco": 7.69,
+      "data": "2026-12-30",
+      "margemPct": 21.8,
+      "metodo": "Bazin por rendimento",
+      "setor": "FII Tijolo · Logística/Renda urbana",
+      "selo": "sem recorrente — não é sinal de compra"
+    },
+    "RCRB11": {
+      "teto": 139.2,
+      "compra": 118.32,
+      "preco": 131.46,
+      "data": "2026-12-30",
+      "margemPct": 5.6,
+      "metodo": "Bazin por rendimento",
+      "setor": "FII Tijolo · Lajes corporativas",
+      "selo": "sem recorrente — não é sinal de compra"
+    },
+    "RECM11": {
+      "teto": 10.26,
+      "compra": 9.24,
+      "preco": 5.33,
+      "data": "2026-12-30",
+      "margemPct": 48.1,
+      "metodo": "Bazin por rendimento",
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "RECR11": {
-      "teto": 72.46,
-      "compra": 65.21,
+      "teto": 80.87,
+      "compra": 72.78,
       "preco": 54.43,
       "data": "2026-12-30",
-      "margemPct": 24.9,
+      "margemPct": 32.7,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII Papel · CRI",
       "selo": "recorrente não conferido"
     },
     "RECV3": {
-      "teto": 5.48,
-      "compra": 4.39,
+      "teto": 6.06,
+      "compra": 4.85,
       "preco": 10.05,
       "data": "2026-12-30",
-      "margemPct": -83.4,
+      "margemPct": -65.8,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "RENT3": {
-      "teto": 12.64,
-      "compra": 10.11,
+      "teto": 15.96,
+      "compra": 12.76,
       "preco": 28.11,
       "data": "2026-12-30",
-      "margemPct": -122.4,
+      "margemPct": -76.1,
       "metodo": "Graham",
       "setor": "Industrial & Bens de capital"
     },
     "RENT4": {
-      "teto": 20.3,
-      "compra": 16.24,
+      "teto": 4.08,
+      "compra": 3.26,
       "preco": 27.5,
       "data": "2026-12-30",
-      "margemPct": -35.5,
+      "margemPct": -574.0,
       "metodo": "Graham",
       "setor": "Industrial & Bens de capital"
     },
     "RIAA3": {
-      "teto": 4.14,
-      "compra": 3.1,
+      "teto": 4.15,
+      "compra": 3.12,
       "preco": 5.24,
       "data": "2026-12-30",
-      "margemPct": -26.6,
+      "margemPct": -26.3,
       "metodo": "P/L normalizado",
       "setor": "Varejo & Consumo"
     },
     "RINV11": {
-      "teto": 117.94,
-      "compra": 106.15,
+      "teto": 118.38,
+      "compra": 106.54,
       "preco": 96.49,
       "data": "2026-12-30",
-      "margemPct": 18.2,
+      "margemPct": 18.5,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "ROCA11": {
-      "teto": 4.58,
-      "compra": 3.89,
+      "teto": 4.6,
+      "compra": 3.91,
       "preco": 10.41,
       "data": "2026-12-30",
-      "margemPct": -127.3,
+      "margemPct": -126.3,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "Fiagro · Crédito agro",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "RURA11": {
-      "teto": 7.47,
-      "compra": 6.35,
+      "teto": 7.49,
+      "compra": 6.37,
       "preco": 7.41,
       "data": "2026-12-30",
-      "margemPct": 0.8,
+      "margemPct": 1.1,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "Fiagro · Crédito agro",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "RZAG11": {
-      "teto": 8.64,
-      "compra": 7.35,
+      "teto": 8.67,
+      "compra": 7.37,
       "preco": 7.86,
       "data": "2026-12-30",
-      "margemPct": 9.0,
+      "margemPct": 9.3,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "Fiagro · Crédito agro",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "RZAK11": {
-      "teto": 85.85,
-      "compra": 77.26,
+      "teto": 86.14,
+      "compra": 77.52,
       "preco": 68.2,
       "data": "2026-12-30",
-      "margemPct": 20.6,
+      "margemPct": 20.8,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
+      "setor": "FII Papel · CRI",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "RZLC11": {
-      "teto": 1277.67,
-      "compra": 1086.02,
+      "teto": 1282.53,
+      "compra": 1090.15,
       "preco": 1011.0,
-      "data": "2026-12-29",
-      "margemPct": 20.9,
-      "metodo": "Bazin por rendimento",
-      "setor": "FII · Terras agrícolas (arrendamento)"
-    },
-    "RZTR11": {
-      "teto": 85.61,
-      "compra": 72.77,
-      "preco": 68.08,
       "data": "2026-12-30",
-      "margemPct": 20.5,
+      "margemPct": 21.2,
       "metodo": "Bazin por rendimento",
       "setor": "FII · Terras agrícolas (arrendamento)",
-      "selo": "desconto grande — ler RG antes"
+      "selo": "sem recorrente — não é sinal de compra"
+    },
+    "RZTR11": {
+      "teto": 85.94,
+      "compra": 73.05,
+      "preco": 68.08,
+      "data": "2026-12-30",
+      "margemPct": 20.8,
+      "metodo": "Bazin por rendimento",
+      "setor": "FII · Terras agrícolas (arrendamento)",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "SANB11": {
-      "teto": 19.25,
-      "compra": 17.33,
+      "teto": 21.53,
+      "compra": 19.38,
       "preco": 27.4,
       "data": "2026-12-30",
-      "margemPct": -42.3,
+      "margemPct": -27.3,
       "metodo": "Bazin projetivo",
       "setor": "Bancos"
     },
     "SANB3": {
-      "teto": 9.29,
-      "compra": 8.36,
+      "teto": 10.25,
+      "compra": 9.23,
       "preco": 13.7,
       "data": "2026-12-30",
-      "margemPct": -47.5,
+      "margemPct": -33.7,
       "metodo": "Bazin projetivo",
       "setor": "Bancos"
     },
     "SANB4": {
-      "teto": 10.21,
-      "compra": 9.19,
+      "teto": 11.28,
+      "compra": 10.15,
       "preco": 13.49,
       "data": "2026-12-30",
-      "margemPct": -32.1,
+      "margemPct": -19.6,
       "metodo": "Bazin projetivo",
       "setor": "Bancos"
     },
     "SAPR11": {
-      "teto": 29.23,
-      "compra": 26.3,
+      "teto": 19.3,
+      "compra": 17.37,
       "preco": 34.09,
       "data": "2026-12-30",
-      "margemPct": -16.6,
+      "margemPct": -76.6,
       "metodo": "Gordon / fluxo de dividendos",
       "setor": "Água & Saneamento"
     },
     "SAPR3": {
-      "teto": 3.01,
-      "compra": 2.71,
+      "teto": 2.85,
+      "compra": 2.57,
       "preco": 7.68,
       "data": "2026-12-30",
-      "margemPct": -155.1,
+      "margemPct": -169.5,
       "metodo": "Gordon / fluxo de dividendos",
       "setor": "Água & Saneamento"
     },
     "SAPR4": {
-      "teto": 5.85,
-      "compra": 5.26,
+      "teto": 4.01,
+      "compra": 3.61,
       "preco": 6.63,
       "data": "2026-12-30",
-      "margemPct": -13.3,
+      "margemPct": -65.3,
       "metodo": "Gordon / fluxo de dividendos",
       "setor": "Água & Saneamento"
     },
     "SBSP3": {
-      "teto": 14.11,
-      "compra": 12.7,
+      "teto": 13.66,
+      "compra": 12.29,
       "preco": 27.67,
       "data": "2026-12-30",
-      "margemPct": -96.1,
+      "margemPct": -102.6,
       "metodo": "Gordon / fluxo de dividendos",
       "setor": "Água & Saneamento"
     },
     "SHUL4": {
-      "teto": 2.62,
-      "compra": 2.1,
+      "teto": 3.58,
+      "compra": 2.86,
       "preco": 3.79,
       "data": "2026-12-30",
-      "margemPct": -44.7,
+      "margemPct": -5.9,
       "metodo": "Graham",
       "setor": "Industrial & Bens de capital"
     },
     "SIMH3": {
-      "teto": 1.81,
-      "compra": 1.45,
+      "teto": 1.37,
+      "compra": 1.1,
       "preco": 5.54,
       "data": "2026-12-30",
-      "margemPct": -206.1,
+      "margemPct": -304.4,
       "metodo": "P/VP com desconto + Bazin 5A",
       "setor": "Industrial & Bens de capital"
     },
     "SLCE3": {
-      "teto": 5.65,
-      "compra": 4.52,
+      "teto": 5.2,
+      "compra": 4.16,
       "preco": 17.26,
       "data": "2026-12-30",
-      "margemPct": -205.5,
+      "margemPct": -231.9,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "SMRE11": {
-      "teto": 105.6,
-      "compra": 95.04,
+      "teto": 105.99,
+      "compra": 95.39,
       "preco": 58.25,
       "data": "2026-12-30",
-      "margemPct": 44.8,
+      "margemPct": 45.0,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Híbrido",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "SMTO3": {
-      "teto": 7.93,
-      "compra": 6.35,
+      "teto": 5.38,
+      "compra": 4.3,
       "preco": 16.8,
       "data": "2026-12-30",
-      "margemPct": -111.9,
+      "margemPct": -212.3,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "SNAG11": {
-      "teto": 9.33,
-      "compra": 7.93,
+      "teto": 9.35,
+      "compra": 7.95,
       "preco": 9.36,
       "data": "2026-12-30",
-      "margemPct": -0.3,
+      "margemPct": -0.1,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "Fiagro · Crédito agro",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "SNME11": {
-      "teto": 12.33,
-      "compra": 11.1,
+      "teto": 12.38,
+      "compra": 11.14,
       "preco": 8.84,
       "data": "2026-12-30",
-      "margemPct": 28.3,
+      "margemPct": 28.6,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "SOJA3": {
-      "teto": 3.03,
-      "compra": 2.42,
+      "teto": 2.28,
+      "compra": 1.82,
       "preco": 4.08,
       "data": "2026-12-30",
-      "margemPct": -34.7,
+      "margemPct": -78.9,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "SUZB3": {
-      "teto": 44.44,
-      "compra": 35.55,
+      "teto": 44.62,
+      "compra": 35.7,
       "preco": 48.69,
       "data": "2026-12-30",
-      "margemPct": -9.6,
+      "margemPct": -9.1,
       "metodo": "P/L normalizado",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "TAEE11": {
-      "teto": 28.96,
-      "compra": 27.51,
+      "teto": 29.12,
+      "compra": 27.66,
       "preco": 39.11,
       "data": "2026-12-30",
-      "margemPct": -35.0,
+      "margemPct": -34.3,
       "metodo": "Bazin projetivo (estrutural)",
       "setor": "Elétricas · Transmissão"
     },
     "TAEE3": {
-      "teto": 9.65,
-      "compra": 9.17,
+      "teto": 9.71,
+      "compra": 9.22,
       "preco": 13.05,
       "data": "2026-12-30",
-      "margemPct": -35.2,
+      "margemPct": -34.4,
       "metodo": "Bazin projetivo (estrutural)",
       "setor": "Elétricas · Transmissão"
     },
     "TAEE4": {
-      "teto": 9.65,
-      "compra": 9.17,
+      "teto": 9.71,
+      "compra": 9.22,
       "preco": 13.13,
       "data": "2026-12-30",
-      "margemPct": -36.1,
+      "margemPct": -35.2,
       "metodo": "Bazin projetivo (estrutural)",
       "setor": "Elétricas · Transmissão"
     },
@@ -1976,13 +2039,14 @@
       "setor": "Outros"
     },
     "TEPP11": {
-      "teto": 9.58,
-      "compra": 8.14,
+      "teto": 9.61,
+      "compra": 8.17,
       "preco": 6.42,
       "data": "2026-12-30",
-      "margemPct": 33.0,
+      "margemPct": 33.2,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Lajes corporativas"
+      "setor": "FII Tijolo · Lajes corporativas",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "TGMA3": {
       "teto": 14.14,
@@ -1994,140 +2058,142 @@
       "setor": "Industrial & Bens de capital"
     },
     "TIMS3": {
-      "teto": 19.33,
-      "compra": 16.43,
+      "teto": 19.44,
+      "compra": 16.52,
       "preco": 21.88,
       "data": "2026-12-30",
-      "margemPct": -13.2,
+      "margemPct": -12.6,
       "metodo": "Bazin projetivo (estrutural)",
       "setor": "Telecom"
     },
     "TOPP11": {
-      "teto": 62.04,
-      "compra": 52.74,
+      "teto": 62.27,
+      "compra": 52.93,
       "preco": 62.57,
       "data": "2026-12-30",
-      "margemPct": -0.9,
+      "margemPct": -0.5,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII · Fundo de fundos"
+      "setor": "FII · Fundo de fundos",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "TOTS3": {
-      "teto": 3.75,
-      "compra": 3.0,
+      "teto": 4.4,
+      "compra": 3.52,
       "preco": 31.63,
       "data": "2026-12-30",
-      "margemPct": -743.5,
+      "margemPct": -618.9,
       "metodo": "Bazin projetivo",
       "setor": "Outros"
     },
     "TPIS3": {
-      "teto": 0.84,
-      "compra": 0.67,
+      "teto": 2.0,
+      "compra": 1.6,
       "preco": 17.0,
       "data": "2026-12-30",
-      "margemPct": -1923.8,
+      "margemPct": -750.0,
       "metodo": "P/VP com desconto + Bazin 5A",
       "setor": "Industrial & Bens de capital"
     },
     "TRBL11": {
-      "teto": 81.3,
-      "compra": 73.17,
+      "teto": 81.6,
+      "compra": 73.44,
       "preco": 43.77,
       "data": "2026-12-30",
-      "margemPct": 46.2,
+      "margemPct": 46.4,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Híbrido",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "TRIS3": {
-      "teto": 1.1,
-      "compra": 0.83,
+      "teto": 0.77,
+      "compra": 0.58,
       "preco": 4.73,
       "data": "2026-12-30",
-      "margemPct": -330.0,
+      "margemPct": -514.3,
       "metodo": "Graham",
       "setor": "Construção & Incorporação"
     },
     "TRXB11": {
-      "teto": 242.33,
-      "compra": 218.09,
+      "teto": 243.23,
+      "compra": 218.9,
       "preco": 190.76,
       "data": "2026-12-30",
-      "margemPct": 21.3,
+      "margemPct": 21.6,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Híbrido"
+      "setor": "FII Tijolo · Híbrido",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "TRXF11": {
-      "teto": 68.64,
-      "compra": 65.21,
+      "teto": 68.91,
+      "compra": 65.46,
       "preco": 44.97,
       "data": "2026-12-30",
-      "margemPct": 34.5,
+      "margemPct": 34.7,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Logística/Renda urbana",
       "selo": "recorrente não conferido"
     },
     "TTEN3": {
-      "teto": 0.86,
-      "compra": 0.69,
+      "teto": 0.93,
+      "compra": 0.74,
       "preco": 11.5,
       "data": "2026-12-30",
-      "margemPct": -1237.2,
+      "margemPct": -1136.6,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "TUPY3": {
-      "teto": 2.88,
-      "compra": 2.3,
+      "teto": 2.09,
+      "compra": 1.67,
       "preco": 20.9,
       "data": "2026-12-30",
-      "margemPct": -625.7,
+      "margemPct": -900.0,
       "metodo": "Graham",
       "setor": "Industrial & Bens de capital"
     },
     "TVRI11": {
-      "teto": 109.44,
-      "compra": 98.49,
+      "teto": 109.84,
+      "compra": 98.86,
       "preco": 81.64,
       "data": "2026-12-30",
-      "margemPct": 25.4,
+      "margemPct": 25.7,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Híbrido",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "UGPA3": {
-      "teto": 4.55,
-      "compra": 3.64,
+      "teto": 6.52,
+      "compra": 5.22,
       "preco": 33.1,
       "data": "2026-12-30",
-      "margemPct": -627.5,
+      "margemPct": -407.7,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "UNIP6": {
-      "teto": 28.64,
-      "compra": 22.91,
+      "teto": 39.66,
+      "compra": 31.73,
       "preco": 41.82,
       "data": "2026-12-30",
-      "margemPct": -46.0,
+      "margemPct": -5.4,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "USIM3": {
-      "teto": 2.95,
-      "compra": 2.36,
+      "teto": 1.38,
+      "compra": 1.1,
       "preco": 4.5,
       "data": "2026-12-30",
-      "margemPct": -52.5,
+      "margemPct": -226.1,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "USIM5": {
-      "teto": 3.25,
-      "compra": 2.6,
+      "teto": 1.52,
+      "compra": 1.21,
       "preco": 4.63,
       "data": "2026-12-30",
-      "margemPct": -42.5,
+      "margemPct": -204.6,
       "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
@@ -2141,209 +2207,216 @@
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "VAMO3": {
-      "teto": 2.43,
-      "compra": 1.94,
+      "teto": 2.4,
+      "compra": 1.92,
       "preco": 2.78,
       "data": "2026-12-30",
-      "margemPct": -14.4,
+      "margemPct": -15.8,
       "metodo": "Graham",
       "setor": "Industrial & Bens de capital"
     },
     "VBBR3": {
-      "teto": 16.95,
-      "compra": 13.56,
+      "teto": 17.02,
+      "compra": 13.62,
       "preco": 33.55,
       "data": "2026-12-30",
-      "margemPct": -97.9,
+      "margemPct": -97.1,
       "metodo": "P/L normalizado",
       "setor": "Commodities (petróleo, mineração, siderurgia, celulose, agro)"
     },
     "VCRA11": {
-      "teto": 62.66,
-      "compra": 53.27,
+      "teto": 62.86,
+      "compra": 53.43,
       "preco": 47.77,
       "data": "2026-12-30",
-      "margemPct": 23.8,
+      "margemPct": 24.0,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "Fiagro · Crédito agro",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "VGHF11": {
-      "teto": 5.03,
-      "compra": 4.27,
+      "teto": 5.05,
+      "compra": 4.29,
       "preco": 4.09,
       "data": "2026-12-30",
-      "margemPct": 18.7,
+      "margemPct": 19.0,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "FII · Fundo de fundos",
-      "selo": "desconto grande — ler RG antes"
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "VGIA11": {
-      "teto": 9.93,
-      "compra": 8.44,
+      "teto": 9.96,
+      "compra": 8.47,
       "preco": 8.17,
       "data": "2026-12-30",
-      "margemPct": 17.7,
+      "margemPct": 18.0,
       "metodo": "P/VP perto de 1 + spread",
       "setor": "Fiagro · Crédito agro",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "VGIP11": {
-      "teto": 76.56,
-      "compra": 68.91,
+      "teto": 76.85,
+      "compra": 69.16,
       "preco": 64.74,
       "data": "2026-12-30",
-      "margemPct": 15.4,
+      "margemPct": 15.8,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
+      "setor": "FII Papel · CRI",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "VGIR11": {
-      "teto": 9.85,
-      "compra": 8.87,
+      "teto": 9.89,
+      "compra": 8.9,
       "preco": 8.1,
       "data": "2026-12-30",
-      "margemPct": 17.8,
+      "margemPct": 18.1,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
+      "setor": "FII Papel · CRI",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "VILG11": {
-      "teto": 107.95,
-      "compra": 102.55,
+      "teto": 108.46,
+      "compra": 103.04,
       "preco": 92.11,
       "data": "2026-12-30",
-      "margemPct": 14.7,
+      "margemPct": 15.1,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Logística/Renda urbana"
+      "setor": "FII Tijolo · Logística/Renda urbana",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "VISC11": {
-      "teto": 96.3,
-      "compra": 91.48,
+      "teto": 96.76,
+      "compra": 91.92,
       "preco": 103.14,
       "data": "2026-12-30",
-      "margemPct": -7.1,
+      "margemPct": -6.6,
       "metodo": "Bazin por rendimento",
-      "setor": "FII Tijolo · Shoppings"
+      "setor": "FII Tijolo · Shoppings",
+      "selo": "recorrente não conferido"
     },
     "VITT3": {
-      "teto": 1.86,
-      "compra": 1.49,
+      "teto": 5.84,
+      "compra": 4.67,
       "preco": 2.55,
       "data": "2026-12-30",
-      "margemPct": -37.1,
+      "margemPct": 56.3,
       "metodo": "Graham",
       "setor": "Industrial & Bens de capital"
     },
     "VIVT3": {
-      "teto": 15.72,
-      "compra": 13.36,
+      "teto": 17.62,
+      "compra": 14.98,
       "preco": 35.67,
       "data": "2026-12-30",
-      "margemPct": -126.9,
+      "margemPct": -102.4,
       "metodo": "Bazin projetivo",
       "setor": "Telecom"
     },
     "VLID3": {
-      "teto": 4.77,
-      "compra": 3.82,
+      "teto": 9.47,
+      "compra": 7.58,
       "preco": 15.64,
       "data": "2026-12-30",
-      "margemPct": -227.9,
+      "margemPct": -65.2,
       "metodo": "Bazin projetivo",
       "setor": "Outros"
     },
     "VRTA11": {
-      "teto": 76.06,
-      "compra": 68.46,
+      "teto": 76.35,
+      "compra": 68.71,
       "preco": 65.68,
       "data": "2026-12-30",
-      "margemPct": 13.6,
+      "margemPct": 14.0,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
+      "setor": "FII Papel · CRI",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "VRTM11": {
-      "teto": 9.29,
-      "compra": 8.36,
+      "teto": 9.33,
+      "compra": 8.4,
       "preco": 5.02,
       "data": "2026-12-30",
-      "margemPct": 46.0,
+      "margemPct": 46.2,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Híbrido",
-      "selo": "desconto grande — ler RG antes"
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "VULC3": {
-      "teto": 12.48,
-      "compra": 9.36,
+      "teto": 12.53,
+      "compra": 9.4,
       "preco": 8.53,
       "data": "2026-12-30",
-      "margemPct": 31.7,
+      "margemPct": 31.9,
       "metodo": "P/L normalizado",
       "setor": "Varejo & Consumo"
     },
     "WEGE3": {
-      "teto": 36.53,
-      "compra": 36.53,
+      "teto": 12.63,
+      "compra": 10.11,
       "preco": 47.27,
       "data": "2026-12-30",
-      "margemPct": -29.4,
-      "metodo": "Compounder (TIR 10A)",
+      "margemPct": -274.3,
+      "metodo": "Graham",
       "setor": "Industrial & Bens de capital"
     },
     "WIZC3": {
-      "teto": 4.34,
-      "compra": 3.47,
+      "teto": 3.83,
+      "compra": 3.07,
       "preco": 5.85,
       "data": "2026-12-30",
-      "margemPct": -34.8,
+      "margemPct": -52.7,
       "metodo": "Bazin projetivo",
       "setor": "Outros"
     },
     "WTSP11": {
-      "teto": 69.38,
-      "compra": 62.44,
+      "teto": 69.69,
+      "compra": 62.72,
       "preco": 60.0,
       "data": "2026-12-30",
-      "margemPct": 13.5,
+      "margemPct": 13.9,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Híbrido",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "XPCI11": {
-      "teto": 78.75,
-      "compra": 70.87,
+      "teto": 79.04,
+      "compra": 71.14,
       "preco": 76.54,
       "data": "2026-12-30",
-      "margemPct": 2.8,
+      "margemPct": 3.2,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII Papel · CRI"
+      "setor": "FII Papel · CRI",
+      "selo": "sem recorrente — não é sinal de compra"
     },
     "XPLG11": {
-      "teto": 97.19,
-      "compra": 92.33,
+      "teto": 97.65,
+      "compra": 92.77,
       "preco": 86.28,
       "data": "2026-12-30",
-      "margemPct": 11.2,
+      "margemPct": 11.6,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Logística/Renda urbana",
       "selo": "recorrente não conferido"
     },
     "XPML11": {
-      "teto": 66.57,
-      "compra": 63.24,
+      "teto": 66.88,
+      "compra": 63.54,
       "preco": 91.2,
       "data": "2026-12-30",
-      "margemPct": -37.0,
+      "margemPct": -36.4,
       "metodo": "Bazin por rendimento",
       "setor": "FII Tijolo · Shoppings",
       "selo": "sem recorrente — não é sinal de compra"
     },
     "XPSF11": {
-      "teto": 6.04,
-      "compra": 5.13,
+      "teto": 6.06,
+      "compra": 5.15,
       "preco": 5.86,
       "data": "2026-12-30",
-      "margemPct": 3.0,
+      "margemPct": 3.3,
       "metodo": "P/VP perto de 1 + spread",
-      "setor": "FII · Fundo de fundos"
+      "setor": "FII · Fundo de fundos",
+      "selo": "sem recorrente — não é sinal de compra"
     }
   },
   "carteira": {
@@ -2375,8 +2448,8 @@
         "data": "2026-12-30",
         "valor": 109.1,
         "varDiaPct": 0.2,
-        "teto": 9.52,
-        "compra": 8.57
+        "teto": 9.78,
+        "compra": 8.8
       },
       "TAEE11": {
         "quant": 4.0,
@@ -2384,8 +2457,8 @@
         "data": "2026-12-30",
         "valor": 156.44,
         "varDiaPct": 0.3,
-        "teto": 28.96,
-        "compra": 27.51
+        "teto": 29.12,
+        "compra": 27.66
       },
       "BBSE3": {
         "quant": 4.0,
@@ -2411,8 +2484,9 @@
         "data": "2026-12-30",
         "valor": 412.08,
         "varDiaPct": -0.9,
-        "teto": 11.05,
-        "compra": 10.5
+        "teto": 11.1,
+        "compra": 10.55,
+        "selo": "recorrente não conferido"
       },
       "MXRF11": {
         "quant": 55.0,
@@ -2420,8 +2494,8 @@
         "data": "2026-12-30",
         "valor": 486.75,
         "varDiaPct": -0.8,
-        "teto": 8.5,
-        "compra": 7.65,
+        "teto": 8.53,
+        "compra": 7.68,
         "selo": "recorrente não conferido"
       },
       "KNCA11": {
@@ -2430,8 +2504,8 @@
         "data": "2026-12-30",
         "valor": 174.96,
         "varDiaPct": 0.8,
-        "teto": 79.18,
-        "compra": 67.3,
+        "teto": 79.46,
+        "compra": 67.54,
         "selo": "sem recorrente — não é sinal de compra"
       },
       "HGRE11": {
@@ -2440,8 +2514,9 @@
         "data": "2026-12-30",
         "valor": 111.99,
         "varDiaPct": 0.1,
-        "teto": 101.86,
-        "compra": 86.58
+        "teto": 102.3,
+        "compra": 86.95,
+        "selo": "sem recorrente — não é sinal de compra"
       },
       "VTI": {
         "quant": 0.05209268,
@@ -2467,8 +2542,8 @@
         "data": "2026-12-30",
         "valor": 153.16,
         "varDiaPct": -0.2,
-        "teto": 19.33,
-        "compra": 16.43
+        "teto": 19.44,
+        "compra": 16.52
       },
       "SCHD": {
         "quant": 1.81669824,
@@ -2485,8 +2560,8 @@
         "data": "2026-12-30",
         "valor": 182.7,
         "varDiaPct": 0.1,
-        "teto": 19.29,
-        "compra": 18.33
+        "teto": 19.4,
+        "compra": 18.43
       },
       "BBDC4": {
         "quant": 5.0,
@@ -2494,8 +2569,8 @@
         "data": "2026-12-30",
         "valor": 70.05,
         "varDiaPct": -0.1,
-        "teto": 11.97,
-        "compra": 10.77
+        "teto": 11.73,
+        "compra": 10.56
       },
       "BTLG11": {
         "quant": 2.0,
@@ -2503,8 +2578,8 @@
         "data": "2026-12-30",
         "valor": 196.0,
         "varDiaPct": -0.6,
-        "teto": 103.84,
-        "compra": 98.65,
+        "teto": 104.34,
+        "compra": 99.12,
         "selo": "recorrente não conferido"
       },
       "ITSA4": {
@@ -2513,8 +2588,8 @@
         "data": "2026-12-30",
         "valor": 271.74,
         "varDiaPct": 0.3,
-        "teto": 14.0,
-        "compra": 12.6
+        "teto": 4.56,
+        "compra": 4.1
       },
       "PSSA3": {
         "quant": 1.0,
@@ -2522,8 +2597,8 @@
         "data": "2026-12-30",
         "valor": 40.78,
         "varDiaPct": -0.5,
-        "teto": 43.44,
-        "compra": 43.44
+        "teto": 32.07,
+        "compra": 28.87
       }
     }
   },
@@ -2759,23 +2834,275 @@
       ]
     },
     {
+      "cod": "V1",
+      "ticker": "BEEF3",
+      "texto": "V1 BEEF3 teto 3,26 → 1,81 (-44%) · Bazin de meio de ciclo (mediana 5A × 0,75) → Bazin de meio de ciclo (mediana 5A × 0,75) · Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,30 × 0,75 = R$ 0,22 ÷ 12,3% = R$ 1,81]",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "BMEB4",
+      "texto": "V1 BMEB4 teto 14,58 → 21,85 (+50%) · Bazin projetivo → Bazin projetivo · DPA pago 3A (2024, 2025, 2026) R$ 1,91 ÷ 8,8% = R$ 21,85",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "BRST3",
+      "texto": "V1 BRST3 teto 0,09 → 0,70 (+678%) · Bazin projetivo → Bazin projetivo · DPA 1A R$ 0,07 (robô)÷9,3% = R$ 0,70 · ⚠️ histórico de dividendos curto (1 ano)",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "CBAV3",
+      "texto": "V1 CBAV3 teto 2,10 → 1,19 (-43%) · Bazin de meio de ciclo (mediana 5A × 0,75) → Bazin de meio de ciclo (mediana 5A × 0,75) · Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,19 × 0,75 = R$ 0,15 ÷ 12,3% = R$ 1,19]",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "CSAN3",
+      "texto": "V1 CSAN3 teto 2,36 → 1,60 (-32%) · Bazin de meio de ciclo (mediana 5A × 0,75) → Bazin de meio de ciclo (mediana 5A × 0,75) · Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,26 × 0,75 = R$ 0,20 ÷ 12,3% = R$ 1,60]",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "CSMG3",
+      "texto": "V1 CSMG3 teto 32,42 → 17,54 (-46%) · Gordon / fluxo de dividendos → Gordon / fluxo de dividendos · Gordon / DDM [2 estágios: g1=9,3%, g2=3,5%, k=11,8%]: DDM R$ 17,54 · Histórico R$ 22,84 (só conferência)",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "DESK3",
+      "texto": "V1 DESK3 teto 0,33 → 0,52 (+58%) · Bazin projetivo → Bazin projetivo · DPA 3A R$ 0,05 (robô; excl. outlier 2025 R$ 0,14)÷9,3% = R$ 0,52",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "ECOR3",
+      "texto": "V1 ECOR3 teto 0,84 → 1,59 (+89%) · P/VP com desconto + Bazin 5A → P/VP com desconto + Bazin 5A · P/VP c/ desconto + Bazin 5A [menor entre VPA×0,9 R$ 5,84 e Bazin 5A R$ 1,59] = R$ 1,59 · ⚠️ Patrimônio (R$ 5,84) diverge",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "EGIE3",
+      "texto": "V1 EGIE3 teto 15,44 → 23,71 (+54%) · Bazin projetivo → Bazin projetivo · Projetivo R$ 23,71 (LPA R$ 2,78 × payout realista 61% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · ",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "EMBJ3",
+      "texto": "V1 EMBJ3 teto 1,60 → 3,72 (+132%) · Bazin projetivo → Bazin projetivo · DPA 2A R$ 0,42 (robô; s/ extra 2025 −R$ 0,61)÷11,3% = R$ 3,72 · ⚠️ histórico de dividendos curto (2 anos)",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "FIQE3",
+      "texto": "V1 FIQE3 teto 3,92 → 0,99 (-75%) · Bazin projetivo → Bazin projetivo · Projetivo R$ 0,99 (LPA R$ 0,58 × payout realista 43% → 13% (pago 12m; empresa reteve para investir) × (1 + g) ÷ (taxa − ",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "GGBR4",
+      "texto": "V1 GGBR4 teto 8,13 → 5,20 (-36%) · Bazin de meio de ciclo (mediana 5A × 0,75) → Bazin de meio de ciclo (mediana 5A × 0,75) · Bazin de meio de ciclo [mediana 5A R$ 0,85 × 0,75 = R$ 0,64 ÷ 12,3% = R$ 5,20] · Proj R$ 4,14 (conferência) · ⚠️ Projeti",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "GOAU4",
+      "texto": "V1 GOAU4 teto 5,49 → 3,88 (-29%) · Bazin de meio de ciclo (mediana 5A × 0,75) → Bazin de meio de ciclo (mediana 5A × 0,75) · Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,63 × 0,75 = R$ 0,48 ÷ 12,3% = R$ 3,88]",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "ITSA3",
+      "texto": "V1 ITSA3 teto 13,94 → 4,56 (-67%) · Bazin projetivo → Bazin projetivo · Mesmo método da classe ITSA4 (dividendo 5A R$ 0,75 contra R$ 0,75, razão 1,000): R$ 4,56 × 1,000 = R$ 4,56 · Projetivo R",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "ITSA4",
+      "texto": "V1 ITSA4 teto 14,00 → 4,56 (-67%) · Bazin projetivo → Bazin projetivo · Projetivo R$ 4,56 (LPA R$ 1,69 → R$ 1,55 [lucro × 0,909 pela CSLL 25% (aprovada 11/12/26) s/ ~90% Itaú → fator 0,918] × ",
+      "telegram": true
+    },
+    {
+      "cod": "V1",
+      "ticker": "MDNE3",
+      "texto": "V1 MDNE3 teto 8,52 → 4,28 (-50%) · Graham → Graham · Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA 2A R$ 0,59 (robô; s/ extra 2026 −R$ 4,14)÷11,8% = R$ 4,2",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "MOVI3",
+      "texto": "V1 MOVI3 teto 2,56 → 4,31 (+68%) · Graham → Graham · Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA 5A R$ 0,46 (robô; s/ extra 2022 −R$ 0,83)÷10,8% = R$ 4,3",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "MRVE3",
+      "texto": "V1 MRVE3 teto 1,49 → 0,57 (-62%) · Graham → Graham · Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA 5A R$ 0,08 (robô)÷11,8% = R$ 0,57 → usa o menor",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "OPCT3",
+      "texto": "V1 OPCT3 teto 0,86 → 0,17 (-80%) · Bazin projetivo → Bazin projetivo · DPA 5A R$ 0,02 (robô)÷11,3% = R$ 0,17",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "PINE4",
+      "texto": "V1 PINE4 teto 4,34 → 6,80 (+57%) · Bazin projetivo → Bazin projetivo · DPA pago 3A (2024, 2025, 2026) R$ 0,60 ÷ 8,8% = R$ 6,80",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "PLPL3",
+      "texto": "V1 PLPL3 teto 2,37 → 3,36 (+42%) · Graham → Graham · Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA 5A R$ 0,46 (robô)÷11,8% = R$ 3,36 → usa o menor",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "PSSA3",
+      "texto": "V1 PSSA3 teto 43,44 → 32,07 (-26%) · Compounder (TIR 10A) → Bazin projetivo · Projetivo R$ 32,07 (LPA R$ 4,74 × payout realista 50% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · ",
+      "telegram": true
+    },
+    {
+      "cod": "V1",
+      "ticker": "RAIL3",
+      "texto": "V1 RAIL3 teto 0,47 → 0,59 (+26%) · P/VP com desconto + Bazin 5A → P/VP com desconto + Bazin 5A · P/VP c/ desconto + Bazin 5A [menor entre VPA×0,9 R$ 7,22 e Bazin 5A R$ 0,59] = R$ 0,59 · ⚠️ Patrimônio (R$ 7,22) diverge",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "RENT3",
+      "texto": "V1 RENT3 teto 12,64 → 15,96 (+26%) · Graham → Graham · Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA 5A R$ 1,72 (robô)÷10,8% = R$ 15,96 → usa o menor",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "RENT4",
+      "texto": "V1 RENT4 teto 20,30 → 4,08 (-80%) · Graham → Graham · Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA 5A R$ 0,44 (robô)÷10,8% = R$ 4,08 → usa o menor",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "SAPR11",
+      "texto": "V1 SAPR11 teto 29,23 → 19,30 (-34%) · Gordon / fluxo de dividendos → Gordon / fluxo de dividendos · Gordon / DDM [2 estágios: g1=10,0%, g2=3,5%, k=12,8%]: DDM R$ 19,30 (lucro normalizado pela mediana 3A: LPA R$ 5,11, ROE",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "SAPR4",
+      "texto": "V1 SAPR4 teto 5,85 → 4,01 (-31%) · Gordon / fluxo de dividendos → Gordon / fluxo de dividendos · Gordon / DDM [2 estágios: g1=10,0%, g2=3,5%, k=12,8%]: DDM R$ 4,01 (lucro normalizado pela mediana 3A: LPA R$ 1,02, ROE ",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "SHUL4",
+      "texto": "V1 SHUL4 teto 2,62 → 3,58 (+37%) · Graham → Graham · Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA 5A R$ 0,38 (robô)÷10,8% = R$ 3,58 → usa o menor",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "SMTO3",
+      "texto": "V1 SMTO3 teto 7,93 → 5,38 (-32%) · Bazin de meio de ciclo (mediana 5A × 0,75) → Bazin de meio de ciclo (mediana 5A × 0,75) · Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,88 × 0,75 = R$ 0,66 ÷ 12,3% = R$ 5,38]",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "TPIS3",
+      "texto": "V1 TPIS3 teto 0,84 → 2,00 (+138%) · P/VP com desconto + Bazin 5A → P/VP com desconto + Bazin 5A · P/VP c/ desconto indisponível (sem VPA): usando Bazin 5A R$ 2,00",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "TRIS3",
+      "texto": "V1 TRIS3 teto 1,10 → 0,77 (-30%) · Graham → Graham · Graham indisponível (sem VPA/PVP): usando Bazin projetivo · DPA 4A R$ 0,11 (robô; excl. outlier 2025 R$ 1,09)÷11,8% = R$",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "TUPY3",
+      "texto": "V1 TUPY3 teto 2,88 → 2,09 (-27%) · Graham → Graham · Graham indisponível (LPA negativo): usando Bazin projetivo · DPA 5A R$ 0,22 (robô; s/ extra 2023 −R$ 0,74, 2025 −R$ 1,39",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "UGPA3",
+      "texto": "V1 UGPA3 teto 4,55 → 6,52 (+43%) · Bazin de meio de ciclo (mediana 5A × 0,75) → Bazin de meio de ciclo (mediana 5A × 0,75) · Bazin de meio de ciclo [média 5A dos anos válidos R$ 1,07 × 0,75 = R$ 0,80 ÷ 12,3% = R$ 6,52]",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "UNIP6",
+      "texto": "V1 UNIP6 teto 28,64 → 39,66 (+38%) · Bazin de meio de ciclo (mediana 5A × 0,75) → Bazin de meio de ciclo (mediana 5A × 0,75) · Bazin de meio de ciclo [média 5A dos anos válidos R$ 6,48 × 0,75 = R$ 4,86 ÷ 12,3% = R$ 39,66] · Proj R$ 3,95 (conferênc",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "USIM3",
+      "texto": "V1 USIM3 teto 2,95 → 1,38 (-53%) · Bazin de meio de ciclo (mediana 5A × 0,75) → Bazin de meio de ciclo (mediana 5A × 0,75) · Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,23 × 0,75 = R$ 0,17 ÷ 12,3% = R$ 1,38]",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "USIM5",
+      "texto": "V1 USIM5 teto 3,25 → 1,52 (-53%) · Bazin de meio de ciclo (mediana 5A × 0,75) → Bazin de meio de ciclo (mediana 5A × 0,75) · Bazin de meio de ciclo [média 5A dos anos válidos R$ 0,25 × 0,75 = R$ 0,19 ÷ 12,3% = R$ 1,52]",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "VITT3",
+      "texto": "V1 VITT3 teto 1,86 → 5,84 (+214%) · Graham → Graham · Graham √[22,5 × LPA R$ 0,38 × VPA R$ 3,99] = R$ 5,84 · Bazin 5A R$ 2,08 (conferência)",
+      "telegram": true
+    },
+    {
+      "cod": "V1",
+      "ticker": "VLID3",
+      "texto": "V1 VLID3 teto 4,77 → 9,47 (+99%) · Bazin projetivo → Bazin projetivo · DPA 5A R$ 1,07 (robô; s/ extra 2025 −R$ 1,58)÷11,3% = R$ 9,47",
+      "telegram": false
+    },
+    {
+      "cod": "V1",
+      "ticker": "WEGE3",
+      "texto": "V1 WEGE3 teto 36,53 → 12,63 (-65%) · Compounder (TIR 10A) → Graham · Graham √[22,5 × LPA R$ 1,49 × VPA R$ 4,76] = R$ 12,63 · Bazin 5A R$ 6,50 (conferência)",
+      "telegram": false
+    },
+    {
+      "cod": "V2",
+      "ticker": "VITT3",
+      "texto": "V2 VITT3 margem 56% (preço 2,55 vs teto 5,84)",
+      "telegram": true
+    },
+    {
       "cod": "V3",
       "ticker": "RENT3",
       "par": "RENT4",
-      "texto": "V3 RENT3 12,64 vs RENT4 20,30 (mesmo dividendo 12m: 2,19 x 2,19; tetos diferem 38% além da diferença de dividendo)",
+      "texto": "V3 RENT3 15,96 vs RENT4 4,08 (mesmo dividendo 12m: 2,19 x 2,19; tetos diferem 291% além da diferença de dividendo)",
       "telegram": false
     },
     {
       "cod": "V3",
       "ticker": "SAPR3",
       "par": "SAPR4",
-      "texto": "V3 SAPR3 3,01 vs SAPR4 5,85 (mesmo dividendo 5A: 0,28 x 0,31; tetos diferem 43% além da diferença de dividendo)",
+      "texto": "V3 SAPR3 2,85 vs SAPR4 4,01 (mesmo dividendo 5A: 0,26 x 0,29; tetos diferem 22% além da diferença de dividendo)",
       "telegram": false
+    },
+    {
+      "cod": "V7",
+      "ticker": "GGRC11",
+      "texto": "V7 GGRC11 teto subiu 23% e virou compra — conferir premissa (teto 8,55 → 10,50, preço 8,33 ≤ compra 9,98)",
+      "telegram": true
+    },
+    {
+      "cod": "V7",
+      "ticker": "VITT3",
+      "texto": "V7 VITT3 teto subiu 214% e virou compra — conferir premissa (teto 1,86 → 5,84, preço 2,55 ≤ compra 4,67)",
+      "telegram": true
     },
     {
       "cod": "V6",
       "ticker": "fii_resultado.js",
-      "texto": "V6 fii_resultado.js parado desde 20/12 (11 dias)",
+      "texto": "V6 fii_resultado.js parado desde 20/12 (12 dias)",
       "telegram": true
     }
   ]

@@ -1,12 +1,18 @@
 {
-  "atualizado": "2026-12-31 00:47",
+  "atualizado": "2027-01-01 00:54",
   "avisados": {
-    "V6|fii_resultado.js|V6 fii_resultado.js parado desde 20/12 (11 dias)": "2026-12-31"
+    "V1|ITSA4|V1 ITSA4 teto 14,00 → 4,56 (-67%) · Bazin projetivo → Bazin projetivo · Projetivo R$ 4,56 (LPA R$ 1,69 → R$ 1,55 [lucro × 0,909 pela CSLL 25% (aprovada 11/12/26) s/ ~90% Itaú → fator 0,918] × ": "2027-01-01",
+    "V1|PSSA3|V1 PSSA3 teto 43,44 → 32,07 (-26%) · Compounder (TIR 10A) → Bazin projetivo · Projetivo R$ 32,07 (LPA R$ 4,74 × payout realista 50% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · ": "2027-01-01",
+    "V1|VITT3|V1 VITT3 teto 1,86 → 5,84 (+214%) · Graham → Graham · Graham √[22,5 × LPA R$ 0,38 × VPA R$ 3,99] = R$ 5,84 · Bazin 5A R$ 2,08 (conferência)": "2027-01-01",
+    "V2|VITT3|V2 VITT3 margem 56% (preço 2,55 vs teto 5,84)": "2027-01-01",
+    "V7|GGRC11|V7 GGRC11 teto subiu 23% e virou compra — conferir premissa (teto 8,55 → 10,50, preço 8,33 ≤ compra 9,98)": "2027-01-01",
+    "V7|VITT3|V7 VITT3 teto subiu 214% e virou compra — conferir premissa (teto 1,86 → 5,84, preço 2,55 ≤ compra 4,67)": "2027-01-01",
+    "V6|fii_resultado.js|V6 fii_resultado.js parado desde 20/12 (12 dias)": "2027-01-01"
   },
   "foto": {
     "meta": {
-      "gerado": "2026-12-31 03:47",
-      "ativos": 254,
+      "gerado": "2027-01-01 03:54",
+      "ativos": 255,
       "carteira": 21,
       "sem_dividendo_12m": [
         "DXCO3",
@@ -61,232 +67,232 @@
         "margemMin": 10
       },
       "PSSA3": {
-        "teto": 43.44,
-        "compra": 43.44,
+        "teto": 32.07,
+        "compra": 28.87,
         "preco": 40.78,
         "data": "2026-12-30",
-        "metodo": "Compounder (TIR 10A)",
-        "margemMin": 0
+        "metodo": "Bazin projetivo",
+        "margemMin": 10
       },
       "IRBR3": {
-        "teto": 18,
-        "compra": 16.2,
+        "teto": 17.55,
+        "compra": 15.8,
         "preco": 58.95,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "ITUB4": {
-        "teto": 33.85,
-        "compra": 30.46,
+        "teto": 34.04,
+        "compra": 30.64,
         "preco": 39.47,
         "data": "2026-12-30",
         "metodo": "P/VP justo (banco forte)",
         "margemMin": 10
       },
       "ITSA4": {
-        "teto": 14,
-        "compra": 12.6,
+        "teto": 4.56,
+        "compra": 4.1,
         "preco": 12.94,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "SANB11": {
-        "teto": 19.25,
-        "compra": 17.33,
+        "teto": 21.53,
+        "compra": 19.38,
         "preco": 27.4,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "BBDC4": {
-        "teto": 11.97,
-        "compra": 10.77,
+        "teto": 11.73,
+        "compra": 10.56,
         "preco": 14.01,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "BBAS3": {
-        "teto": 10.66,
-        "compra": 9.59,
+        "teto": 10.71,
+        "compra": 9.64,
         "preco": 14.82,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo (estrutural)",
         "margemMin": 10
       },
       "EGIE3": {
-        "teto": 15.44,
-        "compra": 13.9,
+        "teto": 23.71,
+        "compra": 21.34,
         "preco": 26.34,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "CPFE3": {
-        "teto": 43.45,
-        "compra": 39.11,
+        "teto": 43.03,
+        "compra": 38.73,
         "preco": 42.76,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "CMIG4": {
-        "teto": 9.52,
-        "compra": 8.57,
+        "teto": 9.78,
+        "compra": 8.8,
         "preco": 10.91,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo (estrutural)",
         "margemMin": 10
       },
       "TAEE11": {
-        "teto": 28.96,
-        "compra": 27.51,
+        "teto": 29.12,
+        "compra": 27.66,
         "preco": 39.11,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo (estrutural)",
         "margemMin": 5
       },
       "CPLE3": {
-        "teto": 10.14,
-        "compra": 9.12,
+        "teto": 8.26,
+        "compra": 7.44,
         "preco": 15.26,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "ISAE4": {
-        "teto": 19.29,
-        "compra": 18.33,
+        "teto": 19.4,
+        "compra": 18.43,
         "preco": 26.1,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo (estrutural)",
         "margemMin": 5
       },
       "ALUP11": {
-        "teto": 18.25,
-        "compra": 17.34,
+        "teto": 18.36,
+        "compra": 17.44,
         "preco": 32.8,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo (estrutural)",
         "margemMin": 5
       },
       "ALUP4": {
-        "teto": 6.11,
-        "compra": 5.8,
+        "teto": 6.15,
+        "compra": 5.84,
         "preco": 10.61,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo (estrutural)",
         "margemMin": 5
       },
       "ALUP3": {
-        "teto": 6.11,
-        "compra": 5.8,
+        "teto": 6.15,
+        "compra": 5.84,
         "preco": 11.6,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo (estrutural)",
         "margemMin": 5
       },
       "EQTL3": {
-        "teto": 3.71,
-        "compra": 3.34,
+        "teto": 3.88,
+        "compra": 3.49,
         "preco": 34.72,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "ENGI11": {
-        "teto": 14.61,
-        "compra": 13.15,
+        "teto": 14.93,
+        "compra": 13.43,
         "preco": 49.44,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "AURE3": {
-        "teto": 1.73,
-        "compra": 1.56,
+        "teto": 1.3,
+        "compra": 1.17,
         "preco": 11.93,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "CSMG3": {
-        "teto": 32.42,
-        "compra": 29.18,
+        "teto": 17.54,
+        "compra": 15.78,
         "preco": 56.81,
         "data": "2026-12-30",
         "metodo": "Gordon / fluxo de dividendos",
         "margemMin": 10
       },
       "SAPR11": {
-        "teto": 29.23,
-        "compra": 26.3,
+        "teto": 19.3,
+        "compra": 17.37,
         "preco": 34.09,
         "data": "2026-12-30",
         "metodo": "Gordon / fluxo de dividendos",
         "margemMin": 10
       },
       "SBSP3": {
-        "teto": 14.11,
-        "compra": 12.7,
+        "teto": 13.66,
+        "compra": 12.29,
         "preco": 27.67,
         "data": "2026-12-30",
         "metodo": "Gordon / fluxo de dividendos",
         "margemMin": 10
       },
       "SAPR4": {
-        "teto": 5.85,
-        "compra": 5.26,
+        "teto": 4.01,
+        "compra": 3.61,
         "preco": 6.63,
         "data": "2026-12-30",
         "metodo": "Gordon / fluxo de dividendos",
         "margemMin": 10
       },
       "VIVT3": {
-        "teto": 15.72,
-        "compra": 13.36,
+        "teto": 17.62,
+        "compra": 14.98,
         "preco": 35.67,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 15
       },
       "TIMS3": {
-        "teto": 19.33,
-        "compra": 16.43,
+        "teto": 19.44,
+        "compra": 16.52,
         "preco": 21.88,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo (estrutural)",
         "margemMin": 15
       },
       "FIQE3": {
-        "teto": 3.92,
-        "compra": 3.33,
+        "teto": 0.99,
+        "compra": 0.84,
         "preco": 7.09,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 15
       },
       "DIRR3": {
-        "teto": 7.97,
-        "compra": 5.97,
+        "teto": 8,
+        "compra": 6,
         "preco": 8.89,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 25
       },
       "LAVV3": {
-        "teto": 9.76,
-        "compra": 7.32,
+        "teto": 9.8,
+        "compra": 7.35,
         "preco": 8.45,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 25
       },
       "CYRE3": {
-        "teto": 25.11,
-        "compra": 18.83,
+        "teto": 25.22,
+        "compra": 18.91,
         "preco": 20.14,
         "data": "2026-12-30",
         "metodo": "Graham",
@@ -301,7 +307,7 @@
         "margemMin": 25
       },
       "MTRE3": {
-        "teto": 0.39,
+        "teto": 0.4,
         "compra": 0.3,
         "preco": 3.18,
         "data": "2026-12-30",
@@ -309,16 +315,16 @@
         "margemMin": 25
       },
       "PRIO3": {
-        "teto": 35.15,
-        "compra": 28.12,
+        "teto": 35.29,
+        "compra": 28.23,
         "preco": 59.91,
         "data": "2026-12-30",
         "metodo": "P/L normalizado",
         "margemMin": 20
       },
       "VBBR3": {
-        "teto": 16.95,
-        "compra": 13.56,
+        "teto": 17.02,
+        "compra": 13.62,
         "preco": 33.55,
         "data": "2026-12-30",
         "metodo": "P/L normalizado",
@@ -333,24 +339,24 @@
         "margemMin": 20
       },
       "RECV3": {
-        "teto": 5.48,
-        "compra": 4.39,
+        "teto": 6.06,
+        "compra": 4.85,
         "preco": 10.05,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "RANI3": {
-        "teto": 3.9,
-        "compra": 3.12,
+        "teto": 3.91,
+        "compra": 3.13,
         "preco": 7.11,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "SUZB3": {
-        "teto": 44.44,
-        "compra": 35.55,
+        "teto": 44.62,
+        "compra": 35.7,
         "preco": 48.69,
         "data": "2026-12-30",
         "metodo": "P/L normalizado",
@@ -365,28 +371,28 @@
         "margemMin": 20
       },
       "POMO4": {
-        "teto": 2.54,
-        "compra": 2.03,
+        "teto": 2.55,
+        "compra": 2.04,
         "preco": 3.1,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 20
       },
       "VULC3": {
-        "teto": 12.48,
-        "compra": 9.36,
+        "teto": 12.53,
+        "compra": 9.4,
         "preco": 8.53,
         "data": "2026-12-30",
         "metodo": "P/L normalizado",
         "margemMin": 25
       },
       "WEGE3": {
-        "teto": 36.53,
-        "compra": 36.53,
+        "teto": 12.63,
+        "compra": 10.11,
         "preco": 47.27,
         "data": "2026-12-30",
-        "metodo": "Compounder (TIR 10A)",
-        "margemMin": 0
+        "metodo": "Graham",
+        "margemMin": 20
       },
       "LEVE3": {
         "teto": 30.17,
@@ -397,16 +403,16 @@
         "margemMin": 20
       },
       "TUPY3": {
-        "teto": 2.88,
-        "compra": 2.3,
+        "teto": 2.09,
+        "compra": 1.67,
         "preco": 20.9,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 20
       },
       "VAMO3": {
-        "teto": 2.43,
-        "compra": 1.94,
+        "teto": 2.4,
+        "compra": 1.92,
         "preco": 2.78,
         "data": "2026-12-30",
         "metodo": "Graham",
@@ -421,231 +427,231 @@
         "margemMin": 20
       },
       "GGBR4": {
-        "teto": 8.13,
-        "compra": 6.5,
+        "teto": 5.2,
+        "compra": 4.16,
         "preco": 25.41,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "AXIA3": {
-        "teto": 13.22,
-        "compra": 11.9,
+        "teto": 15.53,
+        "compra": 13.98,
         "preco": 49.4,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "XPLG11": {
-        "teto": 97.19,
-        "compra": 92.33,
+        "teto": 97.65,
+        "compra": 92.77,
         "preco": 86.28,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "VILG11": {
-        "teto": 107.95,
-        "compra": 102.55,
+        "teto": 108.46,
+        "compra": 103.04,
         "preco": 92.11,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "HGLG11": {
-        "teto": 150.33,
-        "compra": 142.81,
+        "teto": 151.04,
+        "compra": 143.49,
         "preco": 148.99,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "BTLG11": {
-        "teto": 103.84,
-        "compra": 98.65,
+        "teto": 104.34,
+        "compra": 99.12,
         "preco": 98,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "GARE11": {
-        "teto": 11.05,
-        "compra": 10.5,
+        "teto": 11.1,
+        "compra": 10.55,
         "preco": 8.08,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "VISC11": {
-        "teto": 96.3,
-        "compra": 91.48,
+        "teto": 96.76,
+        "compra": 91.92,
         "preco": 103.14,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "PMLL11": {
-        "teto": 102.51,
-        "compra": 97.39,
+        "teto": 103,
+        "compra": 97.85,
         "preco": 99.29,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "HSML11": {
-        "teto": 75.89,
-        "compra": 72.09,
+        "teto": 76.25,
+        "compra": 72.43,
         "preco": 82.3,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "XPML11": {
-        "teto": 66.57,
-        "compra": 63.24,
+        "teto": 66.88,
+        "compra": 63.54,
         "preco": 91.2,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "KNCA11": {
-        "teto": 79.18,
-        "compra": 67.3,
+        "teto": 79.46,
+        "compra": 67.54,
         "preco": 87.48,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "KNIP11": {
-        "teto": 75.09,
-        "compra": 67.58,
+        "teto": 75.37,
+        "compra": 67.83,
         "preco": 89.71,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "RZTR11": {
-        "teto": 85.61,
-        "compra": 72.77,
+        "teto": 85.94,
+        "compra": 73.05,
         "preco": 68.08,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 15
       },
       "RZAG11": {
-        "teto": 8.64,
-        "compra": 7.35,
+        "teto": 8.67,
+        "compra": 7.37,
         "preco": 7.86,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "RBRR11": {
-        "teto": 39.7,
-        "compra": 35.73,
+        "teto": 39.85,
+        "compra": 35.86,
         "preco": 63,
         "data": "2026-12-18",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "RECR11": {
-        "teto": 72.46,
-        "compra": 65.21,
+        "teto": 80.87,
+        "compra": 72.78,
         "preco": 54.43,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "PORD11": {
-        "teto": 8.77,
-        "compra": 7.89,
+        "teto": 8.8,
+        "compra": 7.92,
         "preco": 7.63,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "MXRF11": {
-        "teto": 8.5,
-        "compra": 7.65,
+        "teto": 8.53,
+        "compra": 7.68,
         "preco": 8.85,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "PCIP11": {
-        "teto": 77.48,
-        "compra": 69.73,
+        "teto": 77.77,
+        "compra": 69.99,
         "preco": 68.74,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "VGHF11": {
-        "teto": 5.03,
-        "compra": 4.27,
+        "teto": 5.05,
+        "compra": 4.29,
         "preco": 4.09,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "KFOF11": {
-        "teto": 69.02,
-        "compra": 58.66,
+        "teto": 69.26,
+        "compra": 58.87,
         "preco": 75.37,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "XPSF11": {
-        "teto": 6.04,
-        "compra": 5.13,
+        "teto": 6.06,
+        "compra": 5.15,
         "preco": 5.86,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "HFOF11": {
-        "teto": 5.15,
-        "compra": 4.38,
+        "teto": 5.17,
+        "compra": 4.39,
         "preco": 5.6,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "ALZR11": {
-        "teto": 10.6,
-        "compra": 9.54,
+        "teto": 10.65,
+        "compra": 9.58,
         "preco": 9.84,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "TRXF11": {
-        "teto": 68.64,
-        "compra": 65.21,
+        "teto": 68.91,
+        "compra": 65.46,
         "preco": 44.97,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "GGRC11": {
-        "teto": 8.55,
-        "compra": 8.13,
+        "teto": 10.5,
+        "compra": 9.98,
         "preco": 8.33,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "LOGG3": {
-        "teto": 9.38,
-        "compra": 7.5,
+        "teto": 11.54,
+        "compra": 9.23,
         "preco": 19.28,
         "data": "2026-12-30",
         "metodo": "P/VP com desconto + Bazin 5A",
         "margemMin": 20
       },
       "MELK3": {
-        "teto": 1.43,
+        "teto": 1.44,
         "compra": 1.08,
         "preco": 2.19,
         "data": "2026-12-30",
@@ -653,16 +659,16 @@
         "margemMin": 25
       },
       "HGRE11": {
-        "teto": 101.86,
-        "compra": 86.58,
+        "teto": 102.3,
+        "compra": 86.95,
         "preco": 111.99,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 15
       },
       "RAIZ55": {
-        "teto": 0.28,
-        "compra": 0.23,
+        "teto": 0.23,
+        "compra": 0.18,
         "preco": 10.7,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
@@ -677,80 +683,80 @@
         "margemMin": 20
       },
       "CSAN3": {
-        "teto": 2.36,
-        "compra": 1.89,
+        "teto": 1.6,
+        "compra": 1.28,
         "preco": 3.24,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "MOVI3": {
-        "teto": 2.56,
-        "compra": 2.05,
+        "teto": 4.31,
+        "compra": 3.45,
         "preco": 5.57,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 20
       },
       "BEEF3": {
-        "teto": 3.26,
-        "compra": 2.61,
+        "teto": 1.81,
+        "compra": 1.44,
         "preco": 3.79,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "RAIL3": {
-        "teto": 0.47,
-        "compra": 0.37,
+        "teto": 0.59,
+        "compra": 0.47,
         "preco": 16.07,
         "data": "2026-12-30",
         "metodo": "P/VP com desconto + Bazin 5A",
         "margemMin": 20
       },
       "MRVE3": {
-        "teto": 1.49,
-        "compra": 1.12,
+        "teto": 0.57,
+        "compra": 0.43,
         "preco": 4.69,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 25
       },
       "PETR3": {
-        "teto": 39.65,
-        "compra": 31.72,
+        "teto": 39.67,
+        "compra": 31.74,
         "preco": 47.13,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo (estrutural)",
         "margemMin": 20
       },
       "MBRF3": {
-        "teto": 10.29,
-        "compra": 8.23,
+        "teto": 7.75,
+        "compra": 6.2,
         "preco": 20.01,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "BMGB4": {
-        "teto": 4.83,
-        "compra": 4.34,
+        "teto": 4.59,
+        "compra": 4.13,
         "preco": 4.82,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "BPAC11": {
-        "teto": 11.48,
-        "compra": 10.33,
+        "teto": 11.53,
+        "compra": 10.38,
         "preco": 54.8,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "USIM5": {
-        "teto": 3.25,
-        "compra": 2.6,
+        "teto": 1.52,
+        "compra": 1.21,
         "preco": 4.63,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
@@ -765,144 +771,152 @@
         "margemMin": 20
       },
       "RENT3": {
-        "teto": 12.64,
-        "compra": 10.11,
+        "teto": 15.96,
+        "compra": 12.76,
         "preco": 28.11,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 20
       },
       "MOTV3": {
-        "teto": 2.62,
-        "compra": 2.1,
+        "teto": 2.69,
+        "compra": 2.16,
         "preco": 15.92,
         "data": "2026-12-30",
         "metodo": "P/VP com desconto + Bazin 5A",
         "margemMin": 20
       },
       "GOAU4": {
-        "teto": 5.49,
-        "compra": 4.39,
+        "teto": 3.88,
+        "compra": 3.1,
         "preco": 11.5,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "BBDC3": {
-        "teto": 10.88,
-        "compra": 9.79,
+        "teto": 10.66,
+        "compra": 9.6,
         "preco": 12.96,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "SIMH3": {
-        "teto": 1.81,
-        "compra": 1.45,
+        "teto": 1.37,
+        "compra": 1.1,
         "preco": 5.54,
         "data": "2026-12-30",
         "metodo": "P/VP com desconto + Bazin 5A",
         "margemMin": 20
       },
+      "BRKM5": {
+        "teto": 2.08,
+        "compra": 1.66,
+        "preco": 1.62,
+        "data": "2026-12-30",
+        "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
+        "margemMin": 20
+      },
       "ITUB3": {
-        "teto": 33.85,
-        "compra": 30.46,
+        "teto": 34.04,
+        "compra": 30.64,
         "preco": 44,
         "data": "2026-12-30",
         "metodo": "P/VP justo (banco forte)",
         "margemMin": 10
       },
       "EMBJ3": {
-        "teto": 1.6,
-        "compra": 1.28,
+        "teto": 3.72,
+        "compra": 2.98,
         "preco": 114.98,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 20
       },
       "ECOR3": {
-        "teto": 0.84,
-        "compra": 0.67,
+        "teto": 1.59,
+        "compra": 1.27,
         "preco": 6.99,
         "data": "2026-12-30",
         "metodo": "P/VP com desconto + Bazin 5A",
         "margemMin": 20
       },
       "LWSA3": {
-        "teto": 0.52,
-        "compra": 0.41,
+        "teto": 0.49,
+        "compra": 0.39,
         "preco": 3.07,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 20
       },
       "CBAV3": {
-        "teto": 2.1,
-        "compra": 1.68,
+        "teto": 1.19,
+        "compra": 0.95,
         "preco": 11.56,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "UGPA3": {
-        "teto": 4.55,
-        "compra": 3.64,
+        "teto": 6.52,
+        "compra": 5.22,
         "preco": 33.1,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "CMIN3": {
-        "teto": 4.39,
-        "compra": 3.51,
+        "teto": 3.79,
+        "compra": 3.04,
         "preco": 4.91,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "ALOS3": {
-        "teto": 19.27,
-        "compra": 15.42,
+        "teto": 19.36,
+        "compra": 15.49,
         "preco": 27.52,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo (estrutural)",
         "margemMin": 20
       },
       "MULT3": {
-        "teto": 7.55,
-        "compra": 6.04,
+        "teto": 9.16,
+        "compra": 7.33,
         "preco": 27.9,
         "data": "2026-12-30",
         "metodo": "P/VP com desconto + Bazin 5A",
         "margemMin": 20
       },
       "TOTS3": {
-        "teto": 3.75,
-        "compra": 3,
+        "teto": 4.4,
+        "compra": 3.52,
         "preco": 31.63,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 20
       },
       "JHSF3": {
-        "teto": 7.34,
-        "compra": 5.5,
+        "teto": 7.37,
+        "compra": 5.53,
         "preco": 9.74,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo (estrutural)",
         "margemMin": 25
       },
       "MLAS3": {
-        "teto": 0.54,
-        "compra": 0.44,
+        "teto": 0.45,
+        "compra": 0.36,
         "preco": 2.18,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 20
       },
       "SLCE3": {
-        "teto": 5.65,
-        "compra": 4.52,
+        "teto": 5.2,
+        "compra": 4.16,
         "preco": 17.26,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
@@ -917,7 +931,7 @@
         "margemMin": 20
       },
       "GMAT3": {
-        "teto": 2.78,
+        "teto": 2.79,
         "compra": 2.09,
         "preco": 4.28,
         "data": "2026-12-30",
@@ -925,80 +939,80 @@
         "margemMin": 25
       },
       "POMO3": {
-        "teto": 2.51,
-        "compra": 2.01,
+        "teto": 2.52,
+        "compra": 2.02,
         "preco": 2.92,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 20
       },
       "MDNE3": {
-        "teto": 8.52,
-        "compra": 6.39,
+        "teto": 4.28,
+        "compra": 3.21,
         "preco": 16.04,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 25
       },
       "EZTC3": {
-        "teto": 2.49,
-        "compra": 1.87,
+        "teto": 2.41,
+        "compra": 1.81,
         "preco": 9.55,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 25
       },
       "RIAA3": {
-        "teto": 4.14,
-        "compra": 3.1,
+        "teto": 4.15,
+        "compra": 3.12,
         "preco": 5.24,
         "data": "2026-12-30",
         "metodo": "P/L normalizado",
         "margemMin": 25
       },
       "BRSR6": {
-        "teto": 13.3,
-        "compra": 11.97,
+        "teto": 14.34,
+        "compra": 12.91,
         "preco": 11.63,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "IGTI11": {
-        "teto": 5.05,
-        "compra": 4.04,
+        "teto": 5.31,
+        "compra": 4.24,
         "preco": 22.86,
         "data": "2026-12-30",
         "metodo": "P/VP com desconto + Bazin 5A",
         "margemMin": 20
       },
       "PLPL3": {
-        "teto": 2.37,
-        "compra": 1.78,
+        "teto": 3.36,
+        "compra": 2.52,
         "preco": 4.31,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 25
       },
       "DESK3": {
-        "teto": 0.33,
-        "compra": 0.28,
+        "teto": 0.52,
+        "compra": 0.44,
         "preco": 20.67,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 15
       },
       "EVEN3": {
-        "teto": 1.66,
-        "compra": 1.24,
+        "teto": 1.28,
+        "compra": 0.96,
         "preco": 2.61,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 25
       },
       "JSLG3": {
-        "teto": 2.62,
-        "compra": 2.1,
+        "teto": 2.76,
+        "compra": 2.21,
         "preco": 5.69,
         "data": "2026-12-30",
         "metodo": "P/VP com desconto + Bazin 5A",
@@ -1013,120 +1027,120 @@
         "margemMin": 20
       },
       "INTB3": {
-        "teto": 4.58,
-        "compra": 3.66,
+        "teto": 4.29,
+        "compra": 3.43,
         "preco": 15.99,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 20
       },
       "PINE4": {
-        "teto": 4.34,
-        "compra": 3.9,
+        "teto": 6.8,
+        "compra": 6.12,
         "preco": 11.25,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "ABCB4": {
-        "teto": 23.03,
-        "compra": 20.73,
+        "teto": 27.62,
+        "compra": 24.85,
         "preco": 22.13,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "SHUL4": {
-        "teto": 2.62,
-        "compra": 2.1,
+        "teto": 3.58,
+        "compra": 2.86,
         "preco": 3.79,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 20
       },
       "WIZC3": {
-        "teto": 4.34,
-        "compra": 3.47,
+        "teto": 3.83,
+        "compra": 3.07,
         "preco": 5.85,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 20
       },
       "TTEN3": {
-        "teto": 0.86,
-        "compra": 0.69,
+        "teto": 0.93,
+        "compra": 0.74,
         "preco": 11.5,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "USIM3": {
-        "teto": 2.95,
-        "compra": 2.36,
+        "teto": 1.38,
+        "compra": 1.1,
         "preco": 4.5,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "SMTO3": {
-        "teto": 7.93,
-        "compra": 6.35,
+        "teto": 5.38,
+        "compra": 4.3,
         "preco": 16.8,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "PASS3": {
-        "teto": 4.24,
-        "compra": 3.39,
+        "teto": 4.26,
+        "compra": 3.41,
         "preco": 21.47,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "OPCT3": {
-        "teto": 0.86,
-        "compra": 0.69,
+        "teto": 0.17,
+        "compra": 0.14,
         "preco": 8.42,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 20
       },
       "FESA4": {
-        "teto": 4.28,
-        "compra": 3.42,
+        "teto": 4.04,
+        "compra": 3.23,
         "preco": 4.47,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "SOJA3": {
-        "teto": 3.03,
-        "compra": 2.42,
+        "teto": 2.28,
+        "compra": 1.82,
         "preco": 4.08,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "BMOB3": {
-        "teto": 7.22,
-        "compra": 5.77,
+        "teto": 7.35,
+        "compra": 5.88,
         "preco": 26.12,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 20
       },
       "FRAS3": {
-        "teto": 4.57,
-        "compra": 3.66,
+        "teto": 5.03,
+        "compra": 4.02,
         "preco": 19.95,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 20
       },
       "ARML3": {
-        "teto": 2.56,
-        "compra": 2.05,
+        "teto": 2.59,
+        "compra": 2.07,
         "preco": 3.98,
         "data": "2026-12-30",
         "metodo": "Graham",
@@ -1141,16 +1155,16 @@
         "margemMin": 20
       },
       "BRBI11": {
-        "teto": 9.72,
-        "compra": 8.75,
+        "teto": 9.77,
+        "compra": 8.8,
         "preco": 9.68,
         "data": "2026-12-30",
         "metodo": "P/VP justo (banco forte)",
         "margemMin": 10
       },
       "SANB4": {
-        "teto": 10.21,
-        "compra": 9.19,
+        "teto": 11.28,
+        "compra": 10.15,
         "preco": 13.49,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
@@ -1165,128 +1179,128 @@
         "margemMin": 20
       },
       "BRST3": {
-        "teto": 0.09,
-        "compra": 0.08,
+        "teto": 0.7,
+        "compra": 0.6,
         "preco": 2.45,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 15
       },
       "MILS3": {
-        "teto": 3.84,
-        "compra": 3.07,
+        "teto": 3.08,
+        "compra": 2.47,
         "preco": 16.75,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 20
       },
       "TRIS3": {
-        "teto": 1.1,
-        "compra": 0.83,
+        "teto": 0.77,
+        "compra": 0.58,
         "preco": 4.73,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 25
       },
       "SANB3": {
-        "teto": 9.29,
-        "compra": 8.36,
+        "teto": 10.25,
+        "compra": 9.23,
         "preco": 13.7,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "TAEE4": {
-        "teto": 9.65,
-        "compra": 9.17,
+        "teto": 9.71,
+        "compra": 9.22,
         "preco": 13.13,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo (estrutural)",
         "margemMin": 5
       },
       "JALL3": {
-        "teto": 1.39,
-        "compra": 1.12,
+        "teto": 1.06,
+        "compra": 0.85,
         "preco": 2.15,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "TPIS3": {
-        "teto": 0.84,
-        "compra": 0.67,
+        "teto": 2,
+        "compra": 1.6,
         "preco": 17,
         "data": "2026-12-30",
         "metodo": "P/VP com desconto + Bazin 5A",
         "margemMin": 20
       },
       "VLID3": {
-        "teto": 4.77,
-        "compra": 3.82,
+        "teto": 9.47,
+        "compra": 7.58,
         "preco": 15.64,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 20
       },
       "UNIP6": {
-        "teto": 28.64,
-        "compra": 22.91,
+        "teto": 39.66,
+        "compra": 31.73,
         "preco": 41.82,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "SAPR3": {
-        "teto": 3.01,
-        "compra": 2.71,
+        "teto": 2.85,
+        "compra": 2.57,
         "preco": 7.68,
         "data": "2026-12-30",
         "metodo": "Gordon / fluxo de dividendos",
         "margemMin": 10
       },
       "VITT3": {
-        "teto": 1.86,
-        "compra": 1.49,
+        "teto": 5.84,
+        "compra": 4.67,
         "preco": 2.55,
         "data": "2026-12-30",
         "metodo": "Graham",
         "margemMin": 20
       },
       "AGRO3": {
-        "teto": 16.33,
-        "compra": 13.06,
+        "teto": 13.55,
+        "compra": 10.84,
         "preco": 15.02,
         "data": "2026-12-30",
         "metodo": "Bazin de meio de ciclo (mediana 5A × 0,75)",
         "margemMin": 20
       },
       "ITSA3": {
-        "teto": 13.94,
-        "compra": 12.55,
+        "teto": 4.56,
+        "compra": 4.1,
         "preco": 13.29,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "TAEE3": {
-        "teto": 9.65,
-        "compra": 9.17,
+        "teto": 9.71,
+        "compra": 9.22,
         "preco": 13.05,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo (estrutural)",
         "margemMin": 5
       },
       "CMIG3": {
-        "teto": 10.22,
-        "compra": 9.19,
+        "teto": 10.64,
+        "compra": 9.58,
         "preco": 17.17,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo (estrutural)",
         "margemMin": 10
       },
       "RENT4": {
-        "teto": 20.3,
-        "compra": 16.24,
+        "teto": 4.08,
+        "compra": 3.26,
         "preco": 27.5,
         "data": "2026-12-30",
         "metodo": "Graham",
@@ -1301,504 +1315,504 @@
         "margemMin": 20
       },
       "BMEB4": {
-        "teto": 14.58,
-        "compra": 13.12,
+        "teto": 21.85,
+        "compra": 19.66,
         "preco": 52.26,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "COCE5": {
-        "teto": 13.03,
-        "compra": 11.73,
+        "teto": 13.87,
+        "compra": 12.48,
         "preco": 35.75,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "CLSC4": {
-        "teto": 74.29,
-        "compra": 66.86,
+        "teto": 88.73,
+        "compra": 79.86,
         "preco": 165.68,
         "data": "2026-12-30",
         "metodo": "Bazin projetivo",
         "margemMin": 10
       },
       "KNSC11": {
-        "teto": 7.12,
-        "compra": 6.76,
+        "teto": 7.15,
+        "compra": 6.79,
         "preco": 8.62,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 5
       },
       "MCRE11": {
-        "teto": 4.83,
-        "compra": 4.35,
+        "teto": 4.85,
+        "compra": 4.36,
         "preco": 6.45,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "BTHF11": {
-        "teto": 8.75,
-        "compra": 7.44,
+        "teto": 8.78,
+        "compra": 7.46,
         "preco": 7.79,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "CPTS11": {
-        "teto": 7.24,
-        "compra": 6.52,
+        "teto": 7.27,
+        "compra": 6.54,
         "preco": 6.7,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "SNME11": {
-        "teto": 12.33,
-        "compra": 11.1,
+        "teto": 12.38,
+        "compra": 11.14,
         "preco": 8.84,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "MIDW11": {
-        "teto": 5.29,
-        "compra": 4.5,
+        "teto": 5.31,
+        "compra": 4.51,
         "preco": 11,
-        "data": "2026-12-29",
+        "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "HGBS11": {
-        "teto": 16.38,
-        "compra": 15.56,
+        "teto": 16.45,
+        "compra": 15.63,
         "preco": 17.94,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "MANA11": {
-        "teto": 11.94,
-        "compra": 10.75,
+        "teto": 11.99,
+        "compra": 10.79,
         "preco": 8.24,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "AZPL11": {
-        "teto": 9.62,
-        "compra": 8.66,
+        "teto": 9.66,
+        "compra": 8.69,
         "preco": 7.7,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "VGIR11": {
-        "teto": 9.85,
-        "compra": 8.87,
+        "teto": 9.89,
+        "compra": 8.9,
         "preco": 8.1,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "SNAG11": {
-        "teto": 9.33,
-        "compra": 7.93,
+        "teto": 9.35,
+        "compra": 7.95,
         "preco": 9.36,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "RURA11": {
-        "teto": 7.47,
-        "compra": 6.35,
+        "teto": 7.49,
+        "compra": 6.37,
         "preco": 7.41,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "RBRX11": {
-        "teto": 6.88,
-        "compra": 5.85,
+        "teto": 6.9,
+        "compra": 5.87,
         "preco": 6.44,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "TEPP11": {
-        "teto": 9.58,
-        "compra": 8.14,
+        "teto": 9.61,
+        "compra": 8.17,
         "preco": 6.42,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 15
       },
       "JSAF11": {
-        "teto": 6.9,
-        "compra": 5.87,
+        "teto": 6.93,
+        "compra": 5.89,
         "preco": 6.49,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "RBVA11": {
-        "teto": 9.81,
-        "compra": 9.32,
+        "teto": 9.84,
+        "compra": 9.35,
         "preco": 7.69,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "KNCR11": {
-        "teto": 96.33,
-        "compra": 91.51,
+        "teto": 96.69,
+        "compra": 91.85,
         "preco": 103.65,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 5
       },
       "BROF11": {
-        "teto": 76.31,
-        "compra": 68.68,
+        "teto": 76.66,
+        "compra": 68.99,
         "preco": 61.4,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "BTCI11": {
-        "teto": 8.61,
-        "compra": 7.75,
+        "teto": 8.65,
+        "compra": 7.78,
         "preco": 7.87,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "IBBP11": {
-        "teto": 9.97,
-        "compra": 8.97,
+        "teto": 10.01,
+        "compra": 9.01,
         "preco": 7.79,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "CPSH11": {
-        "teto": 11.99,
-        "compra": 11.39,
+        "teto": 12.03,
+        "compra": 11.43,
         "preco": 9.51,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "ADSH11": {
-        "teto": 3.05,
-        "compra": 2.74,
+        "teto": 3.06,
+        "compra": 2.76,
         "preco": 10.79,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "VGIA11": {
-        "teto": 9.93,
-        "compra": 8.44,
+        "teto": 9.96,
+        "compra": 8.47,
         "preco": 8.17,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "BRCO11": {
-        "teto": 122.93,
-        "compra": 116.78,
+        "teto": 123.51,
+        "compra": 117.33,
         "preco": 107.09,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "PVBI11": {
-        "teto": 48.23,
-        "compra": 41,
+        "teto": 48.44,
+        "compra": 41.17,
         "preco": 64,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 15
       },
       "KNUQ11": {
-        "teto": 123.18,
-        "compra": 110.86,
+        "teto": 123.63,
+        "compra": 111.27,
         "preco": 97.41,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "BODB11": {
-        "teto": 7.76,
-        "compra": 6.98,
+        "teto": 7.78,
+        "compra": 7.01,
         "preco": 7.36,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "GRUL11": {
-        "teto": 10.09,
-        "compra": 9.08,
+        "teto": 10.14,
+        "compra": 9.12,
         "preco": 7.85,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "BBIG11": {
-        "teto": 4.6,
-        "compra": 3.91,
+        "teto": 4.62,
+        "compra": 3.92,
         "preco": 4.97,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "AURB11": {
-        "teto": 63.94,
-        "compra": 57.55,
+        "teto": 64.23,
+        "compra": 57.81,
         "preco": 88.1,
-        "data": "2026-12-29",
+        "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "IRIM11": {
-        "teto": 66.6,
-        "compra": 59.94,
+        "teto": 66.82,
+        "compra": 60.14,
         "preco": 55.39,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "KNHF11": {
-        "teto": 86.27,
-        "compra": 73.33,
+        "teto": 86.58,
+        "compra": 73.59,
         "preco": 87.11,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "MCCI11": {
-        "teto": 89.49,
-        "compra": 80.54,
+        "teto": 89.82,
+        "compra": 80.84,
         "preco": 90,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "JSRE11": {
-        "teto": 58.52,
-        "compra": 49.74,
+        "teto": 58.77,
+        "compra": 49.95,
         "preco": 60,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 15
       },
       "HGCR11": {
-        "teto": 87.25,
-        "compra": 78.52,
+        "teto": 87.57,
+        "compra": 78.82,
         "preco": 89.26,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "RBRY11": {
-        "teto": 84.17,
-        "compra": 75.75,
+        "teto": 84.45,
+        "compra": 76.01,
         "preco": 71,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "CDII11": {
-        "teto": 101.34,
-        "compra": 91.21,
+        "teto": 101.72,
+        "compra": 91.55,
         "preco": 90.83,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "VRTM11": {
-        "teto": 9.29,
-        "compra": 8.36,
+        "teto": 9.33,
+        "compra": 8.4,
         "preco": 5.02,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "JURO11": {
-        "teto": 63.39,
-        "compra": 57.05,
+        "teto": 63.62,
+        "compra": 57.26,
         "preco": 93.22,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "TRXB11": {
-        "teto": 242.33,
-        "compra": 218.09,
+        "teto": 243.23,
+        "compra": 218.9,
         "preco": 190.76,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "HGRU11": {
-        "teto": 131.98,
-        "compra": 125.38,
+        "teto": 132.6,
+        "compra": 125.97,
         "preco": 119.25,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "KNRI11": {
-        "teto": 140.96,
-        "compra": 126.86,
+        "teto": 141.59,
+        "compra": 127.43,
         "preco": 155.1,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "EMET11": {
-        "teto": 10.85,
-        "compra": 9.76,
+        "teto": 10.89,
+        "compra": 9.8,
         "preco": 9.3,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "RBRL11": {
-        "teto": 81.99,
-        "compra": 73.79,
+        "teto": 82.36,
+        "compra": 74.12,
         "preco": 63.69,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "VGIP11": {
-        "teto": 76.56,
-        "compra": 68.91,
+        "teto": 76.85,
+        "compra": 69.16,
         "preco": 64.74,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "KNHY11": {
-        "teto": 91.87,
-        "compra": 82.68,
+        "teto": 92.22,
+        "compra": 82.99,
         "preco": 93,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "VRTA11": {
-        "teto": 76.06,
-        "compra": 68.46,
+        "teto": 76.35,
+        "compra": 68.71,
         "preco": 65.68,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "CPTI11": {
-        "teto": 83.89,
-        "compra": 75.5,
+        "teto": 84.21,
+        "compra": 75.79,
         "preco": 77.23,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "PSEC11": {
-        "teto": 39.52,
-        "compra": 35.57,
+        "teto": 39.67,
+        "compra": 35.7,
         "preco": 45.2,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "GSFI11": {
-        "teto": 3.47,
-        "compra": 3.12,
+        "teto": 3.48,
+        "compra": 3.14,
         "preco": 11.4,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "BRCR11": {
-        "teto": 49.13,
-        "compra": 41.76,
+        "teto": 49.34,
+        "compra": 41.94,
         "preco": 39.9,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 15
       },
       "XPCI11": {
-        "teto": 78.75,
-        "compra": 70.87,
+        "teto": 79.04,
+        "compra": 71.14,
         "preco": 76.54,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "BDIF11": {
-        "teto": 75.69,
-        "compra": 68.12,
+        "teto": 75.97,
+        "compra": 68.38,
         "preco": 65.33,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "KORE11": {
-        "teto": 78.39,
-        "compra": 66.64,
+        "teto": 78.73,
+        "compra": 66.92,
         "preco": 64.01,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 15
       },
       "DIVS11": {
-        "teto": 107.38,
-        "compra": 96.64,
+        "teto": 107.78,
+        "compra": 97.01,
         "preco": 91.45,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "TRBL11": {
-        "teto": 81.3,
-        "compra": 73.17,
+        "teto": 81.6,
+        "compra": 73.44,
         "preco": 43.77,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "KDIF11": {
-        "teto": 104.4,
-        "compra": 93.96,
+        "teto": 104.79,
+        "compra": 94.31,
         "preco": 112.46,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "HABT11": {
-        "teto": 76.19,
-        "compra": 68.57,
+        "teto": 76.45,
+        "compra": 68.8,
         "preco": 62.45,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "AIEC11": {
-        "teto": 41.41,
-        "compra": 37.27,
+        "teto": 41.6,
+        "compra": 37.44,
         "preco": 75,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "IFRI11": {
-        "teto": 91.72,
-        "compra": 82.55,
+        "teto": 92.07,
+        "compra": 82.86,
         "preco": 84.74,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
@@ -1813,264 +1827,264 @@
         "margemMin": 10
       },
       "AJFI11": {
-        "teto": 7.38,
-        "compra": 7.01,
+        "teto": 7.41,
+        "compra": 7.04,
         "preco": 8.4,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "BINC11": {
-        "teto": 93.89,
-        "compra": 84.5,
+        "teto": 94.24,
+        "compra": 84.81,
         "preco": 89.6,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "RBRP11": {
-        "teto": 47.83,
-        "compra": 43.04,
+        "teto": 48.04,
+        "compra": 43.24,
         "preco": 53.66,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "FATN11": {
-        "teto": 89.88,
-        "compra": 76.4,
+        "teto": 90.26,
+        "compra": 76.72,
         "preco": 79.12,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 15
       },
       "ITRI11": {
-        "teto": 59.09,
-        "compra": 50.23,
+        "teto": 59.31,
+        "compra": 50.41,
         "preco": 72.23,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "VCRA11": {
-        "teto": 62.66,
-        "compra": 53.27,
+        "teto": 62.86,
+        "compra": 53.43,
         "preco": 47.77,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "RZAK11": {
-        "teto": 85.85,
-        "compra": 77.26,
+        "teto": 86.14,
+        "compra": 77.52,
         "preco": 68.2,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "IFRA11": {
-        "teto": 69.72,
-        "compra": 62.75,
+        "teto": 69.99,
+        "compra": 62.99,
         "preco": 87.76,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "OIAG11": {
-        "teto": 8.64,
-        "compra": 7.35,
+        "teto": 8.67,
+        "compra": 7.37,
         "preco": 6.85,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "TVRI11": {
-        "teto": 109.44,
-        "compra": 98.49,
+        "teto": 109.84,
+        "compra": 98.86,
         "preco": 81.64,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "CLIN11": {
-        "teto": 104.23,
-        "compra": 93.8,
+        "teto": 104.61,
+        "compra": 94.15,
         "preco": 81.3,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "EGAF11": {
-        "teto": 100.19,
-        "compra": 85.16,
+        "teto": 100.5,
+        "compra": 85.43,
         "preco": 67.5,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "RINV11": {
-        "teto": 117.94,
-        "compra": 106.15,
+        "teto": 118.38,
+        "compra": 106.54,
         "preco": 96.49,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "BPML11": {
-        "teto": 78.45,
-        "compra": 74.53,
+        "teto": 78.75,
+        "compra": 74.82,
         "preco": 82.38,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "ICRI11": {
-        "teto": 108.13,
-        "compra": 97.32,
+        "teto": 108.53,
+        "compra": 97.68,
         "preco": 87.17,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "JMBI11": {
-        "teto": 57.2,
-        "compra": 51.48,
+        "teto": 57.41,
+        "compra": 51.67,
         "preco": 71.28,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "HSAF11": {
-        "teto": 77.93,
-        "compra": 70.13,
+        "teto": 78.22,
+        "compra": 70.4,
         "preco": 70.59,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "AFHI11": {
-        "teto": 89.16,
-        "compra": 80.25,
+        "teto": 89.5,
+        "compra": 80.55,
         "preco": 93.24,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "NEWL11": {
-        "teto": 126.98,
-        "compra": 114.28,
+        "teto": 127.55,
+        "compra": 114.79,
         "preco": 99.99,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "HSLG11": {
-        "teto": 90.82,
-        "compra": 81.74,
+        "teto": 91.23,
+        "compra": 82.1,
         "preco": 77.75,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "ROCA11": {
-        "teto": 4.58,
-        "compra": 3.89,
+        "teto": 4.6,
+        "compra": 3.91,
         "preco": 10.41,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "TOPP11": {
-        "teto": 62.04,
-        "compra": 52.74,
+        "teto": 62.27,
+        "compra": 52.93,
         "preco": 62.57,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 15
       },
       "RECM11": {
-        "teto": 10.23,
-        "compra": 9.2,
+        "teto": 10.26,
+        "compra": 9.24,
         "preco": 5.33,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "RCRB11": {
-        "teto": 138.61,
-        "compra": 117.82,
+        "teto": 139.2,
+        "compra": 118.32,
         "preco": 131.46,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 15
       },
       "CPOF11": {
-        "teto": 89.34,
-        "compra": 80.41,
+        "teto": 89.74,
+        "compra": 80.77,
         "preco": 122,
-        "data": "2026-12-29",
+        "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "PLAG11": {
-        "teto": 79.68,
-        "compra": 71.71,
+        "teto": 80.03,
+        "compra": 72.03,
         "preco": 61.99,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "RZLC11": {
-        "teto": 1277.67,
-        "compra": 1086.02,
+        "teto": 1282.53,
+        "compra": 1090.15,
         "preco": 1011,
-        "data": "2026-12-29",
+        "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 15
       },
       "SMRE11": {
-        "teto": 105.6,
-        "compra": 95.04,
+        "teto": 105.99,
+        "compra": 95.39,
         "preco": 58.25,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "BTRU11": {
-        "teto": 8.93,
-        "compra": 8.04,
+        "teto": 8.97,
+        "compra": 8.08,
         "preco": 92,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "WTSP11": {
-        "teto": 69.38,
-        "compra": 62.44,
+        "teto": 69.69,
+        "compra": 62.72,
         "preco": 60,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 10
       },
       "FLCR11": {
-        "teto": 97.69,
-        "compra": 87.92,
+        "teto": 98.05,
+        "compra": 88.25,
         "preco": 90.5,
         "data": "2026-12-30",
         "metodo": "P/VP perto de 1 + spread",
         "margemMin": 10
       },
       "PQDP11": {
-        "teto": 2315.7,
-        "compra": 2199.92,
+        "teto": 2326.67,
+        "compra": 2210.34,
         "preco": 2300,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
         "margemMin": 5
       },
       "CXTL11": {
-        "teto": 86.08,
-        "compra": 77.47,
+        "teto": 86.47,
+        "compra": 77.82,
         "preco": 320.89,
         "data": "2026-12-30",
         "metodo": "Bazin por rendimento",
