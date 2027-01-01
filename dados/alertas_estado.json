@@ -148,10 +148,11 @@
       "saiu": "2026-12-25"
     },
     "auto:PSSA3:compra": {
-      "ativo": true,
+      "ativo": false,
       "valor": 40.78,
       "desde": "2026-12-26",
-      "ultimoEnvio": "2026-12-26"
+      "ultimoEnvio": "2026-12-26",
+      "saiu": "2027-01-01"
     },
     "analista:CMIG4:provento": {
       "ativo": false,
@@ -160,9 +161,10 @@
       "saiu": "2026-12-30"
     },
     "analista:BBDC4:provento": {
-      "ativo": true,
+      "ativo": false,
       "desde": "2026-12-30",
-      "ultimoEnvio": "2026-12-30"
+      "ultimoEnvio": "2026-12-30",
+      "saiu": "2027-01-01"
     }
   }
 }
