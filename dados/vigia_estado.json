@@ -1,17 +1,11 @@
 {
-  "atualizado": "2027-01-01 00:54",
+  "atualizado": "2027-01-02 00:36",
   "avisados": {
-    "V1|ITSA4|V1 ITSA4 teto 14,00 → 4,56 (-67%) · Bazin projetivo → Bazin projetivo · Projetivo R$ 4,56 (LPA R$ 1,69 → R$ 1,55 [lucro × 0,909 pela CSLL 25% (aprovada 11/12/26) s/ ~90% Itaú → fator 0,918] × ": "2027-01-01",
-    "V1|PSSA3|V1 PSSA3 teto 43,44 → 32,07 (-26%) · Compounder (TIR 10A) → Bazin projetivo · Projetivo R$ 32,07 (LPA R$ 4,74 × payout realista 50% (3A, sem extras) × (1 + g) ÷ (taxa − g)) · g real 1,5% (limite) · ": "2027-01-01",
-    "V1|VITT3|V1 VITT3 teto 1,86 → 5,84 (+214%) · Graham → Graham · Graham √[22,5 × LPA R$ 0,38 × VPA R$ 3,99] = R$ 5,84 · Bazin 5A R$ 2,08 (conferência)": "2027-01-01",
-    "V2|VITT3|V2 VITT3 margem 56% (preço 2,55 vs teto 5,84)": "2027-01-01",
-    "V7|GGRC11|V7 GGRC11 teto subiu 23% e virou compra — conferir premissa (teto 8,55 → 10,50, preço 8,33 ≤ compra 9,98)": "2027-01-01",
-    "V7|VITT3|V7 VITT3 teto subiu 214% e virou compra — conferir premissa (teto 1,86 → 5,84, preço 2,55 ≤ compra 4,67)": "2027-01-01",
-    "V6|fii_resultado.js|V6 fii_resultado.js parado desde 20/12 (12 dias)": "2027-01-01"
+    "V6|fii_resultado.js|V6 fii_resultado.js parado desde 20/12 (13 dias)": "2027-01-02"
   },
   "foto": {
     "meta": {
-      "gerado": "2027-01-01 03:54",
+      "gerado": "2027-01-02 03:36",
       "ativos": 255,
       "carteira": 21,
       "sem_dividendo_12m": [

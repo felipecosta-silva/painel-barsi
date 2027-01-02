@@ -1,7 +1,7 @@
 /* Gerado por tools/analista.py — não editar à mão. */
 window.FEHMIR_ALERTAS = {
  "meta": {
-  "gerado": "2027-01-01 03:54",
+  "gerado": "2027-01-02 03:36",
   "verificados": 107,
   "ativos": 18,
   "limiares": {
@@ -662,7 +662,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": true,
    "desde": "2026-12-31",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo",
    "parecer": true
   },
@@ -684,7 +684,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": true,
    "desde": "2026-12-26",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo"
   },
   {
@@ -704,7 +704,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": true,
    "desde": "2026-12-18",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo"
   },
   {
@@ -724,7 +724,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": true,
    "desde": "2026-10-24",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo",
    "parecer": true
   },
@@ -733,7 +733,7 @@ window.FEHMIR_ALERTAS = {
    "ticker": "ABCB4",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "ABCB4 abaixo do preço de compra: R$ 22,13 ≤ R$ 24,85 (teto R$ 27,62, Bazin projetivo) — mas a classe ações está em 38% (meta 35%): aportes pausados",
+   "texto": "ABCB4 abaixo do preço de compra: R$ 22,13 ≤ R$ 24,85 (teto R$ 27,62, Bazin projetivo) — mas a classe ações está em 39% (meta 35%): aportes pausados",
    "numeros": {
     "preco": 22.13,
     "compra": 24.85,
@@ -745,7 +745,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2027-01-01",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo"
   },
   {
@@ -753,7 +753,7 @@ window.FEHMIR_ALERTAS = {
    "ticker": "BRSR6",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "BRSR6 abaixo do preço de compra: R$ 11,63 ≤ R$ 12,91 (teto R$ 14,34, Bazin projetivo) — mas a classe ações está em 38% (meta 35%): aportes pausados",
+   "texto": "BRSR6 abaixo do preço de compra: R$ 11,63 ≤ R$ 12,91 (teto R$ 14,34, Bazin projetivo) — mas a classe ações está em 39% (meta 35%): aportes pausados",
    "numeros": {
     "preco": 11.63,
     "compra": 12.91,
@@ -765,7 +765,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-12-22",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo"
   },
   {
@@ -785,7 +785,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2027-01-01",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo",
    "parecer": true
   },
@@ -806,7 +806,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-12-22",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo"
   },
   {
@@ -826,7 +826,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-12-22",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo"
   },
   {
@@ -846,7 +846,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-12-11",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo",
    "parecer": true
   },
@@ -867,7 +867,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-11-03",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo",
    "parecer": true
   },
@@ -888,7 +888,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-10-24",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo",
    "parecer": true
   },
@@ -909,7 +909,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-11-12",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo"
   },
   {
@@ -929,7 +929,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-12-16",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo"
   },
   {
@@ -949,7 +949,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-10-24",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo",
    "parecer": true
   },
@@ -958,7 +958,7 @@ window.FEHMIR_ALERTAS = {
    "ticker": "VITT3",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "VITT3 abaixo do preço de compra: R$ 2,55 ≤ R$ 4,67 (teto R$ 5,84, Graham) — mas a classe ações está em 38% (meta 35%): aportes pausados",
+   "texto": "VITT3 abaixo do preço de compra: R$ 2,55 ≤ R$ 4,67 (teto R$ 5,84, Graham) — mas a classe ações está em 39% (meta 35%): aportes pausados",
    "numeros": {
     "preco": 2.55,
     "compra": 4.67,
@@ -970,7 +970,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2027-01-01",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo"
   },
   {
@@ -978,7 +978,7 @@ window.FEHMIR_ALERTAS = {
    "ticker": "VULC3",
    "tipo": "zona_compra",
    "prioridade": "info",
-   "texto": "VULC3 abaixo do preço de compra: R$ 8,53 ≤ R$ 9,40 (teto R$ 12,53, P/L normalizado) — mas a classe ações está em 38% (meta 35%): aportes pausados",
+   "texto": "VULC3 abaixo do preço de compra: R$ 8,53 ≤ R$ 9,40 (teto R$ 12,53, P/L normalizado) — mas a classe ações está em 39% (meta 35%): aportes pausados",
    "numeros": {
     "preco": 8.53,
     "compra": 9.4,
@@ -990,7 +990,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-12-11",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo"
   },
   {
@@ -1010,7 +1010,7 @@ window.FEHMIR_ALERTAS = {
    },
    "carteira": false,
    "desde": "2026-10-24",
-   "ultimo": "2027-01-01",
+   "ultimo": "2027-01-02",
    "estado": "ativo"
   },
   {

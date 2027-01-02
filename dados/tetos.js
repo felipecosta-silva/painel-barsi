@@ -1,6 +1,6 @@
 /* Gerado por tools/exportar_tetos.js — não editar à mão. */
 window.FEHMIR_TETOS_META = {
- "gerado": "2027-01-01 03:54",
+ "gerado": "2027-01-02 03:36",
  "ativos": 255,
  "carteira": 21,
  "sem_dividendo_12m": [
